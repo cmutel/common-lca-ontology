@@ -1,314 +1,307 @@
-dataset,pattern,target,relation,note
-activity,ecoSpold/activityDataset/administrativeInformation/fileAttributes/requiredContext/@requiredContextId,Resource.id,exact,ID of the required Catalog
-masterdata_.*,validGeographies/geography/kml/<any>,Location.geometry,close,the KML elements themselves (not an extension point); KML → WKT conversion
-activity|masterdata_.*,(.*/)?<any>,Resource.extensions,related,format extension point (xsd:any)
-activity|masterdata_.*,.*/@xml:lang,LangString.lang,exact,
-activity,.*OverwrittenByChild,Activity.parent,related,"inheritance: child overrides parent value (true = the parent's reference is removed, not kept)"
-activity|masterdata_.*,.*/@\w*[cC]ontextId,DatasetRecord.source_context,related,context of the master data ID
-activity,ecoSpold/activityDataset/administrativeInformation/fileAttributes/contextName(/#text)?,DatasetRecord.source_context,related,context of the master data ID; name of the dataset's own context (redundant copy of context master data)
-activity,ecoSpold/activityDataset/administrativeInformation/fileAttributes/requiredContext,DatasetRecord.source_context;Catalog,exact,a context (Catalog) the dataset needs to resolve master-data references
-activity,ecoSpold/activityDataset/administrativeInformation/fileAttributes/requiredContext/requiredContextName(/#text)?,Resource.name,label,name of the required Catalog
-activity,ecoSpold/activityDataset/administrativeInformation/fileAttributes/requiredContext/@requiredContextFileLocation,Catalog.file_location,exact,
-activity,ecoSpold/activityDataset/administrativeInformation/fileAttributes/requiredContext/@(major|minor)(Release|Revision),DatasetRecord.version_parts,close,required version of the Catalog (its record)
-activity,ecoSpold/activityDataset/activityDescription/activity/generalComment(/text(/#text)?)?,Activity.description,close,TTextAndImage → LangStrings: text parts concatenated per language in @index order
-activity,ecoSpold/activityDataset/activityDescription/activity/generalComment/imageUrl(/#text)?,RichText.images,exact,of Resource.description
-activity,ecoSpold/activityDataset/activityDescription/activity/generalComment/variable(/#text)?,RichText.variables;TextVariable.value,exact,of Resource.description
-activity,ecoSpold/activityDataset/activityDescription/activity/generalComment/variable/@name,TextVariable.name,exact,
-activity,.*/text(/#text)?,RichText.text,exact,text part of the enclosing TTextAndImage field
-activity,.*/imageUrl(/#text)?,RichText.images,exact,
-activity,.*/(text|imageUrl)/@index,,structural,ordering of text and image parts
-activity,.*/variable,RichText.variables,exact,
-activity,.*/variable/@name,TextVariable.name,exact,
-activity,.*/variable/#text,TextVariable.value,exact,
-activity,.*/(uncertainty|productionVolumeUncertainty),Measure.uncertainty,exact,
-activity,.*/(uncertainty|productionVolumeUncertainty)/comment(/#text)?,Distribution.comment,exact,
-activity,.*/(uncertainty|productionVolumeUncertainty)/lognormal,LogNormal,exact,
-activity,.*/(uncertainty|productionVolumeUncertainty)/lognormal/@meanValue,LogNormal.geometric_mean,exact,
-activity,.*/(uncertainty|productionVolumeUncertainty)/lognormal/@mu,LogNormal.mu,exact,
-activity,.*/(uncertainty|productionVolumeUncertainty)/lognormal/@variance,LogNormal.variance,exact,"variance of ln(x), basic uncertainty"
-activity,.*/(uncertainty|productionVolumeUncertainty)/lognormal/@varianceWithPedigreeUncertainty,LogNormal.variance_with_pedigree,exact,variance of ln(x) with pedigree uncertainty added
-activity,.*/(uncertainty|productionVolumeUncertainty)/normal,Normal,exact,
-activity,.*/(uncertainty|productionVolumeUncertainty)/normal/@meanValue,Normal.mean,exact,
-activity,.*/(uncertainty|productionVolumeUncertainty)/normal/@variance,Normal.variance,exact,
-activity,.*/(uncertainty|productionVolumeUncertainty)/normal/@varianceWithPedigreeUncertainty,Normal.variance_with_pedigree,exact,
-activity,.*/(uncertainty|productionVolumeUncertainty)/triangular,Triangular,exact,
-activity,.*/(uncertainty|productionVolumeUncertainty)/triangular/@minValue,Triangular.minimum,exact,
-activity,.*/(uncertainty|productionVolumeUncertainty)/triangular/@mostLikelyValue,Triangular.mode,exact,
-activity,.*/(uncertainty|productionVolumeUncertainty)/triangular/@maxValue,Triangular.maximum,exact,
-activity,.*/(uncertainty|productionVolumeUncertainty)/uniform,Uniform,exact,
-activity,.*/(uncertainty|productionVolumeUncertainty)/uniform/@minValue,Uniform.minimum,exact,
-activity,.*/(uncertainty|productionVolumeUncertainty)/uniform/@maxValue,Uniform.maximum,exact,
-activity,.*/(uncertainty|productionVolumeUncertainty)/beta,Beta,exact,
-activity,.*/(uncertainty|productionVolumeUncertainty)/beta/@minValue,Beta.minimum,exact,
-activity,.*/(uncertainty|productionVolumeUncertainty)/beta/@mostFrequentValue,Beta.mode,exact,
-activity,.*/(uncertainty|productionVolumeUncertainty)/beta/@maxValue,Beta.maximum,exact,
-activity,.*/(uncertainty|productionVolumeUncertainty)/gamma,Gamma,exact,
-activity,.*/(uncertainty|productionVolumeUncertainty)/gamma/@shape,Gamma.shape,exact,
-activity,.*/(uncertainty|productionVolumeUncertainty)/gamma/@scale,Gamma.scale,exact,
-activity,.*/(uncertainty|productionVolumeUncertainty)/gamma/@minValue,Gamma.minimum,exact,location (shift) parameter
-activity,.*/(uncertainty|productionVolumeUncertainty)/binomial,Binomial,exact,
-activity,.*/(uncertainty|productionVolumeUncertainty)/binomial/@n,Binomial.trials,exact,
-activity,.*/(uncertainty|productionVolumeUncertainty)/binomial/@p,Binomial.probability,exact,
-activity,.*/(uncertainty|productionVolumeUncertainty)/undefined,Undefined,exact,
-activity,.*/(uncertainty|productionVolumeUncertainty)/undefined/@minValue,Undefined.minimum,exact,
-activity,.*/(uncertainty|productionVolumeUncertainty)/undefined/@maxValue,Undefined.maximum,exact,
-activity,.*/(uncertainty|productionVolumeUncertainty)/undefined/@standardDeviation95,Undefined.sd95,exact,
-activity,.*/(uncertainty|productionVolumeUncertainty)/pedigreeMatrix,Distribution.quality,close,"five QualityScores, one per pedigree indicator, of the ecoinvent pedigree DQSystem; they widen the distribution (variance → varianceWithPedigreeUncertainty) but are not distribution parameters"
-activity,.*/(uncertainty|productionVolumeUncertainty)/pedigreeMatrix/@(reliability|completeness|temporalCorrelation|geographicalCorrelation|furtherTechnologyCorrelation),QualityScore.value;QualityScore.indicator,close,score 1–5 → QualityScore.value; the attribute name selects QualityScore.indicator (pedigree indicator of the same name)
-activity,.*/@isCalculatedAmount,Measure.is_calculated,exact,
-activity,.*/@mathematicalRelation,Formula.expression,exact,Formula of the enclosing Measure; Formula.language = 'ecospold2'
-activity,.*/@variableName,Measure.variable_name,exact,
-activity,.*/@(productionVolumeS|s)ourceId,SourceUse.source,exact,"SourceUse attached to the enclosing quantity: Flow.sources for an exchange, Measure.source for a property, transfer coefficient or production volume"
-activity,.*/@(productionVolumeS|s)ourceFirstAuthor,SourceUse.first_author,label,redundant copy of Source.first_author (field marked 'redundant master data')
-activity,.*/@(productionVolumeS|s)ourceYear,SourceUse.year,label,redundant copy of Source.year; string (for web sites: date last visited) → int
-activity,.*/@pageNumbers,SourceUse.pages,exact,
-activity,ecoSpold,,structural,document root
-activity,ecoSpold/activityDataset,Activity,exact,one activity dataset; its administrative part becomes Activity.record (DatasetRecord)
-activity,ecoSpold/activityDataset/activityDescription,,structural,
-activity,ecoSpold/activityDataset/activityDescription/activity,,structural,groups identifying fields of the activity
-activity,ecoSpold/activityDataset/activityDescription/activity/@id,Activity.id,exact,
-activity,ecoSpold/activityDataset/activityDescription/activity/@activityNameId,Activity.activity_type,exact,
-activity,ecoSpold/activityDataset/activityDescription/activity/@datasetIcon,Activity.icon,exact,
-activity,ecoSpold/activityDataset/activityDescription/activity/@energyValues,ModellingApproach.energy_values,close,code → concept in scheme 'energy values'
-activity,ecoSpold/activityDataset/activityDescription/activity/@inheritanceDepth,Activity.inheritance_depth;Activity.child_kind,close,"integer; in the ecoinvent context the value also encodes the kind of child (0 not a child, 1 geography, 2 temporal, 3 macro-economic scenario child), which the schema keeps only as a number"
-activity,ecoSpold/activityDataset/activityDescription/activity/@masterAllocationPropertyId,Allocation.allocation_property,exact,
-activity,ecoSpold/activityDataset/activityDescription/activity/@parentActivityId,Activity.parent,exact,
-activity,ecoSpold/activityDataset/activityDescription/activity/@specialActivityType,Activity.special_type,close,code → concept in scheme 'special activity types'
-activity,ecoSpold/activityDataset/activityDescription/activity/@type,Activity.activity_kind,close,code → concept in scheme 'activity kinds': 1 unit process → unit process; 2 system terminated → LCI result
-activity,ecoSpold/activityDataset/activityDescription/activity/activityName(/#text)?,ActivityType.name;Activity.name,label,redundant copy of the activity name master data entry referenced by @activityNameId (field 100 is 'redundant master data'); also the Activity's display name
-activity,ecoSpold/activityDataset/activityDescription/activity/allocationComment,Allocation.comment,exact,
-activity,ecoSpold/activityDataset/activityDescription/activity/includedActivitiesStart(/#text)?,Technology.included_activities_start,exact,
-activity,ecoSpold/activityDataset/activityDescription/activity/includedActivitiesEnd(/#text)?,Technology.included_activities_end,exact,
-activity,ecoSpold/activityDataset/activityDescription/activity/synonym(/#text)?,Activity.synonyms,exact,
-activity,ecoSpold/activityDataset/activityDescription/activity/tag(/#text)?,Activity.tags,exact,
-activity,ecoSpold/activityDataset/activityDescription/classification,Activity.classifications,exact,
-activity,(ecoSpold/activityDataset/activityDescription|ecoSpold/activityDataset/flowData/intermediateExchange)/classification/@classificationId,Classification.path,close,"ID of the class (classification master data value); ecoSpold 2 gives only the leaf class, Classification.scheme follows from the master data"
-activity,(ecoSpold/activityDataset/activityDescription|ecoSpold/activityDataset/flowData/intermediateExchange)/classification/classificationSystem(/#text)?,ConceptScheme.label,label,
-activity,(ecoSpold/activityDataset/activityDescription|ecoSpold/activityDataset/flowData/intermediateExchange)/classification/classificationValue(/#text)?,Concept.label,label,
-activity,ecoSpold/activityDataset/activityDescription/geography,Activity.geography,exact,
-activity,ecoSpold/activityDataset/activityDescription/geography/@geographyId,Geography.location,exact,
-activity,ecoSpold/activityDataset/activityDescription/geography/comment,Geography.description,exact,
-activity,ecoSpold/activityDataset/activityDescription/geography/shortname(/#text)?,Location.code,label,
-activity,ecoSpold/activityDataset/activityDescription/macroEconomicScenario,Activity.macroeconomic_scenario,exact,
-activity,ecoSpold/activityDataset/activityDescription/macroEconomicScenario/@macroEconomicScenarioId,Activity.macroeconomic_scenario,exact,
-activity,ecoSpold/activityDataset/activityDescription/macroEconomicScenario/name(/#text)?,Concept.label,label,
-activity,ecoSpold/activityDataset/activityDescription/macroEconomicScenario/comment(/#text)?,Activity.scenario_description,exact,
-activity,ecoSpold/activityDataset/activityDescription/technology,Activity.technology,exact,
-activity,ecoSpold/activityDataset/activityDescription/technology/@technologyLevel,Technology.level,close,code → concept in scheme 'technology levels'
-activity,ecoSpold/activityDataset/activityDescription/technology/comment,Technology.description,exact,
-activity,ecoSpold/activityDataset/activityDescription/timePeriod,Activity.time,exact,
-activity,ecoSpold/activityDataset/activityDescription/timePeriod/@startDate,TimeExtent.start,exact,
-activity,ecoSpold/activityDataset/activityDescription/timePeriod/@endDate,TimeExtent.end,exact,
-activity,ecoSpold/activityDataset/activityDescription/timePeriod/@isDataValidForEntirePeriod,TimeExtent.valid_for_entire_period,exact,
-activity,ecoSpold/activityDataset/activityDescription/timePeriod/comment,TimeExtent.description,exact,
-activity,ecoSpold/activityDataset/administrativeInformation,,structural,record-level information; its parts map to Activity.record (DatasetRecord)
-activity,ecoSpold/activityDataset/administrativeInformation/dataEntryBy,Attribution,close,Attribution in DatasetRecord.attributions with role = data entry (scheme 'attribution roles')
-activity,ecoSpold/activityDataset/administrativeInformation/dataEntryBy/@isActiveAuthor,Attribution.is_active,exact,on the data entry attribution
-activity,ecoSpold/activityDataset/administrativeInformation/(dataEntryBy|dataGeneratorAndPublication)/@personId,Attribution.agent,exact,
-activity,ecoSpold/activityDataset/administrativeInformation/(dataEntryBy|dataGeneratorAndPublication)/@personName,Agent.name,label,
-activity,ecoSpold/activityDataset/administrativeInformation/(dataEntryBy|dataGeneratorAndPublication)/@personEmail,ContactPoint.email,label,
-activity,ecoSpold/activityDataset/administrativeInformation/dataGeneratorAndPublication,Publication;Attribution,close,"split: Attribution with role = data generator (@personId), Attribution with role = exclusive access (@companyId), and DatasetRecord.publication for publication, copyright and access"
-activity,ecoSpold/activityDataset/administrativeInformation/dataGeneratorAndPublication/@accessRestrictedTo,Publication.access_level,close,code → concept in scheme 'access levels'
-activity,ecoSpold/activityDataset/administrativeInformation/dataGeneratorAndPublication/@companyId,Attribution.agent,close,Attribution with role = exclusive access: the company the dataset is restricted to (used when accessRestrictedTo = 3)
-activity,ecoSpold/activityDataset/administrativeInformation/dataGeneratorAndPublication/@companyCode,Agent.short_name,label,
-activity,ecoSpold/activityDataset/administrativeInformation/dataGeneratorAndPublication/@dataPublishedIn,Publication.publication_scope,close,code → concept in scheme 'publication scopes'
-activity,ecoSpold/activityDataset/administrativeInformation/dataGeneratorAndPublication/@isCopyrightProtected,Publication.copyright,exact,
-activity,ecoSpold/activityDataset/administrativeInformation/dataGeneratorAndPublication/@publishedSourceId,Publication.published_in;SourceUse.source,exact,
-activity,ecoSpold/activityDataset/administrativeInformation/dataGeneratorAndPublication/@publishedSourceFirstAuthor,SourceUse.first_author,label,redundant copy of Source.first_author
-activity,ecoSpold/activityDataset/administrativeInformation/dataGeneratorAndPublication/@publishedSourceYear,SourceUse.year,label,redundant copy of Source.year; string → int
-activity,ecoSpold/activityDataset/administrativeInformation/fileAttributes,,structural,file-level attributes of the DatasetRecord
-activity,ecoSpold/activityDataset/administrativeInformation/fileAttributes/@creationTimestamp,DatasetRecord.created,exact,
-activity,ecoSpold/activityDataset/administrativeInformation/fileAttributes/@lastEditTimestamp,DatasetRecord.modified,exact,
-activity,ecoSpold/activityDataset/administrativeInformation/fileAttributes/@defaultLanguage,DatasetRecord.default_language,exact,
-activity,ecoSpold/activityDataset/administrativeInformation/fileAttributes/@fileGenerator,DatasetRecord.generator_software,exact,
-activity,ecoSpold/activityDataset/administrativeInformation/fileAttributes/@fileTimestamp,DatasetRecord.generated_at,exact,
-activity,ecoSpold/activityDataset/administrativeInformation/fileAttributes/@internalSchemaVersion,DatasetRecord.schema_version,close,ecoinvent-internal schema version string; not necessarily the XSD version (v1.0.13)
-activity,ecoSpold/activityDataset/administrativeInformation/fileAttributes/@(majorRelease|minorRelease|majorRevision|minorRevision),DatasetRecord.version_parts;DatasetRecord.version,close,"four integers in the order majorRelease, minorRelease, majorRevision, minorRevision; version = 'a.b.c.d'. Releases follow the database, revisions the dataset's edits"
-activity,ecoSpold/activityDataset/flowData,,structural,
-activity,ecoSpold/activityDataset/flowData/intermediateExchange,Flow,exact,Activity.flows; FlowObject.flow_type product or waste is not stated in the format (see schema issues)
-activity,ecoSpold/activityDataset/flowData/elementaryExchange,Flow,exact,Activity.flows; flow object of flow_type elementary
-activity,ecoSpold/activityDataset/flowData/(intermediateExchange|elementaryExchange)/@id,Flow.internal_id,exact,
-activity,ecoSpold/activityDataset/flowData/intermediateExchange/@intermediateExchangeId,Flow.flow_object,exact,
-activity,ecoSpold/activityDataset/flowData/elementaryExchange/@elementaryExchangeId,Flow.flow_object,exact,
-activity,ecoSpold/activityDataset/flowData/(intermediateExchange|elementaryExchange)/@amount,Flow.amount,exact,
-activity,ecoSpold/activityDataset/flowData/(intermediateExchange|elementaryExchange)/@unitId,Measure.unit;FlowObject.reference_unit,label,redundant copy of the flow object's master data unit (field 1030 'redundant master data'); the unit of Flow.amount
-activity,ecoSpold/activityDataset/flowData/(intermediateExchange|elementaryExchange)/@casNumber,FlowObject.cas_number,label,
-activity,ecoSpold/activityDataset/flowData/elementaryExchange/@formula,FlowObject.formula,label,
-activity,ecoSpold/activityDataset/flowData/(intermediateExchange|elementaryExchange)/@specificAllocationPropertyId,AllocationFactor.property,close,one AllocationFactor with co_product = this exchange; overrides Allocation.allocation_property
-activity,ecoSpold/activityDataset/flowData/(intermediateExchange|elementaryExchange)/name(/#text)?,FlowObject.name,label,
-activity,ecoSpold/activityDataset/flowData/(intermediateExchange|elementaryExchange)/unitName(/#text)?,Unit.name,label,
-activity,ecoSpold/activityDataset/flowData/(intermediateExchange|elementaryExchange)/synonym(/#text)?,FlowObject.synonyms,label,field 1470 is 'redundant master data'; Flow.synonyms would take exchange-specific synonyms
-activity,ecoSpold/activityDataset/flowData/(intermediateExchange|elementaryExchange)/tag(/#text)?,Flow.tags,exact,
-activity,ecoSpold/activityDataset/flowData/(intermediateExchange|elementaryExchange)/comment(/#text)?,Flow.comment,exact,
-activity,ecoSpold/activityDataset/flowData/intermediateExchange/classification,Flow.classifications,exact,
-activity,ecoSpold/activityDataset/flowData/intermediateExchange/inputGroup,Flow.direction;Flow.role,close,"any inputGroup → direction INPUT; code → concept in scheme 'flow roles': 1 materials/fuels, 2 electricity/heat, 3 services, 5 from technosphere (unspecified)"
-activity,ecoSpold/activityDataset/flowData/intermediateExchange/outputGroup,Flow.direction;Flow.role;Flow.is_reference;QuantitativeReference.flows,close,"any outputGroup → direction OUTPUT; code → concept in scheme 'flow roles': 0 reference product (→ is_reference = true and QuantitativeReference.flows), 2 by-product, 3 material for treatment, 5 stock addition"
-activity,ecoSpold/activityDataset/flowData/elementaryExchange/inputGroup,Flow.direction;Flow.role,close,"4 from environment → direction INPUT, role 'from environment' (scheme 'flow roles')"
-activity,ecoSpold/activityDataset/flowData/elementaryExchange/outputGroup,Flow.direction;Flow.role,close,"4 to environment → direction OUTPUT, role 'to environment' (scheme 'flow roles')"
-activity,ecoSpold/activityDataset/flowData/elementaryExchange/compartment,FlowObject.compartment,label,redundant copy of the elementary exchange master data compartment
-activity,ecoSpold/activityDataset/flowData/elementaryExchange/compartment/@subcompartmentId,FlowObject.compartment,label,ID of the compartment/subcompartment pair; fixed by the elementary exchange master data
-activity,ecoSpold/activityDataset/flowData/elementaryExchange/compartment/(compartment|subcompartment)(/#text)?,Concept.label,label,
-activity,ecoSpold/activityDataset/flowData/intermediateExchange/@activityLinkId,Flow.provider,exact,
-activity,ecoSpold/activityDataset/flowData/intermediateExchange/@productionVolumeAmount,Flow.production_volume,close,Measure.value of Flow.production_volume; annual amount in the exchange's unit ('per year' is implicit)
-activity,ecoSpold/activityDataset/flowData/intermediateExchange/@productionVolumeMathematicalRelation,Formula.expression,exact,formula of Flow.production_volume; Formula.language = 'ecospold2'
-activity,ecoSpold/activityDataset/flowData/intermediateExchange/@productionVolumeVariableName,Measure.variable_name,exact,variable name of Flow.production_volume
-activity,ecoSpold/activityDataset/flowData/intermediateExchange/productionVolumeComment(/#text)?,Measure.comment,exact,comment of Flow.production_volume
-activity,ecoSpold/activityDataset/flowData/(intermediateExchange|elementaryExchange)/property,Flow.properties,exact,one PropertyValue
-activity,ecoSpold/activityDataset/flowData/(intermediateExchange|elementaryExchange)/property/@propertyId,PropertyValue.quantity,exact,
-activity,ecoSpold/activityDataset/flowData/(intermediateExchange|elementaryExchange)/property/@amount,PropertyValue.amount,exact,per unit of the exchange
-activity,ecoSpold/activityDataset/flowData/(intermediateExchange|elementaryExchange)/property/@isDefiningValue,PropertyValue.is_defining,exact,
-activity,ecoSpold/activityDataset/flowData/(intermediateExchange|elementaryExchange)/property/@unitId,Measure.unit;QuantityKind.default_unit,label,redundant copy of the property's master data unit (field 2320)
-activity,ecoSpold/activityDataset/flowData/(intermediateExchange|elementaryExchange)/property/name(/#text)?,QuantityKind.name,label,
-activity,ecoSpold/activityDataset/flowData/(intermediateExchange|elementaryExchange)/property/comment(/#text)?,Measure.comment,exact,comment of PropertyValue.amount
-activity,ecoSpold/activityDataset/flowData/(intermediateExchange|elementaryExchange)/transferCoefficient,Flow.transfer_coefficients,exact,
-activity,ecoSpold/activityDataset/flowData/(intermediateExchange|elementaryExchange)/transferCoefficient/@amount,TransferCoefficient.amount,exact,
-activity,ecoSpold/activityDataset/flowData/(intermediateExchange|elementaryExchange)/transferCoefficient/@exchangeId,TransferCoefficient.from_flow,exact,XSD: the coefficient is multiplied by the amount of this referenced exchange; the carrying exchange is to_flow
-activity,ecoSpold/activityDataset/flowData/(intermediateExchange|elementaryExchange)/transferCoefficient/comment(/#text)?,Measure.comment,exact,comment of TransferCoefficient.amount
-activity,ecoSpold/activityDataset/flowData/impactIndicator,ImpactResult,exact,Activity.impact_results
-activity,ecoSpold/activityDataset/flowData/impactIndicator/@amount,ImpactResult.amount,exact,
-activity,ecoSpold/activityDataset/flowData/impactIndicator/@impactIndicatorId,ImpactResult.category,close,ecoSpold 2 has method > category > indicator; the schema's ImpactCategory (one indicator with factors) corresponds to the ecoSpold indicator
-activity,ecoSpold/activityDataset/flowData/impactIndicator/@impactMethodId,ImpactResult.method,exact,
-activity,ecoSpold/activityDataset/flowData/impactIndicator/@impactCategoryId,ImpactCategory.category,related,"the ecoSpold impact category groups indicators within a method; kept as a concept on the ImpactCategory (indicator), not on the result"
-activity,ecoSpold/activityDataset/flowData/impactIndicator/name(/#text)?,ImpactCategory.name,label,
-activity,ecoSpold/activityDataset/flowData/impactIndicator/impactMethodName(/#text)?,ImpactMethod.name,label,
-activity,ecoSpold/activityDataset/flowData/impactIndicator/impactCategoryName(/#text)?,Concept.label,label,
-activity,ecoSpold/activityDataset/flowData/impactIndicator/unitName(/#text)?,ImpactCategory.reference_unit,label,
-activity,ecoSpold/activityDataset/flowData/parameter,Parameter,exact,Activity.parameters (scope = activity)
-activity,ecoSpold/activityDataset/flowData/parameter/@parameterId,Parameter.definition,exact,master-data parameter this activity parameter instantiates
-activity,ecoSpold/activityDataset/flowData/parameter/@amount,Parameter.value,exact,
-activity,ecoSpold/activityDataset/flowData/parameter/@unitId,Measure.unit,label,redundant copy of the master data parameter's unit (field 1712)
-activity,ecoSpold/activityDataset/flowData/parameter/name(/#text)?,Parameter.name,label,redundant copy of the master data parameter name (field 1700)
-activity,ecoSpold/activityDataset/flowData/parameter/comment(/#text)?,Parameter.description,exact,
-activity,.*/unitName(/#text)?,Unit.name,label,
-activity,ecoSpold/activityDataset/modellingAndValidation,,structural,
-activity,ecoSpold/activityDataset/modellingAndValidation/representativeness,Activity.representativeness,exact,
-activity,ecoSpold/activityDataset/modellingAndValidation/representativeness/@percent,Representativeness.percent_coverage,exact,
-activity,ecoSpold/activityDataset/modellingAndValidation/representativeness/@systemModelId,ModellingApproach.system_model,exact,located under representativeness in ecoSpold 2
-activity,ecoSpold/activityDataset/modellingAndValidation/representativeness/systemModelName(/#text)?,Concept.label,label,
-activity,ecoSpold/activityDataset/modellingAndValidation/representativeness/samplingProcedure(/#text)?,Representativeness.sampling,exact,plain multilingual text → RichText.text
-activity,ecoSpold/activityDataset/modellingAndValidation/representativeness/extrapolations(/#text)?,Representativeness.extrapolations,exact,plain multilingual text → RichText.text
-activity,ecoSpold/activityDataset/modellingAndValidation/review,Review,exact,DatasetRecord.reviews
-activity,ecoSpold/activityDataset/modellingAndValidation/review/@reviewDate,Review.date,exact,
-activity,ecoSpold/activityDataset/modellingAndValidation/review/@reviewed(Major|Minor)(Release|Revision),Review.reviewed_version,close,four integers joined as 'majorRelease.minorRelease.majorRevision.minorRevision'
-activity,ecoSpold/activityDataset/modellingAndValidation/review/@reviewerId,Review.reviewers,exact,
-activity,ecoSpold/activityDataset/modellingAndValidation/review/@reviewerName,Agent.name,label,
-activity,ecoSpold/activityDataset/modellingAndValidation/review/@reviewerEmail,ContactPoint.email,label,
-activity,ecoSpold/activityDataset/modellingAndValidation/review/details,Review.details,exact,
-activity,ecoSpold/activityDataset/modellingAndValidation/review/otherDetails(/#text)?,Review.other_details,exact,
-masterdata_.*,valid\w+/@(majorRelease|minorRelease|majorRevision|minorRevision),DatasetRecord.version_parts;DatasetRecord.version,close,"version of the master data file, same four-part scheme as the activity dataset"
-masterdata_.*,valid\w+/@originalSource,DatasetRecord.permanent_uri,related,"location of the original master data document, for verification and updates; not necessarily a landing page"
-masterdata_.*,valid\w+/contextName,DatasetRecord.source_context,label,name of the Catalog the master-data file belongs to
-masterdata_.*,valid\w+/requiredContext,Catalog.required,exact,contexts this master-data file (a Catalog) requires
-masterdata_.*,valid(ActivityNames|Compartments|Languages|MacroEconomicScenarios|SystemModels|Tags),ConceptScheme,related,the master data file acts as one controlled vocabulary; file-level metadata only
-masterdata_.*,valid(ClassificationSystems|Companies|ElementaryExchanges|Geographies|IntermediateExchanges|Parameters|Persons|Properties|Sources|Units),,structural,list of master data entries
-masterdata_activitynames,validActivityNames/activityName,ActivityType,exact,
-masterdata_activitynames,validActivityNames/activityName/@id,ActivityType.id,exact,
-masterdata_activitynames,validActivityNames/activityName/name,ActivityType.name,exact,
-masterdata_classification,validClassificationSystems/classificationSystem,ConceptScheme,exact,
-masterdata_classification,validClassificationSystems/classificationSystem/@id,ConceptScheme.id,exact,
-masterdata_classification,validClassificationSystems/classificationSystem/name,ConceptScheme.label,exact,
-masterdata_classification,validClassificationSystems/classificationSystem/@type,ConceptScheme.applies_to,close,"1 → Activity, 2 → FlowObject (products), 3 → both"
-masterdata_classification,validClassificationSystems/classificationSystem/comment,ConceptScheme.definition,exact,
-masterdata_classification,validClassificationSystems/classificationSystem/classificationValue,Concept,exact,Concept.scheme = enclosing system
-masterdata_classification,validClassificationSystems/classificationSystem/classificationValue/@id,Concept.id,exact,
-masterdata_classification,validClassificationSystems/classificationSystem/classificationValue/name,Concept.label,close,the name usually embeds the class code (e.g. '01:Crop and animal production...'); could be split into Concept.notation and Concept.label
-masterdata_classification,validClassificationSystems/classificationSystem/classificationValue/comment,Concept.definition,exact,
-masterdata_companies,validCompanies/company,Agent,close,Agent.kind = organisation
-masterdata_companies,validCompanies/company/@id,Agent.id,exact,
-masterdata_companies,validCompanies/company/@code,Agent.short_name,exact,7-letter company code
-masterdata_companies,validCompanies/company/@website,ContactPoint.website,exact,
-masterdata_companies,validCompanies/company/name,Agent.name,exact,
-masterdata_companies,validCompanies/company/comment,Agent.description,exact,
-masterdata_compartments,validCompartments/compartment,Concept,exact,top-level compartment
-masterdata_compartments,validCompartments/compartment/subcompartment,Concept,close,Concept.broader = enclosing compartment; exchanges reference the pair by the subcompartment ID
-masterdata_compartments,validCompartments/compartment(/subcompartment)?/@id,Concept.id,exact,
-masterdata_compartments,validCompartments/compartment(/subcompartment)?/name,Concept.label,exact,
-masterdata_compartments,validCompartments/compartment(/subcompartment)?/comment,Concept.definition,exact,
-masterdata_context,validContext,Catalog,exact,the file defines one context (a database / quality-network namespace for master data)
-masterdata_context,validContext/@id,Resource.id,exact,the ID that ...ContextId attributes refer to
-masterdata_context,validContext/name(/#text)?,Resource.name,exact,of the Catalog
-masterdata_context,validContext/comment(/#text)?,Resource.description,exact,of the Catalog
-masterdata_elementaryexchanges,validElementaryExchanges/elementaryExchange,FlowObject,close,FlowObject.flow_type = elementary
-masterdata_intermediateexchanges,validIntermediateExchanges/intermediateExchange,FlowObject,close,FlowObject.flow_type product or waste: the format description gives no flag to tell them apart
-masterdata_.*,valid(Elementary|Intermediate)Exchanges/(elementary|intermediate)Exchange/@id,FlowObject.id,exact,
-masterdata_.*,valid(Elementary|Intermediate)Exchanges/(elementary|intermediate)Exchange/name,FlowObject.name,exact,
-masterdata_.*,valid(Elementary|Intermediate)Exchanges/(elementary|intermediate)Exchange/synonym,FlowObject.synonyms,exact,
-masterdata_.*,valid(Elementary|Intermediate)Exchanges/(elementary|intermediate)Exchange/comment,FlowObject.description,exact,copied into the exchange comment when the entry is used in an activity
-masterdata_.*,valid(Elementary|Intermediate)Exchanges/(elementary|intermediate)Exchange/productInformation,FlowObject.technical_specification,close,TTextAndImage → LangStrings; images and variables are lost (technical_specification is not RichText)
-masterdata_.*,valid(Elementary|Intermediate)Exchanges/(elementary|intermediate)Exchange/@casNumber,FlowObject.cas_number,exact,
-masterdata_.*,valid(Elementary|Intermediate)Exchanges/(elementary|intermediate)Exchange/@formula,FlowObject.formula,exact,
-masterdata_.*,valid(Elementary|Intermediate)Exchanges/(elementary|intermediate)Exchange/@unitId,FlowObject.reference_unit,exact,
-masterdata_.*,valid(Elementary|Intermediate)Exchanges/(elementary|intermediate)Exchange/unitName,Unit.name,label,
-masterdata_.*,valid(Elementary|Intermediate)Exchanges/(elementary|intermediate)Exchange/compartment,FlowObject.compartment,exact,compartment/subcompartment pair (TCompartment)
-masterdata_.*,valid(Elementary|Intermediate)Exchanges/(elementary|intermediate)Exchange/classification,FlowObject.classifications,exact,
-masterdata_.*,valid(Elementary|Intermediate)Exchanges/(elementary|intermediate)Exchange/property,FlowObject.properties,exact,default property values; datasets may override them
-masterdata_(elementary|intermediate)exchanges,valid(ElementaryExchanges/elementaryExchange|IntermediateExchanges/intermediateExchange)/@defaultVariableName,FlowObject.default_variable_name,exact,
-masterdata_parameters,validParameters/parameter/@defaultVariableName,Parameter.default_variable_name,exact,
-masterdata_properties,validProperties/property/@defaultVariableName,QuantityKind.default_variable_name,exact,
-masterdata_geographies,validGeographies/geography,Location,exact,
-masterdata_geographies,validGeographies/geography/@id,Location.id,exact,
-masterdata_geographies,validGeographies/geography/name,Location.name,exact,
-masterdata_geographies,validGeographies/geography/shortname,Location.code,exact,ecoinvent geography short name
-masterdata_geographies,validGeographies/geography/@latitude,Location.latitude,exact,
-masterdata_geographies,validGeographies/geography/@longitude,Location.longitude,exact,
-masterdata_geographies,validGeographies/geography/@(ISOTwoLetterCode|ISOThreeLetterCode|uNCode),Resource.other_ids,close,Identifier with scheme 'ISO 3166-1 alpha-2' / 'ISO 3166-1 alpha-3' / 'ISO 3166-1 numeric (UN M49)'
-masterdata_geographies,validGeographies/geography/@(uNRegionCode|uNSubregionCode),Location.contained_in,related,"UN M49 code of the continental region / sub-region that contains this geography, not a code of the geography itself"
-masterdata_geographies,validGeographies/geography/kml,Location.geometry,close,KML (WGS 84) → WKT conversion
-masterdata_geographies,validGeographies/geography/comment,Resource.description,exact,TTextAndImage → RichText (description of the Location)
-masterdata_languages,validLanguages/language,Concept,close,one language in the scheme of valid languages; used as LangString.lang / DatasetRecord.default_language
-masterdata_languages,validLanguages/language/@code,Concept.notation,exact,ISO 639-1 code
-masterdata_languages,validLanguages/language/comment,Concept.definition,exact,
-masterdata_macroeconomicscenarios,validMacroEconomicScenarios/macroEconomicScenario,Concept,exact,scheme 'macro-economic scenarios'
-masterdata_macroeconomicscenarios,validMacroEconomicScenarios/macroEconomicScenario/@id,Concept.id,exact,
-masterdata_macroeconomicscenarios,validMacroEconomicScenarios/macroEconomicScenario/name,Concept.label,exact,
-masterdata_macroeconomicscenarios,validMacroEconomicScenarios/macroEconomicScenario/comment,Concept.definition,exact,
-masterdata_parameters,validParameters/parameter,Parameter,exact,shared parameter definition (no value)
-masterdata_parameters,validParameters/parameter/@id,Parameter.id,exact,
-masterdata_parameters,validParameters/parameter/name,Parameter.name,exact,
-masterdata_parameters,validParameters/parameter/comment,Parameter.description,exact,
-masterdata_parameters,validParameters/parameter/@unitId,Measure.unit,close,default unit of Parameter.value
-masterdata_parameters,validParameters/parameter/unitName,Unit.name,label,
-masterdata_persons,validPersons/person,Agent,close,Agent.kind = person
-masterdata_persons,validPersons/person/@id,Agent.id,exact,
-masterdata_persons,validPersons/person/@name,Agent.name,exact,
-masterdata_persons,validPersons/person/@address,ContactPoint.address,exact,
-masterdata_persons,validPersons/person/@email,ContactPoint.email,exact,
-masterdata_persons,validPersons/person/@telephone,ContactPoint.telephone,exact,
-masterdata_persons,validPersons/person/@telefax,ContactPoint.telefax,exact,
-masterdata_persons,validPersons/person/@companyId,Agent.member_of,exact,
-masterdata_persons,validPersons/person/companyName,Agent.name,label,name of the company referenced by @companyId
-masterdata_properties,validProperties/property,QuantityKind,exact,
-masterdata_properties,validProperties/property/@id,QuantityKind.id,exact,
-masterdata_properties,validProperties/property/name,QuantityKind.name,exact,
-masterdata_properties,validProperties/property/comment,QuantityKind.description,exact,
-masterdata_properties,validProperties/property/@unitId,QuantityKind.default_unit,exact,
-masterdata_properties,validProperties/property/unitName,Unit.name,label,
-masterdata_sources,validSources/source,Source,exact,
-masterdata_sources,validSources/source/@id,Source.id,exact,
-masterdata_sources,validSources/source/@title,Source.title,exact,
-masterdata_sources,validSources/source/@shortName,Source.name,related,short list-view name derived from the title; Source.title holds the full title
-masterdata_sources,validSources/source/@firstAuthor,Source.first_author,exact,
-masterdata_sources,validSources/source/@additionalAuthors,Source.additional_authors,exact,
-masterdata_sources,validSources/source/@namesOfEditors,Source.editors,exact,
-masterdata_sources,validSources/source/@journal,Source.container_title,narrower,journal title only
-masterdata_sources,validSources/source/@titleOfAnthology,Source.container_title,narrower,anthology title only
-masterdata_sources,validSources/source/@volumeNo,Source.volume,close,integer → string
-masterdata_sources,validSources/source/@issueNo,Source.issue,exact,
-masterdata_sources,validSources/source/@pageNumbers,Source.pages,exact,
-masterdata_sources,validSources/source/@publisher,Source.publisher,exact,
-masterdata_sources,validSources/source/@placeOfPublications,Source.place_of_publication,exact,
-masterdata_sources,validSources/source/@year,Source.year,close,string (for communications / web sites also a date) → int
-masterdata_sources,validSources/source/@sourceType,Source.source_type,close,code → concept in scheme 'source types'
-masterdata_sources,validSources/source/comment,Source.description,exact,
-masterdata_systemmodels,validSystemModels/systemModel,Concept,exact,scheme 'system models'
-masterdata_systemmodels,validSystemModels/systemModel/@id,Concept.id,exact,
-masterdata_systemmodels,validSystemModels/systemModel/name,Concept.label,exact,
-masterdata_systemmodels,validSystemModels/systemModel/shortname,Concept.alt_label,exact,
-masterdata_systemmodels,validSystemModels/systemModel/comment,Concept.definition,exact,
-masterdata_tags,validTags/tag,Concept,exact,scheme 'tags'; activities and exchanges cite tags by name
-masterdata_tags,validTags/tag/@name,Concept.label,exact,also the tag's identifier (tags are referenced by name)
-masterdata_tags,validTags/tag/comment,Concept.definition,exact,
-masterdata_units,validUnits/unit,Unit,exact,
-masterdata_units,validUnits/unit/@id,Unit.id,exact,
-masterdata_units,validUnits/unit/name,Unit.name,exact,
-masterdata_units,validUnits/unit/comment,Unit.description,exact,
+dataset,pattern,target,relation,reason,note
+activity,ecoSpold/activityDataset/administrativeInformation/fileAttributes/requiredContext/@requiredContextId,Resource.id,exact,,ID of the required Catalog
+masterdata_.*,validGeographies/geography/kml/<any>,Location.geometry,close,,the KML elements themselves (not an extension point); KML → WKT conversion
+activity|masterdata_.*,(.*/)?<any>,Resource.extensions,related,,format extension point (xsd:any)
+activity|masterdata_.*,.*/@xml:lang,LangString.lang,exact,,
+activity,.*OverwrittenByChild,Activity.parent,related,,"inheritance: child overrides parent value (true = the parent's reference is removed, not kept)"
+activity|masterdata_.*,.*/@\w*[cC]ontextId,DatasetRecord.source_context,related,,context of the master data ID
+activity,ecoSpold/activityDataset/administrativeInformation/fileAttributes/contextName(/#text)?,DatasetRecord.source_context,related,,context of the master data ID; name of the dataset's own context (redundant copy of context master data)
+activity,ecoSpold/activityDataset/administrativeInformation/fileAttributes/requiredContext,DatasetRecord.source_context;Catalog,exact,,a context (Catalog) the dataset needs to resolve master-data references
+activity,ecoSpold/activityDataset/administrativeInformation/fileAttributes/requiredContext/requiredContextName(/#text)?,Resource.name,label,,name of the required Catalog
+activity,ecoSpold/activityDataset/administrativeInformation/fileAttributes/requiredContext/@requiredContextFileLocation,Catalog.file_location,exact,,
+activity,ecoSpold/activityDataset/administrativeInformation/fileAttributes/requiredContext/@(major|minor)(Release|Revision),DatasetRecord.version_parts,close,,required version of the Catalog (its record)
+activity,ecoSpold/activityDataset/activityDescription/activity/generalComment(/(text|imageUrl|variable)(/#text)?)?,Activity.description,close,,"TTextAndImage → LangStrings: text parts joined per language in @index order, {{variables}} replaced by their values, images as Markdown image links (schema section 2)"
+activity,.*/(text|imageUrl)/@index,,structural,,ordering of text and image parts
+activity,.*/variable/@name,,dropped,authoring,name of a {{placeholder}}; the variable's value is substituted into the text
+activity,.*/(uncertainty|productionVolumeUncertainty),Measure.uncertainty,exact,,
+activity,.*/(uncertainty|productionVolumeUncertainty)/comment(/#text)?,Distribution.comment,exact,,
+activity,.*/(uncertainty|productionVolumeUncertainty)/lognormal,LogNormal,exact,,
+activity,.*/(uncertainty|productionVolumeUncertainty)/lognormal/@meanValue,LogNormal.geometric_mean,exact,,
+activity,.*/(uncertainty|productionVolumeUncertainty)/lognormal/@mu,LogNormal.mu,exact,,
+activity,.*/(uncertainty|productionVolumeUncertainty)/lognormal/@variance,LogNormal.variance,exact,,"variance of ln(x), basic uncertainty"
+activity,.*/(uncertainty|productionVolumeUncertainty)/lognormal/@varianceWithPedigreeUncertainty,LogNormal.variance_with_pedigree,exact,,variance of ln(x) with pedigree uncertainty added
+activity,.*/(uncertainty|productionVolumeUncertainty)/normal,Normal,exact,,
+activity,.*/(uncertainty|productionVolumeUncertainty)/normal/@meanValue,Normal.mean,exact,,
+activity,.*/(uncertainty|productionVolumeUncertainty)/normal/@variance,Normal.variance,exact,,
+activity,.*/(uncertainty|productionVolumeUncertainty)/normal/@varianceWithPedigreeUncertainty,Normal.variance_with_pedigree,exact,,
+activity,.*/(uncertainty|productionVolumeUncertainty)/triangular,Triangular,exact,,
+activity,.*/(uncertainty|productionVolumeUncertainty)/triangular/@minValue,Triangular.minimum,exact,,
+activity,.*/(uncertainty|productionVolumeUncertainty)/triangular/@mostLikelyValue,Triangular.mode,exact,,
+activity,.*/(uncertainty|productionVolumeUncertainty)/triangular/@maxValue,Triangular.maximum,exact,,
+activity,.*/(uncertainty|productionVolumeUncertainty)/uniform,Uniform,exact,,
+activity,.*/(uncertainty|productionVolumeUncertainty)/uniform/@minValue,Uniform.minimum,exact,,
+activity,.*/(uncertainty|productionVolumeUncertainty)/uniform/@maxValue,Uniform.maximum,exact,,
+activity,.*/(uncertainty|productionVolumeUncertainty)/beta,Beta,exact,,
+activity,.*/(uncertainty|productionVolumeUncertainty)/beta/@minValue,Beta.minimum,exact,,
+activity,.*/(uncertainty|productionVolumeUncertainty)/beta/@mostFrequentValue,Beta.mode,exact,,
+activity,.*/(uncertainty|productionVolumeUncertainty)/beta/@maxValue,Beta.maximum,exact,,
+activity,.*/(uncertainty|productionVolumeUncertainty)/gamma,Gamma,exact,,
+activity,.*/(uncertainty|productionVolumeUncertainty)/gamma/@shape,Gamma.shape,exact,,
+activity,.*/(uncertainty|productionVolumeUncertainty)/gamma/@scale,Gamma.scale,exact,,
+activity,.*/(uncertainty|productionVolumeUncertainty)/gamma/@minValue,Gamma.minimum,exact,,location (shift) parameter
+activity,.*/(uncertainty|productionVolumeUncertainty)/binomial,Binomial,exact,,
+activity,.*/(uncertainty|productionVolumeUncertainty)/binomial/@n,Binomial.trials,exact,,
+activity,.*/(uncertainty|productionVolumeUncertainty)/binomial/@p,Binomial.probability,exact,,
+activity,.*/(uncertainty|productionVolumeUncertainty)/undefined,Undefined,exact,,
+activity,.*/(uncertainty|productionVolumeUncertainty)/undefined/@minValue,Undefined.minimum,exact,,
+activity,.*/(uncertainty|productionVolumeUncertainty)/undefined/@maxValue,Undefined.maximum,exact,,
+activity,.*/(uncertainty|productionVolumeUncertainty)/undefined/@standardDeviation95,Undefined.sd95,exact,,
+activity,.*/(uncertainty|productionVolumeUncertainty)/pedigreeMatrix,Distribution.quality,close,,"five QualityScores, one per pedigree indicator, of the ecoinvent pedigree DQSystem; they widen the distribution (variance → varianceWithPedigreeUncertainty) but are not distribution parameters"
+activity,.*/(uncertainty|productionVolumeUncertainty)/pedigreeMatrix/@(reliability|completeness|temporalCorrelation|geographicalCorrelation|furtherTechnologyCorrelation),QualityScore.value;QualityScore.indicator,close,,score 1–5 → QualityScore.value; the attribute name selects QualityScore.indicator (pedigree indicator of the same name)
+activity,.*/@isCalculatedAmount,Measure.is_calculated,exact,,
+activity,.*/@mathematicalRelation,Formula.expression,exact,,Formula of the enclosing Measure; Formula.language = 'ecospold2'
+activity,.*/@variableName,Measure.variable_name,exact,,
+activity,.*/@(productionVolumeS|s)ourceId,SourceUse.source,exact,,"SourceUse attached to the enclosing quantity: Flow.sources for an exchange, Measure.source for a property, transfer coefficient or production volume"
+activity,.*/@(productionVolumeS|s)ourceFirstAuthor,SourceUse.first_author,label,,redundant copy of Source.first_author (field marked 'redundant master data')
+activity,.*/@(productionVolumeS|s)ourceYear,SourceUse.year,label,,redundant copy of Source.year; string (for web sites: date last visited) → int
+activity,.*/@pageNumbers,SourceUse.pages,exact,,
+activity,ecoSpold,,structural,,document root
+activity,ecoSpold/activityDataset,Activity,exact,,one activity dataset; its administrative part becomes Activity.record (DatasetRecord)
+activity,ecoSpold/activityDataset/activityDescription,,structural,,
+activity,ecoSpold/activityDataset/activityDescription/activity,,structural,,groups identifying fields of the activity
+activity,ecoSpold/activityDataset/activityDescription/activity/@id,Activity.id,exact,,
+activity,ecoSpold/activityDataset/activityDescription/activity/@activityNameId,Activity.activity_type,exact,,
+activity,ecoSpold/activityDataset/activityDescription/activity/@datasetIcon,Activity.icon,exact,,
+activity,ecoSpold/activityDataset/activityDescription/activity/@energyValues,ModellingApproach.energy_values,close,,code → concept in scheme 'energy values'
+activity,ecoSpold/activityDataset/activityDescription/activity/@inheritanceDepth,Activity.inheritance_depth;Activity.child_kind,close,,"integer; in the ecoinvent context the value also encodes the kind of child (0 not a child, 1 geography, 2 temporal, 3 macro-economic scenario child), which the schema keeps only as a number"
+activity,ecoSpold/activityDataset/activityDescription/activity/@masterAllocationPropertyId,Allocation.allocation_property,exact,,
+activity,ecoSpold/activityDataset/activityDescription/activity/@parentActivityId,Activity.parent,exact,,
+activity,ecoSpold/activityDataset/activityDescription/activity/@specialActivityType,Activity.special_type,close,,code → concept in scheme 'special activity types'
+activity,ecoSpold/activityDataset/activityDescription/activity/@type,Activity.activity_kind,close,,code → concept in scheme 'activity kinds': 1 unit process → unit process; 2 system terminated → LCI result
+activity,ecoSpold/activityDataset/activityDescription/activity/activityName(/#text)?,ActivityType.name;Activity.name,label,,redundant copy of the activity name master data entry referenced by @activityNameId (field 100 is 'redundant master data'); also the Activity's display name
+activity,ecoSpold/activityDataset/activityDescription/activity/allocationComment(/(text|imageUrl|variable)(/#text)?)?,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""allocation""; TTextAndImage → LangStrings: text parts joined per language in @index order, {{variables}} replaced by their values, images as Markdown image links (schema section 2)"
+activity,ecoSpold/activityDataset/activityDescription/activity/includedActivitiesStart(/#text)?,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""included activities start"""
+activity,ecoSpold/activityDataset/activityDescription/activity/includedActivitiesEnd(/#text)?,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""included activities end"""
+activity,ecoSpold/activityDataset/activityDescription/activity/synonym(/#text)?,Activity.synonyms,exact,,
+activity,ecoSpold/activityDataset/activityDescription/activity/tag(/#text)?,Activity.tags,exact,,
+activity,ecoSpold/activityDataset/activityDescription/classification,Activity.classifications,exact,,
+activity,(ecoSpold/activityDataset/activityDescription|ecoSpold/activityDataset/flowData/intermediateExchange)/classification/@classificationId,Classification.path,close,,"ID of the class (classification master data value); ecoSpold 2 gives only the leaf class, Classification.scheme follows from the master data"
+activity,(ecoSpold/activityDataset/activityDescription|ecoSpold/activityDataset/flowData/intermediateExchange)/classification/classificationSystem(/#text)?,ConceptScheme.label,label,,
+activity,(ecoSpold/activityDataset/activityDescription|ecoSpold/activityDataset/flowData/intermediateExchange)/classification/classificationValue(/#text)?,Concept.label,label,,
+activity,ecoSpold/activityDataset/activityDescription/geography,Activity.geography,exact,,
+activity,ecoSpold/activityDataset/activityDescription/geography/@geographyId,Geography.location,exact,,
+activity,ecoSpold/activityDataset/activityDescription/geography/comment(/(text|imageUrl|variable)(/#text)?)?,Geography.description,close,,"TTextAndImage → LangStrings: text parts joined per language in @index order, {{variables}} replaced by their values, images as Markdown image links (schema section 2)"
+activity,ecoSpold/activityDataset/activityDescription/geography/shortname(/#text)?,Location.code,label,,
+activity,ecoSpold/activityDataset/activityDescription/macroEconomicScenario,Activity.macroeconomic_scenario,exact,,
+activity,ecoSpold/activityDataset/activityDescription/macroEconomicScenario/@macroEconomicScenarioId,Activity.macroeconomic_scenario,exact,,
+activity,ecoSpold/activityDataset/activityDescription/macroEconomicScenario/name(/#text)?,Concept.label,label,,
+activity,ecoSpold/activityDataset/activityDescription/macroEconomicScenario/comment(/#text)?,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""macro-economic scenario""; how this dataset applies the scenario"
+activity,ecoSpold/activityDataset/activityDescription/technology,Activity.technology,exact,,
+activity,ecoSpold/activityDataset/activityDescription/technology/@technologyLevel,Technology.level,close,,code → concept in scheme 'technology levels'
+activity,ecoSpold/activityDataset/activityDescription/technology/comment(/(text|imageUrl|variable)(/#text)?)?,Technology.description,close,,"TTextAndImage → LangStrings: text parts joined per language in @index order, {{variables}} replaced by their values, images as Markdown image links (schema section 2)"
+activity,ecoSpold/activityDataset/activityDescription/timePeriod,Activity.time,exact,,
+activity,ecoSpold/activityDataset/activityDescription/timePeriod/@startDate,TimeExtent.start,exact,,
+activity,ecoSpold/activityDataset/activityDescription/timePeriod/@endDate,TimeExtent.end,exact,,
+activity,ecoSpold/activityDataset/activityDescription/timePeriod/@isDataValidForEntirePeriod,TimeExtent.valid_for_entire_period,exact,,
+activity,ecoSpold/activityDataset/activityDescription/timePeriod/comment(/(text|imageUrl|variable)(/#text)?)?,TimeExtent.description,close,,"TTextAndImage → LangStrings: text parts joined per language in @index order, {{variables}} replaced by their values, images as Markdown image links (schema section 2)"
+activity,ecoSpold/activityDataset/administrativeInformation,,structural,,record-level information; its parts map to Activity.record (DatasetRecord)
+activity,ecoSpold/activityDataset/administrativeInformation/dataEntryBy,Attribution,close,,Attribution in DatasetRecord.attributions with role = data entry (scheme 'attribution roles')
+activity,ecoSpold/activityDataset/administrativeInformation/dataEntryBy/@isActiveAuthor,Attribution.is_active,exact,,on the data entry attribution
+activity,ecoSpold/activityDataset/administrativeInformation/(dataEntryBy|dataGeneratorAndPublication)/@personId,Attribution.agent,exact,,
+activity,ecoSpold/activityDataset/administrativeInformation/(dataEntryBy|dataGeneratorAndPublication)/@personName,Agent.name,label,,
+activity,ecoSpold/activityDataset/administrativeInformation/(dataEntryBy|dataGeneratorAndPublication)/@personEmail,ContactPoint.email,label,,
+activity,ecoSpold/activityDataset/administrativeInformation/dataGeneratorAndPublication,Publication;Attribution,close,,"split: Attribution with role = data generator (@personId), Attribution with role = exclusive access (@companyId), and DatasetRecord.publication for publication, copyright and access"
+activity,ecoSpold/activityDataset/administrativeInformation/dataGeneratorAndPublication/@accessRestrictedTo,Publication.access_level,close,,code → concept in scheme 'access levels'
+activity,ecoSpold/activityDataset/administrativeInformation/dataGeneratorAndPublication/@companyId,Attribution.agent,close,,Attribution with role = exclusive access: the company the dataset is restricted to (used when accessRestrictedTo = 3)
+activity,ecoSpold/activityDataset/administrativeInformation/dataGeneratorAndPublication/@companyCode,Agent.short_name,label,,
+activity,ecoSpold/activityDataset/administrativeInformation/dataGeneratorAndPublication/@dataPublishedIn,Publication.publication_scope,close,,code → concept in scheme 'publication scopes'
+activity,ecoSpold/activityDataset/administrativeInformation/dataGeneratorAndPublication/@isCopyrightProtected,Publication.copyright,exact,,
+activity,ecoSpold/activityDataset/administrativeInformation/dataGeneratorAndPublication/@publishedSourceId,Publication.published_in;SourceUse.source,exact,,
+activity,ecoSpold/activityDataset/administrativeInformation/dataGeneratorAndPublication/@publishedSourceFirstAuthor,SourceUse.first_author,label,,redundant copy of Source.first_author
+activity,ecoSpold/activityDataset/administrativeInformation/dataGeneratorAndPublication/@publishedSourceYear,SourceUse.year,label,,redundant copy of Source.year; string → int
+activity,ecoSpold/activityDataset/administrativeInformation/fileAttributes,,structural,,file-level attributes of the DatasetRecord
+activity,ecoSpold/activityDataset/administrativeInformation/fileAttributes/@creationTimestamp,DatasetRecord.created,exact,,
+activity,ecoSpold/activityDataset/administrativeInformation/fileAttributes/@lastEditTimestamp,DatasetRecord.modified,exact,,
+activity,ecoSpold/activityDataset/administrativeInformation/fileAttributes/@defaultLanguage,DatasetRecord.default_language,exact,,
+activity,ecoSpold/activityDataset/administrativeInformation/fileAttributes/@fileGenerator,DatasetRecord.generator_software,exact,,
+activity,ecoSpold/activityDataset/administrativeInformation/fileAttributes/@fileTimestamp,DatasetRecord.generated_at,exact,,
+activity,ecoSpold/activityDataset/administrativeInformation/fileAttributes/@internalSchemaVersion,DatasetRecord.schema_version,close,,ecoinvent-internal schema version string; not necessarily the XSD version (v1.0.13)
+activity,ecoSpold/activityDataset/administrativeInformation/fileAttributes/@(majorRelease|minorRelease|majorRevision|minorRevision),DatasetRecord.version_parts;DatasetRecord.version,close,,"four integers in the order majorRelease, minorRelease, majorRevision, minorRevision; version = 'a.b.c.d'. Releases follow the database, revisions the dataset's edits"
+activity,ecoSpold/activityDataset/flowData,,structural,,
+activity,ecoSpold/activityDataset/flowData/intermediateExchange,Flow,exact,,Activity.flows; FlowObject.flow_type product or waste is not stated in the format (see schema issues)
+activity,ecoSpold/activityDataset/flowData/elementaryExchange,Flow,exact,,Activity.flows; flow object of flow_type elementary
+activity,ecoSpold/activityDataset/flowData/(intermediateExchange|elementaryExchange)/@id,Flow.internal_id,exact,,
+activity,ecoSpold/activityDataset/flowData/intermediateExchange/@intermediateExchangeId,Flow.flow_object,exact,,
+activity,ecoSpold/activityDataset/flowData/elementaryExchange/@elementaryExchangeId,Flow.flow_object,exact,,
+activity,ecoSpold/activityDataset/flowData/(intermediateExchange|elementaryExchange)/@amount,Flow.amount,exact,,
+activity,ecoSpold/activityDataset/flowData/(intermediateExchange|elementaryExchange)/@unitId,Measure.unit;FlowObject.reference_unit,label,,redundant copy of the flow object's master data unit (field 1030 'redundant master data'); the unit of Flow.amount
+activity,ecoSpold/activityDataset/flowData/(intermediateExchange|elementaryExchange)/@casNumber,FlowObject.cas_number,label,,
+activity,ecoSpold/activityDataset/flowData/elementaryExchange/@formula,FlowObject.formula,label,,
+activity,ecoSpold/activityDataset/flowData/(intermediateExchange|elementaryExchange)/@specificAllocationPropertyId,AllocationFactor.property,close,,one AllocationFactor with co_product = this exchange; overrides Allocation.allocation_property
+activity,ecoSpold/activityDataset/flowData/(intermediateExchange|elementaryExchange)/name(/#text)?,FlowObject.name,label,,
+activity,ecoSpold/activityDataset/flowData/(intermediateExchange|elementaryExchange)/unitName(/#text)?,Unit.name,label,,
+activity,ecoSpold/activityDataset/flowData/(intermediateExchange|elementaryExchange)/synonym(/#text)?,FlowObject.synonyms,label,,field 1470 is 'redundant master data'; Flow.synonyms would take exchange-specific synonyms
+activity,ecoSpold/activityDataset/flowData/(intermediateExchange|elementaryExchange)/tag(/#text)?,Flow.tags,exact,,
+activity,ecoSpold/activityDataset/flowData/(intermediateExchange|elementaryExchange)/comment(/#text)?,Flow.comment,exact,,
+activity,ecoSpold/activityDataset/flowData/intermediateExchange/classification,Flow.classifications,exact,,
+activity,ecoSpold/activityDataset/flowData/intermediateExchange/inputGroup,Flow.direction;Flow.role,close,,"any inputGroup → direction INPUT; code → concept in scheme 'flow roles': 1 materials/fuels, 2 electricity/heat, 3 services, 5 from technosphere (unspecified)"
+activity,ecoSpold/activityDataset/flowData/intermediateExchange/outputGroup,Flow.direction;Flow.role;Flow.is_reference;QuantitativeReference.flows,close,,"any outputGroup → direction OUTPUT; code → concept in scheme 'flow roles': 0 reference product (→ is_reference = true and QuantitativeReference.flows), 2 by-product, 3 material for treatment, 5 stock addition"
+activity,ecoSpold/activityDataset/flowData/elementaryExchange/inputGroup,Flow.direction;Flow.role,close,,"4 from environment → direction INPUT, role 'from environment' (scheme 'flow roles')"
+activity,ecoSpold/activityDataset/flowData/elementaryExchange/outputGroup,Flow.direction;Flow.role,close,,"4 to environment → direction OUTPUT, role 'to environment' (scheme 'flow roles')"
+activity,ecoSpold/activityDataset/flowData/elementaryExchange/compartment,FlowObject.compartment,label,,redundant copy of the elementary exchange master data compartment
+activity,ecoSpold/activityDataset/flowData/elementaryExchange/compartment/@subcompartmentId,FlowObject.compartment,label,,ID of the compartment/subcompartment pair; fixed by the elementary exchange master data
+activity,ecoSpold/activityDataset/flowData/elementaryExchange/compartment/(compartment|subcompartment)(/#text)?,Concept.label,label,,
+activity,ecoSpold/activityDataset/flowData/intermediateExchange/@activityLinkId,Flow.provider,exact,,
+activity,ecoSpold/activityDataset/flowData/intermediateExchange/@productionVolumeAmount,Flow.production_volume,close,,Measure.value of Flow.production_volume; annual amount in the exchange's unit ('per year' is implicit)
+activity,ecoSpold/activityDataset/flowData/intermediateExchange/@productionVolumeMathematicalRelation,Formula.expression,exact,,formula of Flow.production_volume; Formula.language = 'ecospold2'
+activity,ecoSpold/activityDataset/flowData/intermediateExchange/@productionVolumeVariableName,Measure.variable_name,exact,,variable name of Flow.production_volume
+activity,ecoSpold/activityDataset/flowData/intermediateExchange/productionVolumeComment(/#text)?,Measure.comment,exact,,comment of Flow.production_volume
+activity,ecoSpold/activityDataset/flowData/(intermediateExchange|elementaryExchange)/property,Flow.properties,exact,,one PropertyValue
+activity,ecoSpold/activityDataset/flowData/(intermediateExchange|elementaryExchange)/property/@propertyId,PropertyValue.quantity,exact,,
+activity,ecoSpold/activityDataset/flowData/(intermediateExchange|elementaryExchange)/property/@amount,PropertyValue.amount,exact,,per unit of the exchange
+activity,ecoSpold/activityDataset/flowData/(intermediateExchange|elementaryExchange)/property/@isDefiningValue,PropertyValue.is_defining,exact,,
+activity,ecoSpold/activityDataset/flowData/(intermediateExchange|elementaryExchange)/property/@unitId,Measure.unit;QuantityKind.default_unit,label,,redundant copy of the property's master data unit (field 2320)
+activity,ecoSpold/activityDataset/flowData/(intermediateExchange|elementaryExchange)/property/name(/#text)?,QuantityKind.name,label,,
+activity,ecoSpold/activityDataset/flowData/(intermediateExchange|elementaryExchange)/property/comment(/#text)?,Measure.comment,exact,,comment of PropertyValue.amount
+activity,ecoSpold/activityDataset/flowData/(intermediateExchange|elementaryExchange)/transferCoefficient,Flow.transfer_coefficients,exact,,
+activity,ecoSpold/activityDataset/flowData/(intermediateExchange|elementaryExchange)/transferCoefficient/@amount,TransferCoefficient.amount,exact,,
+activity,ecoSpold/activityDataset/flowData/(intermediateExchange|elementaryExchange)/transferCoefficient/@exchangeId,TransferCoefficient.from_flow,exact,,XSD: the coefficient is multiplied by the amount of this referenced exchange; the carrying exchange is to_flow
+activity,ecoSpold/activityDataset/flowData/(intermediateExchange|elementaryExchange)/transferCoefficient/comment(/#text)?,Measure.comment,exact,,comment of TransferCoefficient.amount
+activity,ecoSpold/activityDataset/flowData/impactIndicator,ImpactResult,exact,,Activity.impact_results
+activity,ecoSpold/activityDataset/flowData/impactIndicator/@amount,ImpactResult.amount,exact,,
+activity,ecoSpold/activityDataset/flowData/impactIndicator/@impactIndicatorId,ImpactResult.category,close,,ecoSpold 2 has method > category > indicator; the schema's ImpactCategory (one indicator with factors) corresponds to the ecoSpold indicator
+activity,ecoSpold/activityDataset/flowData/impactIndicator/@impactMethodId,ImpactResult.method,exact,,
+activity,ecoSpold/activityDataset/flowData/impactIndicator/@impactCategoryId,ImpactCategory.category,related,,"the ecoSpold impact category groups indicators within a method; kept as a concept on the ImpactCategory (indicator), not on the result"
+activity,ecoSpold/activityDataset/flowData/impactIndicator/name(/#text)?,ImpactCategory.name,label,,
+activity,ecoSpold/activityDataset/flowData/impactIndicator/impactMethodName(/#text)?,ImpactMethod.name,label,,
+activity,ecoSpold/activityDataset/flowData/impactIndicator/impactCategoryName(/#text)?,Concept.label,label,,
+activity,ecoSpold/activityDataset/flowData/impactIndicator/unitName(/#text)?,ImpactCategory.reference_unit,label,,
+activity,ecoSpold/activityDataset/flowData/parameter,Parameter,exact,,Activity.parameters (scope = activity)
+activity,ecoSpold/activityDataset/flowData/parameter/@parameterId,Parameter.definition,exact,,master-data parameter this activity parameter instantiates
+activity,ecoSpold/activityDataset/flowData/parameter/@amount,Parameter.value,exact,,
+activity,ecoSpold/activityDataset/flowData/parameter/@unitId,Measure.unit,label,,redundant copy of the master data parameter's unit (field 1712)
+activity,ecoSpold/activityDataset/flowData/parameter/name(/#text)?,Parameter.name,label,,redundant copy of the master data parameter name (field 1700)
+activity,ecoSpold/activityDataset/flowData/parameter/comment(/#text)?,Parameter.description,exact,,
+activity,.*/unitName(/#text)?,Unit.name,label,,
+activity,ecoSpold/activityDataset/modellingAndValidation,,structural,,
+activity,ecoSpold/activityDataset/modellingAndValidation/representativeness,Activity.representativeness,exact,,
+activity,ecoSpold/activityDataset/modellingAndValidation/representativeness/@percent,Representativeness.percent_coverage,exact,,
+activity,ecoSpold/activityDataset/modellingAndValidation/representativeness/@systemModelId,ModellingApproach.system_model,exact,,located under representativeness in ecoSpold 2
+activity,ecoSpold/activityDataset/modellingAndValidation/representativeness/systemModelName(/#text)?,Concept.label,label,,
+activity,ecoSpold/activityDataset/modellingAndValidation/representativeness/samplingProcedure(/#text)?,Representativeness.sampling,exact,,
+activity,ecoSpold/activityDataset/modellingAndValidation/representativeness/extrapolations(/#text)?,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""extrapolations"""
+activity,ecoSpold/activityDataset/modellingAndValidation/review,Review,exact,,DatasetRecord.reviews
+activity,ecoSpold/activityDataset/modellingAndValidation/review/@reviewDate,Review.date,exact,,
+activity,ecoSpold/activityDataset/modellingAndValidation/review/@reviewed(Major|Minor)(Release|Revision),Review.reviewed_version,close,,four integers joined as 'majorRelease.minorRelease.majorRevision.minorRevision'
+activity,ecoSpold/activityDataset/modellingAndValidation/review/@reviewerId,Review.reviewers,exact,,
+activity,ecoSpold/activityDataset/modellingAndValidation/review/@reviewerName,Agent.name,label,,
+activity,ecoSpold/activityDataset/modellingAndValidation/review/@reviewerEmail,ContactPoint.email,label,,
+activity,ecoSpold/activityDataset/modellingAndValidation/review/details(/(text|imageUrl|variable)(/#text)?)?,Review.details,close,,"TTextAndImage → LangStrings: text parts joined per language in @index order, {{variables}} replaced by their values, images as Markdown image links (schema section 2)"
+activity,ecoSpold/activityDataset/modellingAndValidation/review/otherDetails(/#text)?,Review.other_details,exact,,
+masterdata_.*,valid\w+/@(majorRelease|minorRelease|majorRevision|minorRevision),DatasetRecord.version_parts;DatasetRecord.version,close,,"version of the master data file, same four-part scheme as the activity dataset"
+masterdata_.*,valid\w+/@originalSource,DatasetRecord.permanent_uri,related,,"location of the original master data document, for verification and updates; not necessarily a landing page"
+masterdata_.*,valid\w+/contextName,DatasetRecord.source_context,label,,name of the Catalog the master-data file belongs to
+masterdata_.*,valid\w+/requiredContext,Catalog.required,exact,,contexts this master-data file (a Catalog) requires
+masterdata_.*,valid(ActivityNames|Compartments|Languages|MacroEconomicScenarios|SystemModels|Tags),ConceptScheme,related,,the master data file acts as one controlled vocabulary; file-level metadata only
+masterdata_.*,valid(ClassificationSystems|Companies|ElementaryExchanges|Geographies|IntermediateExchanges|Parameters|Persons|Properties|Sources|Units),,structural,,list of master data entries
+masterdata_activitynames,validActivityNames/activityName,ActivityType,exact,,
+masterdata_activitynames,validActivityNames/activityName/@id,ActivityType.id,exact,,
+masterdata_activitynames,validActivityNames/activityName/name,ActivityType.name,exact,,
+masterdata_classification,validClassificationSystems/classificationSystem,ConceptScheme,exact,,
+masterdata_classification,validClassificationSystems/classificationSystem/@id,ConceptScheme.id,exact,,
+masterdata_classification,validClassificationSystems/classificationSystem/name,ConceptScheme.label,exact,,
+masterdata_classification,validClassificationSystems/classificationSystem/@type,ConceptScheme.applies_to,close,,"1 → Activity, 2 → FlowObject (products), 3 → both"
+masterdata_classification,validClassificationSystems/classificationSystem/comment,ConceptScheme.definition,exact,,
+masterdata_classification,validClassificationSystems/classificationSystem/classificationValue,Concept,exact,,Concept.scheme = enclosing system
+masterdata_classification,validClassificationSystems/classificationSystem/classificationValue/@id,Concept.id,exact,,
+masterdata_classification,validClassificationSystems/classificationSystem/classificationValue/name,Concept.label,close,,the name usually embeds the class code (e.g. '01:Crop and animal production...'); could be split into Concept.notation and Concept.label
+masterdata_classification,validClassificationSystems/classificationSystem/classificationValue/comment,Concept.definition,exact,,
+masterdata_companies,validCompanies/company,Agent,close,,Agent.kind = organisation
+masterdata_companies,validCompanies/company/@id,Agent.id,exact,,
+masterdata_companies,validCompanies/company/@code,Agent.short_name,exact,,7-letter company code
+masterdata_companies,validCompanies/company/@website,ContactPoint.website,exact,,
+masterdata_companies,validCompanies/company/name,Agent.name,exact,,
+masterdata_companies,validCompanies/company/comment,Agent.description,exact,,
+masterdata_compartments,validCompartments/compartment,Concept,exact,,top-level compartment
+masterdata_compartments,validCompartments/compartment/subcompartment,Concept,close,,Concept.broader = enclosing compartment; exchanges reference the pair by the subcompartment ID
+masterdata_compartments,validCompartments/compartment(/subcompartment)?/@id,Concept.id,exact,,
+masterdata_compartments,validCompartments/compartment(/subcompartment)?/name,Concept.label,exact,,
+masterdata_compartments,validCompartments/compartment(/subcompartment)?/comment,Concept.definition,exact,,
+masterdata_context,validContext,Catalog,exact,,the file defines one context (a database / quality-network namespace for master data)
+masterdata_context,validContext/@id,Resource.id,exact,,the ID that ...ContextId attributes refer to
+masterdata_context,validContext/name(/#text)?,Resource.name,exact,,of the Catalog
+masterdata_context,validContext/comment(/#text)?,Resource.description,exact,,of the Catalog
+masterdata_elementaryexchanges,validElementaryExchanges/elementaryExchange,FlowObject,close,,FlowObject.flow_type = elementary
+masterdata_intermediateexchanges,validIntermediateExchanges/intermediateExchange,FlowObject,close,,FlowObject.flow_type product or waste: the format description gives no flag to tell them apart
+masterdata_.*,valid(Elementary|Intermediate)Exchanges/(elementary|intermediate)Exchange/@id,FlowObject.id,exact,,
+masterdata_.*,valid(Elementary|Intermediate)Exchanges/(elementary|intermediate)Exchange/name,FlowObject.name,exact,,
+masterdata_.*,valid(Elementary|Intermediate)Exchanges/(elementary|intermediate)Exchange/synonym,FlowObject.synonyms,exact,,
+masterdata_.*,valid(Elementary|Intermediate)Exchanges/(elementary|intermediate)Exchange/comment,FlowObject.description,exact,,copied into the exchange comment when the entry is used in an activity
+masterdata_.*,valid(Elementary|Intermediate)Exchanges/(elementary|intermediate)Exchange/productInformation,FlowObject.technical_specification,close,,"TTextAndImage → LangStrings: text parts joined per language in @index order, {{variables}} replaced by their values, images as Markdown image links (schema section 2)"
+masterdata_.*,valid(Elementary|Intermediate)Exchanges/(elementary|intermediate)Exchange/@casNumber,FlowObject.cas_number,exact,,
+masterdata_.*,valid(Elementary|Intermediate)Exchanges/(elementary|intermediate)Exchange/@formula,FlowObject.formula,exact,,
+masterdata_.*,valid(Elementary|Intermediate)Exchanges/(elementary|intermediate)Exchange/@unitId,FlowObject.reference_unit,exact,,
+masterdata_.*,valid(Elementary|Intermediate)Exchanges/(elementary|intermediate)Exchange/unitName,Unit.name,label,,
+masterdata_.*,valid(Elementary|Intermediate)Exchanges/(elementary|intermediate)Exchange/compartment,FlowObject.compartment,exact,,compartment/subcompartment pair (TCompartment)
+masterdata_.*,valid(Elementary|Intermediate)Exchanges/(elementary|intermediate)Exchange/classification,FlowObject.classifications,exact,,
+masterdata_.*,valid(Elementary|Intermediate)Exchanges/(elementary|intermediate)Exchange/property,FlowObject.properties,exact,,default property values; datasets may override them
+masterdata_(elementary|intermediate)exchanges,valid(ElementaryExchanges/elementaryExchange|IntermediateExchanges/intermediateExchange)/@defaultVariableName,FlowObject.default_variable_name,exact,,
+masterdata_parameters,validParameters/parameter/@defaultVariableName,Parameter.default_variable_name,exact,,
+masterdata_properties,validProperties/property/@defaultVariableName,QuantityKind.default_variable_name,exact,,
+masterdata_geographies,validGeographies/geography,Location,exact,,
+masterdata_geographies,validGeographies/geography/@id,Location.id,exact,,
+masterdata_geographies,validGeographies/geography/name,Location.name,exact,,
+masterdata_geographies,validGeographies/geography/shortname,Location.code,exact,,ecoinvent geography short name
+masterdata_geographies,validGeographies/geography/@latitude,Location.latitude,exact,,
+masterdata_geographies,validGeographies/geography/@longitude,Location.longitude,exact,,
+masterdata_geographies,validGeographies/geography/@(ISOTwoLetterCode|ISOThreeLetterCode|uNCode),Resource.other_ids,close,,Identifier with scheme 'ISO 3166-1 alpha-2' / 'ISO 3166-1 alpha-3' / 'ISO 3166-1 numeric (UN M49)'
+masterdata_geographies,validGeographies/geography/@(uNRegionCode|uNSubregionCode),Location.contained_in,related,,"UN M49 code of the continental region / sub-region that contains this geography, not a code of the geography itself"
+masterdata_geographies,validGeographies/geography/kml,Location.geometry,close,,KML (WGS 84) → WKT conversion
+masterdata_geographies,validGeographies/geography/comment,Resource.description,close,,"TTextAndImage → LangStrings: text parts joined per language in @index order, {{variables}} replaced by their values, images as Markdown image links (schema section 2); description of the Location"
+masterdata_languages,validLanguages/language,Concept,close,,one language in the scheme of valid languages; used as LangString.lang / DatasetRecord.default_language
+masterdata_languages,validLanguages/language/@code,Concept.notation,exact,,ISO 639-1 code
+masterdata_languages,validLanguages/language/comment,Concept.definition,exact,,
+masterdata_macroeconomicscenarios,validMacroEconomicScenarios/macroEconomicScenario,Concept,exact,,scheme 'macro-economic scenarios'
+masterdata_macroeconomicscenarios,validMacroEconomicScenarios/macroEconomicScenario/@id,Concept.id,exact,,
+masterdata_macroeconomicscenarios,validMacroEconomicScenarios/macroEconomicScenario/name,Concept.label,exact,,
+masterdata_macroeconomicscenarios,validMacroEconomicScenarios/macroEconomicScenario/comment,Concept.definition,exact,,
+masterdata_parameters,validParameters/parameter,Parameter,exact,,shared parameter definition (no value)
+masterdata_parameters,validParameters/parameter/@id,Parameter.id,exact,,
+masterdata_parameters,validParameters/parameter/name,Parameter.name,exact,,
+masterdata_parameters,validParameters/parameter/comment,Parameter.description,exact,,
+masterdata_parameters,validParameters/parameter/@unitId,Measure.unit,close,,default unit of Parameter.value
+masterdata_parameters,validParameters/parameter/unitName,Unit.name,label,,
+masterdata_persons,validPersons/person,Agent,close,,Agent.kind = person
+masterdata_persons,validPersons/person/@id,Agent.id,exact,,
+masterdata_persons,validPersons/person/@name,Agent.name,exact,,
+masterdata_persons,validPersons/person/@address,ContactPoint.address,exact,,
+masterdata_persons,validPersons/person/@email,ContactPoint.email,exact,,
+masterdata_persons,validPersons/person/@telephone,ContactPoint.telephone,exact,,
+masterdata_persons,validPersons/person/@telefax,ContactPoint.telefax,exact,,
+masterdata_persons,validPersons/person/@companyId,Agent.member_of,exact,,
+masterdata_persons,validPersons/person/companyName,Agent.name,label,,name of the company referenced by @companyId
+masterdata_properties,validProperties/property,QuantityKind,exact,,
+masterdata_properties,validProperties/property/@id,QuantityKind.id,exact,,
+masterdata_properties,validProperties/property/name,QuantityKind.name,exact,,
+masterdata_properties,validProperties/property/comment,QuantityKind.description,exact,,
+masterdata_properties,validProperties/property/@unitId,QuantityKind.default_unit,exact,,
+masterdata_properties,validProperties/property/unitName,Unit.name,label,,
+masterdata_sources,validSources/source,Source,exact,,
+masterdata_sources,validSources/source/@id,Source.id,exact,,
+masterdata_sources,validSources/source/@title,Source.title,exact,,
+masterdata_sources,validSources/source/@shortName,Source.name,related,,short list-view name derived from the title; Source.title holds the full title
+masterdata_sources,validSources/source/@firstAuthor,Source.first_author,exact,,
+masterdata_sources,validSources/source/@additionalAuthors,Source.additional_authors,exact,,
+masterdata_sources,validSources/source/@namesOfEditors,Source.editors,exact,,
+masterdata_sources,validSources/source/@journal,Source.container_title,narrower,,journal title only
+masterdata_sources,validSources/source/@titleOfAnthology,Source.container_title,narrower,,anthology title only
+masterdata_sources,validSources/source/@volumeNo,Source.volume,close,,integer → string
+masterdata_sources,validSources/source/@issueNo,Source.issue,exact,,
+masterdata_sources,validSources/source/@pageNumbers,Source.pages,exact,,
+masterdata_sources,validSources/source/@publisher,Source.publisher,exact,,
+masterdata_sources,validSources/source/@placeOfPublications,Source.place_of_publication,exact,,
+masterdata_sources,validSources/source/@year,Source.year,close,,string (for communications / web sites also a date) → int
+masterdata_sources,validSources/source/@sourceType,Source.source_type,close,,code → concept in scheme 'source types'
+masterdata_sources,validSources/source/comment,Source.description,exact,,
+masterdata_systemmodels,validSystemModels/systemModel,Concept,exact,,scheme 'system models'
+masterdata_systemmodels,validSystemModels/systemModel/@id,Concept.id,exact,,
+masterdata_systemmodels,validSystemModels/systemModel/name,Concept.label,exact,,
+masterdata_systemmodels,validSystemModels/systemModel/shortname,Concept.alt_label,exact,,
+masterdata_systemmodels,validSystemModels/systemModel/comment,Concept.definition,exact,,
+masterdata_tags,validTags/tag,Concept,exact,,scheme 'tags'; activities and exchanges cite tags by name
+masterdata_tags,validTags/tag/@name,Concept.label,exact,,also the tag's identifier (tags are referenced by name)
+masterdata_tags,validTags/tag/comment,Concept.definition,exact,,
+masterdata_units,validUnits/unit,Unit,exact,,
+masterdata_units,validUnits/unit/@id,Unit.id,exact,,
+masterdata_units,validUnits/unit/name,Unit.name,exact,,
+masterdata_units,validUnits/unit/comment,Unit.description,exact,,

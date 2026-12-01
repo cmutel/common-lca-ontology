@@ -1,9 +1,9 @@
-dataset,pattern,target,relation,note
-contacts,contactDataSet/contactInformation/dataSetInformation/classificationInformation/common:other(/<any>)?,contactDataSet/contactInformation/dataSetInformation/classificationInformation/common:classification/common:other\1,alias,TIDAS moves the extension point up one level (results/tidas_vs_eilcd/conclusions.md §5)
-lciamethods,(LCIAMethodDataSet/LCIAMethodInformation/geography/)intervensionSubLocation(.*),\1interventionSubLocation\2,alias,misspelled in TIDAS (results/tidas_vs_eilcd/conclusions.md §5)
-lciamethods,(LCIAMethodDataSet/characterisationFactors/factor/)referenceToDataSource/referenceToDataSource(.*),\1referencesToDataSource/referenceToDataSource\2,alias,TIDAS nests the reference twice; the inner element is ILCD's referenceToDataSource
-lciamethods,(LCIAMethodDataSet/characterisationFactors/factor/)referenceToDataSource(/(?!referenceToDataSource).*)?,\1referencesToDataSource/referenceToDataSource\2,alias,TIDAS names the container like its child; its reference sub-fields sit on the container (no ILCD equivalent of the container itself carrying them)
-lciamethods,(LCIAMethodDataSet/modellingAndValidation/validation/review/)common:scope/common:method(.*),\1scope/method\2,alias,TIDAS puts scope and method in the Common namespace (ILCD: LCIA namespace)
-lciamethods,(LCIAMethodDataSet/modellingAndValidation/validation/review/)common:scope(.*),\1scope\2,alias,TIDAS puts scope in the Common namespace (ILCD: LCIA namespace)
-lifecyclemodels,(lifeCycleModelDataSet/lifeCycleModelInformation/technology/processes/processInstance/parameters/parameter)/parameter,\1,alias,TIDAS nests parameter inside parameter
-lifecyclemodels,(lifeCycleModelDataSet/lifeCycleModelInformation/technology/processes/processInstance/)scalingFactors,\1scalingFactor,alias,renamed in TIDAS
+dataset,pattern,target,relation,reason,note
+contacts,contactDataSet/contactInformation/dataSetInformation/classificationInformation/common:other(/<any>)?,contactDataSet/contactInformation/dataSetInformation/classificationInformation/common:classification/common:other\1,alias,,TIDAS moves the extension point up one level (results/tidas_vs_eilcd/conclusions.md §5)
+lciamethods,(LCIAMethodDataSet/LCIAMethodInformation/geography/)intervensionSubLocation(.*),\1interventionSubLocation\2,alias,,misspelled in TIDAS (results/tidas_vs_eilcd/conclusions.md §5)
+lciamethods,(LCIAMethodDataSet/characterisationFactors/factor/)referenceToDataSource/referenceToDataSource(.*),\1referencesToDataSource/referenceToDataSource\2,alias,,TIDAS nests the reference twice; the inner element is ILCD's referenceToDataSource
+lciamethods,(LCIAMethodDataSet/characterisationFactors/factor/)referenceToDataSource(/(?!referenceToDataSource).*)?,\1referencesToDataSource/referenceToDataSource\2,alias,,TIDAS names the container like its child; its reference sub-fields sit on the container (no ILCD equivalent of the container itself carrying them)
+lciamethods,(LCIAMethodDataSet/modellingAndValidation/validation/review/)common:scope/common:method(.*),\1scope/method\2,alias,,TIDAS puts scope and method in the Common namespace (ILCD: LCIA namespace)
+lciamethods,(LCIAMethodDataSet/modellingAndValidation/validation/review/)common:scope(.*),\1scope\2,alias,,TIDAS puts scope in the Common namespace (ILCD: LCIA namespace)
+lifecyclemodels,(lifeCycleModelDataSet/lifeCycleModelInformation/technology/processes/processInstance/parameters/parameter)/parameter,\1,alias,,TIDAS nests parameter inside parameter
+lifecyclemodels,(lifeCycleModelDataSet/lifeCycleModelInformation/technology/processes/processInstance/)scalingFactors,\1scalingFactor,alias,,renamed in TIDAS

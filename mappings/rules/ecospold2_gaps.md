@@ -1,6 +1,8 @@
 # ecoSpold 2 → common schema: gaps, enumerations, schema issues
 
 > **Status:** written against schema draft 0.1. Draft 0.2 resolves most gaps and schema issues listed here; `ontology/common_schema.md` section 19 lists the changes, and the current rules in this directory reflect them. Items still open are in section 18 of the schema.
+>
+> **Since then**, the schema has removed `RichText` and `TextVariable`. Text fields are assembled on import (schema section 2), and `variable/@name` is `dropped`. That supersedes gap 1 and schema issue 1. Gap 2 (`Activity.scenario_description`) became a documentation note (topic "macro-economic scenario").
 
 Scope: ecoSpold 2 v1.0.13 (ecoinvent 3), activity dataset and the 17 master
 data files. Rules: `mappings/rules/ecospold2.csv`. Result:

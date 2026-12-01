@@ -1,484 +1,484 @@
-dataset,pattern,target,relation,note
-,processDataSet(/#text)?,Activity;DatasetRecord,close,"the ILCD data set is both the document (DatasetRecord: versions, authors, review) and the activity (process) it describes; the schema splits them into two resources linked by Resource.record"
-,flowDataSet(/#text)?,FlowObject;DatasetRecord,close,"the ILCD data set is both the document (DatasetRecord: versions, authors, review) and the flow object it describes; the schema splits them into two resources linked by Resource.record"
-,flowPropertyDataSet(/#text)?,QuantityKind;DatasetRecord,close,"the ILCD data set is both the document (DatasetRecord: versions, authors, review) and the quantity kind (flow property) it describes; the schema splits them into two resources linked by Resource.record"
-,unitGroupDataSet(/#text)?,UnitGroup;DatasetRecord,close,"the ILCD data set is both the document (DatasetRecord: versions, authors, review) and the unit group it describes; the schema splits them into two resources linked by Resource.record"
-,contactDataSet(/#text)?,Agent;DatasetRecord,close,"the ILCD data set is both the document (DatasetRecord: versions, authors, review) and the agent (contact) it describes; the schema splits them into two resources linked by Resource.record"
-,sourceDataSet(/#text)?,Source;DatasetRecord,close,"the ILCD data set is both the document (DatasetRecord: versions, authors, review) and the source it describes; the schema splits them into two resources linked by Resource.record"
-,LCIAMethodDataSet(/#text)?,ImpactCategory;DatasetRecord,close,"an ILCD LCIA method data set is ONE indicator (one set of characterisation factors) = ImpactCategory, not an ImpactMethod; the ILCD data set is both the document (DatasetRecord: versions, authors, review) and the impact category it describes; the schema splits them into two resources linked by Resource.record"
-,lifeCycleModelDataSet(/#text)?,LifeCycleModel;DatasetRecord,close,"the ILCD data set is both the document (DatasetRecord: versions, authors, review) and the life cycle model it describes; the schema splits them into two resources linked by Resource.record"
-,[A-Za-z]+DataSet/@version(/#text)?,DatasetRecord.schema_version,exact,ILCD format schema version (e.g. 1.1)
-,[A-Za-z]+DataSet/@locations(/#text)?,Location.code_scheme,related,data-set-level pointer to the location code list (e.g. ../ILCDLocations.xml) used by all location codes in this data set; the schema holds the scheme per Location
-,processDataSet/@metaDataOnly,DatasetRecord.metadata_only,exact,
-,LCIAMethodDataSet/@LCIAMethodologies(/#text)?,ImpactCategory.methodologies,related,"undocumented in the XSD; by analogy with @locations it points to the methodology list file (ILCD_LCIAMethodologies.xsd format) from which 'methodology' values are taken, i.e. the concept scheme of ImpactCategory.methodologies (uncertain)"
-,[A-Za-z]+DataSet/[A-Za-z]+Information/dataSetInformation/common:UUID(/#text)?,Resource.id,exact,
-,[A-Za-z]+DataSet/[A-Za-z]+Information/dataSetInformation/common:generalComment(/#text)?,Resource.description,exact,
-,[A-Za-z]+DataSet/[A-Za-z]+Information/dataSetInformation/common:synonyms(/#text)?,Resource.synonyms,close,"ILCD gives synonyms as one text per language, separated by ';' -> split into several LangStrings"
-,contactDataSet/contactInformation/dataSetInformation/common:shortName(/#text)?,Agent.short_name,exact,
-,sourceDataSet/sourceInformation/dataSetInformation/common:shortName(/#text)?,Resource.name,exact,the source's short name (e.g. 'Author year') is the only name field of an ILCD source
-,[A-Za-z]+DataSet/[A-Za-z]+Information/dataSetInformation/common:name(/#text)?,Resource.name,exact,
-,[A-Za-z]+DataSet/[A-Za-z]+Information/dataSetInformation/referenceToExternalDocumentation(/@refObjectId)?,Resource.external_docs,exact,
-,[A-Za-z]+DataSet/[A-Za-z]+Information/dataSetInformation/referenceToExternalDocumentation/@uri,Resource.external_docs,close,IRI of the reference
-,[A-Za-z]+DataSet/[A-Za-z]+Information/dataSetInformation/referenceToExternalDocumentation/@version,Resource.external_docs,related,version-pinned reference; the schema's Ref is an IRI and would need the version in it
-,[A-Za-z]+DataSet/[A-Za-z]+Information/dataSetInformation/referenceToExternalDocumentation/common:subReference,Resource.external_docs,related,points into part of the referenced dataset
-,processDataSet/processInformation/dataSetInformation/name(/#text)?,Activity.name_parts,exact,four-part structured name; Resource.name = the parts joined
-,processDataSet/processInformation/dataSetInformation/name/baseName(/#text)?,StructuredName.base_name,exact,
-,processDataSet/processInformation/dataSetInformation/name/treatmentStandardsRoutes(/#text)?,StructuredName.treatment_standards_routes,exact,
-,processDataSet/processInformation/dataSetInformation/name/mixAndLocationTypes(/#text)?,StructuredName.mix_and_location_types,exact,
-,processDataSet/processInformation/dataSetInformation/name/functionalUnitFlowProperties(/#text)?,StructuredName.functional_unit_flow_properties,exact,
-,flowDataSet/flowInformation/dataSetInformation/name(/#text)?,Resource.name,close,"four-part structured name (baseName; treatmentStandardsRoutes; mixAndLocationTypes; flowProperties); the schema has ActivityName only on Activity, so the parts are joined into Resource.name (see eilcd_gaps.md, schema issues)"
-,flowDataSet/flowInformation/dataSetInformation/name/baseName(/#text)?,FlowObject.name_parts;StructuredName.base_name,exact,
-,flowDataSet/flowInformation/dataSetInformation/name/treatmentStandardsRoutes(/#text)?,StructuredName.treatment_standards_routes,exact,
-,flowDataSet/flowInformation/dataSetInformation/name/mixAndLocationTypes(/#text)?,StructuredName.mix_and_location_types,exact,
-,flowDataSet/flowInformation/dataSetInformation/name/flowProperties(/#text)?,StructuredName.functional_unit_flow_properties,exact,ILCD flow name part 'quantitative flow properties'
-,lifeCycleModelDataSet/lifeCycleModelInformation/dataSetInformation/name(/#text)?,Resource.name,close,"four-part structured name (baseName; treatmentStandardsRoutes; mixAndLocationTypes; functionalUnitFlowProperties); the schema has ActivityName only on Activity, so the parts are joined into Resource.name (see eilcd_gaps.md, schema issues)"
-,lifeCycleModelDataSet/lifeCycleModelInformation/dataSetInformation/name/baseName(/#text)?,LifeCycleModel.name_parts;StructuredName.base_name,exact,
-,lifeCycleModelDataSet/lifeCycleModelInformation/dataSetInformation/name/treatmentStandardsRoutes(/#text)?,StructuredName.treatment_standards_routes,exact,
-,lifeCycleModelDataSet/lifeCycleModelInformation/dataSetInformation/name/mixAndLocationTypes(/#text)?,StructuredName.mix_and_location_types,exact,
-,lifeCycleModelDataSet/lifeCycleModelInformation/dataSetInformation/name/functionalUnitFlowProperties(/#text)?,StructuredName.functional_unit_flow_properties,exact,
-,[A-Za-z]+DataSet/[A-Za-z]+Information/dataSetInformation/classificationInformation(/#text)?,,structural,
-,[A-Za-z]+DataSet/[A-Za-z]+Information/dataSetInformation/classificationInformation/common:classification(/#text)?,Resource.classifications,exact,
-,[A-Za-z]+DataSet/[A-Za-z]+Information/dataSetInformation/classificationInformation/common:classification/@name(/#text)?,Classification.scheme,close,name of the classification system -> ConceptScheme (identified by name)
-,[A-Za-z]+DataSet/[A-Za-z]+Information/dataSetInformation/classificationInformation/common:classification/@classes(/#text)?,ConceptScheme.source,close,URL or file name of the ILCDClassification.xml-format file listing the classes -> Source that defines the scheme
-,[A-Za-z]+DataSet/[A-Za-z]+Information/dataSetInformation/classificationInformation/common:classification/common:class/#text(/#text)?,Concept.label,exact,
-,flowDataSet/flowInformation/dataSetInformation/classificationInformation/common:elementaryFlowCategorization/common:category/#text(/#text)?,Concept.label,exact,
-,[A-Za-z]+DataSet/[A-Za-z]+Information/dataSetInformation/classificationInformation/common:classification/common:class(/#text)?,Classification.path,exact,each class element is one Concept of the path; its text is the class name (Concept.label)
-,[A-Za-z]+DataSet/[A-Za-z]+Information/dataSetInformation/classificationInformation/common:classification/common:class/@classId(/#text)?,Concept.id,exact,
-,[A-Za-z]+DataSet/[A-Za-z]+Information/dataSetInformation/classificationInformation/common:classification/common:class/@level(/#text)?,Concept.level,close,"hierarchy level; XSD type LevelType allows >= 0 but the documentation says '1,2,...'; schema level 0 = top, so the offset may need adjusting (uncertain)"
-,flowDataSet/flowInformation/dataSetInformation/classificationInformation/common:elementaryFlowCategorization(/#text)?,FlowObject.compartment,close,elementary flow categorisation (e.g. Emissions > Emissions to air > ...) -> ordered list of compartment Concepts; the scheme is given by @name
-,flowDataSet/flowInformation/dataSetInformation/classificationInformation/common:elementaryFlowCategorization/@name(/#text)?,Concept.scheme,close,name of the categorisation system (e.g. 'ILCD 1.1') -> ConceptScheme of the compartment concepts
-,flowDataSet/flowInformation/dataSetInformation/classificationInformation/common:elementaryFlowCategorization/@categories(/#text)?,ConceptScheme.source,close,URL or file name of the ILCDCategories.xml-format file -> Source defining the compartment scheme
-,flowDataSet/flowInformation/dataSetInformation/classificationInformation/common:elementaryFlowCategorization/common:category(/#text)?,FlowObject.compartment,exact,each category element is one compartment Concept; its text is Concept.label
-,flowDataSet/flowInformation/dataSetInformation/classificationInformation/common:elementaryFlowCategorization/common:category/@catId(/#text)?,Concept.id,exact,
-,flowDataSet/flowInformation/dataSetInformation/classificationInformation/common:elementaryFlowCategorization/common:category/@level(/#text)?,Concept.level,close,"hierarchy level; XSD type LevelType allows >= 0 but the documentation says '1,2,...'; schema level 0 = top, so the offset may need adjusting (uncertain)"
-,processDataSet/processInformation/dataSetInformation/identifierOfSubDataSet(/#text)?,Activity.sub_dataset_id,exact,
-,processDataSet/processInformation/dataSetInformation/complementingProcesses(/#text)?,,structural,
-,processDataSet/processInformation/dataSetInformation/complementingProcesses/referenceToComplementingProcess(/@refObjectId)?,Activity.complementing,exact,
-,processDataSet/processInformation/dataSetInformation/complementingProcesses/referenceToComplementingProcess/@uri,Activity.complementing,close,IRI of the reference
-,processDataSet/processInformation/dataSetInformation/complementingProcesses/referenceToComplementingProcess/@version,Activity.complementing,related,version-pinned reference; the schema's Ref is an IRI and would need the version in it
-,processDataSet/processInformation/dataSetInformation/complementingProcesses/referenceToComplementingProcess/common:subReference,Activity.complementing,related,points into part of the referenced dataset
-,processDataSet/processInformation/quantitativeReference(/#text)?,Activity.quantitative_reference,exact,
-,processDataSet/processInformation/quantitativeReference/@type(/#text)?,QuantitativeReference.kind,close,code -> concept in scheme 'reference kinds' (not yet listed in schema section 16)
-,processDataSet/processInformation/quantitativeReference/referenceToReferenceFlow(/#text)?,QuantitativeReference.flows,close,data-set-internal exchange ID (exchange/@dataSetInternalID) -> Ref[Flow]; also sets Flow.is_reference on that exchange
-,processDataSet/processInformation/quantitativeReference/functionalUnitOrOther(/#text)?,QuantitativeReference.functional_unit,exact,
-,processDataSet/processInformation/time(/#text)?,Activity.time,exact,
-,processDataSet/processInformation/time/common:referenceYear(/#text)?,TimeExtent.reference_year,exact,
-,processDataSet/processInformation/time/common:dataSetValidUntil(/#text)?,TimeExtent.valid_until,close,year -> date (end of that year)
-,processDataSet/processInformation/time/common:timeRepresentativenessDescription(/#text)?,TimeExtent.description,close,LangStrings -> RichText.text
-,processDataSet/processInformation/geography(/#text)?,Activity.geography,exact,
-,processDataSet/processInformation/geography/locationOfOperationSupplyOrProduction(/#text)?,,structural,"groups location code, coordinates and restrictions of the main location"
-,processDataSet/processInformation/geography/locationOfOperationSupplyOrProduction/@location(/#text)?,Geography.location,close,"location code (ILCD location list, ISO 3166 or free name) -> Ref[Location] via Location.code"
-,processDataSet/processInformation/geography/locationOfOperationSupplyOrProduction/@latitudeAndLongitude(/#text)?,Geography.latitude_longitude,exact,
-,processDataSet/processInformation/geography/locationOfOperationSupplyOrProduction/descriptionOfRestrictions(/#text)?,Geography.description,close,LangStrings -> RichText.text
-,processDataSet/processInformation/geography/subLocationOfOperationSupplyOrProduction(/#text)?,Geography.sub_locations,exact,
-,processDataSet/processInformation/geography/subLocationOfOperationSupplyOrProduction/@subLocation(/#text)?,Geography.sub_locations,close,sub-location code or name -> Ref[Location] via Location.code
-,processDataSet/processInformation/geography/subLocationOfOperationSupplyOrProduction/@latitudeAndLongitude(/#text)?,Location.latitude;Location.longitude,close,free-text 'lat;long' of the sub-location -> two numbers on the sub-location's Location
-,processDataSet/processInformation/geography/subLocationOfOperationSupplyOrProduction/descriptionOfRestrictions(/#text)?,Geography.description,narrower,"restrictions of one sub-location; merged into the activity's geography description, the link to the sub-location is lost"
-,processDataSet/processInformation/technology(/#text)?,Activity.technology,exact,
-,processDataSet/processInformation/technology/technologyDescriptionAndIncludedProcesses(/#text)?,Technology.description,close,LangStrings -> RichText.text
-,processDataSet/processInformation/technology/technologicalApplicability(/#text)?,Technology.applicability,exact,
-,processDataSet/processInformation/technology/referenceToIncludedProcesses(/@refObjectId)?,Activity.included_activities,exact,
-,processDataSet/processInformation/technology/referenceToIncludedProcesses/@uri,Activity.included_activities,close,IRI of the reference
-,processDataSet/processInformation/technology/referenceToIncludedProcesses/@version,Activity.included_activities,related,version-pinned reference; the schema's Ref is an IRI and would need the version in it
-,processDataSet/processInformation/technology/referenceToIncludedProcesses/common:subReference,Activity.included_activities,related,points into part of the referenced dataset
-,processDataSet/processInformation/technology/referenceToTechnologyFlowDiagrammOrPicture(/@refObjectId)?,Technology.flow_diagrams,exact,
-,processDataSet/processInformation/technology/referenceToTechnologyFlowDiagrammOrPicture/@uri,Technology.flow_diagrams,close,IRI of the reference
-,processDataSet/processInformation/technology/referenceToTechnologyFlowDiagrammOrPicture/@version,Technology.flow_diagrams,related,version-pinned reference; the schema's Ref is an IRI and would need the version in it
-,processDataSet/processInformation/technology/referenceToTechnologyFlowDiagrammOrPicture/common:subReference,Technology.flow_diagrams,related,points into part of the referenced dataset
-,processDataSet/processInformation/technology/referenceToTechnologyPictogramme(/@refObjectId)?,Technology.pictogram,exact,
-,processDataSet/processInformation/technology/referenceToTechnologyPictogramme/@uri,Technology.pictogram,close,IRI of the reference
-,processDataSet/processInformation/technology/referenceToTechnologyPictogramme/@version,Technology.pictogram,related,version-pinned reference; the schema's Ref is an IRI and would need the version in it
-,processDataSet/processInformation/technology/referenceToTechnologyPictogramme/common:subReference,Technology.pictogram,related,points into part of the referenced dataset
-,processDataSet/processInformation/mathematicalRelations(/#text)?,,structural,
-,processDataSet/processInformation/mathematicalRelations/modelDescription(/#text)?,Activity.model_description,exact,
-,processDataSet/processInformation/mathematicalRelations/variableParameter(/#text)?,Activity.parameters,exact,each variableParameter is one Parameter
-,processDataSet/processInformation/mathematicalRelations/variableParameter/@name(/#text)?,Resource.name;Measure.variable_name,exact,formula variable name (MatV); Parameter.name and the name under which Parameter.value is usable in formulas
-,processDataSet/processInformation/mathematicalRelations/variableParameter/formula(/#text)?,Formula.expression,exact,Parameter.value.formula; Formula.language = 'ilcd'
-,processDataSet/processInformation/mathematicalRelations/variableParameter/meanValue(/#text)?,Parameter.value,exact,"-> Parameter.value.value; entered value, or the result of 'formula' if one is given"
-,processDataSet/processInformation/mathematicalRelations/variableParameter/comment(/#text)?,Resource.description,exact,
-,processDataSet/exchanges(/#text)?,,structural,
-,processDataSet/exchanges/exchange(/#text)?,Flow,exact,Activity.flows
-,processDataSet/exchanges/exchange/@dataSetInternalID(/#text)?,Flow.internal_id,exact,
-,processDataSet/exchanges/exchange/referenceToFlowDataSet(/@refObjectId)?,Flow.flow_object,exact,
-,processDataSet/exchanges/exchange/referenceToFlowDataSet/@uri,Flow.flow_object,close,IRI of the reference
-,processDataSet/exchanges/exchange/referenceToFlowDataSet/@version,Flow.flow_object,related,version-pinned reference; the schema's Ref is an IRI and would need the version in it
-,processDataSet/exchanges/exchange/referenceToFlowDataSet/common:subReference,Flow.flow_object,related,points into part of the referenced dataset
-,processDataSet/exchanges/exchange/location(/#text)?,Flow.location,close,location code of the elementary flow's emission/extraction (used by regionalised LCIA) -> Ref[Location] via Location.code
-,processDataSet/exchanges/exchange/functionType(/#text)?,Flow.function_type,close,code -> concept in scheme 'flow function types' (general / allocation / system expansion reminder flow; no XSD documentation)
-,processDataSet/exchanges/exchange/exchangeDirection(/#text)?,Flow.direction,close,Input/Output -> Direction.INPUT/OUTPUT
-,processDataSet/exchanges/exchange/referenceToVariable(/#text)?,Formula.expression,close,name of a variableParameter that multiplies meanAmount to give resultingAmount -> Flow.amount.formula = 'meanAmount * <variable>'
-,processDataSet/exchanges/exchange/meanAmount(/#text)?,Flow.mean_amount,exact,amount before multiplication by referenceToVariable; for log-normal uncertainty it acts as the geometric mean / median (LogNormal.geometric_mean)
-,processDataSet/exchanges/exchange/resultingAmount(/#text)?,Flow.amount,exact,-> Flow.amount.value (Measure.value): meanAmount x value of referenceToVariable (x1 if none); the final inventory value
-,processDataSet/exchanges/exchange/minimumAmount(/#text)?,Triangular.minimum;Uniform.minimum;Measure.min_value,close,depends on uncertaintyDistributionType: triangular/uniform -> the distribution's lower bound; for LCI results / partly terminated systems the 2.5% value -> Flow.amount.min_value
-,processDataSet/exchanges/exchange/maximumAmount(/#text)?,Triangular.maximum;Uniform.maximum;Measure.max_value,close,depends on uncertaintyDistributionType: triangular/uniform -> the distribution's upper bound; for LCI results / partly terminated systems the 97.5% value -> Flow.amount.max_value
-,processDataSet/exchanges/exchange/dataSourceType(/#text)?,Flow.data_source_type,close,code -> concept in scheme 'data source types' (not yet listed in schema section 16)
-,processDataSet/exchanges/exchange/dataDerivationTypeStatus(/#text)?,Flow.data_derivation,close,code -> concept in scheme 'data derivation'
-,processDataSet/exchanges/exchange/referencesToDataSource(/#text)?,,structural,
-,processDataSet/exchanges/exchange/referencesToDataSource/referenceToDataSource(/@refObjectId)?,Flow.sources,exact,each reference -> SourceUse.source in Flow.sources
-,processDataSet/exchanges/exchange/referencesToDataSource/referenceToDataSource/@uri,Flow.sources,close,IRI of the reference
-,processDataSet/exchanges/exchange/referencesToDataSource/referenceToDataSource/@version,Flow.sources,related,version-pinned reference; the schema's Ref is an IRI and would need the version in it
-,processDataSet/exchanges/exchange/referencesToDataSource/referenceToDataSource/common:subReference,Flow.sources,related,points into part of the referenced dataset
-,processDataSet/exchanges/exchange/generalComment(/#text)?,Flow.comment,exact,
-,processDataSet/exchanges/exchange/allocations(/#text)?,Activity.allocation,related,container of this exchange's allocation factors; the schema collects AllocationFactors per activity (Allocation.factors)
-,processDataSet/exchanges/exchange/allocations/allocation(/#text)?,AllocationFactor,exact,Allocation.factors; AllocationFactor.applies_to = the enclosing exchange
-,processDataSet/exchanges/exchange/allocations/allocation/@internalReferenceToCoProduct(/#text)?,AllocationFactor.co_product,close,data-set-internal exchange ID of the co-product -> Ref[Flow]
-,processDataSet/exchanges/exchange/allocations/allocation/@allocatedFraction(/#text)?,AllocationFactor.fraction,close,"percent -> fraction (divide by 100); recommended (attributional) allocation, to be ignored in consequential modelling"
-,processDataSet/LCIAResults(/#text)?,,structural,
-,processDataSet/LCIAResults/LCIAResult(/#text)?,ImpactResult,exact,Activity.impact_results
-,processDataSet/LCIAResults/LCIAResult/referenceToLCIAMethodDataSet(/@refObjectId)?,ImpactResult.category,exact,an ILCD LCIA method data set = one ImpactCategory
-,processDataSet/LCIAResults/LCIAResult/referenceToLCIAMethodDataSet/@uri,ImpactResult.category,close,IRI of the reference
-,processDataSet/LCIAResults/LCIAResult/referenceToLCIAMethodDataSet/@version,ImpactResult.category,related,version-pinned reference; the schema's Ref is an IRI and would need the version in it
-,processDataSet/LCIAResults/LCIAResult/referenceToLCIAMethodDataSet/common:subReference,ImpactResult.category,related,points into part of the referenced dataset
-,processDataSet/LCIAResults/LCIAResult/meanAmount(/#text)?,ImpactResult.amount,exact,-> ImpactResult.amount.value
-,processDataSet/LCIAResults/LCIAResult/generalComment(/#text)?,ImpactResult.comment,exact,
-,[A-Za-z]+DataSet/modellingAndValidation(/#text)?,,structural,
-,processDataSet/modellingAndValidation/LCIMethodAndAllocation(/#text)?,Activity.modelling,exact,
-,processDataSet/modellingAndValidation/LCIMethodAndAllocation/typeOfDataSet(/#text)?,Activity.activity_kind,close,code -> concept in scheme 'activity kinds'
-,processDataSet/modellingAndValidation/LCIMethodAndAllocation/LCIMethodPrinciple(/#text)?,ModellingApproach.principle,close,code -> concept in scheme 'LCI method principles'
-,processDataSet/modellingAndValidation/LCIMethodAndAllocation/deviationsFromLCIMethodPrinciple(/#text)?,ModellingApproach.deviations_principle,exact,
-,processDataSet/modellingAndValidation/LCIMethodAndAllocation/LCIMethodApproaches(/#text)?,ModellingApproach.approaches,close,code -> concept in scheme 'LCI method approaches'; the allocation approaches also inform Allocation.default_method
-,processDataSet/modellingAndValidation/LCIMethodAndAllocation/deviationsFromLCIMethodApproaches(/#text)?,ModellingApproach.deviations_approaches,exact,
-,processDataSet/modellingAndValidation/LCIMethodAndAllocation/modellingConstants(/#text)?,ModellingApproach.modelling_constants,exact,
-,processDataSet/modellingAndValidation/LCIMethodAndAllocation/deviationsFromModellingConstants(/#text)?,ModellingApproach.deviations_constants,exact,
-,processDataSet/modellingAndValidation/LCIMethodAndAllocation/referenceToLCAMethodDetails(/@refObjectId)?,ModellingApproach.method_details,exact,
-,processDataSet/modellingAndValidation/LCIMethodAndAllocation/referenceToLCAMethodDetails/@uri,ModellingApproach.method_details,close,IRI of the reference
-,processDataSet/modellingAndValidation/LCIMethodAndAllocation/referenceToLCAMethodDetails/@version,ModellingApproach.method_details,related,version-pinned reference; the schema's Ref is an IRI and would need the version in it
-,processDataSet/modellingAndValidation/LCIMethodAndAllocation/referenceToLCAMethodDetails/common:subReference,ModellingApproach.method_details,related,points into part of the referenced dataset
-,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness(/#text)?,Activity.representativeness,exact,"cut-off fields go to Activity.completeness, collection period to Activity.time, use advice to Purpose"
-,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/dataCutOffAndCompletenessPrinciples(/#text)?,Completeness.cut_off_principles,exact,
-,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/deviationsFromCutOffAndCompletenessPrinciples(/#text)?,Completeness.deviations_cut_off,exact,
-,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/dataSelectionAndCombinationPrinciples(/#text)?,Representativeness.data_selection,exact,
-,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/deviationsFromSelectionAndCombinationPrinciples(/#text)?,Representativeness.deviations_selection,exact,
-,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/dataTreatmentAndExtrapolationsPrinciples(/#text)?,Representativeness.data_treatment,exact,covers treatment and extrapolation principles; the schema also has Representativeness.extrapolations (RichText) for ecoSpold
-,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/deviationsFromTreatmentAndExtrapolationPrinciples(/#text)?,Representativeness.deviations_treatment,exact,
-,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/referenceToDataHandlingPrinciples(/@refObjectId)?,Representativeness.data_handling_principles,exact,
-,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/referenceToDataHandlingPrinciples/@uri,Representativeness.data_handling_principles,close,IRI of the reference
-,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/referenceToDataHandlingPrinciples/@version,Representativeness.data_handling_principles,related,version-pinned reference; the schema's Ref is an IRI and would need the version in it
-,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/referenceToDataHandlingPrinciples/common:subReference,Representativeness.data_handling_principles,related,points into part of the referenced dataset
-,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/referenceToDataSource(/@refObjectId)?,Representativeness.data_sources,exact,each reference -> SourceUse.source
-,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/referenceToDataSource/@uri,Representativeness.data_sources,close,IRI of the reference
-,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/referenceToDataSource/@version,Representativeness.data_sources,related,version-pinned reference; the schema's Ref is an IRI and would need the version in it
-,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/referenceToDataSource/common:subReference,Representativeness.data_sources,related,points into part of the referenced dataset
-,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/percentageSupplyOrProductionCovered(/#text)?,Representativeness.percent_coverage,exact,percent in both
-,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/annualSupplyOrProductionVolume(/#text)?,Representativeness.annual_production_volume,exact,
-,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/samplingProcedure(/#text)?,Representativeness.sampling,close,LangStrings -> RichText.text
-,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/dataCollectionPeriod(/#text)?,TimeExtent.data_collection_period,exact,Activity.time.data_collection_period
-,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/uncertaintyAdjustments(/#text)?,Representativeness.uncertainty_adjustments,exact,
-,[A-Za-z]+DataSet/modellingAndValidation/(dataSourcesTreatmentAndRepresentativeness/|dataSourcesTreatmentEtc/)?useAdviceForDataSet(/#text)?,Purpose.use_advice,exact,DatasetRecord.purpose.use_advice
-,processDataSet/modellingAndValidation/completeness(/#text)?,Activity.completeness,exact,
-,processDataSet/modellingAndValidation/completeness/completenessProductModel(/#text)?,Completeness.product_model,close,code -> concept in scheme 'completeness values'
-,processDataSet/modellingAndValidation/completeness/completenessElementaryFlows(/#text)?,Completeness.per_topic,exact,one CompletenessStatement per impact category
-,processDataSet/modellingAndValidation/completeness/completenessElementaryFlows/@type(/#text)?,CompletenessStatement.topic,close,code -> concept in scheme 'completeness topics' (impact categories; not yet listed in schema section 16)
-,processDataSet/modellingAndValidation/completeness/completenessElementaryFlows/@value(/#text)?,CompletenessStatement.value,close,code -> concept in scheme 'completeness values'
-,processDataSet/modellingAndValidation/completeness/referenceToSupportedImpactAssessmentMethods(/@refObjectId)?,Completeness.supported_impact_methods,exact,LCIA method data sets = single indicators (ImpactCategory)
-,processDataSet/modellingAndValidation/completeness/referenceToSupportedImpactAssessmentMethods/@uri,Completeness.supported_impact_methods,close,IRI of the reference
-,processDataSet/modellingAndValidation/completeness/referenceToSupportedImpactAssessmentMethods/@version,Completeness.supported_impact_methods,related,version-pinned reference; the schema's Ref is an IRI and would need the version in it
-,processDataSet/modellingAndValidation/completeness/referenceToSupportedImpactAssessmentMethods/common:subReference,Completeness.supported_impact_methods,related,points into part of the referenced dataset
-,processDataSet/modellingAndValidation/completeness/completenessOtherProblemField(/#text)?,Completeness.other_problems,exact,
-,[A-Za-z]+DataSet/modellingAndValidation/validation(/#text)?,,structural,
-,[A-Za-z]+DataSet/modellingAndValidation/validation/review(/#text)?,Review,exact,DatasetRecord.reviews
-,[A-Za-z]+DataSet/modellingAndValidation/validation/review/@type(/#text)?,Review.review_type,close,code -> concept in scheme 'review types'
-,[A-Za-z]+DataSet/modellingAndValidation/validation/review/(common:)?scope(/#text)?,Review.scopes,exact,one ReviewScope
-,processDataSet/modellingAndValidation/validation/review/common:scope/@name(/#text)?,ReviewScope.scope,close,code -> concept in scheme 'review scopes (LCI)'
-,LCIAMethodDataSet/modellingAndValidation/validation/review/scope/@name(/#text)?,ReviewScope.scope,close,code -> concept in scheme 'review scopes (LCIA)'; LCIA data sets use their own value list
-,[A-Za-z]+DataSet/modellingAndValidation/validation/review/(common:)?scope/(common:)?method(/#text)?,ReviewScope.methods,exact,
-,processDataSet/modellingAndValidation/validation/review/common:scope/common:method/@name(/#text)?,ReviewScope.methods,close,code -> concept in scheme 'review methods (LCI)'
-,LCIAMethodDataSet/modellingAndValidation/validation/review/scope/method/@name(/#text)?,ReviewScope.methods,close,code -> concept in scheme 'review methods (LCIA)'; LCIA data sets use their own value list
-,[A-Za-z]+DataSet/modellingAndValidation/validation/review/common:dataQualityIndicators(/#text)?,Review.quality,exact,
-,[A-Za-z]+DataSet/modellingAndValidation/validation/review/common:dataQualityIndicators/common:dataQualityIndicator(/#text)?,QualityScore,exact,one score in Review.quality
-,[A-Za-z]+DataSet/modellingAndValidation/validation/review/common:dataQualityIndicators/common:dataQualityIndicator/@name(/#text)?,QualityScore.indicator,close,indicator name -> DQIndicator of an 'ILCD data quality indicators' DQSystem (not defined as data anywhere yet)
-,[A-Za-z]+DataSet/modellingAndValidation/validation/review/common:dataQualityIndicators/common:dataQualityIndicator/@value(/#text)?,QualityScore.value,close,quality level label (Very good ... Not applicable) -> score label of the ILCD DQ system
-,[A-Za-z]+DataSet/modellingAndValidation/validation/review/common:reviewDetails(/#text)?,Review.details,close,LangStrings -> RichText.text
-,[A-Za-z]+DataSet/modellingAndValidation/validation/review/common:otherReviewDetails(/#text)?,Review.other_details,exact,
-,[A-Za-z]+DataSet/modellingAndValidation/validation/review/common:referenceToNameOfReviewerAndInstitution(/@refObjectId)?,Review.reviewers,exact,
-,[A-Za-z]+DataSet/modellingAndValidation/validation/review/common:referenceToNameOfReviewerAndInstitution/@uri,Review.reviewers,close,IRI of the reference
-,[A-Za-z]+DataSet/modellingAndValidation/validation/review/common:referenceToNameOfReviewerAndInstitution/@version,Review.reviewers,related,version-pinned reference; the schema's Ref is an IRI and would need the version in it
-,[A-Za-z]+DataSet/modellingAndValidation/validation/review/common:referenceToNameOfReviewerAndInstitution/common:subReference,Review.reviewers,related,points into part of the referenced dataset
-,[A-Za-z]+DataSet/modellingAndValidation/validation/review/common:referenceToCompleteReviewReport(/@refObjectId)?,Review.report,exact,
-,[A-Za-z]+DataSet/modellingAndValidation/validation/review/common:referenceToCompleteReviewReport/@uri,Review.report,close,IRI of the reference
-,[A-Za-z]+DataSet/modellingAndValidation/validation/review/common:referenceToCompleteReviewReport/@version,Review.report,related,version-pinned reference; the schema's Ref is an IRI and would need the version in it
-,[A-Za-z]+DataSet/modellingAndValidation/validation/review/common:referenceToCompleteReviewReport/common:subReference,Review.report,related,points into part of the referenced dataset
-,[A-Za-z]+DataSet/modellingAndValidation/complianceDeclarations(/#text)?,,structural,
-,[A-Za-z]+DataSet/modellingAndValidation/complianceDeclarations/compliance(/#text)?,ComplianceDeclaration,exact,DatasetRecord.compliance
-,[A-Za-z]+DataSet/modellingAndValidation/complianceDeclarations/compliance/common:referenceToComplianceSystem(/@refObjectId)?,ComplianceDeclaration.system,exact,
-,[A-Za-z]+DataSet/modellingAndValidation/complianceDeclarations/compliance/common:referenceToComplianceSystem/@uri,ComplianceDeclaration.system,close,IRI of the reference
-,[A-Za-z]+DataSet/modellingAndValidation/complianceDeclarations/compliance/common:referenceToComplianceSystem/@version,ComplianceDeclaration.system,related,version-pinned reference; the schema's Ref is an IRI and would need the version in it
-,[A-Za-z]+DataSet/modellingAndValidation/complianceDeclarations/compliance/common:referenceToComplianceSystem/common:subReference,ComplianceDeclaration.system,related,points into part of the referenced dataset
-,[A-Za-z]+DataSet/modellingAndValidation/complianceDeclarations/compliance/common:approvalOfOverallCompliance(/#text)?,ComplianceAspect.value,close,one ComplianceAspect with aspect = overall; code -> concept in scheme 'compliance values'
-,[A-Za-z]+DataSet/modellingAndValidation/complianceDeclarations/compliance/common:nomenclatureCompliance(/#text)?,ComplianceAspect.value,close,one ComplianceAspect with aspect = nomenclature; code -> concept in scheme 'compliance values'
-,[A-Za-z]+DataSet/modellingAndValidation/complianceDeclarations/compliance/common:methodologicalCompliance(/#text)?,ComplianceAspect.value,close,one ComplianceAspect with aspect = methodological; code -> concept in scheme 'compliance values'
-,[A-Za-z]+DataSet/modellingAndValidation/complianceDeclarations/compliance/common:reviewCompliance(/#text)?,ComplianceAspect.value,close,one ComplianceAspect with aspect = review; code -> concept in scheme 'compliance values'
-,[A-Za-z]+DataSet/modellingAndValidation/complianceDeclarations/compliance/common:documentationCompliance(/#text)?,ComplianceAspect.value,close,one ComplianceAspect with aspect = documentation; code -> concept in scheme 'compliance values'
-,[A-Za-z]+DataSet/modellingAndValidation/complianceDeclarations/compliance/common:qualityCompliance(/#text)?,ComplianceAspect.value,close,one ComplianceAspect with aspect = quality; code -> concept in scheme 'compliance values'
-,[A-Za-z]+DataSet/administrativeInformation(/#text)?,,structural,
-,[A-Za-z]+DataSet/administrativeInformation/common:commissionerAndGoal(/#text)?,DatasetRecord.purpose,exact,
-,[A-Za-z]+DataSet/administrativeInformation/common:commissionerAndGoal/common:referenceToCommissioner(/@refObjectId)?,Attribution.agent,exact,one Attribution (DatasetRecord.attributions) with role = commissioner; this reference is its agent
-,[A-Za-z]+DataSet/administrativeInformation/common:commissionerAndGoal/common:referenceToCommissioner/@uri,Attribution.agent,close,IRI of the reference
-,[A-Za-z]+DataSet/administrativeInformation/common:commissionerAndGoal/common:referenceToCommissioner/@version,Attribution.agent,related,version-pinned reference; the schema's Ref is an IRI and would need the version in it
-,[A-Za-z]+DataSet/administrativeInformation/common:commissionerAndGoal/common:referenceToCommissioner/common:subReference,Attribution.agent,related,points into part of the referenced dataset
-,[A-Za-z]+DataSet/administrativeInformation/common:commissionerAndGoal/common:project(/#text)?,Purpose.project,exact,
-,[A-Za-z]+DataSet/administrativeInformation/common:commissionerAndGoal/common:intendedApplications(/#text)?,Purpose.intended_applications,exact,
-,[A-Za-z]+DataSet/administrativeInformation/dataGenerator(/#text)?,,structural,container of data generator attributions
-,[A-Za-z]+DataSet/administrativeInformation/dataGenerator/common:referenceToPersonOrEntityGeneratingTheDataSet(/@refObjectId)?,Attribution.agent,exact,one Attribution (DatasetRecord.attributions) with role = data generator; this reference is its agent
-,[A-Za-z]+DataSet/administrativeInformation/dataGenerator/common:referenceToPersonOrEntityGeneratingTheDataSet/@uri,Attribution.agent,close,IRI of the reference
-,[A-Za-z]+DataSet/administrativeInformation/dataGenerator/common:referenceToPersonOrEntityGeneratingTheDataSet/@version,Attribution.agent,related,version-pinned reference; the schema's Ref is an IRI and would need the version in it
-,[A-Za-z]+DataSet/administrativeInformation/dataGenerator/common:referenceToPersonOrEntityGeneratingTheDataSet/common:subReference,Attribution.agent,related,points into part of the referenced dataset
-,[A-Za-z]+DataSet/administrativeInformation/dataEntryBy(/#text)?,,structural,groups data entry facts that the schema spreads over DatasetRecord and Attribution
-,[A-Za-z]+DataSet/administrativeInformation/dataEntryBy/common:timeStamp(/#text)?,DatasetRecord.modified,exact,automated 'last saved' time stamp
-,[A-Za-z]+DataSet/administrativeInformation/dataEntryBy/common:referenceToDataSetFormat(/@refObjectId)?,DatasetRecord.format,exact,
-,[A-Za-z]+DataSet/administrativeInformation/dataEntryBy/common:referenceToDataSetFormat/@uri,DatasetRecord.format,close,IRI of the reference
-,[A-Za-z]+DataSet/administrativeInformation/dataEntryBy/common:referenceToDataSetFormat/@version,DatasetRecord.format,related,version-pinned reference; the schema's Ref is an IRI and would need the version in it
-,[A-Za-z]+DataSet/administrativeInformation/dataEntryBy/common:referenceToDataSetFormat/common:subReference,DatasetRecord.format,related,points into part of the referenced dataset
-,[A-Za-z]+DataSet/administrativeInformation/dataEntryBy/common:referenceToConvertedOriginalDataSetFrom(/@refObjectId)?,DatasetRecord.converted_from,exact,no XSD documentation; meaning from the element name (original data set this one was converted from)
-,[A-Za-z]+DataSet/administrativeInformation/dataEntryBy/common:referenceToConvertedOriginalDataSetFrom/@uri,DatasetRecord.converted_from,close,IRI of the reference
-,[A-Za-z]+DataSet/administrativeInformation/dataEntryBy/common:referenceToConvertedOriginalDataSetFrom/@version,DatasetRecord.converted_from,related,version-pinned reference; the schema's Ref is an IRI and would need the version in it
-,[A-Za-z]+DataSet/administrativeInformation/dataEntryBy/common:referenceToConvertedOriginalDataSetFrom/common:subReference,DatasetRecord.converted_from,related,points into part of the referenced dataset
-,[A-Za-z]+DataSet/administrativeInformation/dataEntryBy/common:referenceToPersonOrEntityEnteringTheData(/@refObjectId)?,Attribution.agent,exact,one Attribution (DatasetRecord.attributions) with role = data entry; this reference is its agent
-,[A-Za-z]+DataSet/administrativeInformation/dataEntryBy/common:referenceToPersonOrEntityEnteringTheData/@uri,Attribution.agent,close,IRI of the reference
-,[A-Za-z]+DataSet/administrativeInformation/dataEntryBy/common:referenceToPersonOrEntityEnteringTheData/@version,Attribution.agent,related,version-pinned reference; the schema's Ref is an IRI and would need the version in it
-,[A-Za-z]+DataSet/administrativeInformation/dataEntryBy/common:referenceToPersonOrEntityEnteringTheData/common:subReference,Attribution.agent,related,points into part of the referenced dataset
-,[A-Za-z]+DataSet/administrativeInformation/dataEntryBy/common:referenceToDataSetUseApproval(/@refObjectId)?,Purpose.use_approval,exact,"no XSD documentation; ILCD 'official approval of data set by producer/operator', which references contact data sets (uncertain), while the schema types Purpose.use_approval as Ref[Source]"
-,[A-Za-z]+DataSet/administrativeInformation/dataEntryBy/common:referenceToDataSetUseApproval/@uri,Purpose.use_approval,close,IRI of the reference
-,[A-Za-z]+DataSet/administrativeInformation/dataEntryBy/common:referenceToDataSetUseApproval/@version,Purpose.use_approval,related,version-pinned reference; the schema's Ref is an IRI and would need the version in it
-,[A-Za-z]+DataSet/administrativeInformation/dataEntryBy/common:referenceToDataSetUseApproval/common:subReference,Purpose.use_approval,related,points into part of the referenced dataset
-,LCIAMethodDataSet/administrativeInformation/dataEntryBy/recommendationBy(/#text)?,Recommendation,exact,ImpactCategory.recommendations
-,LCIAMethodDataSet/administrativeInformation/dataEntryBy/recommendationBy/level(/#text)?,Recommendation.level,close,code -> concept in scheme 'recommendation levels'
-,LCIAMethodDataSet/administrativeInformation/dataEntryBy/recommendationBy/meaning(/#text)?,Recommendation.meaning,exact,
-,LCIAMethodDataSet/administrativeInformation/dataEntryBy/recommendationBy/referenceToEntity(/@refObjectId)?,Recommendation.by,exact,recommending governmental body
-,LCIAMethodDataSet/administrativeInformation/dataEntryBy/recommendationBy/referenceToEntity/@uri,Recommendation.by,close,IRI of the reference
-,LCIAMethodDataSet/administrativeInformation/dataEntryBy/recommendationBy/referenceToEntity/@version,Recommendation.by,related,version-pinned reference; the schema's Ref is an IRI and would need the version in it
-,LCIAMethodDataSet/administrativeInformation/dataEntryBy/recommendationBy/referenceToEntity/common:subReference,Recommendation.by,related,points into part of the referenced dataset
-,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership(/#text)?,DatasetRecord.publication,close,"contents are split between Publication (licence, copyright, registration) and DatasetRecord (version, preceding version, URI, status, owner attribution)"
-,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:dataSetVersion(/#text)?,DatasetRecord.version,exact,ILCD 'xx.yy.zzz'
-,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:dateOfLastRevision(/#text)?,DatasetRecord.last_revision,close,dateTime -> date
-,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:referenceToPrecedingDataSetVersion(/@refObjectId)?,DatasetRecord.preceding_versions,exact,
-,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:referenceToPrecedingDataSetVersion/@uri,DatasetRecord.preceding_versions,close,IRI of the reference
-,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:referenceToPrecedingDataSetVersion/@version,DatasetRecord.preceding_versions,related,version-pinned reference; the schema's Ref is an IRI and would need the version in it
-,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:referenceToPrecedingDataSetVersion/common:subReference,DatasetRecord.preceding_versions,related,points into part of the referenced dataset
-,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:permanentDataSetURI(/#text)?,DatasetRecord.permanent_uri,exact,
-,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:workflowAndPublicationStatus(/#text)?,DatasetRecord.workflow_status,close,code -> concept in scheme 'workflow statuses'
-,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication(/@refObjectId)?,Publication.unchanged_republication,exact,
-,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication/@uri,Publication.unchanged_republication,close,IRI of the reference
-,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication/@version,Publication.unchanged_republication,related,version-pinned reference; the schema's Ref is an IRI and would need the version in it
-,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication/common:subReference,Publication.unchanged_republication,related,points into part of the referenced dataset
-,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:referenceToRegistrationAuthority(/@refObjectId)?,Publication.registration_authority,exact,no XSD documentation; meaning from the element name
-,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:referenceToRegistrationAuthority/@uri,Publication.registration_authority,close,IRI of the reference
-,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:referenceToRegistrationAuthority/@version,Publication.registration_authority,related,version-pinned reference; the schema's Ref is an IRI and would need the version in it
-,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:referenceToRegistrationAuthority/common:subReference,Publication.registration_authority,related,points into part of the referenced dataset
-,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:registrationNumber(/#text)?,Publication.registration_number,exact,
-,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:referenceToOwnershipOfDataSet(/@refObjectId)?,Attribution.agent,exact,one Attribution (DatasetRecord.attributions) with role = owner; this reference is its agent (the XSD documentation of this element is a copy-paste error from qualityCompliance)
-,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:referenceToOwnershipOfDataSet/@uri,Attribution.agent,close,IRI of the reference
-,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:referenceToOwnershipOfDataSet/@version,Attribution.agent,related,version-pinned reference; the schema's Ref is an IRI and would need the version in it
-,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:referenceToOwnershipOfDataSet/common:subReference,Attribution.agent,related,points into part of the referenced dataset
-,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:copyright(/#text)?,Publication.copyright,exact,
-,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:referenceToEntitiesWithExclusiveAccess(/@refObjectId)?,Attribution.agent,exact,one Attribution (DatasetRecord.attributions) with role = exclusive access; this reference is its agent
-,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:referenceToEntitiesWithExclusiveAccess/@uri,Attribution.agent,close,IRI of the reference
-,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:referenceToEntitiesWithExclusiveAccess/@version,Attribution.agent,related,version-pinned reference; the schema's Ref is an IRI and would need the version in it
-,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:referenceToEntitiesWithExclusiveAccess/common:subReference,Attribution.agent,related,points into part of the referenced dataset
-,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:licenseType(/#text)?,Publication.license_type,close,code -> concept in scheme 'licence types'
-,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:accessRestrictions(/#text)?,Publication.access_restrictions,exact,
-,flowDataSet/flowInformation/dataSetInformation/CASNumber(/#text)?,FlowObject.cas_number,exact,
-,flowDataSet/flowInformation/dataSetInformation/sumFormula(/#text)?,FlowObject.formula,exact,
-,flowDataSet/flowInformation/geography(/#text)?,,structural,
-,flowDataSet/flowInformation/geography/locationOfSupply(/#text)?,FlowObject.location,close,"location code (ISO 3166, ILCD region, market or free name; multilingual type in ILCD) -> Ref[Location] via Location.code"
-,flowDataSet/flowInformation/quantitativeReference(/#text)?,,structural,
-,flowDataSet/flowInformation/quantitativeReference/referenceToReferenceFlowProperty(/#text)?,FlowObject.reference_quantity;PropertyValue.is_reference,close,data-set-internal ID of one flowProperty -> that property's QuantityKind; also marks that PropertyValue as reference
-,flowDataSet/flowInformation/technology(/#text)?,,structural,
-,flowDataSet/flowInformation/technology/technologicalApplicability(/#text)?,FlowObject.technical_specification,exact,technical purpose / applicability of the product or waste
-,flowDataSet/flowInformation/technology/referenceToTechnicalSpecification(/@refObjectId)?,Resource.external_docs,narrower,source data sets of technical specifications / safety data sheets; held as generic further documentation
-,flowDataSet/flowInformation/technology/referenceToTechnicalSpecification/@uri,Resource.external_docs,close,IRI of the reference
-,flowDataSet/flowInformation/technology/referenceToTechnicalSpecification/@version,Resource.external_docs,related,version-pinned reference; the schema's Ref is an IRI and would need the version in it
-,flowDataSet/flowInformation/technology/referenceToTechnicalSpecification/common:subReference,Resource.external_docs,related,points into part of the referenced dataset
-,flowDataSet/flowProperties(/#text)?,,structural,
-,flowDataSet/flowProperties/flowProperty(/#text)?,FlowObject.properties,exact,one PropertyValue
-,flowDataSet/flowProperties/flowProperty/@dataSetInternalID(/#text)?,,structural,"internal index, only used by referenceToReferenceFlowProperty (-> PropertyValue.is_reference)"
-,flowDataSet/flowProperties/flowProperty/referenceToFlowPropertyDataSet(/@refObjectId)?,PropertyValue.quantity,exact,
-,flowDataSet/flowProperties/flowProperty/referenceToFlowPropertyDataSet/@uri,PropertyValue.quantity,close,IRI of the reference
-,flowDataSet/flowProperties/flowProperty/referenceToFlowPropertyDataSet/@version,PropertyValue.quantity,related,version-pinned reference; the schema's Ref is an IRI and would need the version in it
-,flowDataSet/flowProperties/flowProperty/referenceToFlowPropertyDataSet/common:subReference,PropertyValue.quantity,related,points into part of the referenced dataset
-,flowDataSet/flowProperties/flowProperty/meanValue(/#text)?,PropertyValue.amount,exact,-> PropertyValue.amount.value: amount of this quantity per unit of the flow's reference quantity
-,flowDataSet/flowProperties/flowProperty/dataDerivationTypeStatus(/#text)?,PropertyValue.data_derivation,close,code -> concept in scheme 'data derivation'
-,flowDataSet/flowProperties/flowProperty/generalComment(/#text)?,Measure.comment,exact,PropertyValue.amount.comment
-,flowDataSet/modellingAndValidation/LCIMethod(/#text)?,,structural,
-,flowDataSet/modellingAndValidation/LCIMethod/typeOfDataSet(/#text)?,FlowObject.flow_type,close,code -> concept in scheme 'flow types'
-,flowPropertyDataSet/flowPropertiesInformation/quantitativeReference(/#text)?,,structural,
-,flowPropertyDataSet/flowPropertiesInformation/quantitativeReference/referenceToReferenceUnitGroup(/@refObjectId)?,QuantityKind.unit_group,exact,
-,flowPropertyDataSet/flowPropertiesInformation/quantitativeReference/referenceToReferenceUnitGroup/@uri,QuantityKind.unit_group,close,IRI of the reference
-,flowPropertyDataSet/flowPropertiesInformation/quantitativeReference/referenceToReferenceUnitGroup/@version,QuantityKind.unit_group,related,version-pinned reference; the schema's Ref is an IRI and would need the version in it
-,flowPropertyDataSet/flowPropertiesInformation/quantitativeReference/referenceToReferenceUnitGroup/common:subReference,QuantityKind.unit_group,related,points into part of the referenced dataset
-,flowPropertyDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness(/#text)?,,structural,
-,flowPropertyDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/referenceToDataSource(/@refObjectId)?,DatasetRecord.data_sources;SourceUse.source,exact,
-,flowPropertyDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/referenceToDataSource/@uri,DatasetRecord.data_sources;SourceUse.source,close,IRI of the reference
-,flowPropertyDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/referenceToDataSource/@version,DatasetRecord.data_sources;SourceUse.source,related,version-pinned reference; the schema's Ref is an IRI and would need the version in it
-,flowPropertyDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/referenceToDataSource/common:subReference,SourceUse.pages,related,points into part of the referenced source
-,unitGroupDataSet/unitGroupInformation/quantitativeReference(/#text)?,,structural,
-,unitGroupDataSet/unitGroupInformation/quantitativeReference/referenceToReferenceUnit(/#text)?,UnitGroup.reference_unit;Unit.is_reference,close,data-set-internal ID of one unit -> Ref[Unit]; also marks that Unit as reference
-,unitGroupDataSet/units(/#text)?,,structural,
-,unitGroupDataSet/units/unit(/#text)?,UnitGroup.units,exact,one Unit
-,unitGroupDataSet/units/unit/@dataSetInternalID(/#text)?,,structural,"internal index, only used by referenceToReferenceUnit"
-,unitGroupDataSet/units/unit/name(/#text)?,Resource.name;Unit.symbol,exact,"ILCD unit names are symbols (e.g. 'kg', 'MJ')"
-,unitGroupDataSet/units/unit/meanValue(/#text)?,Unit.factor_to_reference,exact,linear conversion factor to the reference unit (g -> 0.001 for kg)
-,unitGroupDataSet/units/unit/generalComment(/#text)?,Resource.description,exact,typically the unit's long name
-,contactDataSet/contactInformation/dataSetInformation/contactAddress(/#text)?,ContactPoint.address,exact,
-,contactDataSet/contactInformation/dataSetInformation/telephone(/#text)?,ContactPoint.telephone,exact,
-,contactDataSet/contactInformation/dataSetInformation/telefax(/#text)?,ContactPoint.telefax,exact,
-,contactDataSet/contactInformation/dataSetInformation/email(/#text)?,ContactPoint.email,exact,
-,contactDataSet/contactInformation/dataSetInformation/WWWAddress(/#text)?,ContactPoint.website,exact,
-,contactDataSet/contactInformation/dataSetInformation/centralContactPoint(/#text)?,ContactPoint.central_contact_point,exact,
-,contactDataSet/contactInformation/dataSetInformation/contactDescriptionOrComment(/#text)?,Resource.description,exact,describes the person or organisation (Agent.description)
-,contactDataSet/contactInformation/dataSetInformation/referenceToContact(/@refObjectId)?,Agent.member_of,exact,working groups / organisations / networks the contact belongs to
-,contactDataSet/contactInformation/dataSetInformation/referenceToContact/@uri,Agent.member_of,close,IRI of the reference
-,contactDataSet/contactInformation/dataSetInformation/referenceToContact/@version,Agent.member_of,related,version-pinned reference; the schema's Ref is an IRI and would need the version in it
-,contactDataSet/contactInformation/dataSetInformation/referenceToContact/common:subReference,Agent.member_of,related,points into part of the referenced dataset
-,contactDataSet/contactInformation/dataSetInformation/referenceToLogo(/@refObjectId)?,Agent.logo,exact,
-,contactDataSet/contactInformation/dataSetInformation/referenceToLogo/@uri,Agent.logo,close,IRI of the reference
-,contactDataSet/contactInformation/dataSetInformation/referenceToLogo/@version,Agent.logo,related,version-pinned reference; the schema's Ref is an IRI and would need the version in it
-,contactDataSet/contactInformation/dataSetInformation/referenceToLogo/common:subReference,Agent.logo,related,points into part of the referenced dataset
-,sourceDataSet/sourceInformation/dataSetInformation/sourceCitation(/#text)?,Source.citation,exact,
-,sourceDataSet/sourceInformation/dataSetInformation/publicationType(/#text)?,Source.publication_type,close,code -> concept in scheme 'publication types'
-,sourceDataSet/sourceInformation/dataSetInformation/sourceDescriptionOrComment(/#text)?,Resource.description,exact,
-,sourceDataSet/sourceInformation/dataSetInformation/referenceToDigitalFile(/@uri)?(/#text)?,Source.url,exact,URL or relative file path of the digital file (may also point to a file shipped with the data set -> Source.file)
-,sourceDataSet/sourceInformation/dataSetInformation/referenceToContact(/@refObjectId)?,Source.belongs_to,exact,"organisations or networks the source, database, format or compliance system belongs to"
-,sourceDataSet/sourceInformation/dataSetInformation/referenceToContact/@uri,Source.belongs_to,close,IRI of the reference
-,sourceDataSet/sourceInformation/dataSetInformation/referenceToContact/@version,Source.belongs_to,related,version-pinned reference; the schema's Ref is an IRI and would need the version in it
-,sourceDataSet/sourceInformation/dataSetInformation/referenceToContact/common:subReference,Source.belongs_to,related,points into part of the referenced dataset
-,sourceDataSet/sourceInformation/dataSetInformation/referenceToLogo(/@refObjectId)?,Source.logo,exact,
-,sourceDataSet/sourceInformation/dataSetInformation/referenceToLogo/@uri,Source.logo,close,IRI of the reference
-,sourceDataSet/sourceInformation/dataSetInformation/referenceToLogo/@version,Source.logo,related,version-pinned reference; the schema's Ref is an IRI and would need the version in it
-,sourceDataSet/sourceInformation/dataSetInformation/referenceToLogo/common:subReference,Source.logo,related,points into part of the referenced dataset
-,[A-Za-z]+DataSet/[A-Za-z]+Information(/#text)?,,structural,
-,[A-Za-z]+DataSet/[A-Za-z]+Information/dataSetInformation(/#text)?,,structural,
-,LCIAMethodDataSet/LCIAMethodInformation/dataSetInformation/methodology(/#text)?,ImpactCategory.methodologies,close,name of the LCIA methodology the indicator belongs to -> Concept (also: ImpactMethod.categories of that methodology)
-,LCIAMethodDataSet/LCIAMethodInformation/dataSetInformation/impactCategory(/#text)?,ImpactCategory.category,close,code -> concept in scheme 'impact categories'
-,LCIAMethodDataSet/LCIAMethodInformation/dataSetInformation/impactIndicator(/#text)?,ImpactCategory.indicator,exact,
-,LCIAMethodDataSet/LCIAMethodInformation/dataSetInformation/areaOfProtection(/#text)?,ImpactCategory.area_of_protection,close,code -> concept in scheme 'areas of protection'
-,LCIAMethodDataSet/LCIAMethodInformation/quantitativeReference(/#text)?,,structural,
-,LCIAMethodDataSet/LCIAMethodInformation/quantitativeReference/referenceQuantity(/@refObjectId)?,ImpactCategory.reference_quantity,exact,
-,LCIAMethodDataSet/LCIAMethodInformation/quantitativeReference/referenceQuantity/@uri,ImpactCategory.reference_quantity,close,IRI of the reference
-,LCIAMethodDataSet/LCIAMethodInformation/quantitativeReference/referenceQuantity/@version,ImpactCategory.reference_quantity,related,version-pinned reference; the schema's Ref is an IRI and would need the version in it
-,LCIAMethodDataSet/LCIAMethodInformation/quantitativeReference/referenceQuantity/common:subReference,ImpactCategory.reference_quantity,related,points into part of the referenced dataset
-,LCIAMethodDataSet/LCIAMethodInformation/time(/#text)?,ImpactCategory.time,exact,
-,LCIAMethodDataSet/LCIAMethodInformation/time/referenceYear(/#text)?,TimeExtent.reference_year,related,"free multilingual text ('start year of the modelled period' or 'time independent'), schema field is an integer year"
-,LCIAMethodDataSet/LCIAMethodInformation/time/duration(/#text)?,TimeExtent.duration,exact,
-,LCIAMethodDataSet/LCIAMethodInformation/time/timeRepresentativenessDescription(/#text)?,TimeExtent.description,close,LangStrings -> RichText.text
-,LCIAMethodDataSet/LCIAMethodInformation/geography(/#text)?,,structural,
-,LCIAMethodDataSet/LCIAMethodInformation/geography/impactLocation(/#text)?,ImpactCategory.impact_geography;Geography.location,close,location code or name → Location resource
-,LCIAMethodDataSet/LCIAMethodInformation/geography/interventionLocation(/#text)?,ImpactCategory.intervention_geography;Geography.location,close,location code or name → Location resource
-,LCIAMethodDataSet/LCIAMethodInformation/geography/interventionSubLocation(/#text)?,ImpactCategory.intervention_geography;Geography.sub_locations,close,location code or name → Location resource
-,LCIAMethodDataSet/LCIAMethodInformation/geography/(impactLocation|interventionLocation|interventionSubLocation)/@latitudeAndLongitude,Geography.latitude_longitude,exact,of impact_geography / intervention_geography respectively
-,LCIAMethodDataSet/LCIAMethodInformation/geography/geographicalRepresentativenessDescription(/#text)?,ImpactCategory.geography;Geography.description,exact,
-,LCIAMethodDataSet/LCIAMethodInformation/impactModel(/#text)?,ImpactCategory.impact_model,exact,
-,LCIAMethodDataSet/LCIAMethodInformation/impactModel/modelName(/#text)?,ImpactModel.name,exact,
-,LCIAMethodDataSet/LCIAMethodInformation/impactModel/modelDescription(/#text)?,ImpactModel.description,exact,
-,LCIAMethodDataSet/LCIAMethodInformation/impactModel/consideredMechanisms(/#text)?,ImpactModel.mechanisms,exact,
-,LCIAMethodDataSet/LCIAMethodInformation/impactModel/referenceToModelSource(/@refObjectId)?,ImpactModel.sources,exact,
-,LCIAMethodDataSet/LCIAMethodInformation/impactModel/referenceToModelSource/@uri,ImpactModel.sources,close,IRI of the reference
-,LCIAMethodDataSet/LCIAMethodInformation/impactModel/referenceToModelSource/@version,ImpactModel.sources,related,version-pinned reference; the schema's Ref is an IRI and would need the version in it
-,LCIAMethodDataSet/LCIAMethodInformation/impactModel/referenceToModelSource/common:subReference,ImpactModel.sources,related,points into part of the referenced dataset
-,LCIAMethodDataSet/LCIAMethodInformation/impactModel/referenceToIncludedMethods(/@refObjectId)?,ImpactModel.included_methods,exact,
-,LCIAMethodDataSet/LCIAMethodInformation/impactModel/referenceToIncludedMethods/@uri,ImpactModel.included_methods,close,IRI of the reference
-,LCIAMethodDataSet/LCIAMethodInformation/impactModel/referenceToIncludedMethods/@version,ImpactModel.included_methods,related,version-pinned reference; the schema's Ref is an IRI and would need the version in it
-,LCIAMethodDataSet/LCIAMethodInformation/impactModel/referenceToIncludedMethods/common:subReference,ImpactModel.included_methods,related,points into part of the referenced dataset
-,LCIAMethodDataSet/LCIAMethodInformation/impactModel/referenceToMethodologyFlowChart(/@refObjectId)?,ImpactModel.flow_chart,exact,
-,LCIAMethodDataSet/LCIAMethodInformation/impactModel/referenceToMethodologyFlowChart/@uri,ImpactModel.flow_chart,close,IRI of the reference
-,LCIAMethodDataSet/LCIAMethodInformation/impactModel/referenceToMethodologyFlowChart/@version,ImpactModel.flow_chart,related,version-pinned reference; the schema's Ref is an IRI and would need the version in it
-,LCIAMethodDataSet/LCIAMethodInformation/impactModel/referenceToMethodologyFlowChart/common:subReference,ImpactModel.flow_chart,related,points into part of the referenced dataset
-,LCIAMethodDataSet/characterisationFactors(/#text)?,,structural,
-,LCIAMethodDataSet/characterisationFactors/factor(/#text)?,CharacterisationFactor,exact,ImpactCategory.factors
-,LCIAMethodDataSet/characterisationFactors/factor/referenceToFlowDataSet(/@refObjectId)?,CharacterisationFactor.flow_object,exact,
-,LCIAMethodDataSet/characterisationFactors/factor/referenceToFlowDataSet/@uri,CharacterisationFactor.flow_object,close,IRI of the reference
-,LCIAMethodDataSet/characterisationFactors/factor/referenceToFlowDataSet/@version,CharacterisationFactor.flow_object,related,version-pinned reference; the schema's Ref is an IRI and would need the version in it
-,LCIAMethodDataSet/characterisationFactors/factor/referenceToFlowDataSet/common:subReference,CharacterisationFactor.flow_object,related,points into part of the referenced dataset
-,LCIAMethodDataSet/characterisationFactors/factor/exchangeDirection(/#text)?,CharacterisationFactor.direction,close,Input/Output -> Direction.INPUT/OUTPUT
-,LCIAMethodDataSet/characterisationFactors/factor/location(/#text)?,CharacterisationFactor.location,close,location code -> Ref[Location] via Location.code
-,LCIAMethodDataSet/characterisationFactors/factor/meanValue(/#text)?,CharacterisationFactor.value,exact,"-> CharacterisationFactor.value.value, per reference unit of the flow"
-,LCIAMethodDataSet/characterisationFactors/factor/dataDerivationTypeStatus(/#text)?,CharacterisationFactor.data_derivation,close,code -> concept in scheme 'data derivation'
-,LCIAMethodDataSet/characterisationFactors/factor/deviatingRecommendation(/#text)?,CharacterisationFactor.deviating_recommendation,close,code -> concept in scheme 'recommendation levels'
-,LCIAMethodDataSet/characterisationFactors/factor/referencesToDataSource(/#text)?,,structural,
-,LCIAMethodDataSet/characterisationFactors/factor/referencesToDataSource/referenceToDataSource(/@refObjectId)?,CharacterisationFactor.sources,exact,each reference -> SourceUse.source
-,LCIAMethodDataSet/characterisationFactors/factor/referencesToDataSource/referenceToDataSource/@uri,CharacterisationFactor.sources,close,IRI of the reference
-,LCIAMethodDataSet/characterisationFactors/factor/referencesToDataSource/referenceToDataSource/@version,CharacterisationFactor.sources,related,version-pinned reference; the schema's Ref is an IRI and would need the version in it
-,LCIAMethodDataSet/characterisationFactors/factor/referencesToDataSource/referenceToDataSource/common:subReference,CharacterisationFactor.sources,related,points into part of the referenced dataset
-,LCIAMethodDataSet/characterisationFactors/factor/generalComment(/#text)?,CharacterisationFactor.comment,exact,
-,LCIAMethodDataSet/modellingAndValidation/LCIAMethodNormalisationAndWeighting(/#text)?,ImpactCategory.normalisation,exact,
-,LCIAMethodDataSet/modellingAndValidation/LCIAMethodNormalisationAndWeighting/LCIAMethodPrinciple(/#text)?,NormalisationWeighting.principles,close,code -> concept in scheme 'LCIA method principles'
-,LCIAMethodDataSet/modellingAndValidation/LCIAMethodNormalisationAndWeighting/deviationsFromLCIAMethodPrinciple(/#text)?,NormalisationWeighting.deviations,exact,
-,LCIAMethodDataSet/modellingAndValidation/LCIAMethodNormalisationAndWeighting/typeOfDataSet(/#text)?,NormalisationWeighting.kind,close,code -> concept in scheme 'LCIA data set types'
-,LCIAMethodDataSet/modellingAndValidation/LCIAMethodNormalisationAndWeighting/normalisation(/#text)?,NormalisationWeighting.normalisation,exact,
-,LCIAMethodDataSet/modellingAndValidation/LCIAMethodNormalisationAndWeighting/normalisationDescription(/#text)?,NormalisationWeighting.normalisation_description,exact,
-,LCIAMethodDataSet/modellingAndValidation/LCIAMethodNormalisationAndWeighting/weighting(/#text)?,NormalisationWeighting.weighting,exact,
-,LCIAMethodDataSet/modellingAndValidation/LCIAMethodNormalisationAndWeighting/weightingDescription(/#text)?,NormalisationWeighting.weighting_description,exact,
-,LCIAMethodDataSet/modellingAndValidation/LCIAMethodNormalisationAndWeighting/referenceToIncludedNormalisationDataSets(/@refObjectId)?,NormalisationWeighting.included_normalisation_sets,exact,
-,LCIAMethodDataSet/modellingAndValidation/LCIAMethodNormalisationAndWeighting/referenceToIncludedNormalisationDataSets/@uri,NormalisationWeighting.included_normalisation_sets,close,IRI of the reference
-,LCIAMethodDataSet/modellingAndValidation/LCIAMethodNormalisationAndWeighting/referenceToIncludedNormalisationDataSets/@version,NormalisationWeighting.included_normalisation_sets,related,version-pinned reference; the schema's Ref is an IRI and would need the version in it
-,LCIAMethodDataSet/modellingAndValidation/LCIAMethodNormalisationAndWeighting/referenceToIncludedNormalisationDataSets/common:subReference,NormalisationWeighting.included_normalisation_sets,related,points into part of the referenced dataset
-,LCIAMethodDataSet/modellingAndValidation/LCIAMethodNormalisationAndWeighting/referenceToIncludedWeightingDataSets(/@refObjectId)?,NormalisationWeighting.included_weighting_sets,exact,
-,LCIAMethodDataSet/modellingAndValidation/LCIAMethodNormalisationAndWeighting/referenceToIncludedWeightingDataSets/@uri,NormalisationWeighting.included_weighting_sets,close,IRI of the reference
-,LCIAMethodDataSet/modellingAndValidation/LCIAMethodNormalisationAndWeighting/referenceToIncludedWeightingDataSets/@version,NormalisationWeighting.included_weighting_sets,related,version-pinned reference; the schema's Ref is an IRI and would need the version in it
-,LCIAMethodDataSet/modellingAndValidation/LCIAMethodNormalisationAndWeighting/referenceToIncludedWeightingDataSets/common:subReference,NormalisationWeighting.included_weighting_sets,related,points into part of the referenced dataset
-,LCIAMethodDataSet/modellingAndValidation/LCIAMethodNormalisationAndWeighting/referenceToUsableNormalisationDataSets(/@refObjectId)?,NormalisationWeighting.usable_normalisation_sets,exact,
-,LCIAMethodDataSet/modellingAndValidation/LCIAMethodNormalisationAndWeighting/referenceToUsableNormalisationDataSets/@uri,NormalisationWeighting.usable_normalisation_sets,close,IRI of the reference
-,LCIAMethodDataSet/modellingAndValidation/LCIAMethodNormalisationAndWeighting/referenceToUsableNormalisationDataSets/@version,NormalisationWeighting.usable_normalisation_sets,related,version-pinned reference; the schema's Ref is an IRI and would need the version in it
-,LCIAMethodDataSet/modellingAndValidation/LCIAMethodNormalisationAndWeighting/referenceToUsableNormalisationDataSets/common:subReference,NormalisationWeighting.usable_normalisation_sets,related,points into part of the referenced dataset
-,LCIAMethodDataSet/modellingAndValidation/LCIAMethodNormalisationAndWeighting/referenceToUsableWeightingDataSets(/@refObjectId)?,NormalisationWeighting.usable_weighting_sets,exact,
-,LCIAMethodDataSet/modellingAndValidation/LCIAMethodNormalisationAndWeighting/referenceToUsableWeightingDataSets/@uri,NormalisationWeighting.usable_weighting_sets,close,IRI of the reference
-,LCIAMethodDataSet/modellingAndValidation/LCIAMethodNormalisationAndWeighting/referenceToUsableWeightingDataSets/@version,NormalisationWeighting.usable_weighting_sets,related,version-pinned reference; the schema's Ref is an IRI and would need the version in it
-,LCIAMethodDataSet/modellingAndValidation/LCIAMethodNormalisationAndWeighting/referenceToUsableWeightingDataSets/common:subReference,NormalisationWeighting.usable_weighting_sets,related,points into part of the referenced dataset
-,LCIAMethodDataSet/modellingAndValidation/completeness(/#text)?,,structural,
-,LCIAMethodDataSet/modellingAndValidation/completeness/completenessImpactCoverage(/#text)?,ImpactCategory.impact_coverage,exact,percent in both
-,LCIAMethodDataSet/modellingAndValidation/completeness/inventoryItems(/#text)?,ImpactCategory.inventory_items,exact,
-,LCIAMethodDataSet/modellingAndValidation/dataSources(/#text)?,,structural,
-,LCIAMethodDataSet/modellingAndValidation/dataSources/referenceToDataSource(/@refObjectId)?,DatasetRecord.data_sources;SourceUse.source,exact,
-,LCIAMethodDataSet/modellingAndValidation/dataSources/referenceToDataSource/@uri,DatasetRecord.data_sources;SourceUse.source,close,IRI of the reference
-,LCIAMethodDataSet/modellingAndValidation/dataSources/referenceToDataSource/@version,DatasetRecord.data_sources;SourceUse.source,related,version-pinned reference; the schema's Ref is an IRI and would need the version in it
-,LCIAMethodDataSet/modellingAndValidation/dataSources/referenceToDataSource/common:subReference,SourceUse.pages,related,points into part of the referenced source
-,lifeCycleModelDataSet/lifeCycleModelInformation/dataSetInformation/referenceToResultingProcess(/@refObjectId)?,LifeCycleModel.resulting_activities,exact,
-,lifeCycleModelDataSet/lifeCycleModelInformation/dataSetInformation/referenceToResultingProcess/@uri,LifeCycleModel.resulting_activities,close,IRI of the reference
-,lifeCycleModelDataSet/lifeCycleModelInformation/dataSetInformation/referenceToResultingProcess/@version,LifeCycleModel.resulting_activities,related,version-pinned reference; the schema's Ref is an IRI and would need the version in it
-,lifeCycleModelDataSet/lifeCycleModelInformation/dataSetInformation/referenceToResultingProcess/common:subReference,LifeCycleModel.resulting_activities,related,points into part of the referenced dataset
-,lifeCycleModelDataSet/lifeCycleModelInformation/quantitativeReference(/#text)?,,structural,
-,lifeCycleModelDataSet/lifeCycleModelInformation/quantitativeReference/referenceToReferenceProcess(/#text)?,LifeCycleModel.reference_instance,close,data-set-internal ID of the reference process instance -> Ref[ActivityInstance]
-,lifeCycleModelDataSet/lifeCycleModelInformation/technology(/#text)?,,structural,"holds the model graph (instances, links, groups), not a technology description"
-,lifeCycleModelDataSet/lifeCycleModelInformation/technology/groupDeclarations(/#text)?,,structural,
-,lifeCycleModelDataSet/lifeCycleModelInformation/technology/groupDeclarations/group(/#text)?,LifeCycleModel.groups,exact,one ActivityGroup
-,lifeCycleModelDataSet/lifeCycleModelInformation/technology/groupDeclarations/group/@id(/#text)?,ActivityGroup.id,exact,
-,lifeCycleModelDataSet/lifeCycleModelInformation/technology/groupDeclarations/group/groupName(/#text)?,ActivityGroup.name,exact,
-,lifeCycleModelDataSet/lifeCycleModelInformation/technology/referenceToDiagram(/@refObjectId)?,LifeCycleModel.diagram,exact,
-,lifeCycleModelDataSet/lifeCycleModelInformation/technology/referenceToDiagram/@uri,LifeCycleModel.diagram,close,IRI of the reference
-,lifeCycleModelDataSet/lifeCycleModelInformation/technology/referenceToDiagram/@version,LifeCycleModel.diagram,related,version-pinned reference; the schema's Ref is an IRI and would need the version in it
-,lifeCycleModelDataSet/lifeCycleModelInformation/technology/referenceToDiagram/common:subReference,LifeCycleModel.diagram,related,points into part of the referenced dataset
-,lifeCycleModelDataSet/lifeCycleModelInformation/technology/processes(/#text)?,,structural,
-,lifeCycleModelDataSet/lifeCycleModelInformation/technology/processes/processInstance(/#text)?,LifeCycleModel.instances,exact,one ActivityInstance
-,lifeCycleModelDataSet/lifeCycleModelInformation/technology/processes/processInstance/@dataSetInternalID(/#text)?,ActivityInstance.internal_id,exact,
-,lifeCycleModelDataSet/lifeCycleModelInformation/technology/processes/processInstance/@multiplicationFactor(/#text)?,ActivityInstance.multiplication_factor,exact,
-,lifeCycleModelDataSet/lifeCycleModelInformation/technology/processes/processInstance/scalingFactor(/#text)?,ActivityInstance.scaling_factor,exact,
-,lifeCycleModelDataSet/lifeCycleModelInformation/technology/processes/processInstance/referenceToProcess(/@refObjectId)?,ActivityInstance.activity,exact,
-,lifeCycleModelDataSet/lifeCycleModelInformation/technology/processes/processInstance/referenceToProcess/@uri,ActivityInstance.activity,close,IRI of the reference
-,lifeCycleModelDataSet/lifeCycleModelInformation/technology/processes/processInstance/referenceToProcess/@version,ActivityInstance.activity,related,version-pinned reference; the schema's Ref is an IRI and would need the version in it
-,lifeCycleModelDataSet/lifeCycleModelInformation/technology/processes/processInstance/referenceToProcess/common:subReference,ActivityInstance.activity,related,points into part of the referenced dataset
-,lifeCycleModelDataSet/lifeCycleModelInformation/technology/processes/processInstance/groups(/#text)?,,structural,
-,lifeCycleModelDataSet/lifeCycleModelInformation/technology/processes/processInstance/groups/memberOf(/#text)?,ActivityInstance.groups,exact,
-,lifeCycleModelDataSet/lifeCycleModelInformation/technology/processes/processInstance/groups/memberOf/@groupId(/#text)?,ActivityInstance.groups,close,internal group ID -> Ref[ActivityGroup]
-,lifeCycleModelDataSet/lifeCycleModelInformation/technology/processes/processInstance/parameters(/#text)?,,structural,
-,lifeCycleModelDataSet/lifeCycleModelInformation/technology/processes/processInstance/parameters/parameter/#text(/#text)?,ParameterRedefinition.value,close,numeric text -> ParameterRedefinition.value.value
-,lifeCycleModelDataSet/lifeCycleModelInformation/technology/processes/processInstance/parameters/parameter(/#text)?,ActivityInstance.parameters,exact,one ParameterRedefinition; context = the instance's process
-,lifeCycleModelDataSet/lifeCycleModelInformation/technology/processes/processInstance/parameters/parameter/@name(/#text)?,ParameterRedefinition.name,exact,
-,lifeCycleModelDataSet/lifeCycleModelInformation/technology/processes/processInstance/connections(/#text)?,ActivityLink.provider,related,container of the links whose provider is the enclosing process instance (-> ActivityLink.provider of each link)
-,lifeCycleModelDataSet/lifeCycleModelInformation/technology/processes/processInstance/connections/outputExchange(/#text)?,ActivityLink,related,one output exchange of the provider instance with n downstreamProcess children = n ActivityLinks sharing provider and provider_flow
-,lifeCycleModelDataSet/lifeCycleModelInformation/technology/processes/processInstance/connections/outputExchange/@flowUUID(/#text)?,ActivityLink.provider_flow;ActivityLink.flow_object,close,"the provider's output exchange, identified by the UUID of its flow data set (not by exchange ID) -> resolve to the Flow in the provider's activity"
-,lifeCycleModelDataSet/lifeCycleModelInformation/technology/processes/processInstance/connections/outputExchange/@version(/#text)?,ActivityLink.provider_flow,related,version of the connected flow data set; version-pinned reference; the schema's Ref is an IRI and would need the version in it
-,lifeCycleModelDataSet/lifeCycleModelInformation/technology/processes/processInstance/connections/outputExchange/downstreamProcess(/#text)?,ActivityLink,exact,one link from the enclosing output exchange to one consumer instance
-,lifeCycleModelDataSet/lifeCycleModelInformation/technology/processes/processInstance/connections/outputExchange/downstreamProcess/@id(/#text)?,ActivityLink.consumer,close,internal ID of the consumer process instance -> Ref[ActivityInstance]
-,lifeCycleModelDataSet/lifeCycleModelInformation/technology/processes/processInstance/connections/outputExchange/downstreamProcess/@flowUUID(/#text)?,ActivityLink.consumer_flow,close,"the consumer's input exchange, identified by the UUID of its flow data set -> resolve to the Flow in the consumer's activity"
-,lifeCycleModelDataSet/lifeCycleModelInformation/technology/processes/processInstance/connections/outputExchange/downstreamProcess/@version(/#text)?,ActivityLink.consumer_flow,related,version of the connected flow data set; version-pinned reference; the schema's Ref is an IRI and would need the version in it
-,lifeCycleModelDataSet/lifeCycleModelInformation/technology/processes/processInstance/connections/outputExchange/downstreamProcess/@location(/#text)?,ActivityLink.location,close,location code of the consumer's input exchange -> Ref[Location] via Location.code
-,lifeCycleModelDataSet/modellingAndValidation/dataSourcesTreatmentEtc(/#text)?,,structural,
-,lifeCycleModelDataSet/lifeCycleModelInformation/technology/processes/processInstance/connections/outputExchange(/downstreamProcess)?/@dominant(/#text)?,ActivityLink.dominant,exact,
-,.*/(exchange|flowProperty|factor|variableParameter|LCIAResult)/uncertaintyDistributionType(/#text)?,Measure.uncertainty,close,"code selects the Distribution subclass: undefined -> Undefined, log-normal -> LogNormal, normal -> Normal, triangular -> Triangular, uniform -> Uniform; for log-normal the mean value is the geometric mean (LogNormal.geometric_mean)"
-,.*/(exchange|flowProperty|factor|variableParameter|LCIAResult)/relativeStandardDeviation95In(/#text)?,LogNormal.geometric_sd;Normal.relative_sd95_percent,close,"value is a percent (type Perc) whose meaning depends on uncertaintyDistributionType: log-normal -> the square of the geometric standard deviation (GSD^2), so LogNormal.geometric_sd = sqrt(value); normal -> 2*SD (XSD text says '2*SD'; the Perc type and field name imply relative to the mean, i.e. Normal.relative_sd95_percent = 200*SD/mean; the XSD is ambiguous on this); empty for triangular/uniform"
-,.*/(exchange|flowProperty|factor|variableParameter|LCIAResult)/minimumValue(/#text)?,Triangular.minimum;Uniform.minimum;Measure.min_value,close,lower bound when uncertaintyDistributionType is triangular or uniform; otherwise a range statement (Measure.min_value)
-,.*/(exchange|flowProperty|factor|variableParameter|LCIAResult)/maximumValue(/#text)?,Triangular.maximum;Uniform.maximum;Measure.max_value,close,upper bound when uncertaintyDistributionType is triangular or uniform; otherwise a range statement (Measure.max_value)
-,.*/@type(/#text)?,,structural,type of the referenced data set; fixed by the target field's type
-,.*/common:shortDescription(/#text)?,Resource.name,label,denormalised name of the referenced resource
-,.*/@xml:lang(/#text)?,LangString.lang,exact,
-,.*/common:other(/<any>)?,Resource.extensions,related,format extension point
+dataset,pattern,target,relation,reason,note
+,processDataSet(/#text)?,Activity;DatasetRecord,close,,"the ILCD data set is both the document (DatasetRecord: versions, authors, review) and the activity (process) it describes; the schema splits them into two resources linked by Resource.record"
+,flowDataSet(/#text)?,FlowObject;DatasetRecord,close,,"the ILCD data set is both the document (DatasetRecord: versions, authors, review) and the flow object it describes; the schema splits them into two resources linked by Resource.record"
+,flowPropertyDataSet(/#text)?,QuantityKind;DatasetRecord,close,,"the ILCD data set is both the document (DatasetRecord: versions, authors, review) and the quantity kind (flow property) it describes; the schema splits them into two resources linked by Resource.record"
+,unitGroupDataSet(/#text)?,UnitGroup;DatasetRecord,close,,"the ILCD data set is both the document (DatasetRecord: versions, authors, review) and the unit group it describes; the schema splits them into two resources linked by Resource.record"
+,contactDataSet(/#text)?,Agent;DatasetRecord,close,,"the ILCD data set is both the document (DatasetRecord: versions, authors, review) and the agent (contact) it describes; the schema splits them into two resources linked by Resource.record"
+,sourceDataSet(/#text)?,Source;DatasetRecord,close,,"the ILCD data set is both the document (DatasetRecord: versions, authors, review) and the source it describes; the schema splits them into two resources linked by Resource.record"
+,LCIAMethodDataSet(/#text)?,ImpactCategory;DatasetRecord,close,,"an ILCD LCIA method data set is ONE indicator (one set of characterisation factors) = ImpactCategory, not an ImpactMethod; the ILCD data set is both the document (DatasetRecord: versions, authors, review) and the impact category it describes; the schema splits them into two resources linked by Resource.record"
+,lifeCycleModelDataSet(/#text)?,LifeCycleModel;DatasetRecord,close,,"the ILCD data set is both the document (DatasetRecord: versions, authors, review) and the life cycle model it describes; the schema splits them into two resources linked by Resource.record"
+,[A-Za-z]+DataSet/@version(/#text)?,DatasetRecord.schema_version,exact,,ILCD format schema version (e.g. 1.1)
+,[A-Za-z]+DataSet/@locations(/#text)?,Location.code_scheme,related,,data-set-level pointer to the location code list (e.g. ../ILCDLocations.xml) used by all location codes in this data set; the schema holds the scheme per Location
+,processDataSet/@metaDataOnly,DatasetRecord.metadata_only,exact,,
+,LCIAMethodDataSet/@LCIAMethodologies(/#text)?,ImpactCategory.methodologies,related,,"undocumented in the XSD; by analogy with @locations it points to the methodology list file (ILCD_LCIAMethodologies.xsd format) from which 'methodology' values are taken, i.e. the concept scheme of ImpactCategory.methodologies (uncertain)"
+,[A-Za-z]+DataSet/[A-Za-z]+Information/dataSetInformation/common:UUID(/#text)?,Resource.id,exact,,
+,[A-Za-z]+DataSet/[A-Za-z]+Information/dataSetInformation/common:generalComment(/#text)?,Resource.description,exact,,
+,[A-Za-z]+DataSet/[A-Za-z]+Information/dataSetInformation/common:synonyms(/#text)?,Resource.synonyms,close,,"ILCD gives synonyms as one text per language, separated by ';' -> split into several LangStrings"
+,contactDataSet/contactInformation/dataSetInformation/common:shortName(/#text)?,Agent.short_name,exact,,
+,sourceDataSet/sourceInformation/dataSetInformation/common:shortName(/#text)?,Resource.name,exact,,the source's short name (e.g. 'Author year') is the only name field of an ILCD source
+,[A-Za-z]+DataSet/[A-Za-z]+Information/dataSetInformation/common:name(/#text)?,Resource.name,exact,,
+,[A-Za-z]+DataSet/[A-Za-z]+Information/dataSetInformation/referenceToExternalDocumentation(/@refObjectId)?,Resource.external_docs,exact,,
+,[A-Za-z]+DataSet/[A-Za-z]+Information/dataSetInformation/referenceToExternalDocumentation/@uri,Resource.external_docs,close,,IRI of the reference
+,[A-Za-z]+DataSet/[A-Za-z]+Information/dataSetInformation/referenceToExternalDocumentation/@version,Resource.external_docs,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it
+,[A-Za-z]+DataSet/[A-Za-z]+Information/dataSetInformation/referenceToExternalDocumentation/common:subReference,Resource.external_docs,related,,points into part of the referenced dataset
+,processDataSet/processInformation/dataSetInformation/name(/#text)?,Activity.name_parts,exact,,four-part structured name; Resource.name = the parts joined
+,processDataSet/processInformation/dataSetInformation/name/baseName(/#text)?,StructuredName.base_name,exact,,
+,processDataSet/processInformation/dataSetInformation/name/treatmentStandardsRoutes(/#text)?,StructuredName.treatment_standards_routes,exact,,
+,processDataSet/processInformation/dataSetInformation/name/mixAndLocationTypes(/#text)?,StructuredName.mix_and_location_types,exact,,
+,processDataSet/processInformation/dataSetInformation/name/functionalUnitFlowProperties(/#text)?,StructuredName.functional_unit_flow_properties,exact,,
+,flowDataSet/flowInformation/dataSetInformation/name(/#text)?,Resource.name,close,,"four-part structured name (baseName; treatmentStandardsRoutes; mixAndLocationTypes; flowProperties); the schema has ActivityName only on Activity, so the parts are joined into Resource.name (see eilcd_gaps.md, schema issues)"
+,flowDataSet/flowInformation/dataSetInformation/name/baseName(/#text)?,FlowObject.name_parts;StructuredName.base_name,exact,,
+,flowDataSet/flowInformation/dataSetInformation/name/treatmentStandardsRoutes(/#text)?,StructuredName.treatment_standards_routes,exact,,
+,flowDataSet/flowInformation/dataSetInformation/name/mixAndLocationTypes(/#text)?,StructuredName.mix_and_location_types,exact,,
+,flowDataSet/flowInformation/dataSetInformation/name/flowProperties(/#text)?,StructuredName.functional_unit_flow_properties,exact,,ILCD flow name part 'quantitative flow properties'
+,lifeCycleModelDataSet/lifeCycleModelInformation/dataSetInformation/name(/#text)?,Resource.name,close,,"four-part structured name (baseName; treatmentStandardsRoutes; mixAndLocationTypes; functionalUnitFlowProperties); the schema has ActivityName only on Activity, so the parts are joined into Resource.name (see eilcd_gaps.md, schema issues)"
+,lifeCycleModelDataSet/lifeCycleModelInformation/dataSetInformation/name/baseName(/#text)?,LifeCycleModel.name_parts;StructuredName.base_name,exact,,
+,lifeCycleModelDataSet/lifeCycleModelInformation/dataSetInformation/name/treatmentStandardsRoutes(/#text)?,StructuredName.treatment_standards_routes,exact,,
+,lifeCycleModelDataSet/lifeCycleModelInformation/dataSetInformation/name/mixAndLocationTypes(/#text)?,StructuredName.mix_and_location_types,exact,,
+,lifeCycleModelDataSet/lifeCycleModelInformation/dataSetInformation/name/functionalUnitFlowProperties(/#text)?,StructuredName.functional_unit_flow_properties,exact,,
+,[A-Za-z]+DataSet/[A-Za-z]+Information/dataSetInformation/classificationInformation(/#text)?,,structural,,
+,[A-Za-z]+DataSet/[A-Za-z]+Information/dataSetInformation/classificationInformation/common:classification(/#text)?,Resource.classifications,exact,,
+,[A-Za-z]+DataSet/[A-Za-z]+Information/dataSetInformation/classificationInformation/common:classification/@name(/#text)?,Classification.scheme,close,,name of the classification system -> ConceptScheme (identified by name)
+,[A-Za-z]+DataSet/[A-Za-z]+Information/dataSetInformation/classificationInformation/common:classification/@classes(/#text)?,ConceptScheme.source,close,,URL or file name of the ILCDClassification.xml-format file listing the classes -> Source that defines the scheme
+,[A-Za-z]+DataSet/[A-Za-z]+Information/dataSetInformation/classificationInformation/common:classification/common:class/#text(/#text)?,Concept.label,exact,,
+,flowDataSet/flowInformation/dataSetInformation/classificationInformation/common:elementaryFlowCategorization/common:category/#text(/#text)?,Concept.label,exact,,
+,[A-Za-z]+DataSet/[A-Za-z]+Information/dataSetInformation/classificationInformation/common:classification/common:class(/#text)?,Classification.path,exact,,each class element is one Concept of the path; its text is the class name (Concept.label)
+,[A-Za-z]+DataSet/[A-Za-z]+Information/dataSetInformation/classificationInformation/common:classification/common:class/@classId(/#text)?,Concept.id,exact,,
+,[A-Za-z]+DataSet/[A-Za-z]+Information/dataSetInformation/classificationInformation/common:classification/common:class/@level(/#text)?,Concept.level,close,,"hierarchy level; XSD type LevelType allows >= 0 but the documentation says '1,2,...'; schema level 0 = top, so the offset may need adjusting (uncertain)"
+,flowDataSet/flowInformation/dataSetInformation/classificationInformation/common:elementaryFlowCategorization(/#text)?,FlowObject.compartment,close,,elementary flow categorisation (e.g. Emissions > Emissions to air > ...) -> ordered list of compartment Concepts; the scheme is given by @name
+,flowDataSet/flowInformation/dataSetInformation/classificationInformation/common:elementaryFlowCategorization/@name(/#text)?,Concept.scheme,close,,name of the categorisation system (e.g. 'ILCD 1.1') -> ConceptScheme of the compartment concepts
+,flowDataSet/flowInformation/dataSetInformation/classificationInformation/common:elementaryFlowCategorization/@categories(/#text)?,ConceptScheme.source,close,,URL or file name of the ILCDCategories.xml-format file -> Source defining the compartment scheme
+,flowDataSet/flowInformation/dataSetInformation/classificationInformation/common:elementaryFlowCategorization/common:category(/#text)?,FlowObject.compartment,exact,,each category element is one compartment Concept; its text is Concept.label
+,flowDataSet/flowInformation/dataSetInformation/classificationInformation/common:elementaryFlowCategorization/common:category/@catId(/#text)?,Concept.id,exact,,
+,flowDataSet/flowInformation/dataSetInformation/classificationInformation/common:elementaryFlowCategorization/common:category/@level(/#text)?,Concept.level,close,,"hierarchy level; XSD type LevelType allows >= 0 but the documentation says '1,2,...'; schema level 0 = top, so the offset may need adjusting (uncertain)"
+,processDataSet/processInformation/dataSetInformation/identifierOfSubDataSet(/#text)?,Activity.sub_dataset_id,exact,,
+,processDataSet/processInformation/dataSetInformation/complementingProcesses(/#text)?,,structural,,
+,processDataSet/processInformation/dataSetInformation/complementingProcesses/referenceToComplementingProcess(/@refObjectId)?,Activity.complementing,exact,,
+,processDataSet/processInformation/dataSetInformation/complementingProcesses/referenceToComplementingProcess/@uri,Activity.complementing,close,,IRI of the reference
+,processDataSet/processInformation/dataSetInformation/complementingProcesses/referenceToComplementingProcess/@version,Activity.complementing,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it
+,processDataSet/processInformation/dataSetInformation/complementingProcesses/referenceToComplementingProcess/common:subReference,Activity.complementing,related,,points into part of the referenced dataset
+,processDataSet/processInformation/quantitativeReference(/#text)?,Activity.quantitative_reference,exact,,
+,processDataSet/processInformation/quantitativeReference/@type(/#text)?,QuantitativeReference.kind,close,,code -> concept in scheme 'reference kinds' (not yet listed in schema section 16)
+,processDataSet/processInformation/quantitativeReference/referenceToReferenceFlow(/#text)?,QuantitativeReference.flows,close,,data-set-internal exchange ID (exchange/@dataSetInternalID) -> Ref[Flow]; also sets Flow.is_reference on that exchange
+,processDataSet/processInformation/quantitativeReference/functionalUnitOrOther(/#text)?,QuantitativeReference.functional_unit,exact,,
+,processDataSet/processInformation/time(/#text)?,Activity.time,exact,,
+,processDataSet/processInformation/time/common:referenceYear(/#text)?,TimeExtent.reference_year,exact,,
+,processDataSet/processInformation/time/common:dataSetValidUntil(/#text)?,TimeExtent.valid_until,close,,year -> date (end of that year)
+,processDataSet/processInformation/time/common:timeRepresentativenessDescription(/#text)?,TimeExtent.description,exact,,
+,processDataSet/processInformation/geography(/#text)?,Activity.geography,exact,,
+,processDataSet/processInformation/geography/locationOfOperationSupplyOrProduction(/#text)?,,structural,,"groups location code, coordinates and restrictions of the main location"
+,processDataSet/processInformation/geography/locationOfOperationSupplyOrProduction/@location(/#text)?,Geography.location,close,,"location code (ILCD location list, ISO 3166 or free name) -> Ref[Location] via Location.code"
+,processDataSet/processInformation/geography/locationOfOperationSupplyOrProduction/@latitudeAndLongitude(/#text)?,Geography.latitude_longitude,exact,,
+,processDataSet/processInformation/geography/locationOfOperationSupplyOrProduction/descriptionOfRestrictions(/#text)?,Geography.description,exact,,
+,processDataSet/processInformation/geography/subLocationOfOperationSupplyOrProduction(/#text)?,Geography.sub_locations,exact,,
+,processDataSet/processInformation/geography/subLocationOfOperationSupplyOrProduction/@subLocation(/#text)?,Geography.sub_locations,close,,sub-location code or name -> Ref[Location] via Location.code
+,processDataSet/processInformation/geography/subLocationOfOperationSupplyOrProduction/@latitudeAndLongitude(/#text)?,Location.latitude;Location.longitude,close,,free-text 'lat;long' of the sub-location -> two numbers on the sub-location's Location
+,processDataSet/processInformation/geography/subLocationOfOperationSupplyOrProduction/descriptionOfRestrictions(/#text)?,Geography.description,narrower,,"restrictions of one sub-location; merged into the activity's geography description, the link to the sub-location is lost"
+,processDataSet/processInformation/technology(/#text)?,Activity.technology,exact,,
+,processDataSet/processInformation/technology/technologyDescriptionAndIncludedProcesses(/#text)?,Technology.description,exact,,
+,processDataSet/processInformation/technology/technologicalApplicability(/#text)?,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""technological applicability"""
+,processDataSet/processInformation/technology/referenceToIncludedProcesses(/@refObjectId)?,Activity.included_activities,exact,,
+,processDataSet/processInformation/technology/referenceToIncludedProcesses/@uri,Activity.included_activities,close,,IRI of the reference
+,processDataSet/processInformation/technology/referenceToIncludedProcesses/@version,Activity.included_activities,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it
+,processDataSet/processInformation/technology/referenceToIncludedProcesses/common:subReference,Activity.included_activities,related,,points into part of the referenced dataset
+,processDataSet/processInformation/technology/referenceToTechnologyFlowDiagrammOrPicture(/@refObjectId)?,Technology.flow_diagrams,exact,,
+,processDataSet/processInformation/technology/referenceToTechnologyFlowDiagrammOrPicture/@uri,Technology.flow_diagrams,close,,IRI of the reference
+,processDataSet/processInformation/technology/referenceToTechnologyFlowDiagrammOrPicture/@version,Technology.flow_diagrams,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it
+,processDataSet/processInformation/technology/referenceToTechnologyFlowDiagrammOrPicture/common:subReference,Technology.flow_diagrams,related,,points into part of the referenced dataset
+,processDataSet/processInformation/technology/referenceToTechnologyPictogramme(/@refObjectId)?,Technology.pictogram,exact,,
+,processDataSet/processInformation/technology/referenceToTechnologyPictogramme/@uri,Technology.pictogram,close,,IRI of the reference
+,processDataSet/processInformation/technology/referenceToTechnologyPictogramme/@version,Technology.pictogram,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it
+,processDataSet/processInformation/technology/referenceToTechnologyPictogramme/common:subReference,Technology.pictogram,related,,points into part of the referenced dataset
+,processDataSet/processInformation/mathematicalRelations(/#text)?,,structural,,
+,processDataSet/processInformation/mathematicalRelations/modelDescription(/#text)?,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""model description"""
+,processDataSet/processInformation/mathematicalRelations/variableParameter(/#text)?,Activity.parameters,exact,,each variableParameter is one Parameter
+,processDataSet/processInformation/mathematicalRelations/variableParameter/@name(/#text)?,Resource.name;Measure.variable_name,exact,,formula variable name (MatV); Parameter.name and the name under which Parameter.value is usable in formulas
+,processDataSet/processInformation/mathematicalRelations/variableParameter/formula(/#text)?,Formula.expression,exact,,Parameter.value.formula; Formula.language = 'ilcd'
+,processDataSet/processInformation/mathematicalRelations/variableParameter/meanValue(/#text)?,Parameter.value,exact,,"-> Parameter.value.value; entered value, or the result of 'formula' if one is given"
+,processDataSet/processInformation/mathematicalRelations/variableParameter/comment(/#text)?,Resource.description,exact,,
+,processDataSet/exchanges(/#text)?,,structural,,
+,processDataSet/exchanges/exchange(/#text)?,Flow,exact,,Activity.flows
+,processDataSet/exchanges/exchange/@dataSetInternalID(/#text)?,Flow.internal_id,exact,,
+,processDataSet/exchanges/exchange/referenceToFlowDataSet(/@refObjectId)?,Flow.flow_object,exact,,
+,processDataSet/exchanges/exchange/referenceToFlowDataSet/@uri,Flow.flow_object,close,,IRI of the reference
+,processDataSet/exchanges/exchange/referenceToFlowDataSet/@version,Flow.flow_object,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it
+,processDataSet/exchanges/exchange/referenceToFlowDataSet/common:subReference,Flow.flow_object,related,,points into part of the referenced dataset
+,processDataSet/exchanges/exchange/location(/#text)?,Flow.location,close,,location code of the elementary flow's emission/extraction (used by regionalised LCIA) -> Ref[Location] via Location.code
+,processDataSet/exchanges/exchange/functionType(/#text)?,Flow.function_type,close,,code -> concept in scheme 'flow function types' (general / allocation / system expansion reminder flow; no XSD documentation)
+,processDataSet/exchanges/exchange/exchangeDirection(/#text)?,Flow.direction,close,,Input/Output -> Direction.INPUT/OUTPUT
+,processDataSet/exchanges/exchange/referenceToVariable(/#text)?,Formula.expression,close,,name of a variableParameter that multiplies meanAmount to give resultingAmount -> Flow.amount.formula = 'meanAmount * <variable>'
+,processDataSet/exchanges/exchange/meanAmount(/#text)?,Flow.mean_amount,exact,,amount before multiplication by referenceToVariable; for log-normal uncertainty it acts as the geometric mean / median (LogNormal.geometric_mean)
+,processDataSet/exchanges/exchange/resultingAmount(/#text)?,Flow.amount,exact,,-> Flow.amount.value (Measure.value): meanAmount x value of referenceToVariable (x1 if none); the final inventory value
+,processDataSet/exchanges/exchange/minimumAmount(/#text)?,Triangular.minimum;Uniform.minimum;Measure.min_value,close,,depends on uncertaintyDistributionType: triangular/uniform -> the distribution's lower bound; for LCI results / partly terminated systems the 2.5% value -> Flow.amount.min_value
+,processDataSet/exchanges/exchange/maximumAmount(/#text)?,Triangular.maximum;Uniform.maximum;Measure.max_value,close,,depends on uncertaintyDistributionType: triangular/uniform -> the distribution's upper bound; for LCI results / partly terminated systems the 97.5% value -> Flow.amount.max_value
+,processDataSet/exchanges/exchange/dataSourceType(/#text)?,Flow.data_source_type,close,,code -> concept in scheme 'data source types' (not yet listed in schema section 16)
+,processDataSet/exchanges/exchange/dataDerivationTypeStatus(/#text)?,Flow.data_derivation,close,,code -> concept in scheme 'data derivation'
+,processDataSet/exchanges/exchange/referencesToDataSource(/#text)?,,structural,,
+,processDataSet/exchanges/exchange/referencesToDataSource/referenceToDataSource(/@refObjectId)?,Flow.sources,exact,,each reference -> SourceUse.source in Flow.sources
+,processDataSet/exchanges/exchange/referencesToDataSource/referenceToDataSource/@uri,Flow.sources,close,,IRI of the reference
+,processDataSet/exchanges/exchange/referencesToDataSource/referenceToDataSource/@version,Flow.sources,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it
+,processDataSet/exchanges/exchange/referencesToDataSource/referenceToDataSource/common:subReference,Flow.sources,related,,points into part of the referenced dataset
+,processDataSet/exchanges/exchange/generalComment(/#text)?,Flow.comment,exact,,
+,processDataSet/exchanges/exchange/allocations(/#text)?,Activity.allocation,related,,container of this exchange's allocation factors; the schema collects AllocationFactors per activity (Allocation.factors)
+,processDataSet/exchanges/exchange/allocations/allocation(/#text)?,AllocationFactor,exact,,Allocation.factors; AllocationFactor.applies_to = the enclosing exchange
+,processDataSet/exchanges/exchange/allocations/allocation/@internalReferenceToCoProduct(/#text)?,AllocationFactor.co_product,close,,data-set-internal exchange ID of the co-product -> Ref[Flow]
+,processDataSet/exchanges/exchange/allocations/allocation/@allocatedFraction(/#text)?,AllocationFactor.fraction,close,,"percent -> fraction (divide by 100); recommended (attributional) allocation, to be ignored in consequential modelling"
+,processDataSet/LCIAResults(/#text)?,,structural,,
+,processDataSet/LCIAResults/LCIAResult(/#text)?,ImpactResult,exact,,Activity.impact_results
+,processDataSet/LCIAResults/LCIAResult/referenceToLCIAMethodDataSet(/@refObjectId)?,ImpactResult.category,exact,,an ILCD LCIA method data set = one ImpactCategory
+,processDataSet/LCIAResults/LCIAResult/referenceToLCIAMethodDataSet/@uri,ImpactResult.category,close,,IRI of the reference
+,processDataSet/LCIAResults/LCIAResult/referenceToLCIAMethodDataSet/@version,ImpactResult.category,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it
+,processDataSet/LCIAResults/LCIAResult/referenceToLCIAMethodDataSet/common:subReference,ImpactResult.category,related,,points into part of the referenced dataset
+,processDataSet/LCIAResults/LCIAResult/meanAmount(/#text)?,ImpactResult.amount,exact,,-> ImpactResult.amount.value
+,processDataSet/LCIAResults/LCIAResult/generalComment(/#text)?,ImpactResult.comment,exact,,
+,[A-Za-z]+DataSet/modellingAndValidation(/#text)?,,structural,,
+,processDataSet/modellingAndValidation/LCIMethodAndAllocation(/#text)?,Activity.modelling,exact,,
+,processDataSet/modellingAndValidation/LCIMethodAndAllocation/typeOfDataSet(/#text)?,Activity.activity_kind,close,,code -> concept in scheme 'activity kinds'
+,processDataSet/modellingAndValidation/LCIMethodAndAllocation/LCIMethodPrinciple(/#text)?,ModellingApproach.principle,close,,code -> concept in scheme 'LCI method principles'
+,processDataSet/modellingAndValidation/LCIMethodAndAllocation/deviationsFromLCIMethodPrinciple(/#text)?,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""deviations from LCI method principle"""
+,processDataSet/modellingAndValidation/LCIMethodAndAllocation/LCIMethodApproaches(/#text)?,ModellingApproach.approaches,close,,code -> concept in scheme 'LCI method approaches'; the allocation approaches also inform Allocation.default_method
+,processDataSet/modellingAndValidation/LCIMethodAndAllocation/deviationsFromLCIMethodApproaches(/#text)?,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""deviations from LCI method approaches"""
+,processDataSet/modellingAndValidation/LCIMethodAndAllocation/modellingConstants(/#text)?,ModellingApproach.modelling_constants,exact,,
+,processDataSet/modellingAndValidation/LCIMethodAndAllocation/deviationsFromModellingConstants(/#text)?,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""deviations from modelling constants"""
+,processDataSet/modellingAndValidation/LCIMethodAndAllocation/referenceToLCAMethodDetails(/@refObjectId)?,ModellingApproach.method_details,exact,,
+,processDataSet/modellingAndValidation/LCIMethodAndAllocation/referenceToLCAMethodDetails/@uri,ModellingApproach.method_details,close,,IRI of the reference
+,processDataSet/modellingAndValidation/LCIMethodAndAllocation/referenceToLCAMethodDetails/@version,ModellingApproach.method_details,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it
+,processDataSet/modellingAndValidation/LCIMethodAndAllocation/referenceToLCAMethodDetails/common:subReference,ModellingApproach.method_details,related,,points into part of the referenced dataset
+,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness(/#text)?,Activity.representativeness,exact,,"cut-off fields go to Activity.completeness, collection period to Activity.time, use advice to Purpose"
+,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/dataCutOffAndCompletenessPrinciples(/#text)?,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""cut-off principles"""
+,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/deviationsFromCutOffAndCompletenessPrinciples(/#text)?,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""deviations from cut-off principles"""
+,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/dataSelectionAndCombinationPrinciples(/#text)?,Representativeness.data_selection,exact,,
+,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/deviationsFromSelectionAndCombinationPrinciples(/#text)?,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""deviations from data selection"""
+,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/dataTreatmentAndExtrapolationsPrinciples(/#text)?,Representativeness.data_treatment,exact,,"covers treatment and extrapolation principles; ecoSpold's separate extrapolations text is a documentation note (topic ""extrapolations"")"
+,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/deviationsFromTreatmentAndExtrapolationPrinciples(/#text)?,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""deviations from data treatment"""
+,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/referenceToDataHandlingPrinciples(/@refObjectId)?,Representativeness.data_handling_principles,exact,,
+,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/referenceToDataHandlingPrinciples/@uri,Representativeness.data_handling_principles,close,,IRI of the reference
+,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/referenceToDataHandlingPrinciples/@version,Representativeness.data_handling_principles,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it
+,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/referenceToDataHandlingPrinciples/common:subReference,Representativeness.data_handling_principles,related,,points into part of the referenced dataset
+,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/referenceToDataSource(/@refObjectId)?,Representativeness.data_sources,exact,,each reference -> SourceUse.source
+,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/referenceToDataSource/@uri,Representativeness.data_sources,close,,IRI of the reference
+,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/referenceToDataSource/@version,Representativeness.data_sources,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it
+,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/referenceToDataSource/common:subReference,Representativeness.data_sources,related,,points into part of the referenced dataset
+,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/percentageSupplyOrProductionCovered(/#text)?,Representativeness.percent_coverage,exact,,percent in both
+,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/annualSupplyOrProductionVolume(/#text)?,Representativeness.annual_production_volume,exact,,
+,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/samplingProcedure(/#text)?,Representativeness.sampling,exact,,
+,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/dataCollectionPeriod(/#text)?,TimeExtent.data_collection_period,exact,,Activity.time.data_collection_period
+,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/uncertaintyAdjustments(/#text)?,Representativeness.uncertainty_adjustments,exact,,
+,[A-Za-z]+DataSet/modellingAndValidation/(dataSourcesTreatmentAndRepresentativeness/|dataSourcesTreatmentEtc/)?useAdviceForDataSet(/#text)?,Purpose.use_advice,exact,,DatasetRecord.purpose.use_advice
+,processDataSet/modellingAndValidation/completeness(/#text)?,Activity.completeness,exact,,
+,processDataSet/modellingAndValidation/completeness/completenessProductModel(/#text)?,Completeness.product_model,close,,code -> concept in scheme 'completeness values'
+,processDataSet/modellingAndValidation/completeness/completenessElementaryFlows(/#text)?,Completeness.per_topic,exact,,one CompletenessStatement per impact category
+,processDataSet/modellingAndValidation/completeness/completenessElementaryFlows/@type(/#text)?,CompletenessStatement.topic,close,,code -> concept in scheme 'completeness topics' (impact categories; not yet listed in schema section 16)
+,processDataSet/modellingAndValidation/completeness/completenessElementaryFlows/@value(/#text)?,CompletenessStatement.value,close,,code -> concept in scheme 'completeness values'
+,processDataSet/modellingAndValidation/completeness/referenceToSupportedImpactAssessmentMethods(/@refObjectId)?,Completeness.supported_impact_methods,exact,,LCIA method data sets = single indicators (ImpactCategory)
+,processDataSet/modellingAndValidation/completeness/referenceToSupportedImpactAssessmentMethods/@uri,Completeness.supported_impact_methods,close,,IRI of the reference
+,processDataSet/modellingAndValidation/completeness/referenceToSupportedImpactAssessmentMethods/@version,Completeness.supported_impact_methods,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it
+,processDataSet/modellingAndValidation/completeness/referenceToSupportedImpactAssessmentMethods/common:subReference,Completeness.supported_impact_methods,related,,points into part of the referenced dataset
+,processDataSet/modellingAndValidation/completeness/completenessOtherProblemField(/#text)?,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""other completeness problems"""
+,[A-Za-z]+DataSet/modellingAndValidation/validation(/#text)?,,structural,,
+,[A-Za-z]+DataSet/modellingAndValidation/validation/review(/#text)?,Review,exact,,DatasetRecord.reviews
+,[A-Za-z]+DataSet/modellingAndValidation/validation/review/@type(/#text)?,Review.review_type,close,,code -> concept in scheme 'review types'
+,[A-Za-z]+DataSet/modellingAndValidation/validation/review/(common:)?scope(/#text)?,Review.scopes,exact,,one ReviewScope
+,processDataSet/modellingAndValidation/validation/review/common:scope/@name(/#text)?,ReviewScope.scope,close,,code -> concept in scheme 'review scopes (LCI)'
+,LCIAMethodDataSet/modellingAndValidation/validation/review/scope/@name(/#text)?,ReviewScope.scope,close,,code -> concept in scheme 'review scopes (LCIA)'; LCIA data sets use their own value list
+,[A-Za-z]+DataSet/modellingAndValidation/validation/review/(common:)?scope/(common:)?method(/#text)?,ReviewScope.methods,exact,,
+,processDataSet/modellingAndValidation/validation/review/common:scope/common:method/@name(/#text)?,ReviewScope.methods,close,,code -> concept in scheme 'review methods (LCI)'
+,LCIAMethodDataSet/modellingAndValidation/validation/review/scope/method/@name(/#text)?,ReviewScope.methods,close,,code -> concept in scheme 'review methods (LCIA)'; LCIA data sets use their own value list
+,[A-Za-z]+DataSet/modellingAndValidation/validation/review/common:dataQualityIndicators(/#text)?,Review.quality,exact,,
+,[A-Za-z]+DataSet/modellingAndValidation/validation/review/common:dataQualityIndicators/common:dataQualityIndicator(/#text)?,QualityScore,exact,,one score in Review.quality
+,[A-Za-z]+DataSet/modellingAndValidation/validation/review/common:dataQualityIndicators/common:dataQualityIndicator/@name(/#text)?,QualityScore.indicator,close,,indicator name -> DQIndicator of an 'ILCD data quality indicators' DQSystem (not defined as data anywhere yet)
+,[A-Za-z]+DataSet/modellingAndValidation/validation/review/common:dataQualityIndicators/common:dataQualityIndicator/@value(/#text)?,QualityScore.value,close,,quality level label (Very good ... Not applicable) -> score label of the ILCD DQ system
+,[A-Za-z]+DataSet/modellingAndValidation/validation/review/common:reviewDetails(/#text)?,Review.details,exact,,
+,[A-Za-z]+DataSet/modellingAndValidation/validation/review/common:otherReviewDetails(/#text)?,Review.other_details,exact,,
+,[A-Za-z]+DataSet/modellingAndValidation/validation/review/common:referenceToNameOfReviewerAndInstitution(/@refObjectId)?,Review.reviewers,exact,,
+,[A-Za-z]+DataSet/modellingAndValidation/validation/review/common:referenceToNameOfReviewerAndInstitution/@uri,Review.reviewers,close,,IRI of the reference
+,[A-Za-z]+DataSet/modellingAndValidation/validation/review/common:referenceToNameOfReviewerAndInstitution/@version,Review.reviewers,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it
+,[A-Za-z]+DataSet/modellingAndValidation/validation/review/common:referenceToNameOfReviewerAndInstitution/common:subReference,Review.reviewers,related,,points into part of the referenced dataset
+,[A-Za-z]+DataSet/modellingAndValidation/validation/review/common:referenceToCompleteReviewReport(/@refObjectId)?,Review.report,exact,,
+,[A-Za-z]+DataSet/modellingAndValidation/validation/review/common:referenceToCompleteReviewReport/@uri,Review.report,close,,IRI of the reference
+,[A-Za-z]+DataSet/modellingAndValidation/validation/review/common:referenceToCompleteReviewReport/@version,Review.report,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it
+,[A-Za-z]+DataSet/modellingAndValidation/validation/review/common:referenceToCompleteReviewReport/common:subReference,Review.report,related,,points into part of the referenced dataset
+,[A-Za-z]+DataSet/modellingAndValidation/complianceDeclarations(/#text)?,,structural,,
+,[A-Za-z]+DataSet/modellingAndValidation/complianceDeclarations/compliance(/#text)?,ComplianceDeclaration,exact,,DatasetRecord.compliance
+,[A-Za-z]+DataSet/modellingAndValidation/complianceDeclarations/compliance/common:referenceToComplianceSystem(/@refObjectId)?,ComplianceDeclaration.system,exact,,
+,[A-Za-z]+DataSet/modellingAndValidation/complianceDeclarations/compliance/common:referenceToComplianceSystem/@uri,ComplianceDeclaration.system,close,,IRI of the reference
+,[A-Za-z]+DataSet/modellingAndValidation/complianceDeclarations/compliance/common:referenceToComplianceSystem/@version,ComplianceDeclaration.system,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it
+,[A-Za-z]+DataSet/modellingAndValidation/complianceDeclarations/compliance/common:referenceToComplianceSystem/common:subReference,ComplianceDeclaration.system,related,,points into part of the referenced dataset
+,[A-Za-z]+DataSet/modellingAndValidation/complianceDeclarations/compliance/common:approvalOfOverallCompliance(/#text)?,ComplianceAspect.value,close,,one ComplianceAspect with aspect = overall; code -> concept in scheme 'compliance values'
+,[A-Za-z]+DataSet/modellingAndValidation/complianceDeclarations/compliance/common:nomenclatureCompliance(/#text)?,ComplianceAspect.value,close,,one ComplianceAspect with aspect = nomenclature; code -> concept in scheme 'compliance values'
+,[A-Za-z]+DataSet/modellingAndValidation/complianceDeclarations/compliance/common:methodologicalCompliance(/#text)?,ComplianceAspect.value,close,,one ComplianceAspect with aspect = methodological; code -> concept in scheme 'compliance values'
+,[A-Za-z]+DataSet/modellingAndValidation/complianceDeclarations/compliance/common:reviewCompliance(/#text)?,ComplianceAspect.value,close,,one ComplianceAspect with aspect = review; code -> concept in scheme 'compliance values'
+,[A-Za-z]+DataSet/modellingAndValidation/complianceDeclarations/compliance/common:documentationCompliance(/#text)?,ComplianceAspect.value,close,,one ComplianceAspect with aspect = documentation; code -> concept in scheme 'compliance values'
+,[A-Za-z]+DataSet/modellingAndValidation/complianceDeclarations/compliance/common:qualityCompliance(/#text)?,ComplianceAspect.value,close,,one ComplianceAspect with aspect = quality; code -> concept in scheme 'compliance values'
+,[A-Za-z]+DataSet/administrativeInformation(/#text)?,,structural,,
+,[A-Za-z]+DataSet/administrativeInformation/common:commissionerAndGoal(/#text)?,DatasetRecord.purpose,exact,,
+,[A-Za-z]+DataSet/administrativeInformation/common:commissionerAndGoal/common:referenceToCommissioner(/@refObjectId)?,Attribution.agent,exact,,one Attribution (DatasetRecord.attributions) with role = commissioner; this reference is its agent
+,[A-Za-z]+DataSet/administrativeInformation/common:commissionerAndGoal/common:referenceToCommissioner/@uri,Attribution.agent,close,,IRI of the reference
+,[A-Za-z]+DataSet/administrativeInformation/common:commissionerAndGoal/common:referenceToCommissioner/@version,Attribution.agent,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it
+,[A-Za-z]+DataSet/administrativeInformation/common:commissionerAndGoal/common:referenceToCommissioner/common:subReference,Attribution.agent,related,,points into part of the referenced dataset
+,[A-Za-z]+DataSet/administrativeInformation/common:commissionerAndGoal/common:project(/#text)?,Purpose.project,exact,,
+,[A-Za-z]+DataSet/administrativeInformation/common:commissionerAndGoal/common:intendedApplications(/#text)?,Purpose.intended_applications,exact,,
+,[A-Za-z]+DataSet/administrativeInformation/dataGenerator(/#text)?,,structural,,container of data generator attributions
+,[A-Za-z]+DataSet/administrativeInformation/dataGenerator/common:referenceToPersonOrEntityGeneratingTheDataSet(/@refObjectId)?,Attribution.agent,exact,,one Attribution (DatasetRecord.attributions) with role = data generator; this reference is its agent
+,[A-Za-z]+DataSet/administrativeInformation/dataGenerator/common:referenceToPersonOrEntityGeneratingTheDataSet/@uri,Attribution.agent,close,,IRI of the reference
+,[A-Za-z]+DataSet/administrativeInformation/dataGenerator/common:referenceToPersonOrEntityGeneratingTheDataSet/@version,Attribution.agent,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it
+,[A-Za-z]+DataSet/administrativeInformation/dataGenerator/common:referenceToPersonOrEntityGeneratingTheDataSet/common:subReference,Attribution.agent,related,,points into part of the referenced dataset
+,[A-Za-z]+DataSet/administrativeInformation/dataEntryBy(/#text)?,,structural,,groups data entry facts that the schema spreads over DatasetRecord and Attribution
+,[A-Za-z]+DataSet/administrativeInformation/dataEntryBy/common:timeStamp(/#text)?,DatasetRecord.modified,exact,,automated 'last saved' time stamp
+,[A-Za-z]+DataSet/administrativeInformation/dataEntryBy/common:referenceToDataSetFormat(/@refObjectId)?,DatasetRecord.format,exact,,
+,[A-Za-z]+DataSet/administrativeInformation/dataEntryBy/common:referenceToDataSetFormat/@uri,DatasetRecord.format,close,,IRI of the reference
+,[A-Za-z]+DataSet/administrativeInformation/dataEntryBy/common:referenceToDataSetFormat/@version,DatasetRecord.format,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it
+,[A-Za-z]+DataSet/administrativeInformation/dataEntryBy/common:referenceToDataSetFormat/common:subReference,DatasetRecord.format,related,,points into part of the referenced dataset
+,[A-Za-z]+DataSet/administrativeInformation/dataEntryBy/common:referenceToConvertedOriginalDataSetFrom(/@refObjectId)?,DatasetRecord.converted_from,exact,,no XSD documentation; meaning from the element name (original data set this one was converted from)
+,[A-Za-z]+DataSet/administrativeInformation/dataEntryBy/common:referenceToConvertedOriginalDataSetFrom/@uri,DatasetRecord.converted_from,close,,IRI of the reference
+,[A-Za-z]+DataSet/administrativeInformation/dataEntryBy/common:referenceToConvertedOriginalDataSetFrom/@version,DatasetRecord.converted_from,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it
+,[A-Za-z]+DataSet/administrativeInformation/dataEntryBy/common:referenceToConvertedOriginalDataSetFrom/common:subReference,DatasetRecord.converted_from,related,,points into part of the referenced dataset
+,[A-Za-z]+DataSet/administrativeInformation/dataEntryBy/common:referenceToPersonOrEntityEnteringTheData(/@refObjectId)?,Attribution.agent,exact,,one Attribution (DatasetRecord.attributions) with role = data entry; this reference is its agent
+,[A-Za-z]+DataSet/administrativeInformation/dataEntryBy/common:referenceToPersonOrEntityEnteringTheData/@uri,Attribution.agent,close,,IRI of the reference
+,[A-Za-z]+DataSet/administrativeInformation/dataEntryBy/common:referenceToPersonOrEntityEnteringTheData/@version,Attribution.agent,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it
+,[A-Za-z]+DataSet/administrativeInformation/dataEntryBy/common:referenceToPersonOrEntityEnteringTheData/common:subReference,Attribution.agent,related,,points into part of the referenced dataset
+,[A-Za-z]+DataSet/administrativeInformation/dataEntryBy/common:referenceToDataSetUseApproval(/@refObjectId)?,Purpose.use_approval,exact,,"no XSD documentation; ILCD 'official approval of data set by producer/operator', which references contact data sets (uncertain), while the schema types Purpose.use_approval as Ref[Source]"
+,[A-Za-z]+DataSet/administrativeInformation/dataEntryBy/common:referenceToDataSetUseApproval/@uri,Purpose.use_approval,close,,IRI of the reference
+,[A-Za-z]+DataSet/administrativeInformation/dataEntryBy/common:referenceToDataSetUseApproval/@version,Purpose.use_approval,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it
+,[A-Za-z]+DataSet/administrativeInformation/dataEntryBy/common:referenceToDataSetUseApproval/common:subReference,Purpose.use_approval,related,,points into part of the referenced dataset
+,LCIAMethodDataSet/administrativeInformation/dataEntryBy/recommendationBy(/#text)?,Recommendation,exact,,ImpactCategory.recommendations
+,LCIAMethodDataSet/administrativeInformation/dataEntryBy/recommendationBy/level(/#text)?,Recommendation.level,close,,code -> concept in scheme 'recommendation levels'
+,LCIAMethodDataSet/administrativeInformation/dataEntryBy/recommendationBy/meaning(/#text)?,Recommendation.meaning,exact,,
+,LCIAMethodDataSet/administrativeInformation/dataEntryBy/recommendationBy/referenceToEntity(/@refObjectId)?,Recommendation.by,exact,,recommending governmental body
+,LCIAMethodDataSet/administrativeInformation/dataEntryBy/recommendationBy/referenceToEntity/@uri,Recommendation.by,close,,IRI of the reference
+,LCIAMethodDataSet/administrativeInformation/dataEntryBy/recommendationBy/referenceToEntity/@version,Recommendation.by,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it
+,LCIAMethodDataSet/administrativeInformation/dataEntryBy/recommendationBy/referenceToEntity/common:subReference,Recommendation.by,related,,points into part of the referenced dataset
+,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership(/#text)?,DatasetRecord.publication,close,,"contents are split between Publication (licence, copyright, registration) and DatasetRecord (version, preceding version, URI, status, owner attribution)"
+,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:dataSetVersion(/#text)?,DatasetRecord.version,exact,,ILCD 'xx.yy.zzz'
+,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:dateOfLastRevision(/#text)?,DatasetRecord.last_revision,close,,dateTime -> date
+,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:referenceToPrecedingDataSetVersion(/@refObjectId)?,DatasetRecord.preceding_versions,exact,,
+,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:referenceToPrecedingDataSetVersion/@uri,DatasetRecord.preceding_versions,close,,IRI of the reference
+,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:referenceToPrecedingDataSetVersion/@version,DatasetRecord.preceding_versions,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it
+,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:referenceToPrecedingDataSetVersion/common:subReference,DatasetRecord.preceding_versions,related,,points into part of the referenced dataset
+,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:permanentDataSetURI(/#text)?,DatasetRecord.permanent_uri,exact,,
+,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:workflowAndPublicationStatus(/#text)?,DatasetRecord.workflow_status,close,,code -> concept in scheme 'workflow statuses'
+,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication(/@refObjectId)?,Publication.unchanged_republication,exact,,
+,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication/@uri,Publication.unchanged_republication,close,,IRI of the reference
+,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication/@version,Publication.unchanged_republication,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it
+,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication/common:subReference,Publication.unchanged_republication,related,,points into part of the referenced dataset
+,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:referenceToRegistrationAuthority(/@refObjectId)?,Publication.registration_authority,exact,,no XSD documentation; meaning from the element name
+,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:referenceToRegistrationAuthority/@uri,Publication.registration_authority,close,,IRI of the reference
+,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:referenceToRegistrationAuthority/@version,Publication.registration_authority,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it
+,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:referenceToRegistrationAuthority/common:subReference,Publication.registration_authority,related,,points into part of the referenced dataset
+,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:registrationNumber(/#text)?,Publication.registration_number,exact,,
+,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:referenceToOwnershipOfDataSet(/@refObjectId)?,Attribution.agent,exact,,one Attribution (DatasetRecord.attributions) with role = owner; this reference is its agent (the XSD documentation of this element is a copy-paste error from qualityCompliance)
+,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:referenceToOwnershipOfDataSet/@uri,Attribution.agent,close,,IRI of the reference
+,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:referenceToOwnershipOfDataSet/@version,Attribution.agent,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it
+,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:referenceToOwnershipOfDataSet/common:subReference,Attribution.agent,related,,points into part of the referenced dataset
+,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:copyright(/#text)?,Publication.copyright,exact,,
+,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:referenceToEntitiesWithExclusiveAccess(/@refObjectId)?,Attribution.agent,exact,,one Attribution (DatasetRecord.attributions) with role = exclusive access; this reference is its agent
+,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:referenceToEntitiesWithExclusiveAccess/@uri,Attribution.agent,close,,IRI of the reference
+,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:referenceToEntitiesWithExclusiveAccess/@version,Attribution.agent,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it
+,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:referenceToEntitiesWithExclusiveAccess/common:subReference,Attribution.agent,related,,points into part of the referenced dataset
+,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:licenseType(/#text)?,Publication.license_type,close,,code -> concept in scheme 'licence types'
+,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:accessRestrictions(/#text)?,Publication.access_restrictions,exact,,
+,flowDataSet/flowInformation/dataSetInformation/CASNumber(/#text)?,FlowObject.cas_number,exact,,
+,flowDataSet/flowInformation/dataSetInformation/sumFormula(/#text)?,FlowObject.formula,exact,,
+,flowDataSet/flowInformation/geography(/#text)?,,structural,,
+,flowDataSet/flowInformation/geography/locationOfSupply(/#text)?,FlowObject.location,close,,"location code (ISO 3166, ILCD region, market or free name; multilingual type in ILCD) -> Ref[Location] via Location.code"
+,flowDataSet/flowInformation/quantitativeReference(/#text)?,,structural,,
+,flowDataSet/flowInformation/quantitativeReference/referenceToReferenceFlowProperty(/#text)?,FlowObject.reference_quantity;PropertyValue.is_reference,close,,data-set-internal ID of one flowProperty -> that property's QuantityKind; also marks that PropertyValue as reference
+,flowDataSet/flowInformation/technology(/#text)?,,structural,,
+,flowDataSet/flowInformation/technology/technologicalApplicability(/#text)?,FlowObject.technical_specification,exact,,technical purpose / applicability of the product or waste
+,flowDataSet/flowInformation/technology/referenceToTechnicalSpecification(/@refObjectId)?,Resource.external_docs,narrower,,source data sets of technical specifications / safety data sheets; held as generic further documentation
+,flowDataSet/flowInformation/technology/referenceToTechnicalSpecification/@uri,Resource.external_docs,close,,IRI of the reference
+,flowDataSet/flowInformation/technology/referenceToTechnicalSpecification/@version,Resource.external_docs,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it
+,flowDataSet/flowInformation/technology/referenceToTechnicalSpecification/common:subReference,Resource.external_docs,related,,points into part of the referenced dataset
+,flowDataSet/flowProperties(/#text)?,,structural,,
+,flowDataSet/flowProperties/flowProperty(/#text)?,FlowObject.properties,exact,,one PropertyValue
+,flowDataSet/flowProperties/flowProperty/@dataSetInternalID(/#text)?,,structural,,"internal index, only used by referenceToReferenceFlowProperty (-> PropertyValue.is_reference)"
+,flowDataSet/flowProperties/flowProperty/referenceToFlowPropertyDataSet(/@refObjectId)?,PropertyValue.quantity,exact,,
+,flowDataSet/flowProperties/flowProperty/referenceToFlowPropertyDataSet/@uri,PropertyValue.quantity,close,,IRI of the reference
+,flowDataSet/flowProperties/flowProperty/referenceToFlowPropertyDataSet/@version,PropertyValue.quantity,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it
+,flowDataSet/flowProperties/flowProperty/referenceToFlowPropertyDataSet/common:subReference,PropertyValue.quantity,related,,points into part of the referenced dataset
+,flowDataSet/flowProperties/flowProperty/meanValue(/#text)?,PropertyValue.amount,exact,,-> PropertyValue.amount.value: amount of this quantity per unit of the flow's reference quantity
+,flowDataSet/flowProperties/flowProperty/dataDerivationTypeStatus(/#text)?,PropertyValue.data_derivation,close,,code -> concept in scheme 'data derivation'
+,flowDataSet/flowProperties/flowProperty/generalComment(/#text)?,Measure.comment,exact,,PropertyValue.amount.comment
+,flowDataSet/modellingAndValidation/LCIMethod(/#text)?,,structural,,
+,flowDataSet/modellingAndValidation/LCIMethod/typeOfDataSet(/#text)?,FlowObject.flow_type,close,,code -> concept in scheme 'flow types'
+,flowPropertyDataSet/flowPropertiesInformation/quantitativeReference(/#text)?,,structural,,
+,flowPropertyDataSet/flowPropertiesInformation/quantitativeReference/referenceToReferenceUnitGroup(/@refObjectId)?,QuantityKind.unit_group,exact,,
+,flowPropertyDataSet/flowPropertiesInformation/quantitativeReference/referenceToReferenceUnitGroup/@uri,QuantityKind.unit_group,close,,IRI of the reference
+,flowPropertyDataSet/flowPropertiesInformation/quantitativeReference/referenceToReferenceUnitGroup/@version,QuantityKind.unit_group,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it
+,flowPropertyDataSet/flowPropertiesInformation/quantitativeReference/referenceToReferenceUnitGroup/common:subReference,QuantityKind.unit_group,related,,points into part of the referenced dataset
+,flowPropertyDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness(/#text)?,,structural,,
+,flowPropertyDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/referenceToDataSource(/@refObjectId)?,DatasetRecord.data_sources;SourceUse.source,exact,,
+,flowPropertyDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/referenceToDataSource/@uri,DatasetRecord.data_sources;SourceUse.source,close,,IRI of the reference
+,flowPropertyDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/referenceToDataSource/@version,DatasetRecord.data_sources;SourceUse.source,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it
+,flowPropertyDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/referenceToDataSource/common:subReference,SourceUse.pages,related,,points into part of the referenced source
+,unitGroupDataSet/unitGroupInformation/quantitativeReference(/#text)?,,structural,,
+,unitGroupDataSet/unitGroupInformation/quantitativeReference/referenceToReferenceUnit(/#text)?,UnitGroup.reference_unit;Unit.is_reference,close,,data-set-internal ID of one unit -> Ref[Unit]; also marks that Unit as reference
+,unitGroupDataSet/units(/#text)?,,structural,,
+,unitGroupDataSet/units/unit(/#text)?,UnitGroup.units,exact,,one Unit
+,unitGroupDataSet/units/unit/@dataSetInternalID(/#text)?,,structural,,"internal index, only used by referenceToReferenceUnit"
+,unitGroupDataSet/units/unit/name(/#text)?,Resource.name;Unit.symbol,exact,,"ILCD unit names are symbols (e.g. 'kg', 'MJ')"
+,unitGroupDataSet/units/unit/meanValue(/#text)?,Unit.factor_to_reference,exact,,linear conversion factor to the reference unit (g -> 0.001 for kg)
+,unitGroupDataSet/units/unit/generalComment(/#text)?,Resource.description,exact,,typically the unit's long name
+,contactDataSet/contactInformation/dataSetInformation/contactAddress(/#text)?,ContactPoint.address,exact,,
+,contactDataSet/contactInformation/dataSetInformation/telephone(/#text)?,ContactPoint.telephone,exact,,
+,contactDataSet/contactInformation/dataSetInformation/telefax(/#text)?,ContactPoint.telefax,exact,,
+,contactDataSet/contactInformation/dataSetInformation/email(/#text)?,ContactPoint.email,exact,,
+,contactDataSet/contactInformation/dataSetInformation/WWWAddress(/#text)?,ContactPoint.website,exact,,
+,contactDataSet/contactInformation/dataSetInformation/centralContactPoint(/#text)?,ContactPoint.central_contact_point,exact,,
+,contactDataSet/contactInformation/dataSetInformation/contactDescriptionOrComment(/#text)?,Resource.description,exact,,describes the person or organisation (Agent.description)
+,contactDataSet/contactInformation/dataSetInformation/referenceToContact(/@refObjectId)?,Agent.member_of,exact,,working groups / organisations / networks the contact belongs to
+,contactDataSet/contactInformation/dataSetInformation/referenceToContact/@uri,Agent.member_of,close,,IRI of the reference
+,contactDataSet/contactInformation/dataSetInformation/referenceToContact/@version,Agent.member_of,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it
+,contactDataSet/contactInformation/dataSetInformation/referenceToContact/common:subReference,Agent.member_of,related,,points into part of the referenced dataset
+,contactDataSet/contactInformation/dataSetInformation/referenceToLogo(/@refObjectId)?,Agent.logo,exact,,
+,contactDataSet/contactInformation/dataSetInformation/referenceToLogo/@uri,Agent.logo,close,,IRI of the reference
+,contactDataSet/contactInformation/dataSetInformation/referenceToLogo/@version,Agent.logo,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it
+,contactDataSet/contactInformation/dataSetInformation/referenceToLogo/common:subReference,Agent.logo,related,,points into part of the referenced dataset
+,sourceDataSet/sourceInformation/dataSetInformation/sourceCitation(/#text)?,Source.citation,exact,,
+,sourceDataSet/sourceInformation/dataSetInformation/publicationType(/#text)?,Source.publication_type,close,,code -> concept in scheme 'publication types'
+,sourceDataSet/sourceInformation/dataSetInformation/sourceDescriptionOrComment(/#text)?,Resource.description,exact,,
+,sourceDataSet/sourceInformation/dataSetInformation/referenceToDigitalFile(/@uri)?(/#text)?,Source.url,exact,,URL or relative file path of the digital file (may also point to a file shipped with the data set -> Source.file)
+,sourceDataSet/sourceInformation/dataSetInformation/referenceToContact(/@refObjectId)?,Source.belongs_to,exact,,"organisations or networks the source, database, format or compliance system belongs to"
+,sourceDataSet/sourceInformation/dataSetInformation/referenceToContact/@uri,Source.belongs_to,close,,IRI of the reference
+,sourceDataSet/sourceInformation/dataSetInformation/referenceToContact/@version,Source.belongs_to,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it
+,sourceDataSet/sourceInformation/dataSetInformation/referenceToContact/common:subReference,Source.belongs_to,related,,points into part of the referenced dataset
+,sourceDataSet/sourceInformation/dataSetInformation/referenceToLogo(/@refObjectId)?,Source.logo,exact,,
+,sourceDataSet/sourceInformation/dataSetInformation/referenceToLogo/@uri,Source.logo,close,,IRI of the reference
+,sourceDataSet/sourceInformation/dataSetInformation/referenceToLogo/@version,Source.logo,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it
+,sourceDataSet/sourceInformation/dataSetInformation/referenceToLogo/common:subReference,Source.logo,related,,points into part of the referenced dataset
+,[A-Za-z]+DataSet/[A-Za-z]+Information(/#text)?,,structural,,
+,[A-Za-z]+DataSet/[A-Za-z]+Information/dataSetInformation(/#text)?,,structural,,
+,LCIAMethodDataSet/LCIAMethodInformation/dataSetInformation/methodology(/#text)?,ImpactCategory.methodologies,close,,name of the LCIA methodology the indicator belongs to -> Concept (also: ImpactMethod.categories of that methodology)
+,LCIAMethodDataSet/LCIAMethodInformation/dataSetInformation/impactCategory(/#text)?,ImpactCategory.category,close,,code -> concept in scheme 'impact categories'
+,LCIAMethodDataSet/LCIAMethodInformation/dataSetInformation/impactIndicator(/#text)?,ImpactCategory.indicator,exact,,
+,LCIAMethodDataSet/LCIAMethodInformation/dataSetInformation/areaOfProtection(/#text)?,ImpactCategory.area_of_protection,close,,code -> concept in scheme 'areas of protection'
+,LCIAMethodDataSet/LCIAMethodInformation/quantitativeReference(/#text)?,,structural,,
+,LCIAMethodDataSet/LCIAMethodInformation/quantitativeReference/referenceQuantity(/@refObjectId)?,ImpactCategory.reference_quantity,exact,,
+,LCIAMethodDataSet/LCIAMethodInformation/quantitativeReference/referenceQuantity/@uri,ImpactCategory.reference_quantity,close,,IRI of the reference
+,LCIAMethodDataSet/LCIAMethodInformation/quantitativeReference/referenceQuantity/@version,ImpactCategory.reference_quantity,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it
+,LCIAMethodDataSet/LCIAMethodInformation/quantitativeReference/referenceQuantity/common:subReference,ImpactCategory.reference_quantity,related,,points into part of the referenced dataset
+,LCIAMethodDataSet/LCIAMethodInformation/time(/#text)?,ImpactCategory.time,exact,,
+,LCIAMethodDataSet/LCIAMethodInformation/time/referenceYear(/#text)?,TimeExtent.reference_year,related,,"free multilingual text ('start year of the modelled period' or 'time independent'), schema field is an integer year"
+,LCIAMethodDataSet/LCIAMethodInformation/time/duration(/#text)?,TimeExtent.duration,exact,,
+,LCIAMethodDataSet/LCIAMethodInformation/time/timeRepresentativenessDescription(/#text)?,TimeExtent.description,exact,,
+,LCIAMethodDataSet/LCIAMethodInformation/geography(/#text)?,,structural,,
+,LCIAMethodDataSet/LCIAMethodInformation/geography/impactLocation(/#text)?,ImpactCategory.impact_geography;Geography.location,close,,location code or name → Location resource
+,LCIAMethodDataSet/LCIAMethodInformation/geography/interventionLocation(/#text)?,ImpactCategory.intervention_geography;Geography.location,close,,location code or name → Location resource
+,LCIAMethodDataSet/LCIAMethodInformation/geography/interventionSubLocation(/#text)?,ImpactCategory.intervention_geography;Geography.sub_locations,close,,location code or name → Location resource
+,LCIAMethodDataSet/LCIAMethodInformation/geography/(impactLocation|interventionLocation|interventionSubLocation)/@latitudeAndLongitude,Geography.latitude_longitude,exact,,of impact_geography / intervention_geography respectively
+,LCIAMethodDataSet/LCIAMethodInformation/geography/geographicalRepresentativenessDescription(/#text)?,ImpactCategory.geography;Geography.description,exact,,
+,LCIAMethodDataSet/LCIAMethodInformation/impactModel(/#text)?,ImpactCategory.impact_model,exact,,
+,LCIAMethodDataSet/LCIAMethodInformation/impactModel/modelName(/#text)?,ImpactModel.name,exact,,
+,LCIAMethodDataSet/LCIAMethodInformation/impactModel/modelDescription(/#text)?,ImpactModel.description,exact,,
+,LCIAMethodDataSet/LCIAMethodInformation/impactModel/consideredMechanisms(/#text)?,ImpactCategory.notes;DocumentationNote.text,close,,"documentation note, topic ""considered mechanisms"""
+,LCIAMethodDataSet/LCIAMethodInformation/impactModel/referenceToModelSource(/@refObjectId)?,ImpactModel.sources,exact,,
+,LCIAMethodDataSet/LCIAMethodInformation/impactModel/referenceToModelSource/@uri,ImpactModel.sources,close,,IRI of the reference
+,LCIAMethodDataSet/LCIAMethodInformation/impactModel/referenceToModelSource/@version,ImpactModel.sources,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it
+,LCIAMethodDataSet/LCIAMethodInformation/impactModel/referenceToModelSource/common:subReference,ImpactModel.sources,related,,points into part of the referenced dataset
+,LCIAMethodDataSet/LCIAMethodInformation/impactModel/referenceToIncludedMethods(/@refObjectId)?,ImpactModel.included_methods,exact,,
+,LCIAMethodDataSet/LCIAMethodInformation/impactModel/referenceToIncludedMethods/@uri,ImpactModel.included_methods,close,,IRI of the reference
+,LCIAMethodDataSet/LCIAMethodInformation/impactModel/referenceToIncludedMethods/@version,ImpactModel.included_methods,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it
+,LCIAMethodDataSet/LCIAMethodInformation/impactModel/referenceToIncludedMethods/common:subReference,ImpactModel.included_methods,related,,points into part of the referenced dataset
+,LCIAMethodDataSet/LCIAMethodInformation/impactModel/referenceToMethodologyFlowChart(/@refObjectId)?,ImpactModel.flow_chart,exact,,
+,LCIAMethodDataSet/LCIAMethodInformation/impactModel/referenceToMethodologyFlowChart/@uri,ImpactModel.flow_chart,close,,IRI of the reference
+,LCIAMethodDataSet/LCIAMethodInformation/impactModel/referenceToMethodologyFlowChart/@version,ImpactModel.flow_chart,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it
+,LCIAMethodDataSet/LCIAMethodInformation/impactModel/referenceToMethodologyFlowChart/common:subReference,ImpactModel.flow_chart,related,,points into part of the referenced dataset
+,LCIAMethodDataSet/characterisationFactors(/#text)?,,structural,,
+,LCIAMethodDataSet/characterisationFactors/factor(/#text)?,CharacterisationFactor,exact,,ImpactCategory.factors
+,LCIAMethodDataSet/characterisationFactors/factor/referenceToFlowDataSet(/@refObjectId)?,CharacterisationFactor.flow_object,exact,,
+,LCIAMethodDataSet/characterisationFactors/factor/referenceToFlowDataSet/@uri,CharacterisationFactor.flow_object,close,,IRI of the reference
+,LCIAMethodDataSet/characterisationFactors/factor/referenceToFlowDataSet/@version,CharacterisationFactor.flow_object,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it
+,LCIAMethodDataSet/characterisationFactors/factor/referenceToFlowDataSet/common:subReference,CharacterisationFactor.flow_object,related,,points into part of the referenced dataset
+,LCIAMethodDataSet/characterisationFactors/factor/exchangeDirection(/#text)?,CharacterisationFactor.direction,close,,Input/Output -> Direction.INPUT/OUTPUT
+,LCIAMethodDataSet/characterisationFactors/factor/location(/#text)?,CharacterisationFactor.location,close,,location code -> Ref[Location] via Location.code
+,LCIAMethodDataSet/characterisationFactors/factor/meanValue(/#text)?,CharacterisationFactor.value,exact,,"-> CharacterisationFactor.value.value, per reference unit of the flow"
+,LCIAMethodDataSet/characterisationFactors/factor/dataDerivationTypeStatus(/#text)?,CharacterisationFactor.data_derivation,close,,code -> concept in scheme 'data derivation'
+,LCIAMethodDataSet/characterisationFactors/factor/deviatingRecommendation(/#text)?,CharacterisationFactor.deviating_recommendation,close,,code -> concept in scheme 'recommendation levels'
+,LCIAMethodDataSet/characterisationFactors/factor/referencesToDataSource(/#text)?,,structural,,
+,LCIAMethodDataSet/characterisationFactors/factor/referencesToDataSource/referenceToDataSource(/@refObjectId)?,CharacterisationFactor.sources,exact,,each reference -> SourceUse.source
+,LCIAMethodDataSet/characterisationFactors/factor/referencesToDataSource/referenceToDataSource/@uri,CharacterisationFactor.sources,close,,IRI of the reference
+,LCIAMethodDataSet/characterisationFactors/factor/referencesToDataSource/referenceToDataSource/@version,CharacterisationFactor.sources,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it
+,LCIAMethodDataSet/characterisationFactors/factor/referencesToDataSource/referenceToDataSource/common:subReference,CharacterisationFactor.sources,related,,points into part of the referenced dataset
+,LCIAMethodDataSet/characterisationFactors/factor/generalComment(/#text)?,CharacterisationFactor.comment,exact,,
+,LCIAMethodDataSet/modellingAndValidation/LCIAMethodNormalisationAndWeighting(/#text)?,ImpactCategory.normalisation,exact,,
+,LCIAMethodDataSet/modellingAndValidation/LCIAMethodNormalisationAndWeighting/LCIAMethodPrinciple(/#text)?,NormalisationWeighting.principles,close,,code -> concept in scheme 'LCIA method principles'
+,LCIAMethodDataSet/modellingAndValidation/LCIAMethodNormalisationAndWeighting/deviationsFromLCIAMethodPrinciple(/#text)?,ImpactCategory.notes;DocumentationNote.text,close,,"documentation note, topic ""deviations from LCIA method principle"""
+,LCIAMethodDataSet/modellingAndValidation/LCIAMethodNormalisationAndWeighting/typeOfDataSet(/#text)?,NormalisationWeighting.kind,close,,code -> concept in scheme 'LCIA data set types'
+,LCIAMethodDataSet/modellingAndValidation/LCIAMethodNormalisationAndWeighting/normalisation(/#text)?,NormalisationWeighting.normalisation,exact,,
+,LCIAMethodDataSet/modellingAndValidation/LCIAMethodNormalisationAndWeighting/normalisationDescription(/#text)?,ImpactCategory.notes;DocumentationNote.text,close,,"documentation note, topic ""normalisation"""
+,LCIAMethodDataSet/modellingAndValidation/LCIAMethodNormalisationAndWeighting/weighting(/#text)?,NormalisationWeighting.weighting,exact,,
+,LCIAMethodDataSet/modellingAndValidation/LCIAMethodNormalisationAndWeighting/weightingDescription(/#text)?,ImpactCategory.notes;DocumentationNote.text,close,,"documentation note, topic ""weighting"""
+,LCIAMethodDataSet/modellingAndValidation/LCIAMethodNormalisationAndWeighting/referenceToIncludedNormalisationDataSets(/@refObjectId)?,NormalisationWeighting.included_normalisation_sets,exact,,
+,LCIAMethodDataSet/modellingAndValidation/LCIAMethodNormalisationAndWeighting/referenceToIncludedNormalisationDataSets/@uri,NormalisationWeighting.included_normalisation_sets,close,,IRI of the reference
+,LCIAMethodDataSet/modellingAndValidation/LCIAMethodNormalisationAndWeighting/referenceToIncludedNormalisationDataSets/@version,NormalisationWeighting.included_normalisation_sets,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it
+,LCIAMethodDataSet/modellingAndValidation/LCIAMethodNormalisationAndWeighting/referenceToIncludedNormalisationDataSets/common:subReference,NormalisationWeighting.included_normalisation_sets,related,,points into part of the referenced dataset
+,LCIAMethodDataSet/modellingAndValidation/LCIAMethodNormalisationAndWeighting/referenceToIncludedWeightingDataSets(/@refObjectId)?,NormalisationWeighting.included_weighting_sets,exact,,
+,LCIAMethodDataSet/modellingAndValidation/LCIAMethodNormalisationAndWeighting/referenceToIncludedWeightingDataSets/@uri,NormalisationWeighting.included_weighting_sets,close,,IRI of the reference
+,LCIAMethodDataSet/modellingAndValidation/LCIAMethodNormalisationAndWeighting/referenceToIncludedWeightingDataSets/@version,NormalisationWeighting.included_weighting_sets,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it
+,LCIAMethodDataSet/modellingAndValidation/LCIAMethodNormalisationAndWeighting/referenceToIncludedWeightingDataSets/common:subReference,NormalisationWeighting.included_weighting_sets,related,,points into part of the referenced dataset
+,LCIAMethodDataSet/modellingAndValidation/LCIAMethodNormalisationAndWeighting/referenceToUsableNormalisationDataSets(/@refObjectId)?,NormalisationWeighting.usable_normalisation_sets,exact,,
+,LCIAMethodDataSet/modellingAndValidation/LCIAMethodNormalisationAndWeighting/referenceToUsableNormalisationDataSets/@uri,NormalisationWeighting.usable_normalisation_sets,close,,IRI of the reference
+,LCIAMethodDataSet/modellingAndValidation/LCIAMethodNormalisationAndWeighting/referenceToUsableNormalisationDataSets/@version,NormalisationWeighting.usable_normalisation_sets,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it
+,LCIAMethodDataSet/modellingAndValidation/LCIAMethodNormalisationAndWeighting/referenceToUsableNormalisationDataSets/common:subReference,NormalisationWeighting.usable_normalisation_sets,related,,points into part of the referenced dataset
+,LCIAMethodDataSet/modellingAndValidation/LCIAMethodNormalisationAndWeighting/referenceToUsableWeightingDataSets(/@refObjectId)?,NormalisationWeighting.usable_weighting_sets,exact,,
+,LCIAMethodDataSet/modellingAndValidation/LCIAMethodNormalisationAndWeighting/referenceToUsableWeightingDataSets/@uri,NormalisationWeighting.usable_weighting_sets,close,,IRI of the reference
+,LCIAMethodDataSet/modellingAndValidation/LCIAMethodNormalisationAndWeighting/referenceToUsableWeightingDataSets/@version,NormalisationWeighting.usable_weighting_sets,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it
+,LCIAMethodDataSet/modellingAndValidation/LCIAMethodNormalisationAndWeighting/referenceToUsableWeightingDataSets/common:subReference,NormalisationWeighting.usable_weighting_sets,related,,points into part of the referenced dataset
+,LCIAMethodDataSet/modellingAndValidation/completeness(/#text)?,,structural,,
+,LCIAMethodDataSet/modellingAndValidation/completeness/completenessImpactCoverage(/#text)?,ImpactCategory.impact_coverage,exact,,percent in both
+,LCIAMethodDataSet/modellingAndValidation/completeness/inventoryItems(/#text)?,ImpactCategory.inventory_items,exact,,
+,LCIAMethodDataSet/modellingAndValidation/dataSources(/#text)?,,structural,,
+,LCIAMethodDataSet/modellingAndValidation/dataSources/referenceToDataSource(/@refObjectId)?,DatasetRecord.data_sources;SourceUse.source,exact,,
+,LCIAMethodDataSet/modellingAndValidation/dataSources/referenceToDataSource/@uri,DatasetRecord.data_sources;SourceUse.source,close,,IRI of the reference
+,LCIAMethodDataSet/modellingAndValidation/dataSources/referenceToDataSource/@version,DatasetRecord.data_sources;SourceUse.source,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it
+,LCIAMethodDataSet/modellingAndValidation/dataSources/referenceToDataSource/common:subReference,SourceUse.pages,related,,points into part of the referenced source
+,lifeCycleModelDataSet/lifeCycleModelInformation/dataSetInformation/referenceToResultingProcess(/@refObjectId)?,LifeCycleModel.resulting_activities,exact,,
+,lifeCycleModelDataSet/lifeCycleModelInformation/dataSetInformation/referenceToResultingProcess/@uri,LifeCycleModel.resulting_activities,close,,IRI of the reference
+,lifeCycleModelDataSet/lifeCycleModelInformation/dataSetInformation/referenceToResultingProcess/@version,LifeCycleModel.resulting_activities,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it
+,lifeCycleModelDataSet/lifeCycleModelInformation/dataSetInformation/referenceToResultingProcess/common:subReference,LifeCycleModel.resulting_activities,related,,points into part of the referenced dataset
+,lifeCycleModelDataSet/lifeCycleModelInformation/quantitativeReference(/#text)?,,structural,,
+,lifeCycleModelDataSet/lifeCycleModelInformation/quantitativeReference/referenceToReferenceProcess(/#text)?,LifeCycleModel.reference_instance,close,,data-set-internal ID of the reference process instance -> Ref[ActivityInstance]
+,lifeCycleModelDataSet/lifeCycleModelInformation/technology(/#text)?,,structural,,"holds the model graph (instances, links, groups), not a technology description"
+,lifeCycleModelDataSet/lifeCycleModelInformation/technology/groupDeclarations(/#text)?,,structural,,
+,lifeCycleModelDataSet/lifeCycleModelInformation/technology/groupDeclarations/group(/#text)?,LifeCycleModel.groups,exact,,one ActivityGroup
+,lifeCycleModelDataSet/lifeCycleModelInformation/technology/groupDeclarations/group/@id(/#text)?,ActivityGroup.id,exact,,
+,lifeCycleModelDataSet/lifeCycleModelInformation/technology/groupDeclarations/group/groupName(/#text)?,ActivityGroup.name,exact,,
+,lifeCycleModelDataSet/lifeCycleModelInformation/technology/referenceToDiagram(/@refObjectId)?,LifeCycleModel.diagram,exact,,
+,lifeCycleModelDataSet/lifeCycleModelInformation/technology/referenceToDiagram/@uri,LifeCycleModel.diagram,close,,IRI of the reference
+,lifeCycleModelDataSet/lifeCycleModelInformation/technology/referenceToDiagram/@version,LifeCycleModel.diagram,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it
+,lifeCycleModelDataSet/lifeCycleModelInformation/technology/referenceToDiagram/common:subReference,LifeCycleModel.diagram,related,,points into part of the referenced dataset
+,lifeCycleModelDataSet/lifeCycleModelInformation/technology/processes(/#text)?,,structural,,
+,lifeCycleModelDataSet/lifeCycleModelInformation/technology/processes/processInstance(/#text)?,LifeCycleModel.instances,exact,,one ActivityInstance
+,lifeCycleModelDataSet/lifeCycleModelInformation/technology/processes/processInstance/@dataSetInternalID(/#text)?,ActivityInstance.internal_id,exact,,
+,lifeCycleModelDataSet/lifeCycleModelInformation/technology/processes/processInstance/@multiplicationFactor(/#text)?,ActivityInstance.multiplication_factor,exact,,
+,lifeCycleModelDataSet/lifeCycleModelInformation/technology/processes/processInstance/scalingFactor(/#text)?,ActivityInstance.scaling_factor,exact,,
+,lifeCycleModelDataSet/lifeCycleModelInformation/technology/processes/processInstance/referenceToProcess(/@refObjectId)?,ActivityInstance.activity,exact,,
+,lifeCycleModelDataSet/lifeCycleModelInformation/technology/processes/processInstance/referenceToProcess/@uri,ActivityInstance.activity,close,,IRI of the reference
+,lifeCycleModelDataSet/lifeCycleModelInformation/technology/processes/processInstance/referenceToProcess/@version,ActivityInstance.activity,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it
+,lifeCycleModelDataSet/lifeCycleModelInformation/technology/processes/processInstance/referenceToProcess/common:subReference,ActivityInstance.activity,related,,points into part of the referenced dataset
+,lifeCycleModelDataSet/lifeCycleModelInformation/technology/processes/processInstance/groups(/#text)?,,structural,,
+,lifeCycleModelDataSet/lifeCycleModelInformation/technology/processes/processInstance/groups/memberOf(/#text)?,ActivityInstance.groups,exact,,
+,lifeCycleModelDataSet/lifeCycleModelInformation/technology/processes/processInstance/groups/memberOf/@groupId(/#text)?,ActivityInstance.groups,close,,internal group ID -> Ref[ActivityGroup]
+,lifeCycleModelDataSet/lifeCycleModelInformation/technology/processes/processInstance/parameters(/#text)?,,structural,,
+,lifeCycleModelDataSet/lifeCycleModelInformation/technology/processes/processInstance/parameters/parameter/#text(/#text)?,ParameterRedefinition.value,close,,numeric text -> ParameterRedefinition.value.value
+,lifeCycleModelDataSet/lifeCycleModelInformation/technology/processes/processInstance/parameters/parameter(/#text)?,ActivityInstance.parameters,exact,,one ParameterRedefinition; context = the instance's process
+,lifeCycleModelDataSet/lifeCycleModelInformation/technology/processes/processInstance/parameters/parameter/@name(/#text)?,ParameterRedefinition.name,exact,,
+,lifeCycleModelDataSet/lifeCycleModelInformation/technology/processes/processInstance/connections(/#text)?,ActivityLink.provider,related,,container of the links whose provider is the enclosing process instance (-> ActivityLink.provider of each link)
+,lifeCycleModelDataSet/lifeCycleModelInformation/technology/processes/processInstance/connections/outputExchange(/#text)?,ActivityLink,related,,one output exchange of the provider instance with n downstreamProcess children = n ActivityLinks sharing provider and provider_flow
+,lifeCycleModelDataSet/lifeCycleModelInformation/technology/processes/processInstance/connections/outputExchange/@flowUUID(/#text)?,ActivityLink.provider_flow;ActivityLink.flow_object,close,,"the provider's output exchange, identified by the UUID of its flow data set (not by exchange ID) -> resolve to the Flow in the provider's activity"
+,lifeCycleModelDataSet/lifeCycleModelInformation/technology/processes/processInstance/connections/outputExchange/@version(/#text)?,ActivityLink.provider_flow,related,,version of the connected flow data set; version-pinned reference; the schema's Ref is an IRI and would need the version in it
+,lifeCycleModelDataSet/lifeCycleModelInformation/technology/processes/processInstance/connections/outputExchange/downstreamProcess(/#text)?,ActivityLink,exact,,one link from the enclosing output exchange to one consumer instance
+,lifeCycleModelDataSet/lifeCycleModelInformation/technology/processes/processInstance/connections/outputExchange/downstreamProcess/@id(/#text)?,ActivityLink.consumer,close,,internal ID of the consumer process instance -> Ref[ActivityInstance]
+,lifeCycleModelDataSet/lifeCycleModelInformation/technology/processes/processInstance/connections/outputExchange/downstreamProcess/@flowUUID(/#text)?,ActivityLink.consumer_flow,close,,"the consumer's input exchange, identified by the UUID of its flow data set -> resolve to the Flow in the consumer's activity"
+,lifeCycleModelDataSet/lifeCycleModelInformation/technology/processes/processInstance/connections/outputExchange/downstreamProcess/@version(/#text)?,ActivityLink.consumer_flow,related,,version of the connected flow data set; version-pinned reference; the schema's Ref is an IRI and would need the version in it
+,lifeCycleModelDataSet/lifeCycleModelInformation/technology/processes/processInstance/connections/outputExchange/downstreamProcess/@location(/#text)?,ActivityLink.location,close,,location code of the consumer's input exchange -> Ref[Location] via Location.code
+,lifeCycleModelDataSet/modellingAndValidation/dataSourcesTreatmentEtc(/#text)?,,structural,,
+,lifeCycleModelDataSet/lifeCycleModelInformation/technology/processes/processInstance/connections/outputExchange(/downstreamProcess)?/@dominant(/#text)?,ActivityLink.dominant,exact,,
+,.*/(exchange|flowProperty|factor|variableParameter|LCIAResult)/uncertaintyDistributionType(/#text)?,Measure.uncertainty,close,,"code selects the Distribution subclass: undefined -> Undefined, log-normal -> LogNormal, normal -> Normal, triangular -> Triangular, uniform -> Uniform; for log-normal the mean value is the geometric mean (LogNormal.geometric_mean)"
+,.*/(exchange|flowProperty|factor|variableParameter|LCIAResult)/relativeStandardDeviation95In(/#text)?,LogNormal.geometric_sd;Normal.relative_sd95_percent,close,,"value is a percent (type Perc) whose meaning depends on uncertaintyDistributionType: log-normal -> the square of the geometric standard deviation (GSD^2), so LogNormal.geometric_sd = sqrt(value); normal -> 2*SD (XSD text says '2*SD'; the Perc type and field name imply relative to the mean, i.e. Normal.relative_sd95_percent = 200*SD/mean; the XSD is ambiguous on this); empty for triangular/uniform"
+,.*/(exchange|flowProperty|factor|variableParameter|LCIAResult)/minimumValue(/#text)?,Triangular.minimum;Uniform.minimum;Measure.min_value,close,,lower bound when uncertaintyDistributionType is triangular or uniform; otherwise a range statement (Measure.min_value)
+,.*/(exchange|flowProperty|factor|variableParameter|LCIAResult)/maximumValue(/#text)?,Triangular.maximum;Uniform.maximum;Measure.max_value,close,,upper bound when uncertaintyDistributionType is triangular or uniform; otherwise a range statement (Measure.max_value)
+,.*/@type(/#text)?,,structural,,type of the referenced data set; fixed by the target field's type
+,.*/common:shortDescription(/#text)?,Resource.name,label,,denormalised name of the referenced resource
+,.*/@xml:lang(/#text)?,LangString.lang,exact,,
+,.*/common:other(/<any>)?,Resource.extensions,related,,format extension point

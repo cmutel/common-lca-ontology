@@ -14,9 +14,11 @@ Rule files have the columns
     dataset   regex matched against the inventory's dataset name ("" = any)
     pattern   regex that must match the *whole* field path
     target    "Class.field", "Class", or several separated by ";" ("" for structural)
-    relation  exact | close | narrower | broader | related | label | structural | unmapped
+    relation  exact | close | narrower | broader | related | label | structural | unmapped | dropped
               (tidas.csv only: alias — target is a re.sub replacement giving the eILCD path)
-    note      transformation or reason (required for close, related, unmapped and alias)
+    reason    why a field is dropped (required for dropped, empty otherwise); one of REASONS
+    note      transformation or explanation (required for close, related, unmapped, dropped
+              and alias; an unmapped note starts with "GAP:")
 
 The first matching rule wins. Two formats are mapped by derivation instead of
 their own complete rule set:
@@ -53,8 +55,16 @@ RESULTS = ROOT / "results"
 INV = ROOT / "inventories"
 EILCD = ROOT / "results" / "tidas_vs_eilcd"
 
-RELATIONS = {"exact", "close", "narrower", "broader", "related", "label", "structural", "unmapped"}
-NEEDS_NOTE = {"close", "related", "unmapped", "alias"}
+RELATIONS = {"exact", "close", "narrower", "broader", "related", "label", "structural", "unmapped", "dropped"}
+NEEDS_NOTE = {"close", "related", "unmapped", "dropped", "alias"}
+NO_TARGET = {"structural", "unmapped", "dropped"}  # relations that carry no content into the schema
+# Why a field with content is deliberately left out of the schema (relation "dropped").
+REASONS = {
+    "authoring": "a mechanism of the source format's editing tools, not content (e.g. ecoSpold 2 text variable names)",
+    "undocumented": "the format does not define what the field means",
+    "declared-unused": "the format's own documentation says the field is not used",
+    "out-of-scope": "content the common schema deliberately does not cover",
+}
 FORMATS = ["eilcd", "tidas", "ecospold1", "ecospold2", "olca"]
 REFERENCE = ["bonsai"]
 
@@ -140,6 +150,7 @@ class RuleSet:
                     "pattern": re.compile(r["pattern"]),
                     "target": (r["target"] or "").strip(),
                     "relation": (r["relation"] or "").strip(),
+                    "reason": (r.get("reason") or "").strip(),
                     "note": (r["note"] or "").strip(),
                     "hits": 0,
                 }
@@ -167,8 +178,16 @@ def check_rule(rule, fmt, classes):
         out.append(f"{where}: unknown relation '{rule['relation']}'")
     if rule["relation"] in NEEDS_NOTE and not rule["note"]:
         out.append(f"{where}: relation '{rule['relation']}' needs a note")
-    if rule["relation"] not in ("structural", "unmapped") and not rule["target"]:
+    if rule["relation"] not in NO_TARGET and not rule["target"]:
         out.append(f"{where}: relation '{rule['relation']}' needs a target")
+    if rule["relation"] in NO_TARGET and rule["target"]:
+        out.append(f"{where}: relation '{rule['relation']}' takes no target")
+    if rule["relation"] == "dropped" and rule["reason"] not in REASONS:
+        out.append(f"{where}: dropped needs a reason, one of {', '.join(sorted(REASONS))}")
+    if rule["relation"] != "dropped" and rule["reason"]:
+        out.append(f"{where}: reason is only for dropped fields")
+    if rule["relation"] == "unmapped" and not rule["note"].startswith("GAP:"):
+        out.append(f"{where}: an unmapped note starts with 'GAP:' (use dropped for deliberate omissions)")
     for t in filter(None, (x.strip() for x in rule["target"].split(";"))):
         if not valid_target(t, classes):  # noqa: SIM102
             out.append(f"{where}: target '{t}' is not in the schema")
@@ -201,7 +220,7 @@ def map_format(fmt, classes, derived):
             rule = derived.get(("ecospold2", "activity", parent_path))
             via = "activityDataset"
         if rule is None:
-            rows.append({"dataset": ds, "path": path, "target": "", "relation": "", "note": "NO RULE", "rule": ""})
+            rows.append({"dataset": ds, "path": path, "target": "", "relation": "", "reason": "", "note": "NO RULE", "rule": ""})
             problems.append(f"{fmt}/{ds}: no rule for {path}")
             continue
         derived[(fmt, ds, path)] = rule
@@ -211,6 +230,7 @@ def map_format(fmt, classes, derived):
                 "path": path,
                 "target": rule["target"],
                 "relation": rule["relation"],
+                "reason": rule.get("reason", ""),
                 "note": rule["note"],
                 "rule": f"via {via}" if via else f"{fmt}.csv:{rule['line']}",
             }
@@ -238,7 +258,7 @@ def main(selected):
         all_rows[fmt] = rows
         problems += probs
         with open(OUT / f"{fmt}_to_common.csv", "w", newline="") as fh:
-            w = csv.DictWriter(fh, ["dataset", "path", "target", "relation", "note", "rule"])
+            w = csv.DictWriter(fh, ["dataset", "path", "target", "relation", "reason", "note", "rule"])
             w.writeheader()
             w.writerows(rows)
 
@@ -258,7 +278,7 @@ def main(selected):
     usage = defaultdict(set)
     for fmt, rows in all_rows.items():
         for r in rows:
-            if r["relation"] in ("structural", "unmapped", ""):
+            if r["relation"] in NO_TARGET or not r["relation"]:
                 continue
             for t in filter(None, (x.strip() for x in r["target"].split(";"))):
                 usage[declaring_class(t, ns)].add(fmt)

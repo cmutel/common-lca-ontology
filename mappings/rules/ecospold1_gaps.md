@@ -1,6 +1,8 @@
 # ecoSpold 1: gaps, enumerations and schema issues
 
 > **Status:** written against schema draft 0.1. Draft 0.2 resolves most gaps and schema issues listed here; `ontology/common_schema.md` section 19 lists the changes, and the current rules in this directory reflect them. Items still open are in section 18 of the schema.
+>
+> **Since then**, `@validationId` (reason `undocumented`) and `@energyValues` on elementary and impact datasets (reason `declared-unused`) are relation `dropped`, no longer `unmapped`.
 
 Companion to `mappings/rules/ecospold1.csv`. All statements are
 **schema-derived** from the vendored XSDs in

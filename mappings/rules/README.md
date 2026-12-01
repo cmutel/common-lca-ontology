@@ -17,7 +17,8 @@ to the format's schema and documentation, not how it is filled in practice.
 | `pattern` | regex that must match the **whole** field path, as written in the inventory |
 | `target` | `Class.field`, or `Class` for an element that *is* an instance of a class; several targets separated by `;` |
 | `relation` | see below |
-| `note` | the transformation (for `close`), what is lost (for `related`), or why there is no target (for `unmapped`) |
+| `reason` | for `dropped` only: why the field is left out (see below); empty otherwise |
+| `note` | the transformation (for `close`), what is lost (for `related`), the proposed field (for `unmapped`), or details of the reason (for `dropped`) |
 
 Rules are applied top to bottom; the first match wins. Put specific rules
 before general ones. Every rule must match at least one field.
@@ -33,7 +34,23 @@ before general ones. Every rule must match at least one field.
 | `related` | Overlapping meaning, lossy in either direction — say what differs in `note` | |
 | `label` | Denormalised copy of data held by a referenced resource (the name next to an ID) | ILCD `common:shortDescription` in a reference; ecoSpold 2 `personName` next to `personId` |
 | `structural` | No content of its own: grouping containers, ordering indexes, XML plumbing | ILCD `processInformation` |
-| `unmapped` | Content with no place in the schema. `note` starts with `GAP:` (proposing a field) or `NOT MODELLED:` (a deliberate decision, with the reason) | |
+| `unmapped` | Content with no place in the schema *yet*. `note` starts with `GAP:` and proposes a field | |
+| `dropped` | Content deliberately left out of the schema. `reason` says why, `note` gives details | ecoSpold 2 text variable `@name` (reason `authoring`) |
+
+`unmapped` is a to-do; `dropped` is a decision. Every field still gets a
+row in `mappings/<format>_to_common.csv`, so a reader can tell an omission
+from an oversight.
+
+## Reasons for dropping a field
+
+| Reason | Meaning |
+|---|---|
+| `authoring` | A mechanism of the format's editing tools, not content. Example: ecoSpold 2 text variable names; their values are substituted into the text |
+| `undocumented` | The format does not say what the field means |
+| `declared-unused` | The format's own documentation says the field is not used. This is a schema-derived statement, not a usage measurement |
+| `out-of-scope` | Content the common schema deliberately does not cover |
+
+The list is checked by `scripts/apply_mappings.py` (`REASONS`).
 
 ## Shared patterns
 
@@ -54,6 +71,16 @@ before general ones. Every rule must match at least one field.
   → `Resource.name` of the referenced resource, relation `label`.
   `common:subReference` → same field, `related`, note "points into part of the
   referenced dataset".
+- **Text with parts** (ecoSpold 2 `TTextAndImage`): one rule per field
+  whose pattern also covers the `text`, `imageUrl` and `variable` children,
+  all mapping to the field's text target, relation `close`, note saying that
+  parts are joined, variables substituted and images turned into Markdown
+  links (schema section 2). `@index` is `structural`; `variable/@name` is
+  `dropped` (reason `authoring`).
+- **Single-lineage documentation prose** (schema section 2) maps to
+  `<Class>.notes;DocumentationNote.text`, relation `close`, note
+  `documentation note, topic "<topic>"` with a topic from the schema's
+  "documentation topics" scheme (section 16).
 - **Extension points** (`<any>`, ILCD `common:other`, olca
   `otherProperties`) → `Resource.extensions`, relation `related`, note
   "format extension point".

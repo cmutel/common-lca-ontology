@@ -1,340 +1,340 @@
-dataset,path,target,relation,note,rule
-all,Actor,Agent,exact,person or organisation; olca has no person/organisation kind,olca.csv:25
-all,Actor.address,Agent.contact;ContactPoint.address,exact,,olca.csv:26
-all,Actor.city,ContactPoint.city,exact,,olca.csv:27
-all,Actor.country,ContactPoint.country,exact,,olca.csv:28
-all,Actor.email,ContactPoint.email,exact,,olca.csv:29
-all,Actor.telefax,ContactPoint.telefax,exact,,olca.csv:30
-all,Actor.telephone,ContactPoint.telephone,exact,,olca.csv:31
-all,Actor.website,ContactPoint.website,exact,,olca.csv:32
-all,Actor.zipCode,ContactPoint.postal_code,exact,,olca.csv:33
-all,AllocationFactor,AllocationFactor,exact,,olca.csv:157
-all,AllocationFactor.allocationType,AllocationFactor.method,close,enum → concept in scheme 'allocation methods',olca.csv:158
-all,AllocationFactor.exchange,AllocationFactor.applies_to,close,one ExchangeRef (causal allocation only) → one-element list; missing = all non-product flows,olca.csv:159
-all,AllocationFactor.formula,AllocationFactor.fraction;Measure.formula;Formula.expression,close,formula text; Formula.language = 'olca',olca.csv:160
-all,AllocationFactor.product,AllocationFactor.product,exact,the product flow object (olca Flow); the exchange is AllocationFactor.co_product,olca.csv:161
-all,AllocationFactor.value,AllocationFactor.fraction;Measure.value,exact,fraction 0..1,olca.csv:162
-all,AllocationType,Allocation.default_method;AllocationFactor.method;ProjectVariant.allocation_method,close,enum → concept in scheme 'allocation methods',olca.csv:163
-all,AnalysisGroup,ActivityGroup,exact,,olca.csv:239
-all,AnalysisGroup.name,ActivityGroup.name,exact,,olca.csv:240
-all,AnalysisGroup.color,ActivityGroup.color,exact,#RRGGBB,olca.csv:241
-all,AnalysisGroup.processes,ActivityGroup.members,close,process Refs → the ActivityInstances of those processes (members may be sub-systems or results),olca.csv:242
-all,AspectValue,CompletenessStatement;ComplianceAspect;Review.assessment,related,"generic key/value pair; target depends on the using field (flowCompleteness → CompletenessStatement, ComplianceDeclaration.aspects → ComplianceAspect, Review.assessment → dict entry)",olca.csv:111
-all,AspectValue.aspect,CompletenessStatement.topic;ComplianceAspect.aspect;Review.assessment,close,"free string → concept (or dict key for Review.assessment), depending on context",olca.csv:112
-all,AspectValue.value,CompletenessStatement.value;ComplianceAspect.value;Review.assessment,close,"free string → concept (or dict value for Review.assessment), depending on context",olca.csv:113
-all,ComplianceDeclaration,ComplianceDeclaration,exact,,olca.csv:124
-all,ComplianceDeclaration.system,ComplianceDeclaration.system,exact,,olca.csv:125
-all,ComplianceDeclaration.comment,ComplianceDeclaration.comment,exact,,olca.csv:126
-all,ComplianceDeclaration.aspects,ComplianceDeclaration.aspects,exact,list of AspectValue,olca.csv:127
-all,Currency,Currency,exact,,olca.csv:281
-all,Currency.code,Currency.code,exact,,olca.csv:282
-all,Currency.conversionFactor,Currency.factor_to_reference,exact,factor relative to refCurrency; olca-schema does not state the direction (assumed: multiply to get the reference currency),olca.csv:283
-all,Currency.refCurrency,Currency.reference_currency,exact,,olca.csv:284
-all,DQIndicator,DQIndicator,exact,,olca.csv:187
-all,DQIndicator.name,DQIndicator.name,exact,,olca.csv:188
-all,DQIndicator.position,DQIndicator.position,exact,,olca.csv:189
-all,DQIndicator.scores,DQIndicator.scores,exact,,olca.csv:190
-all,DQScore,DQScoreDefinition,exact,,olca.csv:191
-all,DQScore.description,DQScoreDefinition.description,exact,,olca.csv:192
-all,DQScore.label,DQScoreDefinition.label,exact,,olca.csv:193
-all,DQScore.position,DQScoreDefinition.position,exact,,olca.csv:194
-all,DQScore.uncertainty,DQScoreDefinition.uncertainty,exact,,olca.csv:195
-all,DQSystem,DQSystem,exact,,olca.csv:183
-all,DQSystem.hasUncertainties,DQSystem.has_uncertainties,exact,,olca.csv:184
-all,DQSystem.source,DQSystem.source,exact,,olca.csv:185
-all,DQSystem.indicators,DQSystem.indicators,exact,,olca.csv:186
-all,Direction,Direction;ImpactCategory.direction,close,enum INPUT/OUTPUT → Direction.INPUT/OUTPUT,olca.csv:216
-all,Entity,,structural,abstract base class of the openLCA model; no content,olca.csv:2
-all,Entity.@type,,structural,serialisation plumbing: JSON-LD type; fixed by the schema class (applies to all subclasses),olca.csv:3
-all,Epd,EPD,exact,,olca.csv:300
-all,Epd.manufacturer,DatasetRecord.attributions;Attribution.agent,close,Ref[Actor] → Attribution with role 'manufacturer',olca.csv:301
-all,Epd.modules,EPD.modules,exact,,olca.csv:302
-all,Epd.pcr,EPD.pcr,exact,,olca.csv:303
-all,Epd.product,EPD.product,exact,,olca.csv:304
-all,Epd.programOperator,DatasetRecord.attributions;Attribution.agent,close,Ref[Actor] → Attribution with role 'programme operator',olca.csv:305
-all,Epd.urn,EPD.urn,exact,,olca.csv:306
-all,Epd.verifier,DatasetRecord.attributions;Attribution.agent,close,Ref[Actor] → Attribution with role 'verifier',olca.csv:307
-all,Epd.epdType,EPD.epd_type,close,enum → concept in scheme 'EPD types',olca.csv:308
-all,Epd.validFrom,EPD.valid;TimeExtent.start,exact,,olca.csv:309
-all,Epd.validUntil,EPD.valid;TimeExtent.end,exact,,olca.csv:310
-all,Epd.location,EPD.location,exact,,olca.csv:311
-all,Epd.originalEpd,EPD.original,exact,,olca.csv:312
-all,Epd.manufacturing,EPD.manufacturing,exact,,olca.csv:313
-all,Epd.productUsage,EPD.product_usage,exact,,olca.csv:314
-all,Epd.useAdvice,EPD.use_advice,exact,,olca.csv:315
-all,Epd.registrationId,EPD.registration_id,exact,,olca.csv:316
-all,Epd.dataGenerator,DatasetRecord.attributions;Attribution.agent,close,Ref[Actor] → Attribution with role 'data generator',olca.csv:317
-all,EpdModule,EPDModule,exact,,olca.csv:319
-all,EpdModule.multiplier,EPDModule.multiplier,exact,,olca.csv:320
-all,EpdModule.name,EPDModule.name,exact,,olca.csv:321
-all,EpdModule.result,EPDModule.result,exact,,olca.csv:322
-all,EpdProduct,EPDProduct,exact,,olca.csv:323
-all,EpdProduct.amount,EPDProduct.amount;Measure.value,exact,,olca.csv:324
-all,EpdProduct.flow,EPDProduct.flow_object,exact,,olca.csv:325
-all,EpdProduct.flowProperty,Measure.quantity,exact,missing = reference flow property,olca.csv:326
-all,EpdProduct.unit,Measure.unit,exact,missing = reference unit,olca.csv:327
-all,EpdType,EPD.epd_type,close,enum → concept in scheme 'EPD types',olca.csv:318
-all,Exchange,Flow,exact,olca Exchange = schema Flow (a quantity of a flow object in an activity),olca.csv:128
-all,Exchange.amount,Flow.amount;Measure.value,exact,,olca.csv:129
-all,Exchange.amountFormula,Measure.formula;Formula.expression,close,formula text; Formula.language = 'olca',olca.csv:130
-all,Exchange.baseUncertainty,LogNormal.variance,related,undocumented in olca-schema; presumably the basic uncertainty used with the exchange dqEntry to derive a distribution (pedigree approach); exact definition and unit (variance vs GSD) uncertain,olca.csv:131
-all,Exchange.costFormula,Flow.cost;Measure.formula;Formula.expression,close,cost formula text; Formula.language = 'olca',olca.csv:132
-all,Exchange.costValue,Flow.cost;Measure.value,exact,,olca.csv:133
-all,Exchange.currency,Flow.cost;Measure.unit,close,Ref[Currency] as the unit of the cost measure (Currency ⊑ om:Unit),olca.csv:134
-all,Exchange.defaultProvider,Flow.provider,exact,only a default; product systems may link other providers,olca.csv:135
-all,Exchange.description,Flow.comment,exact,,olca.csv:136
-all,Exchange.dqEntry,Flow.data_quality;QualityScore.value,close,vector '(1;3;2;5;1)' → one QualityScore per position; indicator = the indicator at that position of Process.exchangeDqSystem,olca.csv:137
-all,Exchange.flow,Flow.flow_object,exact,,olca.csv:138
-all,Exchange.flowProperty,Measure.quantity,exact,,olca.csv:139
-all,Exchange.internalId,Flow.internal_id,close,int → string,olca.csv:140
-all,Exchange.isAvoidedProduct,Flow.is_avoided,exact,note: avoided products are stored with isInput=true (see isInput),olca.csv:141
-all,Exchange.isInput,Flow.direction,close,"true → INPUT, false → OUTPUT; for avoided products/wastes the direction follows olca's linking logic (avoided product = input), not the UI display",olca.csv:142
-all,Exchange.isQuantitativeReference,Flow.is_reference;QuantitativeReference.flows,close,true → Flow.is_reference and add the flow to Activity.quantitative_reference.flows,olca.csv:143
-all,Exchange.location,Flow.location,exact,,olca.csv:144
-all,Exchange.uncertainty,Measure.uncertainty,exact,,olca.csv:145
-all,Exchange.unit,Measure.unit,exact,,olca.csv:146
-all,ExchangeRef,,structural,reference construct for an exchange within a process; the using field maps to a Ref[Flow] field,olca.csv:22
-all,ExchangeRef.internalId,Flow.internal_id,close,int → string; together with the process reference identifies the schema Flow (IRI of the Ref[Flow]),olca.csv:23
-all,Flow,FlowObject,exact,"olca Flow is the thing that flows (schema FlowObject), not the schema Flow",olca.csv:59
-all,Flow.cas,FlowObject.cas_number,exact,,olca.csv:60
-all,Flow.flowProperties,FlowObject.properties,exact,,olca.csv:61
-all,Flow.flowType,FlowObject.flow_type,close,enum → concept in scheme 'flow types',olca.csv:62
-all,Flow.formula,FlowObject.formula,exact,chemical formula,olca.csv:63
-all,Flow.isInfrastructureFlow,FlowObject.is_infrastructure,exact,,olca.csv:64
-all,Flow.location,FlowObject.location,exact,,olca.csv:65
-all,Flow.synonyms,Resource.synonyms,close,one packed string → split on ';' into LangStrings,olca.csv:66
-all,FlowMap,FlowMapping,exact,,olca.csv:328
-all,FlowMap.mappings,FlowMapping.entries,exact,,olca.csv:329
-all,FlowMap.source,FlowMapping.source_list,close,"untyped Ref (id, name, description) of a flow list → Ref[ConceptScheme]",olca.csv:330
-all,FlowMap.target,FlowMapping.target_list,close,"untyped Ref (id, name, description) of a flow list → Ref[ConceptScheme]",olca.csv:331
-all,FlowMapEntry,FlowMappingEntry,exact,olca has no mapping relation; FlowMappingEntry.relation stays empty (implicitly exact),olca.csv:332
-all,FlowMapEntry.conversionFactor,FlowMappingEntry.conversion_factor,exact,,olca.csv:333
-all,FlowMapEntry.from,,structural,container FlowMapRef; its fields map to FlowMappingEntry.source_*,olca.csv:334
-all,FlowMapEntry.to,,structural,container FlowMapRef; its fields map to FlowMappingEntry.target_*,olca.csv:335
-all,FlowMapRef,,structural,container for one side of a mapping; fields map to source_* (under from) or target_* (under to),olca.csv:336
-all,FlowMapRef.flow,FlowMappingEntry.source_flow;FlowMappingEntry.target_flow,exact,"source_flow under from, target_flow under to",olca.csv:337
-all,FlowMapRef.flowProperty,FlowMappingEntry.source_quantity;FlowMappingEntry.target_quantity,exact,"source_* under from, target_* under to",olca.csv:338
-all,FlowMapRef.unit,FlowMappingEntry.source_unit;FlowMappingEntry.target_unit,exact,"source_* under from, target_* under to",olca.csv:339
-all,FlowMapRef.provider,FlowMappingEntry.source_provider;FlowMappingEntry.target_provider,exact,"source_provider under from, target_provider under to",olca.csv:340
-all,FlowProperty,QuantityKind,exact,,olca.csv:51
-all,FlowProperty.flowPropertyType,QuantityKind.kind,close,enum → concept in scheme 'flow property types',olca.csv:52
-all,FlowProperty.unitGroup,QuantityKind.unit_group,exact,,olca.csv:53
-all,FlowPropertyFactor,PropertyValue,exact,,olca.csv:55
-all,FlowPropertyFactor.conversionFactor,PropertyValue.amount;Measure.value,close,amount of this flow property (in its unit group's reference unit) per reference unit of the flow's reference flow property; reference property has 1.0,olca.csv:56
-all,FlowPropertyFactor.isRefFlowProperty,PropertyValue.is_reference;FlowObject.reference_quantity,close,true → also set FlowObject.reference_quantity,olca.csv:57
-all,FlowPropertyFactor.flowProperty,PropertyValue.quantity,exact,,olca.csv:58
-all,FlowPropertyType,QuantityKind.kind,close,"enum → concept (ECONOMIC_QUANTITY, PHYSICAL_QUANTITY)",olca.csv:54
-all,FlowResult,Flow,exact,an inventory flow of a CalculationResult,olca.csv:268
-all,FlowResult.amount,Flow.amount;Measure.value,exact,,olca.csv:269
-all,FlowResult.description,Flow.comment,exact,,olca.csv:270
-all,FlowResult.flow,Flow.flow_object,exact,,olca.csv:271
-all,FlowResult.flowProperty,Measure.quantity,exact,missing = reference flow property of the flow,olca.csv:272
-all,FlowResult.isInput,Flow.direction,close,"true → INPUT, false → OUTPUT",olca.csv:273
-all,FlowResult.isRefFlow,Flow.is_reference,exact,,olca.csv:274
-all,FlowResult.location,Flow.location,exact,regionalised results,olca.csv:275
-all,FlowResult.unit,Measure.unit,exact,missing = reference unit,olca.csv:276
-all,FlowType,FlowObject.flow_type,close,"enum → concept (ELEMENTARY_FLOW, PRODUCT_FLOW, WASTE_FLOW) in scheme 'flow types'",olca.csv:67
-all,ImpactCategory,ImpactCategory,exact,,olca.csv:201
-all,ImpactCategory.code,ImpactCategory.code,exact,,olca.csv:202
-all,ImpactCategory.impactFactors,ImpactCategory.factors,exact,,olca.csv:203
-all,ImpactCategory.parameters,ImpactCategory.parameters,exact,impact-scope parameters,olca.csv:204
-all,ImpactCategory.refUnit,ImpactCategory.reference_unit,exact,"unit name as string, e.g. 'kg CO2-eq.'",olca.csv:205
-all,ImpactCategory.direction,ImpactCategory.direction,exact,,olca.csv:206
-all,ImpactCategory.source,ImpactCategory.source,exact,,olca.csv:207
-all,ImpactFactor,CharacterisationFactor,exact,direction is taken from ImpactCategory.direction,olca.csv:208
-all,ImpactFactor.flow,CharacterisationFactor.flow_object,exact,,olca.csv:209
-all,ImpactFactor.flowProperty,Measure.quantity,exact,quantity of the flow the factor is related to,olca.csv:210
-all,ImpactFactor.location,CharacterisationFactor.location,exact,,olca.csv:211
-all,ImpactFactor.unit,Measure.unit,exact,flow unit the factor is related to (denominator unit),olca.csv:212
-all,ImpactFactor.value,CharacterisationFactor.value;Measure.value,exact,,olca.csv:213
-all,ImpactFactor.formula,Measure.formula;Formula.expression,close,formula text; Formula.language = 'olca',olca.csv:214
-all,ImpactFactor.uncertainty,Measure.uncertainty,exact,,olca.csv:215
-all,ImpactMethod,ImpactMethod,exact,,olca.csv:196
-all,ImpactMethod.code,ImpactMethod.code,exact,,olca.csv:197
-all,ImpactMethod.impactCategories,ImpactMethod.categories,exact,,olca.csv:198
-all,ImpactMethod.nwSets,ImpactMethod.nw_sets,exact,,olca.csv:199
-all,ImpactMethod.source,ImpactMethod.source,exact,,olca.csv:200
-all,ImpactResult,ImpactResult,exact,,olca.csv:277
-all,ImpactResult.amount,ImpactResult.amount;Measure.value,exact,,olca.csv:278
-all,ImpactResult.description,ImpactResult.comment,exact,,olca.csv:279
-all,ImpactResult.indicator,ImpactResult.category,exact,,olca.csv:280
-all,LinkingConfig,LinkingConfig,exact,,olca.csv:243
-all,LinkingConfig.providerLinking,LinkingConfig.provider_linking,close,enum → concept in scheme 'provider linking',olca.csv:244
-all,LinkingConfig.preferUnitProcesses,LinkingConfig.prefer_unit_processes,exact,,olca.csv:245
-all,LinkingConfig.cutoff,LinkingConfig.cutoff,exact,,olca.csv:246
-all,Location,Location,exact,,olca.csv:39
-all,Location.code,Location.code,exact,,olca.csv:40
-all,Location.latitude,Location.latitude,exact,,olca.csv:41
-all,Location.longitude,Location.longitude,exact,,olca.csv:42
-all,Location.geometry,Location.geometry,close,"GeoJSON object → geometry literal; schema term is geo:asWKT, so conversion to WKT (or use geo:asGeoJSON)",olca.csv:43
-all,ModelType,,structural,"enum of root entity types; corresponds to schema classes, not to data values (not used by any property in olca-schema)",olca.csv:24
-all,NwFactor,NwFactor,exact,,olca.csv:220
-all,NwFactor.impactCategory,NwFactor.category,exact,,olca.csv:221
-all,NwFactor.normalisationFactor,NwFactor.normalisation,exact,,olca.csv:222
-all,NwFactor.weightingFactor,NwFactor.weighting,exact,,olca.csv:223
-all,NwSet,NwSet,exact,olca NwSet is a RefEntity embedded in its ImpactMethod,olca.csv:217
-all,NwSet.factors,NwSet.factors,exact,,olca.csv:218
-all,NwSet.weightedScoreUnit,NwSet.weighted_score_unit,exact,,olca.csv:219
-all,Parameter,Parameter,exact,name (RefEntity.name) is the formula variable name,olca.csv:164
-all,Parameter.formula,Parameter.value;Measure.formula;Formula.expression,close,formula text; Formula.language = 'olca'; only dependent parameters,olca.csv:165
-all,Parameter.isInputParameter,Parameter.is_input,exact,,olca.csv:166
-all,Parameter.parameterScope,Parameter.scope,close,enum → concept in scheme 'parameter scopes',olca.csv:167
-all,Parameter.uncertainty,Parameter.value;Measure.uncertainty,exact,input parameters only,olca.csv:168
-all,Parameter.value,Parameter.value;Measure.value,exact,,olca.csv:169
-all,ParameterRedef,ParameterRedefinition,exact,,olca.csv:171
-all,ParameterRedef.context,ParameterRedefinition.context,exact,process or LCIA method/category; none = global,olca.csv:172
-all,ParameterRedef.description,ParameterRedefinition.description,exact,,olca.csv:173
-all,ParameterRedef.isProtected,ParameterRedefinition.is_protected,exact,,olca.csv:174
-all,ParameterRedef.name,ParameterRedefinition.name,exact,,olca.csv:175
-all,ParameterRedef.uncertainty,ParameterRedefinition.value;Measure.uncertainty,exact,,olca.csv:176
-all,ParameterRedef.value,ParameterRedefinition.value;Measure.value,exact,,olca.csv:177
-all,ParameterRedefSet,ParameterSet,exact,,olca.csv:178
-all,ParameterRedefSet.description,ParameterSet.description,exact,,olca.csv:179
-all,ParameterRedefSet.isBaseline,ParameterSet.is_baseline,exact,,olca.csv:180
-all,ParameterRedefSet.name,ParameterSet.name,exact,,olca.csv:181
-all,ParameterRedefSet.parameters,ParameterSet.parameters,exact,,olca.csv:182
-all,ParameterScope,Parameter.scope,close,"enum → concept (PROCESS_SCOPE, IMPACT_SCOPE, GLOBAL_SCOPE) in scheme 'parameter scopes'",olca.csv:170
-all,Process,Activity,exact,,olca.csv:68
-all,Process.allocationFactors,Activity.allocation;Allocation.factors,exact,,olca.csv:69
-all,Process.defaultAllocationMethod,Allocation.default_method,close,enum → concept in scheme 'allocation methods',olca.csv:70
-all,Process.exchanges,Activity.flows,exact,,olca.csv:71
-all,Process.lastInternalId,,structural,bookkeeping counter for exchange internal IDs; no content,olca.csv:72
-all,Process.location,Activity.geography;Geography.location,exact,,olca.csv:73
-all,Process.parameters,Activity.parameters,exact,process-scope parameters,olca.csv:74
-all,Process.processDocumentation,,structural,"container; its fields map to DatasetRecord, Purpose, Publication, Representativeness, Completeness, ModellingApproach, Technology, TimeExtent, Geography",olca.csv:75
-all,Process.processType,Activity.activity_kind,close,enum → concept in scheme 'activity kinds',olca.csv:76
-all,Process.dqSystem,Activity.dq_system,exact,,olca.csv:77
-all,Process.exchangeDqSystem,Activity.flow_dq_system,exact,,olca.csv:78
-all,Process.socialDqSystem,Activity.social_dq_system,exact,,olca.csv:79
-all,Process.dqEntry,Activity.data_quality;QualityScore.value,close,vector '(1;3;2;5;1)' → one QualityScore per position; indicator = the indicator at that position of Process.dqSystem,olca.csv:80
-all,Process.isInfrastructureProcess,Activity.is_infrastructure,exact,,olca.csv:81
-all,Process.socialAspects,Activity.social_aspects,exact,,olca.csv:82
-all,ProcessDocumentation,,structural,container of process documentation; fields map to the documentation modules of Activity and its DatasetRecord,olca.csv:84
-all,ProcessDocumentation.completenessDescription,Activity.completeness;Completeness.description,exact,free text; olca-schema gives no definition,olca.csv:85
-all,ProcessDocumentation.creationDate,DatasetRecord.created,exact,,olca.csv:86
-all,ProcessDocumentation.dataCollectionDescription,Activity.representativeness;Representativeness.data_collection,exact,olca-schema gives no definition; may be used for the data collection period (TimeExtent.data_collection_period) in practice - uncertain,olca.csv:87
-all,ProcessDocumentation.dataDocumentor,DatasetRecord.attributions;Attribution.agent,close,Ref[Actor] → Attribution with role 'documentor',olca.csv:88
-all,ProcessDocumentation.dataGenerator,DatasetRecord.attributions;Attribution.agent,close,Ref[Actor] → Attribution with role 'data generator',olca.csv:89
-all,ProcessDocumentation.dataSelectionDescription,Representativeness.data_selection,exact,,olca.csv:90
-all,ProcessDocumentation.dataSetOwner,DatasetRecord.attributions;Attribution.agent,close,Ref[Actor] → Attribution with role 'owner',olca.csv:91
-all,ProcessDocumentation.dataTreatmentDescription,Representativeness.data_treatment,exact,,olca.csv:92
-all,ProcessDocumentation.geographyDescription,Activity.geography;Geography.description,close,plain string → RichText,olca.csv:93
-all,ProcessDocumentation.intendedApplication,DatasetRecord.purpose;Purpose.intended_applications,exact,,olca.csv:94
-all,ProcessDocumentation.inventoryMethodDescription,Activity.modelling;ModellingApproach.description,exact,,olca.csv:95
-all,ProcessDocumentation.isCopyrightProtected,DatasetRecord.publication;Publication.copyright,exact,,olca.csv:96
-all,ProcessDocumentation.modelingConstantsDescription,ModellingApproach.modelling_constants,exact,,olca.csv:97
-all,ProcessDocumentation.projectDescription,Purpose.project,exact,,olca.csv:98
-all,ProcessDocumentation.publication,Publication.published_in;SourceUse.source,close,Ref[Source] wrapped in a SourceUse (no pages),olca.csv:99
-all,ProcessDocumentation.restrictionsDescription,Publication.access_restrictions,exact,olca-schema gives no definition; read as access and use restrictions - uncertain,olca.csv:100
-all,ProcessDocumentation.samplingDescription,Representativeness.sampling,close,plain string → RichText,olca.csv:101
-all,ProcessDocumentation.sources,Representativeness.data_sources;SourceUse.source,close,each Ref[Source] wrapped in a SourceUse (no pages),olca.csv:102
-all,ProcessDocumentation.technologyDescription,Activity.technology;Technology.description,close,plain string → RichText,olca.csv:103
-all,ProcessDocumentation.timeDescription,Activity.time;TimeExtent.description,close,plain string → RichText,olca.csv:104
-all,ProcessDocumentation.validFrom,TimeExtent.start,exact,start of the time period the process data are valid for (not dataset validity),olca.csv:105
-all,ProcessDocumentation.validUntil,TimeExtent.end,exact,end of the time period the process data are valid for; not ILCD 'data set valid until' (TimeExtent.valid_until) - olca-schema gives no definition,olca.csv:106
-all,ProcessDocumentation.useAdvice,Purpose.use_advice,exact,,olca.csv:107
-all,ProcessDocumentation.flowCompleteness,Completeness.per_topic,exact,list of AspectValue key/value pairs,olca.csv:108
-all,ProcessDocumentation.complianceDeclarations,DatasetRecord.compliance,exact,,olca.csv:109
-all,ProcessDocumentation.reviews,DatasetRecord.reviews,exact,,olca.csv:110
-all,ProcessLink,ActivityLink,exact,,olca.csv:234
-all,ProcessLink.exchange,ActivityLink.consumer_flow,close,ExchangeRef (internalId in the linked process) → Ref[Flow],olca.csv:235
-all,ProcessLink.flow,ActivityLink.flow_object,exact,,olca.csv:236
-all,ProcessLink.process,ActivityLink.consumer,close,Ref[Process] → the ActivityInstance of that process in the model,olca.csv:237
-all,ProcessLink.provider,ActivityLink.provider,close,"Ref to the provider process, product system or result → its ActivityInstance",olca.csv:238
-all,ProcessType,Activity.activity_kind,close,"enum → concept (LCI_RESULT, UNIT_PROCESS) in scheme 'activity kinds'",olca.csv:83
-all,ProductSystem,LifeCycleModel,exact,,olca.csv:224
-all,ProductSystem.parameterSets,LifeCycleModel.parameter_sets,exact,,olca.csv:225
-all,ProductSystem.processLinks,LifeCycleModel.links,exact,,olca.csv:226
-all,ProductSystem.processes,LifeCycleModel.instances;ActivityInstance.activity,close,list of Refs → one ActivityInstance per process; refs may also be sub-systems or results (ActivityInstance.activity allows both),olca.csv:227
-all,ProductSystem.refExchange,LifeCycleModel.reference_flow,close,ExchangeRef (internalId in refProcess) → Ref[Flow],olca.csv:228
-all,ProductSystem.refProcess,LifeCycleModel.reference_activity,exact,,olca.csv:229
-all,ProductSystem.targetAmount,LifeCycleModel.target_amount;Measure.value,exact,,olca.csv:230
-all,ProductSystem.targetFlowProperty,Measure.quantity,exact,,olca.csv:231
-all,ProductSystem.targetUnit,Measure.unit,exact,,olca.csv:232
-all,ProductSystem.analysisGroups,LifeCycleModel.groups,exact,,olca.csv:233
-all,Project,Project,exact,,olca.csv:248
-all,Project.impactMethod,Project.method,exact,,olca.csv:249
-all,Project.isWithCosts,Project.with_costs,exact,,olca.csv:250
-all,Project.isWithRegionalization,Project.with_regionalization,exact,,olca.csv:251
-all,Project.nwSet,Project.nw_set,close,olca embeds the NwSet (of the impact method); schema holds a Ref[NwSet],olca.csv:252
-all,Project.variants,Project.variants,exact,,olca.csv:253
-all,ProjectVariant,ProjectVariant,exact,,olca.csv:254
-all,ProjectVariant.allocationMethod,ProjectVariant.allocation_method,close,enum → concept in scheme 'allocation methods',olca.csv:255
-all,ProjectVariant.amount,ProjectVariant.amount;Measure.value,exact,,olca.csv:256
-all,ProjectVariant.description,ProjectVariant.description,exact,,olca.csv:257
-all,ProjectVariant.isDisabled,ProjectVariant.is_disabled,exact,,olca.csv:258
-all,ProjectVariant.name,ProjectVariant.name,exact,,olca.csv:259
-all,ProjectVariant.parameterRedefs,ProjectVariant.parameters,exact,,olca.csv:260
-all,ProjectVariant.productSystem,ProjectVariant.model,exact,,olca.csv:261
-all,ProjectVariant.unit,Measure.unit,exact,unit of the variant's amount,olca.csv:262
-all,ProviderLinking,LinkingConfig.provider_linking,close,"enum → concept (IGNORE_DEFAULTS, PREFER_DEFAULTS, ONLY_DEFAULTS)",olca.csv:247
-all,Ref,,structural,reference construct; each Ref-typed field maps to the schema Ref[T] field that holds it; @id → the IRI,olca.csv:15
-all,Ref.category,Resource.classifications,label,category path of the referenced entity,olca.csv:16
-all,Ref.refUnit,FlowObject.reference_unit;ImpactCategory.reference_unit;QuantityKind.default_unit,label,"reference unit name of the referenced flow, impact category or flow property",olca.csv:17
-all,Ref.location,Location.code,label,location name or code of the referenced process or flow,olca.csv:18
-all,Ref.flowType,FlowObject.flow_type,label,flow type of the referenced flow,olca.csv:19
-all,Ref.processType,Activity.activity_kind,label,process type of the referenced process,olca.csv:20
-all,Ref.library,DatasetRecord.library,label,library of the referenced data set (service APIs only),olca.csv:21
-all,RefEntity,Resource,exact,abstract base of all identifiable entities,olca.csv:4
-all,RefEntity.@id,Resource.id,exact,"declared once, applies to all RefEntity/RootEntity subclasses",olca.csv:5
-all,RefEntity.name,Resource.name,exact,applies to all subclasses; in a Ref it is a label of the referenced resource; for Parameter the name is also the formula variable name (Measure.variable_name),olca.csv:6
-all,RefEntity.description,Resource.description,exact,applies to all subclasses,olca.csv:7
-all,Result,CalculationResult,exact,,olca.csv:263
-all,Result.flowResults,CalculationResult.inventory,exact,,olca.csv:264
-all,Result.impactMethod,CalculationResult.method,exact,,olca.csv:265
-all,Result.impactResults,CalculationResult.impacts,exact,,olca.csv:266
-all,Result.productSystem,CalculationResult.model,exact,,olca.csv:267
-all,Review,Review,exact,,olca.csv:114
-all,Review.reviewType,Review.review_type,close,free string (no enum in olca) → concept in scheme 'review types',olca.csv:115
-all,Review.scopes,Review.scopes,exact,,olca.csv:116
-all,Review.details,Review.details,close,plain string → RichText,olca.csv:117
-all,Review.report,Review.report,exact,,olca.csv:118
-all,Review.assessment,Review.assessment,close,list of AspectValue → dict aspect → value,olca.csv:119
-all,Review.reviewers,Review.reviewers,exact,,olca.csv:120
-all,ReviewScope,ReviewScope,exact,,olca.csv:121
-all,ReviewScope.name,ReviewScope.scope,close,free string → concept in scheme 'review scopes',olca.csv:122
-all,ReviewScope.methods,ReviewScope.methods,close,free strings → concepts in scheme 'review methods',olca.csv:123
-all,RiskLevel,SocialAspect.risk_level,close,enum → concept in scheme 'risk levels',olca.csv:299
-all,RootEntity,Resource;DatasetRecord,close,a stand-alone data set: split into the Resource and its DatasetRecord (Resource.record); applies to all root entity types,olca.csv:8
-all,RootEntity.category,Resource.classifications;Classification.path,close,'/'-separated category path → list of concepts (top level first) in a per-model-type olca category scheme; applies to all subclasses,olca.csv:9
-all,RootEntity.lastChange,DatasetRecord.modified,exact,applies to all subclasses,olca.csv:10
-all,RootEntity.tags,Resource.tags,exact,applies to all subclasses,olca.csv:11
-all,RootEntity.version,DatasetRecord.version,exact,MAJOR.MINOR.PATCH with optional leading zeros; normalise (01.00.00 = 1.0.0); applies to all subclasses,olca.csv:12
-all,RootEntity.library,DatasetRecord.library,exact,service-API only; applies to all subclasses,olca.csv:13
-all,RootEntity.otherProperties,Resource.extensions,related,format extension point; arbitrary JSON; applies to all subclasses,olca.csv:14
-all,SocialAspect,SocialAspect,exact,,olca.csv:291
-all,SocialAspect.activityValue,SocialAspect.activity_value,exact,,olca.csv:292
-all,SocialAspect.comment,SocialAspect.comment,exact,,olca.csv:293
-all,SocialAspect.quality,SocialAspect.quality;QualityScore.value,close,"vector '(3,1,2,4,1)' → one QualityScore per position; indicator = the indicator at that position of Process.socialDqSystem",olca.csv:294
-all,SocialAspect.rawAmount,SocialAspect.raw_amount,exact,,olca.csv:295
-all,SocialAspect.riskLevel,SocialAspect.risk_level,close,enum → concept in scheme 'risk levels',olca.csv:296
-all,SocialAspect.socialIndicator,SocialAspect.indicator,exact,,olca.csv:297
-all,SocialAspect.source,SocialAspect.source,exact,,olca.csv:298
-all,SocialIndicator,SocialIndicator,exact,,olca.csv:285
-all,SocialIndicator.activityQuantity,SocialIndicator.activity_quantity,exact,,olca.csv:286
-all,SocialIndicator.activityUnit,SocialIndicator.activity_unit,exact,,olca.csv:287
-all,SocialIndicator.activityVariable,SocialIndicator.activity_variable,exact,,olca.csv:288
-all,SocialIndicator.evaluationScheme,SocialIndicator.evaluation_scheme,exact,,olca.csv:289
-all,SocialIndicator.unitOfMeasurement,SocialIndicator.unit_of_measurement,exact,,olca.csv:290
-all,Source,Source,exact,,olca.csv:34
-all,Source.externalFile,Source.file,exact,relative or absolute URL of the attached file,olca.csv:35
-all,Source.textReference,Source.citation,exact,full text reference,olca.csv:36
-all,Source.url,Source.url,exact,,olca.csv:37
-all,Source.year,Source.year,exact,,olca.csv:38
-all,Uncertainty,Distribution,close,one class for all types → Distribution subclass chosen by distributionType,olca.csv:147
-all,Uncertainty.distributionType,Measure.uncertainty,close,"LOG_NORMAL → LogNormal, NORMAL → Normal, TRIANGLE → Triangular, UNIFORM → Uniform (class of the distribution)",olca.csv:148
-all,Uncertainty.geomMean,LogNormal.geometric_mean,exact,,olca.csv:149
-all,Uncertainty.geomSd,LogNormal.geometric_sd,exact,"geometric standard deviation exp(sigma), not squared (unlike ILCD)",olca.csv:150
-all,Uncertainty.maximum,Triangular.maximum;Uniform.maximum,exact,,olca.csv:151
-all,Uncertainty.mean,Normal.mean,exact,arithmetic mean,olca.csv:152
-all,Uncertainty.minimum,Triangular.minimum;Uniform.minimum,exact,,olca.csv:153
-all,Uncertainty.mode,Triangular.mode,exact,,olca.csv:154
-all,Uncertainty.sd,Normal.sd,exact,arithmetic standard deviation,olca.csv:155
-all,UncertaintyType,Measure.uncertainty,close,enum → class of the distribution (scheme 'uncertainty types'),olca.csv:156
-all,Unit,Unit,exact,"olca Unit is a RefEntity (id, name, description), not a root entity",olca.csv:47
-all,Unit.conversionFactor,Unit.factor_to_reference,exact,conversion factor to the reference unit of the unit group,olca.csv:48
-all,Unit.isRefUnit,Unit.is_reference;UnitGroup.reference_unit,close,true → also set UnitGroup.reference_unit to this unit,olca.csv:49
-all,Unit.synonyms,Resource.synonyms,exact,,olca.csv:50
-all,UnitGroup,UnitGroup,exact,,olca.csv:44
-all,UnitGroup.defaultFlowProperty,UnitGroup.default_quantity,exact,,olca.csv:45
-all,UnitGroup.units,UnitGroup.units,exact,,olca.csv:46
+dataset,path,target,relation,reason,note,rule
+all,Actor,Agent,exact,,person or organisation; olca has no person/organisation kind,olca.csv:25
+all,Actor.address,Agent.contact;ContactPoint.address,exact,,,olca.csv:26
+all,Actor.city,ContactPoint.city,exact,,,olca.csv:27
+all,Actor.country,ContactPoint.country,exact,,,olca.csv:28
+all,Actor.email,ContactPoint.email,exact,,,olca.csv:29
+all,Actor.telefax,ContactPoint.telefax,exact,,,olca.csv:30
+all,Actor.telephone,ContactPoint.telephone,exact,,,olca.csv:31
+all,Actor.website,ContactPoint.website,exact,,,olca.csv:32
+all,Actor.zipCode,ContactPoint.postal_code,exact,,,olca.csv:33
+all,AllocationFactor,AllocationFactor,exact,,,olca.csv:157
+all,AllocationFactor.allocationType,AllocationFactor.method,close,,enum → concept in scheme 'allocation methods',olca.csv:158
+all,AllocationFactor.exchange,AllocationFactor.applies_to,close,,one ExchangeRef (causal allocation only) → one-element list; missing = all non-product flows,olca.csv:159
+all,AllocationFactor.formula,AllocationFactor.fraction;Measure.formula;Formula.expression,close,,formula text; Formula.language = 'olca',olca.csv:160
+all,AllocationFactor.product,AllocationFactor.product,exact,,the product flow object (olca Flow); the exchange is AllocationFactor.co_product,olca.csv:161
+all,AllocationFactor.value,AllocationFactor.fraction;Measure.value,exact,,fraction 0..1,olca.csv:162
+all,AllocationType,Allocation.default_method;AllocationFactor.method;ProjectVariant.allocation_method,close,,enum → concept in scheme 'allocation methods',olca.csv:163
+all,AnalysisGroup,ActivityGroup,exact,,,olca.csv:239
+all,AnalysisGroup.name,ActivityGroup.name,exact,,,olca.csv:240
+all,AnalysisGroup.color,ActivityGroup.color,exact,,#RRGGBB,olca.csv:241
+all,AnalysisGroup.processes,ActivityGroup.members,close,,process Refs → the ActivityInstances of those processes (members may be sub-systems or results),olca.csv:242
+all,AspectValue,CompletenessStatement;ComplianceAspect;Review.assessment,related,,"generic key/value pair; target depends on the using field (flowCompleteness → CompletenessStatement, ComplianceDeclaration.aspects → ComplianceAspect, Review.assessment → dict entry)",olca.csv:111
+all,AspectValue.aspect,CompletenessStatement.topic;ComplianceAspect.aspect;Review.assessment,close,,"free string → concept (or dict key for Review.assessment), depending on context",olca.csv:112
+all,AspectValue.value,CompletenessStatement.value;ComplianceAspect.value;Review.assessment,close,,"free string → concept (or dict value for Review.assessment), depending on context",olca.csv:113
+all,ComplianceDeclaration,ComplianceDeclaration,exact,,,olca.csv:124
+all,ComplianceDeclaration.system,ComplianceDeclaration.system,exact,,,olca.csv:125
+all,ComplianceDeclaration.comment,ComplianceDeclaration.comment,exact,,,olca.csv:126
+all,ComplianceDeclaration.aspects,ComplianceDeclaration.aspects,exact,,list of AspectValue,olca.csv:127
+all,Currency,Currency,exact,,,olca.csv:281
+all,Currency.code,Currency.code,exact,,,olca.csv:282
+all,Currency.conversionFactor,Currency.factor_to_reference,exact,,factor relative to refCurrency; olca-schema does not state the direction (assumed: multiply to get the reference currency),olca.csv:283
+all,Currency.refCurrency,Currency.reference_currency,exact,,,olca.csv:284
+all,DQIndicator,DQIndicator,exact,,,olca.csv:187
+all,DQIndicator.name,DQIndicator.name,exact,,,olca.csv:188
+all,DQIndicator.position,DQIndicator.position,exact,,,olca.csv:189
+all,DQIndicator.scores,DQIndicator.scores,exact,,,olca.csv:190
+all,DQScore,DQScoreDefinition,exact,,,olca.csv:191
+all,DQScore.description,DQScoreDefinition.description,exact,,,olca.csv:192
+all,DQScore.label,DQScoreDefinition.label,exact,,,olca.csv:193
+all,DQScore.position,DQScoreDefinition.position,exact,,,olca.csv:194
+all,DQScore.uncertainty,DQScoreDefinition.uncertainty,exact,,,olca.csv:195
+all,DQSystem,DQSystem,exact,,,olca.csv:183
+all,DQSystem.hasUncertainties,DQSystem.has_uncertainties,exact,,,olca.csv:184
+all,DQSystem.source,DQSystem.source,exact,,,olca.csv:185
+all,DQSystem.indicators,DQSystem.indicators,exact,,,olca.csv:186
+all,Direction,Direction;ImpactCategory.direction,close,,enum INPUT/OUTPUT → Direction.INPUT/OUTPUT,olca.csv:216
+all,Entity,,structural,,abstract base class of the openLCA model; no content,olca.csv:2
+all,Entity.@type,,structural,,serialisation plumbing: JSON-LD type; fixed by the schema class (applies to all subclasses),olca.csv:3
+all,Epd,EPD,exact,,,olca.csv:300
+all,Epd.manufacturer,DatasetRecord.attributions;Attribution.agent,close,,Ref[Actor] → Attribution with role 'manufacturer',olca.csv:301
+all,Epd.modules,EPD.modules,exact,,,olca.csv:302
+all,Epd.pcr,EPD.pcr,exact,,,olca.csv:303
+all,Epd.product,EPD.product,exact,,,olca.csv:304
+all,Epd.programOperator,DatasetRecord.attributions;Attribution.agent,close,,Ref[Actor] → Attribution with role 'programme operator',olca.csv:305
+all,Epd.urn,EPD.urn,exact,,,olca.csv:306
+all,Epd.verifier,DatasetRecord.attributions;Attribution.agent,close,,Ref[Actor] → Attribution with role 'verifier',olca.csv:307
+all,Epd.epdType,EPD.epd_type,close,,enum → concept in scheme 'EPD types',olca.csv:308
+all,Epd.validFrom,EPD.valid;TimeExtent.start,exact,,,olca.csv:309
+all,Epd.validUntil,EPD.valid;TimeExtent.end,exact,,,olca.csv:310
+all,Epd.location,EPD.location,exact,,,olca.csv:311
+all,Epd.originalEpd,EPD.original,exact,,,olca.csv:312
+all,Epd.manufacturing,EPD.manufacturing,exact,,,olca.csv:313
+all,Epd.productUsage,EPD.product_usage,exact,,,olca.csv:314
+all,Epd.useAdvice,EPD.use_advice,exact,,,olca.csv:315
+all,Epd.registrationId,EPD.registration_id,exact,,,olca.csv:316
+all,Epd.dataGenerator,DatasetRecord.attributions;Attribution.agent,close,,Ref[Actor] → Attribution with role 'data generator',olca.csv:317
+all,EpdModule,EPDModule,exact,,,olca.csv:319
+all,EpdModule.multiplier,EPDModule.multiplier,exact,,,olca.csv:320
+all,EpdModule.name,EPDModule.name,exact,,,olca.csv:321
+all,EpdModule.result,EPDModule.result,exact,,,olca.csv:322
+all,EpdProduct,EPDProduct,exact,,,olca.csv:323
+all,EpdProduct.amount,EPDProduct.amount;Measure.value,exact,,,olca.csv:324
+all,EpdProduct.flow,EPDProduct.flow_object,exact,,,olca.csv:325
+all,EpdProduct.flowProperty,Measure.quantity,exact,,missing = reference flow property,olca.csv:326
+all,EpdProduct.unit,Measure.unit,exact,,missing = reference unit,olca.csv:327
+all,EpdType,EPD.epd_type,close,,enum → concept in scheme 'EPD types',olca.csv:318
+all,Exchange,Flow,exact,,olca Exchange = schema Flow (a quantity of a flow object in an activity),olca.csv:128
+all,Exchange.amount,Flow.amount;Measure.value,exact,,,olca.csv:129
+all,Exchange.amountFormula,Measure.formula;Formula.expression,close,,formula text; Formula.language = 'olca',olca.csv:130
+all,Exchange.baseUncertainty,LogNormal.variance,related,,undocumented in olca-schema; presumably the basic uncertainty used with the exchange dqEntry to derive a distribution (pedigree approach); exact definition and unit (variance vs GSD) uncertain,olca.csv:131
+all,Exchange.costFormula,Flow.cost;Measure.formula;Formula.expression,close,,cost formula text; Formula.language = 'olca',olca.csv:132
+all,Exchange.costValue,Flow.cost;Measure.value,exact,,,olca.csv:133
+all,Exchange.currency,Flow.cost;Measure.unit,close,,Ref[Currency] as the unit of the cost measure (Currency ⊑ om:Unit),olca.csv:134
+all,Exchange.defaultProvider,Flow.provider,exact,,only a default; product systems may link other providers,olca.csv:135
+all,Exchange.description,Flow.comment,exact,,,olca.csv:136
+all,Exchange.dqEntry,Flow.data_quality;QualityScore.value,close,,vector '(1;3;2;5;1)' → one QualityScore per position; indicator = the indicator at that position of Process.exchangeDqSystem,olca.csv:137
+all,Exchange.flow,Flow.flow_object,exact,,,olca.csv:138
+all,Exchange.flowProperty,Measure.quantity,exact,,,olca.csv:139
+all,Exchange.internalId,Flow.internal_id,close,,int → string,olca.csv:140
+all,Exchange.isAvoidedProduct,Flow.is_avoided,exact,,note: avoided products are stored with isInput=true (see isInput),olca.csv:141
+all,Exchange.isInput,Flow.direction,close,,"true → INPUT, false → OUTPUT; for avoided products/wastes the direction follows olca's linking logic (avoided product = input), not the UI display",olca.csv:142
+all,Exchange.isQuantitativeReference,Flow.is_reference;QuantitativeReference.flows,close,,true → Flow.is_reference and add the flow to Activity.quantitative_reference.flows,olca.csv:143
+all,Exchange.location,Flow.location,exact,,,olca.csv:144
+all,Exchange.uncertainty,Measure.uncertainty,exact,,,olca.csv:145
+all,Exchange.unit,Measure.unit,exact,,,olca.csv:146
+all,ExchangeRef,,structural,,reference construct for an exchange within a process; the using field maps to a Ref[Flow] field,olca.csv:22
+all,ExchangeRef.internalId,Flow.internal_id,close,,int → string; together with the process reference identifies the schema Flow (IRI of the Ref[Flow]),olca.csv:23
+all,Flow,FlowObject,exact,,"olca Flow is the thing that flows (schema FlowObject), not the schema Flow",olca.csv:59
+all,Flow.cas,FlowObject.cas_number,exact,,,olca.csv:60
+all,Flow.flowProperties,FlowObject.properties,exact,,,olca.csv:61
+all,Flow.flowType,FlowObject.flow_type,close,,enum → concept in scheme 'flow types',olca.csv:62
+all,Flow.formula,FlowObject.formula,exact,,chemical formula,olca.csv:63
+all,Flow.isInfrastructureFlow,FlowObject.is_infrastructure,exact,,,olca.csv:64
+all,Flow.location,FlowObject.location,exact,,,olca.csv:65
+all,Flow.synonyms,Resource.synonyms,close,,one packed string → split on ';' into LangStrings,olca.csv:66
+all,FlowMap,FlowMapping,exact,,,olca.csv:328
+all,FlowMap.mappings,FlowMapping.entries,exact,,,olca.csv:329
+all,FlowMap.source,FlowMapping.source_list,close,,"untyped Ref (id, name, description) of a flow list → Ref[ConceptScheme]",olca.csv:330
+all,FlowMap.target,FlowMapping.target_list,close,,"untyped Ref (id, name, description) of a flow list → Ref[ConceptScheme]",olca.csv:331
+all,FlowMapEntry,FlowMappingEntry,exact,,olca has no mapping relation; FlowMappingEntry.relation stays empty (implicitly exact),olca.csv:332
+all,FlowMapEntry.conversionFactor,FlowMappingEntry.conversion_factor,exact,,,olca.csv:333
+all,FlowMapEntry.from,,structural,,container FlowMapRef; its fields map to FlowMappingEntry.source_*,olca.csv:334
+all,FlowMapEntry.to,,structural,,container FlowMapRef; its fields map to FlowMappingEntry.target_*,olca.csv:335
+all,FlowMapRef,,structural,,container for one side of a mapping; fields map to source_* (under from) or target_* (under to),olca.csv:336
+all,FlowMapRef.flow,FlowMappingEntry.source_flow;FlowMappingEntry.target_flow,exact,,"source_flow under from, target_flow under to",olca.csv:337
+all,FlowMapRef.flowProperty,FlowMappingEntry.source_quantity;FlowMappingEntry.target_quantity,exact,,"source_* under from, target_* under to",olca.csv:338
+all,FlowMapRef.unit,FlowMappingEntry.source_unit;FlowMappingEntry.target_unit,exact,,"source_* under from, target_* under to",olca.csv:339
+all,FlowMapRef.provider,FlowMappingEntry.source_provider;FlowMappingEntry.target_provider,exact,,"source_provider under from, target_provider under to",olca.csv:340
+all,FlowProperty,QuantityKind,exact,,,olca.csv:51
+all,FlowProperty.flowPropertyType,QuantityKind.kind,close,,enum → concept in scheme 'flow property types',olca.csv:52
+all,FlowProperty.unitGroup,QuantityKind.unit_group,exact,,,olca.csv:53
+all,FlowPropertyFactor,PropertyValue,exact,,,olca.csv:55
+all,FlowPropertyFactor.conversionFactor,PropertyValue.amount;Measure.value,close,,amount of this flow property (in its unit group's reference unit) per reference unit of the flow's reference flow property; reference property has 1.0,olca.csv:56
+all,FlowPropertyFactor.isRefFlowProperty,PropertyValue.is_reference;FlowObject.reference_quantity,close,,true → also set FlowObject.reference_quantity,olca.csv:57
+all,FlowPropertyFactor.flowProperty,PropertyValue.quantity,exact,,,olca.csv:58
+all,FlowPropertyType,QuantityKind.kind,close,,"enum → concept (ECONOMIC_QUANTITY, PHYSICAL_QUANTITY)",olca.csv:54
+all,FlowResult,Flow,exact,,an inventory flow of a CalculationResult,olca.csv:268
+all,FlowResult.amount,Flow.amount;Measure.value,exact,,,olca.csv:269
+all,FlowResult.description,Flow.comment,exact,,,olca.csv:270
+all,FlowResult.flow,Flow.flow_object,exact,,,olca.csv:271
+all,FlowResult.flowProperty,Measure.quantity,exact,,missing = reference flow property of the flow,olca.csv:272
+all,FlowResult.isInput,Flow.direction,close,,"true → INPUT, false → OUTPUT",olca.csv:273
+all,FlowResult.isRefFlow,Flow.is_reference,exact,,,olca.csv:274
+all,FlowResult.location,Flow.location,exact,,regionalised results,olca.csv:275
+all,FlowResult.unit,Measure.unit,exact,,missing = reference unit,olca.csv:276
+all,FlowType,FlowObject.flow_type,close,,"enum → concept (ELEMENTARY_FLOW, PRODUCT_FLOW, WASTE_FLOW) in scheme 'flow types'",olca.csv:67
+all,ImpactCategory,ImpactCategory,exact,,,olca.csv:201
+all,ImpactCategory.code,ImpactCategory.code,exact,,,olca.csv:202
+all,ImpactCategory.impactFactors,ImpactCategory.factors,exact,,,olca.csv:203
+all,ImpactCategory.parameters,ImpactCategory.parameters,exact,,impact-scope parameters,olca.csv:204
+all,ImpactCategory.refUnit,ImpactCategory.reference_unit,exact,,"unit name as string, e.g. 'kg CO2-eq.'",olca.csv:205
+all,ImpactCategory.direction,ImpactCategory.direction,exact,,,olca.csv:206
+all,ImpactCategory.source,ImpactCategory.source,exact,,,olca.csv:207
+all,ImpactFactor,CharacterisationFactor,exact,,direction is taken from ImpactCategory.direction,olca.csv:208
+all,ImpactFactor.flow,CharacterisationFactor.flow_object,exact,,,olca.csv:209
+all,ImpactFactor.flowProperty,Measure.quantity,exact,,quantity of the flow the factor is related to,olca.csv:210
+all,ImpactFactor.location,CharacterisationFactor.location,exact,,,olca.csv:211
+all,ImpactFactor.unit,Measure.unit,exact,,flow unit the factor is related to (denominator unit),olca.csv:212
+all,ImpactFactor.value,CharacterisationFactor.value;Measure.value,exact,,,olca.csv:213
+all,ImpactFactor.formula,Measure.formula;Formula.expression,close,,formula text; Formula.language = 'olca',olca.csv:214
+all,ImpactFactor.uncertainty,Measure.uncertainty,exact,,,olca.csv:215
+all,ImpactMethod,ImpactMethod,exact,,,olca.csv:196
+all,ImpactMethod.code,ImpactMethod.code,exact,,,olca.csv:197
+all,ImpactMethod.impactCategories,ImpactMethod.categories,exact,,,olca.csv:198
+all,ImpactMethod.nwSets,ImpactMethod.nw_sets,exact,,,olca.csv:199
+all,ImpactMethod.source,ImpactMethod.source,exact,,,olca.csv:200
+all,ImpactResult,ImpactResult,exact,,,olca.csv:277
+all,ImpactResult.amount,ImpactResult.amount;Measure.value,exact,,,olca.csv:278
+all,ImpactResult.description,ImpactResult.comment,exact,,,olca.csv:279
+all,ImpactResult.indicator,ImpactResult.category,exact,,,olca.csv:280
+all,LinkingConfig,LinkingConfig,exact,,,olca.csv:243
+all,LinkingConfig.providerLinking,LinkingConfig.provider_linking,close,,enum → concept in scheme 'provider linking',olca.csv:244
+all,LinkingConfig.preferUnitProcesses,LinkingConfig.prefer_unit_processes,exact,,,olca.csv:245
+all,LinkingConfig.cutoff,LinkingConfig.cutoff,exact,,,olca.csv:246
+all,Location,Location,exact,,,olca.csv:39
+all,Location.code,Location.code,exact,,,olca.csv:40
+all,Location.latitude,Location.latitude,exact,,,olca.csv:41
+all,Location.longitude,Location.longitude,exact,,,olca.csv:42
+all,Location.geometry,Location.geometry,close,,"GeoJSON object → geometry literal; schema term is geo:asWKT, so conversion to WKT (or use geo:asGeoJSON)",olca.csv:43
+all,ModelType,,structural,,"enum of root entity types; corresponds to schema classes, not to data values (not used by any property in olca-schema)",olca.csv:24
+all,NwFactor,NwFactor,exact,,,olca.csv:220
+all,NwFactor.impactCategory,NwFactor.category,exact,,,olca.csv:221
+all,NwFactor.normalisationFactor,NwFactor.normalisation,exact,,,olca.csv:222
+all,NwFactor.weightingFactor,NwFactor.weighting,exact,,,olca.csv:223
+all,NwSet,NwSet,exact,,olca NwSet is a RefEntity embedded in its ImpactMethod,olca.csv:217
+all,NwSet.factors,NwSet.factors,exact,,,olca.csv:218
+all,NwSet.weightedScoreUnit,NwSet.weighted_score_unit,exact,,,olca.csv:219
+all,Parameter,Parameter,exact,,name (RefEntity.name) is the formula variable name,olca.csv:164
+all,Parameter.formula,Parameter.value;Measure.formula;Formula.expression,close,,formula text; Formula.language = 'olca'; only dependent parameters,olca.csv:165
+all,Parameter.isInputParameter,Parameter.is_input,exact,,,olca.csv:166
+all,Parameter.parameterScope,Parameter.scope,close,,enum → concept in scheme 'parameter scopes',olca.csv:167
+all,Parameter.uncertainty,Parameter.value;Measure.uncertainty,exact,,input parameters only,olca.csv:168
+all,Parameter.value,Parameter.value;Measure.value,exact,,,olca.csv:169
+all,ParameterRedef,ParameterRedefinition,exact,,,olca.csv:171
+all,ParameterRedef.context,ParameterRedefinition.context,exact,,process or LCIA method/category; none = global,olca.csv:172
+all,ParameterRedef.description,ParameterRedefinition.description,exact,,,olca.csv:173
+all,ParameterRedef.isProtected,ParameterRedefinition.is_protected,exact,,,olca.csv:174
+all,ParameterRedef.name,ParameterRedefinition.name,exact,,,olca.csv:175
+all,ParameterRedef.uncertainty,ParameterRedefinition.value;Measure.uncertainty,exact,,,olca.csv:176
+all,ParameterRedef.value,ParameterRedefinition.value;Measure.value,exact,,,olca.csv:177
+all,ParameterRedefSet,ParameterSet,exact,,,olca.csv:178
+all,ParameterRedefSet.description,ParameterSet.description,exact,,,olca.csv:179
+all,ParameterRedefSet.isBaseline,ParameterSet.is_baseline,exact,,,olca.csv:180
+all,ParameterRedefSet.name,ParameterSet.name,exact,,,olca.csv:181
+all,ParameterRedefSet.parameters,ParameterSet.parameters,exact,,,olca.csv:182
+all,ParameterScope,Parameter.scope,close,,"enum → concept (PROCESS_SCOPE, IMPACT_SCOPE, GLOBAL_SCOPE) in scheme 'parameter scopes'",olca.csv:170
+all,Process,Activity,exact,,,olca.csv:68
+all,Process.allocationFactors,Activity.allocation;Allocation.factors,exact,,,olca.csv:69
+all,Process.defaultAllocationMethod,Allocation.default_method,close,,enum → concept in scheme 'allocation methods',olca.csv:70
+all,Process.exchanges,Activity.flows,exact,,,olca.csv:71
+all,Process.lastInternalId,,structural,,bookkeeping counter for exchange internal IDs; no content,olca.csv:72
+all,Process.location,Activity.geography;Geography.location,exact,,,olca.csv:73
+all,Process.parameters,Activity.parameters,exact,,process-scope parameters,olca.csv:74
+all,Process.processDocumentation,,structural,,"container; its fields map to DatasetRecord, Purpose, Publication, Representativeness, Completeness, ModellingApproach, Technology, TimeExtent, Geography",olca.csv:75
+all,Process.processType,Activity.activity_kind,close,,enum → concept in scheme 'activity kinds',olca.csv:76
+all,Process.dqSystem,Activity.dq_system,exact,,,olca.csv:77
+all,Process.exchangeDqSystem,Activity.flow_dq_system,exact,,,olca.csv:78
+all,Process.socialDqSystem,Activity.social_dq_system,exact,,,olca.csv:79
+all,Process.dqEntry,Activity.data_quality;QualityScore.value,close,,vector '(1;3;2;5;1)' → one QualityScore per position; indicator = the indicator at that position of Process.dqSystem,olca.csv:80
+all,Process.isInfrastructureProcess,Activity.is_infrastructure,exact,,,olca.csv:81
+all,Process.socialAspects,Activity.social_aspects,exact,,,olca.csv:82
+all,ProcessDocumentation,,structural,,container of process documentation; fields map to the documentation modules of Activity and its DatasetRecord,olca.csv:84
+all,ProcessDocumentation.completenessDescription,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""completeness""; free text, olca-schema gives no definition",olca.csv:85
+all,ProcessDocumentation.creationDate,DatasetRecord.created,exact,,,olca.csv:86
+all,ProcessDocumentation.dataCollectionDescription,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""data collection""; olca-schema gives no definition; may be used for the data collection period (TimeExtent.data_collection_period)",olca.csv:87
+all,ProcessDocumentation.dataDocumentor,DatasetRecord.attributions;Attribution.agent,close,,Ref[Actor] → Attribution with role 'documentor',olca.csv:88
+all,ProcessDocumentation.dataGenerator,DatasetRecord.attributions;Attribution.agent,close,,Ref[Actor] → Attribution with role 'data generator',olca.csv:89
+all,ProcessDocumentation.dataSelectionDescription,Activity.representativeness;Representativeness.data_selection,exact,,,olca.csv:90
+all,ProcessDocumentation.dataSetOwner,DatasetRecord.attributions;Attribution.agent,close,,Ref[Actor] → Attribution with role 'owner',olca.csv:91
+all,ProcessDocumentation.dataTreatmentDescription,Representativeness.data_treatment,exact,,,olca.csv:92
+all,ProcessDocumentation.geographyDescription,Activity.geography;Geography.description,exact,,,olca.csv:93
+all,ProcessDocumentation.intendedApplication,DatasetRecord.purpose;Purpose.intended_applications,exact,,,olca.csv:94
+all,ProcessDocumentation.inventoryMethodDescription,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""LCI method""",olca.csv:95
+all,ProcessDocumentation.isCopyrightProtected,DatasetRecord.publication;Publication.copyright,exact,,,olca.csv:96
+all,ProcessDocumentation.modelingConstantsDescription,Activity.modelling;ModellingApproach.modelling_constants,exact,,,olca.csv:97
+all,ProcessDocumentation.projectDescription,Purpose.project,exact,,,olca.csv:98
+all,ProcessDocumentation.publication,Publication.published_in;SourceUse.source,close,,Ref[Source] wrapped in a SourceUse (no pages),olca.csv:99
+all,ProcessDocumentation.restrictionsDescription,Publication.access_restrictions,exact,,olca-schema gives no definition; read as access and use restrictions - uncertain,olca.csv:100
+all,ProcessDocumentation.samplingDescription,Representativeness.sampling,exact,,,olca.csv:101
+all,ProcessDocumentation.sources,Representativeness.data_sources;SourceUse.source,close,,each Ref[Source] wrapped in a SourceUse (no pages),olca.csv:102
+all,ProcessDocumentation.technologyDescription,Activity.technology;Technology.description,exact,,,olca.csv:103
+all,ProcessDocumentation.timeDescription,Activity.time;TimeExtent.description,exact,,,olca.csv:104
+all,ProcessDocumentation.validFrom,TimeExtent.start,exact,,start of the time period the process data are valid for (not dataset validity),olca.csv:105
+all,ProcessDocumentation.validUntil,TimeExtent.end,exact,,end of the time period the process data are valid for; not ILCD 'data set valid until' (TimeExtent.valid_until) - olca-schema gives no definition,olca.csv:106
+all,ProcessDocumentation.useAdvice,Purpose.use_advice,exact,,,olca.csv:107
+all,ProcessDocumentation.flowCompleteness,Activity.completeness;Completeness.per_topic,exact,,list of AspectValue key/value pairs,olca.csv:108
+all,ProcessDocumentation.complianceDeclarations,DatasetRecord.compliance,exact,,,olca.csv:109
+all,ProcessDocumentation.reviews,DatasetRecord.reviews,exact,,,olca.csv:110
+all,ProcessLink,ActivityLink,exact,,,olca.csv:234
+all,ProcessLink.exchange,ActivityLink.consumer_flow,close,,ExchangeRef (internalId in the linked process) → Ref[Flow],olca.csv:235
+all,ProcessLink.flow,ActivityLink.flow_object,exact,,,olca.csv:236
+all,ProcessLink.process,ActivityLink.consumer,close,,Ref[Process] → the ActivityInstance of that process in the model,olca.csv:237
+all,ProcessLink.provider,ActivityLink.provider,close,,"Ref to the provider process, product system or result → its ActivityInstance",olca.csv:238
+all,ProcessType,Activity.activity_kind,close,,"enum → concept (LCI_RESULT, UNIT_PROCESS) in scheme 'activity kinds'",olca.csv:83
+all,ProductSystem,LifeCycleModel,exact,,,olca.csv:224
+all,ProductSystem.parameterSets,LifeCycleModel.parameter_sets,exact,,,olca.csv:225
+all,ProductSystem.processLinks,LifeCycleModel.links,exact,,,olca.csv:226
+all,ProductSystem.processes,LifeCycleModel.instances;ActivityInstance.activity,close,,list of Refs → one ActivityInstance per process; refs may also be sub-systems or results (ActivityInstance.activity allows both),olca.csv:227
+all,ProductSystem.refExchange,LifeCycleModel.reference_flow,close,,ExchangeRef (internalId in refProcess) → Ref[Flow],olca.csv:228
+all,ProductSystem.refProcess,LifeCycleModel.reference_activity,exact,,,olca.csv:229
+all,ProductSystem.targetAmount,LifeCycleModel.target_amount;Measure.value,exact,,,olca.csv:230
+all,ProductSystem.targetFlowProperty,Measure.quantity,exact,,,olca.csv:231
+all,ProductSystem.targetUnit,Measure.unit,exact,,,olca.csv:232
+all,ProductSystem.analysisGroups,LifeCycleModel.groups,exact,,,olca.csv:233
+all,Project,Project,exact,,,olca.csv:248
+all,Project.impactMethod,Project.method,exact,,,olca.csv:249
+all,Project.isWithCosts,Project.with_costs,exact,,,olca.csv:250
+all,Project.isWithRegionalization,Project.with_regionalization,exact,,,olca.csv:251
+all,Project.nwSet,Project.nw_set,close,,olca embeds the NwSet (of the impact method); schema holds a Ref[NwSet],olca.csv:252
+all,Project.variants,Project.variants,exact,,,olca.csv:253
+all,ProjectVariant,ProjectVariant,exact,,,olca.csv:254
+all,ProjectVariant.allocationMethod,ProjectVariant.allocation_method,close,,enum → concept in scheme 'allocation methods',olca.csv:255
+all,ProjectVariant.amount,ProjectVariant.amount;Measure.value,exact,,,olca.csv:256
+all,ProjectVariant.description,ProjectVariant.description,exact,,,olca.csv:257
+all,ProjectVariant.isDisabled,ProjectVariant.is_disabled,exact,,,olca.csv:258
+all,ProjectVariant.name,ProjectVariant.name,exact,,,olca.csv:259
+all,ProjectVariant.parameterRedefs,ProjectVariant.parameters,exact,,,olca.csv:260
+all,ProjectVariant.productSystem,ProjectVariant.model,exact,,,olca.csv:261
+all,ProjectVariant.unit,Measure.unit,exact,,unit of the variant's amount,olca.csv:262
+all,ProviderLinking,LinkingConfig.provider_linking,close,,"enum → concept (IGNORE_DEFAULTS, PREFER_DEFAULTS, ONLY_DEFAULTS)",olca.csv:247
+all,Ref,,structural,,reference construct; each Ref-typed field maps to the schema Ref[T] field that holds it; @id → the IRI,olca.csv:15
+all,Ref.category,Resource.classifications,label,,category path of the referenced entity,olca.csv:16
+all,Ref.refUnit,FlowObject.reference_unit;ImpactCategory.reference_unit;QuantityKind.default_unit,label,,"reference unit name of the referenced flow, impact category or flow property",olca.csv:17
+all,Ref.location,Location.code,label,,location name or code of the referenced process or flow,olca.csv:18
+all,Ref.flowType,FlowObject.flow_type,label,,flow type of the referenced flow,olca.csv:19
+all,Ref.processType,Activity.activity_kind,label,,process type of the referenced process,olca.csv:20
+all,Ref.library,DatasetRecord.library,label,,library of the referenced data set (service APIs only),olca.csv:21
+all,RefEntity,Resource,exact,,abstract base of all identifiable entities,olca.csv:4
+all,RefEntity.@id,Resource.id,exact,,"declared once, applies to all RefEntity/RootEntity subclasses",olca.csv:5
+all,RefEntity.name,Resource.name,exact,,applies to all subclasses; in a Ref it is a label of the referenced resource; for Parameter the name is also the formula variable name (Measure.variable_name),olca.csv:6
+all,RefEntity.description,Resource.description,exact,,applies to all subclasses,olca.csv:7
+all,Result,CalculationResult,exact,,,olca.csv:263
+all,Result.flowResults,CalculationResult.inventory,exact,,,olca.csv:264
+all,Result.impactMethod,CalculationResult.method,exact,,,olca.csv:265
+all,Result.impactResults,CalculationResult.impacts,exact,,,olca.csv:266
+all,Result.productSystem,CalculationResult.model,exact,,,olca.csv:267
+all,Review,Review,exact,,,olca.csv:114
+all,Review.reviewType,Review.review_type,close,,free string (no enum in olca) → concept in scheme 'review types',olca.csv:115
+all,Review.scopes,Review.scopes,exact,,,olca.csv:116
+all,Review.details,Review.details,exact,,,olca.csv:117
+all,Review.report,Review.report,exact,,,olca.csv:118
+all,Review.assessment,Review.assessment,close,,list of AspectValue → dict aspect → value,olca.csv:119
+all,Review.reviewers,Review.reviewers,exact,,,olca.csv:120
+all,ReviewScope,ReviewScope,exact,,,olca.csv:121
+all,ReviewScope.name,ReviewScope.scope,close,,free string → concept in scheme 'review scopes',olca.csv:122
+all,ReviewScope.methods,ReviewScope.methods,close,,free strings → concepts in scheme 'review methods',olca.csv:123
+all,RiskLevel,SocialAspect.risk_level,close,,enum → concept in scheme 'risk levels',olca.csv:299
+all,RootEntity,Resource;DatasetRecord,close,,a stand-alone data set: split into the Resource and its DatasetRecord (Resource.record); applies to all root entity types,olca.csv:8
+all,RootEntity.category,Resource.classifications;Classification.path,close,,'/'-separated category path → list of concepts (top level first) in a per-model-type olca category scheme; applies to all subclasses,olca.csv:9
+all,RootEntity.lastChange,DatasetRecord.modified,exact,,applies to all subclasses,olca.csv:10
+all,RootEntity.tags,Resource.tags,exact,,applies to all subclasses,olca.csv:11
+all,RootEntity.version,DatasetRecord.version,exact,,MAJOR.MINOR.PATCH with optional leading zeros; normalise (01.00.00 = 1.0.0); applies to all subclasses,olca.csv:12
+all,RootEntity.library,DatasetRecord.library,exact,,service-API only; applies to all subclasses,olca.csv:13
+all,RootEntity.otherProperties,Resource.extensions,related,,format extension point; arbitrary JSON; applies to all subclasses,olca.csv:14
+all,SocialAspect,SocialAspect,exact,,,olca.csv:291
+all,SocialAspect.activityValue,SocialAspect.activity_value,exact,,,olca.csv:292
+all,SocialAspect.comment,SocialAspect.comment,exact,,,olca.csv:293
+all,SocialAspect.quality,SocialAspect.quality;QualityScore.value,close,,"vector '(3,1,2,4,1)' → one QualityScore per position; indicator = the indicator at that position of Process.socialDqSystem",olca.csv:294
+all,SocialAspect.rawAmount,SocialAspect.raw_amount,exact,,,olca.csv:295
+all,SocialAspect.riskLevel,SocialAspect.risk_level,close,,enum → concept in scheme 'risk levels',olca.csv:296
+all,SocialAspect.socialIndicator,SocialAspect.indicator,exact,,,olca.csv:297
+all,SocialAspect.source,SocialAspect.source,exact,,,olca.csv:298
+all,SocialIndicator,SocialIndicator,exact,,,olca.csv:285
+all,SocialIndicator.activityQuantity,SocialIndicator.activity_quantity,exact,,,olca.csv:286
+all,SocialIndicator.activityUnit,SocialIndicator.activity_unit,exact,,,olca.csv:287
+all,SocialIndicator.activityVariable,SocialIndicator.activity_variable,exact,,,olca.csv:288
+all,SocialIndicator.evaluationScheme,SocialIndicator.evaluation_scheme,exact,,,olca.csv:289
+all,SocialIndicator.unitOfMeasurement,SocialIndicator.unit_of_measurement,exact,,,olca.csv:290
+all,Source,Source,exact,,,olca.csv:34
+all,Source.externalFile,Source.file,exact,,relative or absolute URL of the attached file,olca.csv:35
+all,Source.textReference,Source.citation,exact,,full text reference,olca.csv:36
+all,Source.url,Source.url,exact,,,olca.csv:37
+all,Source.year,Source.year,exact,,,olca.csv:38
+all,Uncertainty,Distribution,close,,one class for all types → Distribution subclass chosen by distributionType,olca.csv:147
+all,Uncertainty.distributionType,Measure.uncertainty,close,,"LOG_NORMAL → LogNormal, NORMAL → Normal, TRIANGLE → Triangular, UNIFORM → Uniform (class of the distribution)",olca.csv:148
+all,Uncertainty.geomMean,LogNormal.geometric_mean,exact,,,olca.csv:149
+all,Uncertainty.geomSd,LogNormal.geometric_sd,exact,,"geometric standard deviation exp(sigma), not squared (unlike ILCD)",olca.csv:150
+all,Uncertainty.maximum,Triangular.maximum;Uniform.maximum,exact,,,olca.csv:151
+all,Uncertainty.mean,Normal.mean,exact,,arithmetic mean,olca.csv:152
+all,Uncertainty.minimum,Triangular.minimum;Uniform.minimum,exact,,,olca.csv:153
+all,Uncertainty.mode,Triangular.mode,exact,,,olca.csv:154
+all,Uncertainty.sd,Normal.sd,exact,,arithmetic standard deviation,olca.csv:155
+all,UncertaintyType,Measure.uncertainty,close,,enum → class of the distribution (scheme 'uncertainty types'),olca.csv:156
+all,Unit,Unit,exact,,"olca Unit is a RefEntity (id, name, description), not a root entity",olca.csv:47
+all,Unit.conversionFactor,Unit.factor_to_reference,exact,,conversion factor to the reference unit of the unit group,olca.csv:48
+all,Unit.isRefUnit,Unit.is_reference;UnitGroup.reference_unit,close,,true → also set UnitGroup.reference_unit to this unit,olca.csv:49
+all,Unit.synonyms,Resource.synonyms,exact,,,olca.csv:50
+all,UnitGroup,UnitGroup,exact,,,olca.csv:44
+all,UnitGroup.defaultFlowProperty,UnitGroup.default_quantity,exact,,,olca.csv:45
+all,UnitGroup.units,UnitGroup.units,exact,,,olca.csv:46
