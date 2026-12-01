@@ -19,7 +19,7 @@ contacts,contactDataSet/administrativeInformation/dataEntryBy/common:referenceTo
 contacts,contactDataSet/administrativeInformation/dataEntryBy/common:referenceToDataSetFormat/common:shortDescription/@xml:lang,LangString.lang,exact,,,eilcd.csv:483
 contacts,contactDataSet/administrativeInformation/dataEntryBy/common:referenceToDataSetFormat/common:subReference,DatasetRecord.format,related,,points into part of the referenced dataset,eilcd.csv:231
 contacts,contactDataSet/administrativeInformation/dataEntryBy/common:timeStamp,DatasetRecord.modified,exact,,automated 'last saved' time stamp,eilcd.csv:227
-contacts,contactDataSet/administrativeInformation/publicationAndOwnership,DatasetRecord.publication,close,,"contents are split between Publication (licence, copyright, registration) and DatasetRecord (version, preceding version, URI, status, owner attribution)",eilcd.csv:251
+contacts,contactDataSet/administrativeInformation/publicationAndOwnership,Catalog.publication;DatasetRecord,close,,"contents are split: licence, copyright, access and registration authority go to Catalog.publication and workflow status to Catalog.workflow_status (lifted to the catalog, schema section 3); version, preceding version, URI, unchanged republication, registration number and owner attribution stay with the DatasetRecord",eilcd.csv:251
 contacts,contactDataSet/administrativeInformation/publicationAndOwnership/common:dataSetVersion,DatasetRecord.version,exact,,ILCD 'xx.yy.zzz',eilcd.csv:252
 contacts,contactDataSet/administrativeInformation/publicationAndOwnership/common:other,Resource.extensions,related,,format extension point,eilcd.csv:484
 contacts,contactDataSet/administrativeInformation/publicationAndOwnership/common:other/<any>,Resource.extensions,related,,format extension point,eilcd.csv:484
@@ -126,7 +126,7 @@ flowproperties,flowPropertyDataSet/administrativeInformation/dataEntryBy/common:
 flowproperties,flowPropertyDataSet/administrativeInformation/dataEntryBy/common:referenceToDataSetFormat/common:shortDescription/@xml:lang,LangString.lang,exact,,,eilcd.csv:483
 flowproperties,flowPropertyDataSet/administrativeInformation/dataEntryBy/common:referenceToDataSetFormat/common:subReference,DatasetRecord.format,related,,points into part of the referenced dataset,eilcd.csv:231
 flowproperties,flowPropertyDataSet/administrativeInformation/dataEntryBy/common:timeStamp,DatasetRecord.modified,exact,,automated 'last saved' time stamp,eilcd.csv:227
-flowproperties,flowPropertyDataSet/administrativeInformation/publicationAndOwnership,DatasetRecord.publication,close,,"contents are split between Publication (licence, copyright, registration) and DatasetRecord (version, preceding version, URI, status, owner attribution)",eilcd.csv:251
+flowproperties,flowPropertyDataSet/administrativeInformation/publicationAndOwnership,Catalog.publication;DatasetRecord,close,,"contents are split: licence, copyright, access and registration authority go to Catalog.publication and workflow status to Catalog.workflow_status (lifted to the catalog, schema section 3); version, preceding version, URI, unchanged republication, registration number and owner attribution stay with the DatasetRecord",eilcd.csv:251
 flowproperties,flowPropertyDataSet/administrativeInformation/publicationAndOwnership/common:dataSetVersion,DatasetRecord.version,exact,,ILCD 'xx.yy.zzz',eilcd.csv:252
 flowproperties,flowPropertyDataSet/administrativeInformation/publicationAndOwnership/common:other,Resource.extensions,related,,format extension point,eilcd.csv:484
 flowproperties,flowPropertyDataSet/administrativeInformation/publicationAndOwnership/common:other/<any>,Resource.extensions,related,,format extension point,eilcd.csv:484
@@ -260,7 +260,7 @@ flows,flowDataSet/administrativeInformation/dataEntryBy/common:referenceToPerson
 flows,flowDataSet/administrativeInformation/dataEntryBy/common:referenceToPersonOrEntityEnteringTheData/common:shortDescription/@xml:lang,LangString.lang,exact,,,eilcd.csv:483
 flows,flowDataSet/administrativeInformation/dataEntryBy/common:referenceToPersonOrEntityEnteringTheData/common:subReference,Attribution.agent,related,,points into part of the referenced dataset,eilcd.csv:239
 flows,flowDataSet/administrativeInformation/dataEntryBy/common:timeStamp,DatasetRecord.modified,exact,,automated 'last saved' time stamp,eilcd.csv:227
-flows,flowDataSet/administrativeInformation/publicationAndOwnership,DatasetRecord.publication,close,,"contents are split between Publication (licence, copyright, registration) and DatasetRecord (version, preceding version, URI, status, owner attribution)",eilcd.csv:251
+flows,flowDataSet/administrativeInformation/publicationAndOwnership,Catalog.publication;DatasetRecord,close,,"contents are split: licence, copyright, access and registration authority go to Catalog.publication and workflow status to Catalog.workflow_status (lifted to the catalog, schema section 3); version, preceding version, URI, unchanged republication, registration number and owner attribution stay with the DatasetRecord",eilcd.csv:251
 flows,flowDataSet/administrativeInformation/publicationAndOwnership/common:dataSetVersion,DatasetRecord.version,exact,,ILCD 'xx.yy.zzz',eilcd.csv:252
 flows,flowDataSet/administrativeInformation/publicationAndOwnership/common:other,Resource.extensions,related,,format extension point,eilcd.csv:484
 flows,flowDataSet/administrativeInformation/publicationAndOwnership/common:other/<any>,Resource.extensions,related,,format extension point,eilcd.csv:484
@@ -372,7 +372,7 @@ flows,flowDataSet/flowProperties/flowProperty,FlowObject.properties,exact,,one P
 flows,flowDataSet/flowProperties/flowProperty/@dataSetInternalID,,structural,,"internal index, only used by referenceToReferenceFlowProperty (-> PropertyValue.is_reference)",eilcd.csv:294
 flows,flowDataSet/flowProperties/flowProperty/common:other,Resource.extensions,related,,format extension point,eilcd.csv:484
 flows,flowDataSet/flowProperties/flowProperty/common:other/<any>,Resource.extensions,related,,format extension point,eilcd.csv:484
-flows,flowDataSet/flowProperties/flowProperty/dataDerivationTypeStatus,PropertyValue.data_derivation,close,,code -> concept in scheme 'data derivation',eilcd.csv:300
+flows,flowDataSet/flowProperties/flowProperty/dataDerivationTypeStatus,,dropped,observed-unused,"ILCD usage survey (results/ilcd_usage): never used in 134,700 flows",eilcd.csv:300
 flows,flowDataSet/flowProperties/flowProperty/generalComment,Measure.comment,exact,,PropertyValue.amount.comment,eilcd.csv:301
 flows,flowDataSet/flowProperties/flowProperty/generalComment/#text,Measure.comment,exact,,PropertyValue.amount.comment,eilcd.csv:301
 flows,flowDataSet/flowProperties/flowProperty/generalComment/@xml:lang,LangString.lang,exact,,,eilcd.csv:483
@@ -544,7 +544,7 @@ lciamethods,LCIAMethodDataSet/LCIAMethodInformation/time/timeRepresentativenessD
 lciamethods,LCIAMethodDataSet/LCIAMethodInformation/time/timeRepresentativenessDescription/#text,TimeExtent.description,exact,,,eilcd.csv:363
 lciamethods,LCIAMethodDataSet/LCIAMethodInformation/time/timeRepresentativenessDescription/@xml:lang,LangString.lang,exact,,,eilcd.csv:483
 lciamethods,LCIAMethodDataSet/administrativeInformation,,structural,,,eilcd.csv:213
-lciamethods,LCIAMethodDataSet/administrativeInformation/common:commissionerAndGoal,DatasetRecord.purpose,exact,,,eilcd.csv:214
+lciamethods,LCIAMethodDataSet/administrativeInformation/common:commissionerAndGoal,Catalog.purpose,close,,per-dataset value lifted to the dataset's catalog (schema section 3),eilcd.csv:214
 lciamethods,LCIAMethodDataSet/administrativeInformation/common:commissionerAndGoal/common:intendedApplications,Purpose.intended_applications,exact,,,eilcd.csv:220
 lciamethods,LCIAMethodDataSet/administrativeInformation/common:commissionerAndGoal/common:intendedApplications/#text,Purpose.intended_applications,exact,,,eilcd.csv:220
 lciamethods,LCIAMethodDataSet/administrativeInformation/common:commissionerAndGoal/common:intendedApplications/@xml:lang,LangString.lang,exact,,,eilcd.csv:483
@@ -633,7 +633,7 @@ lciamethods,LCIAMethodDataSet/administrativeInformation/dataGenerator/common:ref
 lciamethods,LCIAMethodDataSet/administrativeInformation/dataGenerator/common:referenceToPersonOrEntityGeneratingTheDataSet/common:shortDescription/#text,Resource.name,label,,denormalised name of the referenced resource,eilcd.csv:482
 lciamethods,LCIAMethodDataSet/administrativeInformation/dataGenerator/common:referenceToPersonOrEntityGeneratingTheDataSet/common:shortDescription/@xml:lang,LangString.lang,exact,,,eilcd.csv:483
 lciamethods,LCIAMethodDataSet/administrativeInformation/dataGenerator/common:referenceToPersonOrEntityGeneratingTheDataSet/common:subReference,Attribution.agent,related,,points into part of the referenced dataset,eilcd.csv:225
-lciamethods,LCIAMethodDataSet/administrativeInformation/publicationAndOwnership,DatasetRecord.publication,close,,"contents are split between Publication (licence, copyright, registration) and DatasetRecord (version, preceding version, URI, status, owner attribution)",eilcd.csv:251
+lciamethods,LCIAMethodDataSet/administrativeInformation/publicationAndOwnership,Catalog.publication;DatasetRecord,close,,"contents are split: licence, copyright, access and registration authority go to Catalog.publication and workflow status to Catalog.workflow_status (lifted to the catalog, schema section 3); version, preceding version, URI, unchanged republication, registration number and owner attribution stay with the DatasetRecord",eilcd.csv:251
 lciamethods,LCIAMethodDataSet/administrativeInformation/publicationAndOwnership/common:accessRestrictions,Publication.access_restrictions,exact,,,eilcd.csv:279
 lciamethods,LCIAMethodDataSet/administrativeInformation/publicationAndOwnership/common:accessRestrictions/#text,Publication.access_restrictions,exact,,,eilcd.csv:279
 lciamethods,LCIAMethodDataSet/administrativeInformation/publicationAndOwnership/common:accessRestrictions/@xml:lang,LangString.lang,exact,,,eilcd.csv:483
@@ -665,18 +665,18 @@ lciamethods,LCIAMethodDataSet/administrativeInformation/publicationAndOwnership/
 lciamethods,LCIAMethodDataSet/administrativeInformation/publicationAndOwnership/common:referenceToPrecedingDataSetVersion/common:shortDescription/#text,Resource.name,label,,denormalised name of the referenced resource,eilcd.csv:482
 lciamethods,LCIAMethodDataSet/administrativeInformation/publicationAndOwnership/common:referenceToPrecedingDataSetVersion/common:shortDescription/@xml:lang,LangString.lang,exact,,,eilcd.csv:483
 lciamethods,LCIAMethodDataSet/administrativeInformation/publicationAndOwnership/common:referenceToPrecedingDataSetVersion/common:subReference,DatasetRecord.preceding_versions,related,,points into part of the referenced dataset,eilcd.csv:257
-lciamethods,LCIAMethodDataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication,Publication.unchanged_republication,exact,,,eilcd.csv:260
-lciamethods,LCIAMethodDataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication/@refObjectId,Publication.unchanged_republication,exact,,,eilcd.csv:260
+lciamethods,LCIAMethodDataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication,DatasetRecord.unchanged_republication,exact,,,eilcd.csv:260
+lciamethods,LCIAMethodDataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication/@refObjectId,DatasetRecord.unchanged_republication,exact,,,eilcd.csv:260
 lciamethods,LCIAMethodDataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication/@type,,structural,,type of the referenced data set; fixed by the target field's type,eilcd.csv:481
-lciamethods,LCIAMethodDataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication/@uri,Publication.unchanged_republication,close,,IRI of the reference,eilcd.csv:261
-lciamethods,LCIAMethodDataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication/@version,Publication.unchanged_republication,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it,eilcd.csv:262
+lciamethods,LCIAMethodDataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication/@uri,DatasetRecord.unchanged_republication,close,,IRI of the reference,eilcd.csv:261
+lciamethods,LCIAMethodDataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication/@version,DatasetRecord.unchanged_republication,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it,eilcd.csv:262
 lciamethods,LCIAMethodDataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication/common:other,Resource.extensions,related,,format extension point,eilcd.csv:484
 lciamethods,LCIAMethodDataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication/common:other/<any>,Resource.extensions,related,,format extension point,eilcd.csv:484
 lciamethods,LCIAMethodDataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication/common:shortDescription,Resource.name,label,,denormalised name of the referenced resource,eilcd.csv:482
 lciamethods,LCIAMethodDataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication/common:shortDescription/#text,Resource.name,label,,denormalised name of the referenced resource,eilcd.csv:482
 lciamethods,LCIAMethodDataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication/common:shortDescription/@xml:lang,LangString.lang,exact,,,eilcd.csv:483
-lciamethods,LCIAMethodDataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication/common:subReference,Publication.unchanged_republication,related,,points into part of the referenced dataset,eilcd.csv:263
-lciamethods,LCIAMethodDataSet/administrativeInformation/publicationAndOwnership/common:workflowAndPublicationStatus,DatasetRecord.workflow_status,close,,code -> concept in scheme 'workflow statuses',eilcd.csv:259
+lciamethods,LCIAMethodDataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication/common:subReference,DatasetRecord.unchanged_republication,related,,points into part of the referenced dataset,eilcd.csv:263
+lciamethods,LCIAMethodDataSet/administrativeInformation/publicationAndOwnership/common:workflowAndPublicationStatus,Catalog.workflow_status,close,,code -> concept in scheme 'workflow statuses'; per-dataset value lifted to the dataset's catalog (schema section 3),eilcd.csv:259
 lciamethods,LCIAMethodDataSet/characterisationFactors,,structural,,,eilcd.csv:386
 lciamethods,LCIAMethodDataSet/characterisationFactors/common:other,Resource.extensions,related,,format extension point,eilcd.csv:484
 lciamethods,LCIAMethodDataSet/characterisationFactors/common:other/<any>,Resource.extensions,related,,format extension point,eilcd.csv:484
@@ -823,8 +823,8 @@ lciamethods,LCIAMethodDataSet/modellingAndValidation/dataSources/referenceToData
 lciamethods,LCIAMethodDataSet/modellingAndValidation/dataSources/referenceToDataSource/common:shortDescription/#text,Resource.name,label,,denormalised name of the referenced resource,eilcd.csv:482
 lciamethods,LCIAMethodDataSet/modellingAndValidation/dataSources/referenceToDataSource/common:shortDescription/@xml:lang,LangString.lang,exact,,,eilcd.csv:483
 lciamethods,LCIAMethodDataSet/modellingAndValidation/dataSources/referenceToDataSource/common:subReference,SourceUse.pages,related,,points into part of the referenced source,eilcd.csv:434
-lciamethods,LCIAMethodDataSet/modellingAndValidation/useAdviceForDataSet,Purpose.use_advice,exact,,DatasetRecord.purpose.use_advice,eilcd.csv:167
-lciamethods,LCIAMethodDataSet/modellingAndValidation/useAdviceForDataSet/#text,Purpose.use_advice,exact,,DatasetRecord.purpose.use_advice,eilcd.csv:167
+lciamethods,LCIAMethodDataSet/modellingAndValidation/useAdviceForDataSet,DatasetRecord.use_advice,exact,,,eilcd.csv:167
+lciamethods,LCIAMethodDataSet/modellingAndValidation/useAdviceForDataSet/#text,DatasetRecord.use_advice,exact,,,eilcd.csv:167
 lciamethods,LCIAMethodDataSet/modellingAndValidation/useAdviceForDataSet/@xml:lang,LangString.lang,exact,,,eilcd.csv:483
 lciamethods,LCIAMethodDataSet/modellingAndValidation/validation,,structural,,,eilcd.csv:178
 lciamethods,LCIAMethodDataSet/modellingAndValidation/validation/common:other,Resource.extensions,related,,format extension point,eilcd.csv:484
@@ -869,7 +869,7 @@ lifecyclemodels,lifeCycleModelDataSet,LifeCycleModel;DatasetRecord,close,,"the I
 lifecyclemodels,lifeCycleModelDataSet/@locations,Location.code_scheme,related,,data-set-level pointer to the location code list (e.g. ../ILCDLocations.xml) used by all location codes in this data set; the schema holds the scheme per Location,eilcd.csv:11
 lifecyclemodels,lifeCycleModelDataSet/@version,DatasetRecord.schema_version,exact,,ILCD format schema version (e.g. 1.1),eilcd.csv:10
 lifecyclemodels,lifeCycleModelDataSet/administrativeInformation,,structural,,,eilcd.csv:213
-lifecyclemodels,lifeCycleModelDataSet/administrativeInformation/common:commissionerAndGoal,DatasetRecord.purpose,exact,,,eilcd.csv:214
+lifecyclemodels,lifeCycleModelDataSet/administrativeInformation/common:commissionerAndGoal,Catalog.purpose,close,,per-dataset value lifted to the dataset's catalog (schema section 3),eilcd.csv:214
 lifecyclemodels,lifeCycleModelDataSet/administrativeInformation/common:commissionerAndGoal/common:intendedApplications,Purpose.intended_applications,exact,,,eilcd.csv:220
 lifecyclemodels,lifeCycleModelDataSet/administrativeInformation/common:commissionerAndGoal/common:intendedApplications/#text,Purpose.intended_applications,exact,,,eilcd.csv:220
 lifecyclemodels,lifeCycleModelDataSet/administrativeInformation/common:commissionerAndGoal/common:intendedApplications/@xml:lang,LangString.lang,exact,,,eilcd.csv:483
@@ -931,7 +931,7 @@ lifecyclemodels,lifeCycleModelDataSet/administrativeInformation/dataGenerator/co
 lifecyclemodels,lifeCycleModelDataSet/administrativeInformation/dataGenerator/common:referenceToPersonOrEntityGeneratingTheDataSet/common:shortDescription/#text,Resource.name,label,,denormalised name of the referenced resource,eilcd.csv:482
 lifecyclemodels,lifeCycleModelDataSet/administrativeInformation/dataGenerator/common:referenceToPersonOrEntityGeneratingTheDataSet/common:shortDescription/@xml:lang,LangString.lang,exact,,,eilcd.csv:483
 lifecyclemodels,lifeCycleModelDataSet/administrativeInformation/dataGenerator/common:referenceToPersonOrEntityGeneratingTheDataSet/common:subReference,Attribution.agent,related,,points into part of the referenced dataset,eilcd.csv:225
-lifecyclemodels,lifeCycleModelDataSet/administrativeInformation/publicationAndOwnership,DatasetRecord.publication,close,,"contents are split between Publication (licence, copyright, registration) and DatasetRecord (version, preceding version, URI, status, owner attribution)",eilcd.csv:251
+lifecyclemodels,lifeCycleModelDataSet/administrativeInformation/publicationAndOwnership,Catalog.publication;DatasetRecord,close,,"contents are split: licence, copyright, access and registration authority go to Catalog.publication and workflow status to Catalog.workflow_status (lifted to the catalog, schema section 3); version, preceding version, URI, unchanged republication, registration number and owner attribution stay with the DatasetRecord",eilcd.csv:251
 lifecyclemodels,lifeCycleModelDataSet/administrativeInformation/publicationAndOwnership/common:accessRestrictions,Publication.access_restrictions,exact,,,eilcd.csv:279
 lifecyclemodels,lifeCycleModelDataSet/administrativeInformation/publicationAndOwnership/common:accessRestrictions/#text,Publication.access_restrictions,exact,,,eilcd.csv:279
 lifecyclemodels,lifeCycleModelDataSet/administrativeInformation/publicationAndOwnership/common:accessRestrictions/@xml:lang,LangString.lang,exact,,,eilcd.csv:483
@@ -1120,8 +1120,8 @@ lifecyclemodels,lifeCycleModelDataSet/modellingAndValidation/complianceDeclarati
 lifecyclemodels,lifeCycleModelDataSet/modellingAndValidation/dataSourcesTreatmentEtc,,structural,,,eilcd.csv:475
 lifecyclemodels,lifeCycleModelDataSet/modellingAndValidation/dataSourcesTreatmentEtc/common:other,Resource.extensions,related,,format extension point,eilcd.csv:484
 lifecyclemodels,lifeCycleModelDataSet/modellingAndValidation/dataSourcesTreatmentEtc/common:other/<any>,Resource.extensions,related,,format extension point,eilcd.csv:484
-lifecyclemodels,lifeCycleModelDataSet/modellingAndValidation/dataSourcesTreatmentEtc/useAdviceForDataSet,Purpose.use_advice,exact,,DatasetRecord.purpose.use_advice,eilcd.csv:167
-lifecyclemodels,lifeCycleModelDataSet/modellingAndValidation/dataSourcesTreatmentEtc/useAdviceForDataSet/#text,Purpose.use_advice,exact,,DatasetRecord.purpose.use_advice,eilcd.csv:167
+lifecyclemodels,lifeCycleModelDataSet/modellingAndValidation/dataSourcesTreatmentEtc/useAdviceForDataSet,DatasetRecord.use_advice,exact,,,eilcd.csv:167
+lifecyclemodels,lifeCycleModelDataSet/modellingAndValidation/dataSourcesTreatmentEtc/useAdviceForDataSet/#text,DatasetRecord.use_advice,exact,,,eilcd.csv:167
 lifecyclemodels,lifeCycleModelDataSet/modellingAndValidation/dataSourcesTreatmentEtc/useAdviceForDataSet/@xml:lang,LangString.lang,exact,,,eilcd.csv:483
 lifecyclemodels,lifeCycleModelDataSet/modellingAndValidation/validation,,structural,,,eilcd.csv:178
 lifecyclemodels,lifeCycleModelDataSet/modellingAndValidation/validation/common:other,Resource.extensions,related,,format extension point,eilcd.csv:484
@@ -1182,7 +1182,7 @@ processes,processDataSet/LCIAResults/LCIAResult/uncertaintyDistributionType,Meas
 processes,processDataSet/LCIAResults/common:other,Resource.extensions,related,,format extension point,eilcd.csv:484
 processes,processDataSet/LCIAResults/common:other/<any>,Resource.extensions,related,,format extension point,eilcd.csv:484
 processes,processDataSet/administrativeInformation,,structural,,,eilcd.csv:213
-processes,processDataSet/administrativeInformation/common:commissionerAndGoal,DatasetRecord.purpose,exact,,,eilcd.csv:214
+processes,processDataSet/administrativeInformation/common:commissionerAndGoal,Catalog.purpose,close,,per-dataset value lifted to the dataset's catalog (schema section 3),eilcd.csv:214
 processes,processDataSet/administrativeInformation/common:commissionerAndGoal/common:intendedApplications,Purpose.intended_applications,exact,,,eilcd.csv:220
 processes,processDataSet/administrativeInformation/common:commissionerAndGoal/common:intendedApplications/#text,Purpose.intended_applications,exact,,,eilcd.csv:220
 processes,processDataSet/administrativeInformation/common:commissionerAndGoal/common:intendedApplications/@xml:lang,LangString.lang,exact,,,eilcd.csv:483
@@ -1266,7 +1266,7 @@ processes,processDataSet/administrativeInformation/dataGenerator/common:referenc
 processes,processDataSet/administrativeInformation/dataGenerator/common:referenceToPersonOrEntityGeneratingTheDataSet/common:shortDescription/#text,Resource.name,label,,denormalised name of the referenced resource,eilcd.csv:482
 processes,processDataSet/administrativeInformation/dataGenerator/common:referenceToPersonOrEntityGeneratingTheDataSet/common:shortDescription/@xml:lang,LangString.lang,exact,,,eilcd.csv:483
 processes,processDataSet/administrativeInformation/dataGenerator/common:referenceToPersonOrEntityGeneratingTheDataSet/common:subReference,Attribution.agent,related,,points into part of the referenced dataset,eilcd.csv:225
-processes,processDataSet/administrativeInformation/publicationAndOwnership,DatasetRecord.publication,close,,"contents are split between Publication (licence, copyright, registration) and DatasetRecord (version, preceding version, URI, status, owner attribution)",eilcd.csv:251
+processes,processDataSet/administrativeInformation/publicationAndOwnership,Catalog.publication;DatasetRecord,close,,"contents are split: licence, copyright, access and registration authority go to Catalog.publication and workflow status to Catalog.workflow_status (lifted to the catalog, schema section 3); version, preceding version, URI, unchanged republication, registration number and owner attribution stay with the DatasetRecord",eilcd.csv:251
 processes,processDataSet/administrativeInformation/publicationAndOwnership/common:accessRestrictions,Publication.access_restrictions,exact,,,eilcd.csv:279
 processes,processDataSet/administrativeInformation/publicationAndOwnership/common:accessRestrictions/#text,Publication.access_restrictions,exact,,,eilcd.csv:279
 processes,processDataSet/administrativeInformation/publicationAndOwnership/common:accessRestrictions/@xml:lang,LangString.lang,exact,,,eilcd.csv:483
@@ -1321,19 +1321,19 @@ processes,processDataSet/administrativeInformation/publicationAndOwnership/commo
 processes,processDataSet/administrativeInformation/publicationAndOwnership/common:referenceToRegistrationAuthority/common:shortDescription/#text,Resource.name,label,,denormalised name of the referenced resource,eilcd.csv:482
 processes,processDataSet/administrativeInformation/publicationAndOwnership/common:referenceToRegistrationAuthority/common:shortDescription/@xml:lang,LangString.lang,exact,,,eilcd.csv:483
 processes,processDataSet/administrativeInformation/publicationAndOwnership/common:referenceToRegistrationAuthority/common:subReference,Publication.registration_authority,related,,points into part of the referenced dataset,eilcd.csv:267
-processes,processDataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication,Publication.unchanged_republication,exact,,,eilcd.csv:260
-processes,processDataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication/@refObjectId,Publication.unchanged_republication,exact,,,eilcd.csv:260
+processes,processDataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication,DatasetRecord.unchanged_republication,exact,,,eilcd.csv:260
+processes,processDataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication/@refObjectId,DatasetRecord.unchanged_republication,exact,,,eilcd.csv:260
 processes,processDataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication/@type,,structural,,type of the referenced data set; fixed by the target field's type,eilcd.csv:481
-processes,processDataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication/@uri,Publication.unchanged_republication,close,,IRI of the reference,eilcd.csv:261
-processes,processDataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication/@version,Publication.unchanged_republication,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it,eilcd.csv:262
+processes,processDataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication/@uri,DatasetRecord.unchanged_republication,close,,IRI of the reference,eilcd.csv:261
+processes,processDataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication/@version,DatasetRecord.unchanged_republication,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it,eilcd.csv:262
 processes,processDataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication/common:other,Resource.extensions,related,,format extension point,eilcd.csv:484
 processes,processDataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication/common:other/<any>,Resource.extensions,related,,format extension point,eilcd.csv:484
 processes,processDataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication/common:shortDescription,Resource.name,label,,denormalised name of the referenced resource,eilcd.csv:482
 processes,processDataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication/common:shortDescription/#text,Resource.name,label,,denormalised name of the referenced resource,eilcd.csv:482
 processes,processDataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication/common:shortDescription/@xml:lang,LangString.lang,exact,,,eilcd.csv:483
-processes,processDataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication/common:subReference,Publication.unchanged_republication,related,,points into part of the referenced dataset,eilcd.csv:263
-processes,processDataSet/administrativeInformation/publicationAndOwnership/common:registrationNumber,Publication.registration_number,exact,,,eilcd.csv:268
-processes,processDataSet/administrativeInformation/publicationAndOwnership/common:workflowAndPublicationStatus,DatasetRecord.workflow_status,close,,code -> concept in scheme 'workflow statuses',eilcd.csv:259
+processes,processDataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication/common:subReference,DatasetRecord.unchanged_republication,related,,points into part of the referenced dataset,eilcd.csv:263
+processes,processDataSet/administrativeInformation/publicationAndOwnership/common:registrationNumber,Resource.other_ids;Identifier.value,close,,Identifier whose scheme is the registration authority (Catalog.publication.registration_authority),eilcd.csv:268
+processes,processDataSet/administrativeInformation/publicationAndOwnership/common:workflowAndPublicationStatus,Catalog.workflow_status,close,,code -> concept in scheme 'workflow statuses'; per-dataset value lifted to the dataset's catalog (schema section 3),eilcd.csv:259
 processes,processDataSet/common:other,Resource.extensions,related,,format extension point,eilcd.csv:484
 processes,processDataSet/common:other/<any>,Resource.extensions,related,,format extension point,eilcd.csv:484
 processes,processDataSet/exchanges,,structural,,,eilcd.csv:99
@@ -1350,7 +1350,7 @@ processes,processDataSet/exchanges/exchange/common:other/<any>,Resource.extensio
 processes,processDataSet/exchanges/exchange/dataDerivationTypeStatus,Flow.data_derivation,close,,code -> concept in scheme 'data derivation',eilcd.csv:115
 processes,processDataSet/exchanges/exchange/dataSourceType,Flow.data_source_type,close,,code -> concept in scheme 'data source types' (not yet listed in schema section 16),eilcd.csv:114
 processes,processDataSet/exchanges/exchange/exchangeDirection,Flow.direction,close,,Input/Output -> Direction.INPUT/OUTPUT,eilcd.csv:108
-processes,processDataSet/exchanges/exchange/functionType,Flow.function_type,close,,code -> concept in scheme 'flow function types' (general / allocation / system expansion reminder flow; no XSD documentation),eilcd.csv:107
+processes,processDataSet/exchanges/exchange/functionType,,dropped,observed-unused,"ILCD usage survey (results/ilcd_usage): never used in 25 million exchanges of 10,259 processes",eilcd.csv:107
 processes,processDataSet/exchanges/exchange/generalComment,Flow.comment,exact,,,eilcd.csv:121
 processes,processDataSet/exchanges/exchange/generalComment/#text,Flow.comment,exact,,,eilcd.csv:121
 processes,processDataSet/exchanges/exchange/generalComment/@xml:lang,LangString.lang,exact,,,eilcd.csv:483
@@ -1388,19 +1388,19 @@ processes,processDataSet/exchanges/exchange/relativeStandardDeviation95In,LogNor
 processes,processDataSet/exchanges/exchange/resultingAmount,Flow.amount,exact,,-> Flow.amount.value (Measure.value): meanAmount x value of referenceToVariable (x1 if none); the final inventory value,eilcd.csv:111
 processes,processDataSet/exchanges/exchange/uncertaintyDistributionType,Measure.uncertainty,close,,"code selects the Distribution subclass: undefined -> Undefined, log-normal -> LogNormal, normal -> Normal, triangular -> Triangular, uniform -> Uniform; for log-normal the mean value is the geometric mean (LogNormal.geometric_mean)",eilcd.csv:477
 processes,processDataSet/modellingAndValidation,,structural,,,eilcd.csv:134
-processes,processDataSet/modellingAndValidation/LCIMethodAndAllocation,Activity.modelling,exact,,,eilcd.csv:135
+processes,processDataSet/modellingAndValidation/LCIMethodAndAllocation,Catalog.modelling,close,,per-dataset value lifted to the dataset's catalog (schema section 3),eilcd.csv:135
 processes,processDataSet/modellingAndValidation/LCIMethodAndAllocation/LCIMethodApproaches,ModellingApproach.approaches,close,,code -> concept in scheme 'LCI method approaches'; the allocation approaches also inform Allocation.default_method,eilcd.csv:139
 processes,processDataSet/modellingAndValidation/LCIMethodAndAllocation/LCIMethodPrinciple,ModellingApproach.principle,close,,code -> concept in scheme 'LCI method principles',eilcd.csv:137
 processes,processDataSet/modellingAndValidation/LCIMethodAndAllocation/common:other,Resource.extensions,related,,format extension point,eilcd.csv:484
 processes,processDataSet/modellingAndValidation/LCIMethodAndAllocation/common:other/<any>,Resource.extensions,related,,format extension point,eilcd.csv:484
-processes,processDataSet/modellingAndValidation/LCIMethodAndAllocation/deviationsFromLCIMethodApproaches,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""deviations from LCI method approaches""",eilcd.csv:140
-processes,processDataSet/modellingAndValidation/LCIMethodAndAllocation/deviationsFromLCIMethodApproaches/#text,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""deviations from LCI method approaches""",eilcd.csv:140
+processes,processDataSet/modellingAndValidation/LCIMethodAndAllocation/deviationsFromLCIMethodApproaches,Catalog.notes;DocumentationNote.text,close,,"documentation note, topic ""deviations from LCI method approaches""",eilcd.csv:140
+processes,processDataSet/modellingAndValidation/LCIMethodAndAllocation/deviationsFromLCIMethodApproaches/#text,Catalog.notes;DocumentationNote.text,close,,"documentation note, topic ""deviations from LCI method approaches""",eilcd.csv:140
 processes,processDataSet/modellingAndValidation/LCIMethodAndAllocation/deviationsFromLCIMethodApproaches/@xml:lang,LangString.lang,exact,,,eilcd.csv:483
 processes,processDataSet/modellingAndValidation/LCIMethodAndAllocation/deviationsFromLCIMethodPrinciple,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""deviations from LCI method principle""",eilcd.csv:138
 processes,processDataSet/modellingAndValidation/LCIMethodAndAllocation/deviationsFromLCIMethodPrinciple/#text,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""deviations from LCI method principle""",eilcd.csv:138
 processes,processDataSet/modellingAndValidation/LCIMethodAndAllocation/deviationsFromLCIMethodPrinciple/@xml:lang,LangString.lang,exact,,,eilcd.csv:483
-processes,processDataSet/modellingAndValidation/LCIMethodAndAllocation/deviationsFromModellingConstants,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""deviations from modelling constants""",eilcd.csv:142
-processes,processDataSet/modellingAndValidation/LCIMethodAndAllocation/deviationsFromModellingConstants/#text,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""deviations from modelling constants""",eilcd.csv:142
+processes,processDataSet/modellingAndValidation/LCIMethodAndAllocation/deviationsFromModellingConstants,,dropped,observed-unused,"ILCD usage survey (results/ilcd_usage): only placeholders in 10,259 processes",eilcd.csv:142
+processes,processDataSet/modellingAndValidation/LCIMethodAndAllocation/deviationsFromModellingConstants/#text,,dropped,observed-unused,"ILCD usage survey (results/ilcd_usage): only placeholders in 10,259 processes",eilcd.csv:142
 processes,processDataSet/modellingAndValidation/LCIMethodAndAllocation/deviationsFromModellingConstants/@xml:lang,LangString.lang,exact,,,eilcd.csv:483
 processes,processDataSet/modellingAndValidation/LCIMethodAndAllocation/modellingConstants,ModellingApproach.modelling_constants,exact,,,eilcd.csv:141
 processes,processDataSet/modellingAndValidation/LCIMethodAndAllocation/modellingConstants/#text,ModellingApproach.modelling_constants,exact,,,eilcd.csv:141
@@ -1419,14 +1419,14 @@ processes,processDataSet/modellingAndValidation/LCIMethodAndAllocation/reference
 processes,processDataSet/modellingAndValidation/LCIMethodAndAllocation/typeOfDataSet,Activity.activity_kind,close,,code -> concept in scheme 'activity kinds',eilcd.csv:136
 processes,processDataSet/modellingAndValidation/common:other,Resource.extensions,related,,format extension point,eilcd.csv:484
 processes,processDataSet/modellingAndValidation/common:other/<any>,Resource.extensions,related,,format extension point,eilcd.csv:484
-processes,processDataSet/modellingAndValidation/completeness,Activity.completeness,exact,,,eilcd.csv:168
+processes,processDataSet/modellingAndValidation/completeness,Catalog.completeness,close,,per-dataset value lifted to the dataset's catalog (schema section 3),eilcd.csv:168
 processes,processDataSet/modellingAndValidation/completeness/common:other,Resource.extensions,related,,format extension point,eilcd.csv:484
 processes,processDataSet/modellingAndValidation/completeness/common:other/<any>,Resource.extensions,related,,format extension point,eilcd.csv:484
 processes,processDataSet/modellingAndValidation/completeness/completenessElementaryFlows,Completeness.per_topic,exact,,one CompletenessStatement per impact category,eilcd.csv:170
 processes,processDataSet/modellingAndValidation/completeness/completenessElementaryFlows/@type,CompletenessStatement.topic,close,,code -> concept in scheme 'completeness topics' (impact categories; not yet listed in schema section 16),eilcd.csv:171
 processes,processDataSet/modellingAndValidation/completeness/completenessElementaryFlows/@value,CompletenessStatement.value,close,,code -> concept in scheme 'completeness values',eilcd.csv:172
-processes,processDataSet/modellingAndValidation/completeness/completenessOtherProblemField,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""other completeness problems""",eilcd.csv:177
-processes,processDataSet/modellingAndValidation/completeness/completenessOtherProblemField/#text,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""other completeness problems""",eilcd.csv:177
+processes,processDataSet/modellingAndValidation/completeness/completenessOtherProblemField,,dropped,observed-unused,"ILCD usage survey (results/ilcd_usage): one provider, one constant text, in 9% of 10,259 processes",eilcd.csv:177
+processes,processDataSet/modellingAndValidation/completeness/completenessOtherProblemField/#text,,dropped,observed-unused,"ILCD usage survey (results/ilcd_usage): one provider, one constant text, in 9% of 10,259 processes",eilcd.csv:177
 processes,processDataSet/modellingAndValidation/completeness/completenessOtherProblemField/@xml:lang,LangString.lang,exact,,,eilcd.csv:483
 processes,processDataSet/modellingAndValidation/completeness/completenessProductModel,Completeness.product_model,close,,code -> concept in scheme 'completeness values',eilcd.csv:169
 processes,processDataSet/modellingAndValidation/completeness/referenceToSupportedImpactAssessmentMethods,Completeness.supported_impact_methods,exact,,LCIA method data sets = single indicators (ImpactCategory),eilcd.csv:173
@@ -1463,7 +1463,7 @@ processes,processDataSet/modellingAndValidation/complianceDeclarations/complianc
 processes,processDataSet/modellingAndValidation/complianceDeclarations/compliance/common:referenceToComplianceSystem/common:shortDescription/@xml:lang,LangString.lang,exact,,,eilcd.csv:483
 processes,processDataSet/modellingAndValidation/complianceDeclarations/compliance/common:referenceToComplianceSystem/common:subReference,ComplianceDeclaration.system,related,,points into part of the referenced dataset,eilcd.csv:206
 processes,processDataSet/modellingAndValidation/complianceDeclarations/compliance/common:reviewCompliance,ComplianceAspect.value,close,,one ComplianceAspect with aspect = review; code -> concept in scheme 'compliance values',eilcd.csv:210
-processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness,Activity.representativeness,exact,,"cut-off fields go to Activity.completeness, collection period to Activity.time, use advice to Purpose",eilcd.csv:147
+processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness,Activity.representativeness,exact,,"cut-off principles go to Catalog.notes, collection period to Activity.time, use advice to DatasetRecord.use_advice",eilcd.csv:147
 processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/annualSupplyOrProductionVolume,Representativeness.annual_production_volume,exact,,,eilcd.csv:163
 processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/annualSupplyOrProductionVolume/#text,Representativeness.annual_production_volume,exact,,,eilcd.csv:163
 processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/annualSupplyOrProductionVolume/@xml:lang,LangString.lang,exact,,,eilcd.csv:483
@@ -1472,8 +1472,8 @@ processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresent
 processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/dataCollectionPeriod,TimeExtent.data_collection_period,exact,,Activity.time.data_collection_period,eilcd.csv:165
 processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/dataCollectionPeriod/#text,TimeExtent.data_collection_period,exact,,Activity.time.data_collection_period,eilcd.csv:165
 processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/dataCollectionPeriod/@xml:lang,LangString.lang,exact,,,eilcd.csv:483
-processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/dataCutOffAndCompletenessPrinciples,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""cut-off principles""",eilcd.csv:148
-processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/dataCutOffAndCompletenessPrinciples/#text,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""cut-off principles""",eilcd.csv:148
+processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/dataCutOffAndCompletenessPrinciples,Catalog.notes;DocumentationNote.text,close,,"documentation note, topic ""cut-off principles""",eilcd.csv:148
+processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/dataCutOffAndCompletenessPrinciples/#text,Catalog.notes;DocumentationNote.text,close,,"documentation note, topic ""cut-off principles""",eilcd.csv:148
 processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/dataCutOffAndCompletenessPrinciples/@xml:lang,LangString.lang,exact,,,eilcd.csv:483
 processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/dataSelectionAndCombinationPrinciples,Representativeness.data_selection,exact,,,eilcd.csv:150
 processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/dataSelectionAndCombinationPrinciples/#text,Representativeness.data_selection,exact,,,eilcd.csv:150
@@ -1481,14 +1481,14 @@ processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresent
 processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/dataTreatmentAndExtrapolationsPrinciples,Representativeness.data_treatment,exact,,"covers treatment and extrapolation principles; ecoSpold's separate extrapolations text is a documentation note (topic ""extrapolations"")",eilcd.csv:152
 processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/dataTreatmentAndExtrapolationsPrinciples/#text,Representativeness.data_treatment,exact,,"covers treatment and extrapolation principles; ecoSpold's separate extrapolations text is a documentation note (topic ""extrapolations"")",eilcd.csv:152
 processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/dataTreatmentAndExtrapolationsPrinciples/@xml:lang,LangString.lang,exact,,,eilcd.csv:483
-processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/deviationsFromCutOffAndCompletenessPrinciples,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""deviations from cut-off principles""",eilcd.csv:149
-processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/deviationsFromCutOffAndCompletenessPrinciples/#text,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""deviations from cut-off principles""",eilcd.csv:149
+processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/deviationsFromCutOffAndCompletenessPrinciples,,dropped,observed-unused,"ILCD usage survey (results/ilcd_usage): fewer than three informative values per provider in 10,259 processes",eilcd.csv:149
+processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/deviationsFromCutOffAndCompletenessPrinciples/#text,,dropped,observed-unused,"ILCD usage survey (results/ilcd_usage): fewer than three informative values per provider in 10,259 processes",eilcd.csv:149
 processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/deviationsFromCutOffAndCompletenessPrinciples/@xml:lang,LangString.lang,exact,,,eilcd.csv:483
-processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/deviationsFromSelectionAndCombinationPrinciples,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""deviations from data selection""",eilcd.csv:151
-processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/deviationsFromSelectionAndCombinationPrinciples/#text,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""deviations from data selection""",eilcd.csv:151
+processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/deviationsFromSelectionAndCombinationPrinciples,,dropped,observed-unused,"ILCD usage survey (results/ilcd_usage): 4 informative values in 10,259 processes; the rest are placeholders",eilcd.csv:151
+processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/deviationsFromSelectionAndCombinationPrinciples/#text,,dropped,observed-unused,"ILCD usage survey (results/ilcd_usage): 4 informative values in 10,259 processes; the rest are placeholders",eilcd.csv:151
 processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/deviationsFromSelectionAndCombinationPrinciples/@xml:lang,LangString.lang,exact,,,eilcd.csv:483
-processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/deviationsFromTreatmentAndExtrapolationPrinciples,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""deviations from data treatment""",eilcd.csv:153
-processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/deviationsFromTreatmentAndExtrapolationPrinciples/#text,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""deviations from data treatment""",eilcd.csv:153
+processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/deviationsFromTreatmentAndExtrapolationPrinciples,,dropped,observed-unused,"ILCD usage survey (results/ilcd_usage): 3 informative values in 10,259 processes; the rest are placeholders",eilcd.csv:153
+processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/deviationsFromTreatmentAndExtrapolationPrinciples/#text,,dropped,observed-unused,"ILCD usage survey (results/ilcd_usage): 3 informative values in 10,259 processes; the rest are placeholders",eilcd.csv:153
 processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/deviationsFromTreatmentAndExtrapolationPrinciples/@xml:lang,LangString.lang,exact,,,eilcd.csv:483
 processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/percentageSupplyOrProductionCovered,Representativeness.percent_coverage,exact,,percent in both,eilcd.csv:162
 processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/referenceToDataHandlingPrinciples,Representativeness.data_handling_principles,exact,,,eilcd.csv:154
@@ -1519,8 +1519,8 @@ processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresent
 processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/uncertaintyAdjustments,Representativeness.uncertainty_adjustments,exact,,,eilcd.csv:166
 processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/uncertaintyAdjustments/#text,Representativeness.uncertainty_adjustments,exact,,,eilcd.csv:166
 processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/uncertaintyAdjustments/@xml:lang,LangString.lang,exact,,,eilcd.csv:483
-processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/useAdviceForDataSet,Purpose.use_advice,exact,,DatasetRecord.purpose.use_advice,eilcd.csv:167
-processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/useAdviceForDataSet/#text,Purpose.use_advice,exact,,DatasetRecord.purpose.use_advice,eilcd.csv:167
+processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/useAdviceForDataSet,DatasetRecord.use_advice,exact,,,eilcd.csv:167
+processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/useAdviceForDataSet/#text,DatasetRecord.use_advice,exact,,,eilcd.csv:167
 processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/useAdviceForDataSet/@xml:lang,LangString.lang,exact,,,eilcd.csv:483
 processes,processDataSet/modellingAndValidation/validation,,structural,,,eilcd.csv:178
 processes,processDataSet/modellingAndValidation/validation/common:other,Resource.extensions,related,,format extension point,eilcd.csv:484
@@ -1600,7 +1600,7 @@ processes,processDataSet/processInformation/dataSetInformation/complementingProc
 processes,processDataSet/processInformation/dataSetInformation/complementingProcesses/referenceToComplementingProcess/common:shortDescription/#text,Resource.name,label,,denormalised name of the referenced resource,eilcd.csv:482
 processes,processDataSet/processInformation/dataSetInformation/complementingProcesses/referenceToComplementingProcess/common:shortDescription/@xml:lang,LangString.lang,exact,,,eilcd.csv:483
 processes,processDataSet/processInformation/dataSetInformation/complementingProcesses/referenceToComplementingProcess/common:subReference,Activity.complementing,related,,points into part of the referenced dataset,eilcd.csv:59
-processes,processDataSet/processInformation/dataSetInformation/identifierOfSubDataSet,Activity.sub_dataset_id,exact,,,eilcd.csv:54
+processes,processDataSet/processInformation/dataSetInformation/identifierOfSubDataSet,,dropped,observed-unused,"ILCD usage survey (results/ilcd_usage): only placeholders in 10,259 processes",eilcd.csv:54
 processes,processDataSet/processInformation/dataSetInformation/name,Activity.name_parts,exact,,four-part structured name; Resource.name = the parts joined,eilcd.csv:24
 processes,processDataSet/processInformation/dataSetInformation/name/baseName,StructuredName.base_name,exact,,,eilcd.csv:25
 processes,processDataSet/processInformation/dataSetInformation/name/baseName/#text,StructuredName.base_name,exact,,,eilcd.csv:25
@@ -1698,17 +1698,17 @@ processes,processDataSet/processInformation/technology/referenceToTechnologyFlow
 processes,processDataSet/processInformation/technology/referenceToTechnologyFlowDiagrammOrPicture/common:shortDescription/#text,Resource.name,label,,denormalised name of the referenced resource,eilcd.csv:482
 processes,processDataSet/processInformation/technology/referenceToTechnologyFlowDiagrammOrPicture/common:shortDescription/@xml:lang,LangString.lang,exact,,,eilcd.csv:483
 processes,processDataSet/processInformation/technology/referenceToTechnologyFlowDiagrammOrPicture/common:subReference,Technology.flow_diagrams,related,,points into part of the referenced dataset,eilcd.csv:87
-processes,processDataSet/processInformation/technology/referenceToTechnologyPictogramme,Technology.pictogram,exact,,,eilcd.csv:88
-processes,processDataSet/processInformation/technology/referenceToTechnologyPictogramme/@refObjectId,Technology.pictogram,exact,,,eilcd.csv:88
+processes,processDataSet/processInformation/technology/referenceToTechnologyPictogramme,,dropped,observed-unused,"ILCD usage survey (results/ilcd_usage): never used in 10,259 processes",eilcd.csv:88
+processes,processDataSet/processInformation/technology/referenceToTechnologyPictogramme/@refObjectId,,dropped,observed-unused,"ILCD usage survey (results/ilcd_usage): never used in 10,259 processes",eilcd.csv:88
 processes,processDataSet/processInformation/technology/referenceToTechnologyPictogramme/@type,,structural,,type of the referenced data set; fixed by the target field's type,eilcd.csv:481
-processes,processDataSet/processInformation/technology/referenceToTechnologyPictogramme/@uri,Technology.pictogram,close,,IRI of the reference,eilcd.csv:89
-processes,processDataSet/processInformation/technology/referenceToTechnologyPictogramme/@version,Technology.pictogram,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it,eilcd.csv:90
+processes,processDataSet/processInformation/technology/referenceToTechnologyPictogramme/@uri,,dropped,observed-unused,"ILCD usage survey (results/ilcd_usage): never used in 10,259 processes",eilcd.csv:89
+processes,processDataSet/processInformation/technology/referenceToTechnologyPictogramme/@version,,dropped,observed-unused,"ILCD usage survey (results/ilcd_usage): never used in 10,259 processes",eilcd.csv:90
 processes,processDataSet/processInformation/technology/referenceToTechnologyPictogramme/common:other,Resource.extensions,related,,format extension point,eilcd.csv:484
 processes,processDataSet/processInformation/technology/referenceToTechnologyPictogramme/common:other/<any>,Resource.extensions,related,,format extension point,eilcd.csv:484
 processes,processDataSet/processInformation/technology/referenceToTechnologyPictogramme/common:shortDescription,Resource.name,label,,denormalised name of the referenced resource,eilcd.csv:482
 processes,processDataSet/processInformation/technology/referenceToTechnologyPictogramme/common:shortDescription/#text,Resource.name,label,,denormalised name of the referenced resource,eilcd.csv:482
 processes,processDataSet/processInformation/technology/referenceToTechnologyPictogramme/common:shortDescription/@xml:lang,LangString.lang,exact,,,eilcd.csv:483
-processes,processDataSet/processInformation/technology/referenceToTechnologyPictogramme/common:subReference,Technology.pictogram,related,,points into part of the referenced dataset,eilcd.csv:91
+processes,processDataSet/processInformation/technology/referenceToTechnologyPictogramme/common:subReference,,dropped,observed-unused,"ILCD usage survey (results/ilcd_usage): never used in 10,259 processes",eilcd.csv:91
 processes,processDataSet/processInformation/technology/technologicalApplicability,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""technological applicability""",eilcd.csv:79
 processes,processDataSet/processInformation/technology/technologicalApplicability/#text,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""technological applicability""",eilcd.csv:79
 processes,processDataSet/processInformation/technology/technologicalApplicability/@xml:lang,LangString.lang,exact,,,eilcd.csv:483
@@ -1716,7 +1716,7 @@ processes,processDataSet/processInformation/technology/technologyDescriptionAndI
 processes,processDataSet/processInformation/technology/technologyDescriptionAndIncludedProcesses/#text,Technology.description,exact,,,eilcd.csv:78
 processes,processDataSet/processInformation/technology/technologyDescriptionAndIncludedProcesses/@xml:lang,LangString.lang,exact,,,eilcd.csv:483
 processes,processDataSet/processInformation/time,Activity.time,exact,,,eilcd.csv:64
-processes,processDataSet/processInformation/time/common:dataSetValidUntil,TimeExtent.valid_until,close,,year -> date (end of that year),eilcd.csv:66
+processes,processDataSet/processInformation/time/common:dataSetValidUntil,Catalog.valid_until,close,,year -> date (end of that year); per-dataset value lifted to the dataset's catalog (schema section 3),eilcd.csv:66
 processes,processDataSet/processInformation/time/common:other,Resource.extensions,related,,format extension point,eilcd.csv:484
 processes,processDataSet/processInformation/time/common:other/<any>,Resource.extensions,related,,format extension point,eilcd.csv:484
 processes,processDataSet/processInformation/time/common:referenceYear,TimeExtent.reference_year,exact,,,eilcd.csv:65
@@ -1743,7 +1743,7 @@ sources,sourceDataSet/administrativeInformation/dataEntryBy/common:referenceToDa
 sources,sourceDataSet/administrativeInformation/dataEntryBy/common:referenceToDataSetFormat/common:shortDescription/@xml:lang,LangString.lang,exact,,,eilcd.csv:483
 sources,sourceDataSet/administrativeInformation/dataEntryBy/common:referenceToDataSetFormat/common:subReference,DatasetRecord.format,related,,points into part of the referenced dataset,eilcd.csv:231
 sources,sourceDataSet/administrativeInformation/dataEntryBy/common:timeStamp,DatasetRecord.modified,exact,,automated 'last saved' time stamp,eilcd.csv:227
-sources,sourceDataSet/administrativeInformation/publicationAndOwnership,DatasetRecord.publication,close,,"contents are split between Publication (licence, copyright, registration) and DatasetRecord (version, preceding version, URI, status, owner attribution)",eilcd.csv:251
+sources,sourceDataSet/administrativeInformation/publicationAndOwnership,Catalog.publication;DatasetRecord,close,,"contents are split: licence, copyright, access and registration authority go to Catalog.publication and workflow status to Catalog.workflow_status (lifted to the catalog, schema section 3); version, preceding version, URI, unchanged republication, registration number and owner attribution stay with the DatasetRecord",eilcd.csv:251
 sources,sourceDataSet/administrativeInformation/publicationAndOwnership/common:dataSetVersion,DatasetRecord.version,exact,,ILCD 'xx.yy.zzz',eilcd.csv:252
 sources,sourceDataSet/administrativeInformation/publicationAndOwnership/common:other,Resource.extensions,related,,format extension point,eilcd.csv:484
 sources,sourceDataSet/administrativeInformation/publicationAndOwnership/common:other/<any>,Resource.extensions,related,,format extension point,eilcd.csv:484
@@ -1841,7 +1841,7 @@ unitgroups,unitGroupDataSet/administrativeInformation/dataEntryBy/common:referen
 unitgroups,unitGroupDataSet/administrativeInformation/dataEntryBy/common:referenceToDataSetFormat/common:shortDescription/@xml:lang,LangString.lang,exact,,,eilcd.csv:483
 unitgroups,unitGroupDataSet/administrativeInformation/dataEntryBy/common:referenceToDataSetFormat/common:subReference,DatasetRecord.format,related,,points into part of the referenced dataset,eilcd.csv:231
 unitgroups,unitGroupDataSet/administrativeInformation/dataEntryBy/common:timeStamp,DatasetRecord.modified,exact,,automated 'last saved' time stamp,eilcd.csv:227
-unitgroups,unitGroupDataSet/administrativeInformation/publicationAndOwnership,DatasetRecord.publication,close,,"contents are split between Publication (licence, copyright, registration) and DatasetRecord (version, preceding version, URI, status, owner attribution)",eilcd.csv:251
+unitgroups,unitGroupDataSet/administrativeInformation/publicationAndOwnership,Catalog.publication;DatasetRecord,close,,"contents are split: licence, copyright, access and registration authority go to Catalog.publication and workflow status to Catalog.workflow_status (lifted to the catalog, schema section 3); version, preceding version, URI, unchanged republication, registration number and owner attribution stay with the DatasetRecord",eilcd.csv:251
 unitgroups,unitGroupDataSet/administrativeInformation/publicationAndOwnership/common:dataSetVersion,DatasetRecord.version,exact,,ILCD 'xx.yy.zzz',eilcd.csv:252
 unitgroups,unitGroupDataSet/administrativeInformation/publicationAndOwnership/common:other,Resource.extensions,related,,format extension point,eilcd.csv:484
 unitgroups,unitGroupDataSet/administrativeInformation/publicationAndOwnership/common:other/<any>,Resource.extensions,related,,format extension point,eilcd.csv:484

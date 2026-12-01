@@ -62,7 +62,7 @@ Paths:
 
 Values: `Measured`; `Calculated`; `Estimated`; `Unknown derivation`
 
-Maps to: `PropertyValue.data_derivation`
+Maps to: dropped (`observed-unused`; draft 0.3)
 
 Paths:
 
@@ -127,7 +127,7 @@ Paths:
 
 Values: `Working draft`; `Final draft for internal review`; `Final draft for external review`; `Data set finalised; unpublished`; `Under revision`; `Withdrawn`; `Data set finalised; subsystems published`; `Data set finalised; entirely published`
 
-Maps to: `DatasetRecord.workflow_status`
+Maps to: `Catalog.workflow_status` (draft 0.3)
 
 Paths:
 
@@ -232,7 +232,7 @@ Paths:
 
 Values: `General reminder flow`; `Allocation reminder flow`; `System expansion reminder flow`
 
-Maps to: `Flow.function_type`
+Maps to: dropped (`observed-unused`; draft 0.3)
 
 Paths:
 

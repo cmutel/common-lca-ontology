@@ -51,7 +51,7 @@ dataset,pattern,target,relation,reason,note
 ,flowDataSet/flowInformation/dataSetInformation/classificationInformation/common:elementaryFlowCategorization/common:category(/#text)?,FlowObject.compartment,exact,,each category element is one compartment Concept; its text is Concept.label
 ,flowDataSet/flowInformation/dataSetInformation/classificationInformation/common:elementaryFlowCategorization/common:category/@catId(/#text)?,Concept.id,exact,,
 ,flowDataSet/flowInformation/dataSetInformation/classificationInformation/common:elementaryFlowCategorization/common:category/@level(/#text)?,Concept.level,close,,"hierarchy level; XSD type LevelType allows >= 0 but the documentation says '1,2,...'; schema level 0 = top, so the offset may need adjusting (uncertain)"
-,processDataSet/processInformation/dataSetInformation/identifierOfSubDataSet(/#text)?,Activity.sub_dataset_id,exact,,
+,processDataSet/processInformation/dataSetInformation/identifierOfSubDataSet(/#text)?,,dropped,observed-unused,"ILCD usage survey (results/ilcd_usage): only placeholders in 10,259 processes"
 ,processDataSet/processInformation/dataSetInformation/complementingProcesses(/#text)?,,structural,,
 ,processDataSet/processInformation/dataSetInformation/complementingProcesses/referenceToComplementingProcess(/@refObjectId)?,Activity.complementing,exact,,
 ,processDataSet/processInformation/dataSetInformation/complementingProcesses/referenceToComplementingProcess/@uri,Activity.complementing,close,,IRI of the reference
@@ -63,7 +63,7 @@ dataset,pattern,target,relation,reason,note
 ,processDataSet/processInformation/quantitativeReference/functionalUnitOrOther(/#text)?,QuantitativeReference.functional_unit,exact,,
 ,processDataSet/processInformation/time(/#text)?,Activity.time,exact,,
 ,processDataSet/processInformation/time/common:referenceYear(/#text)?,TimeExtent.reference_year,exact,,
-,processDataSet/processInformation/time/common:dataSetValidUntil(/#text)?,TimeExtent.valid_until,close,,year -> date (end of that year)
+,processDataSet/processInformation/time/common:dataSetValidUntil(/#text)?,Catalog.valid_until,close,,year -> date (end of that year); per-dataset value lifted to the dataset's catalog (schema section 3)
 ,processDataSet/processInformation/time/common:timeRepresentativenessDescription(/#text)?,TimeExtent.description,exact,,
 ,processDataSet/processInformation/geography(/#text)?,Activity.geography,exact,,
 ,processDataSet/processInformation/geography/locationOfOperationSupplyOrProduction(/#text)?,,structural,,"groups location code, coordinates and restrictions of the main location"
@@ -85,10 +85,10 @@ dataset,pattern,target,relation,reason,note
 ,processDataSet/processInformation/technology/referenceToTechnologyFlowDiagrammOrPicture/@uri,Technology.flow_diagrams,close,,IRI of the reference
 ,processDataSet/processInformation/technology/referenceToTechnologyFlowDiagrammOrPicture/@version,Technology.flow_diagrams,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it
 ,processDataSet/processInformation/technology/referenceToTechnologyFlowDiagrammOrPicture/common:subReference,Technology.flow_diagrams,related,,points into part of the referenced dataset
-,processDataSet/processInformation/technology/referenceToTechnologyPictogramme(/@refObjectId)?,Technology.pictogram,exact,,
-,processDataSet/processInformation/technology/referenceToTechnologyPictogramme/@uri,Technology.pictogram,close,,IRI of the reference
-,processDataSet/processInformation/technology/referenceToTechnologyPictogramme/@version,Technology.pictogram,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it
-,processDataSet/processInformation/technology/referenceToTechnologyPictogramme/common:subReference,Technology.pictogram,related,,points into part of the referenced dataset
+,processDataSet/processInformation/technology/referenceToTechnologyPictogramme(/@refObjectId)?,,dropped,observed-unused,"ILCD usage survey (results/ilcd_usage): never used in 10,259 processes"
+,processDataSet/processInformation/technology/referenceToTechnologyPictogramme/@uri,,dropped,observed-unused,"ILCD usage survey (results/ilcd_usage): never used in 10,259 processes"
+,processDataSet/processInformation/technology/referenceToTechnologyPictogramme/@version,,dropped,observed-unused,"ILCD usage survey (results/ilcd_usage): never used in 10,259 processes"
+,processDataSet/processInformation/technology/referenceToTechnologyPictogramme/common:subReference,,dropped,observed-unused,"ILCD usage survey (results/ilcd_usage): never used in 10,259 processes"
 ,processDataSet/processInformation/mathematicalRelations(/#text)?,,structural,,
 ,processDataSet/processInformation/mathematicalRelations/modelDescription(/#text)?,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""model description"""
 ,processDataSet/processInformation/mathematicalRelations/variableParameter(/#text)?,Activity.parameters,exact,,each variableParameter is one Parameter
@@ -104,7 +104,7 @@ dataset,pattern,target,relation,reason,note
 ,processDataSet/exchanges/exchange/referenceToFlowDataSet/@version,Flow.flow_object,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it
 ,processDataSet/exchanges/exchange/referenceToFlowDataSet/common:subReference,Flow.flow_object,related,,points into part of the referenced dataset
 ,processDataSet/exchanges/exchange/location(/#text)?,Flow.location,close,,location code of the elementary flow's emission/extraction (used by regionalised LCIA) -> Ref[Location] via Location.code
-,processDataSet/exchanges/exchange/functionType(/#text)?,Flow.function_type,close,,code -> concept in scheme 'flow function types' (general / allocation / system expansion reminder flow; no XSD documentation)
+,processDataSet/exchanges/exchange/functionType(/#text)?,,dropped,observed-unused,"ILCD usage survey (results/ilcd_usage): never used in 25 million exchanges of 10,259 processes"
 ,processDataSet/exchanges/exchange/exchangeDirection(/#text)?,Flow.direction,close,,Input/Output -> Direction.INPUT/OUTPUT
 ,processDataSet/exchanges/exchange/referenceToVariable(/#text)?,Formula.expression,close,,name of a variableParameter that multiplies meanAmount to give resultingAmount -> Flow.amount.formula = 'meanAmount * <variable>'
 ,processDataSet/exchanges/exchange/meanAmount(/#text)?,Flow.mean_amount,exact,,amount before multiplication by referenceToVariable; for log-normal uncertainty it acts as the geometric mean / median (LogNormal.geometric_mean)
@@ -132,25 +132,25 @@ dataset,pattern,target,relation,reason,note
 ,processDataSet/LCIAResults/LCIAResult/meanAmount(/#text)?,ImpactResult.amount,exact,,-> ImpactResult.amount.value
 ,processDataSet/LCIAResults/LCIAResult/generalComment(/#text)?,ImpactResult.comment,exact,,
 ,[A-Za-z]+DataSet/modellingAndValidation(/#text)?,,structural,,
-,processDataSet/modellingAndValidation/LCIMethodAndAllocation(/#text)?,Activity.modelling,exact,,
+,processDataSet/modellingAndValidation/LCIMethodAndAllocation(/#text)?,Catalog.modelling,close,,per-dataset value lifted to the dataset's catalog (schema section 3)
 ,processDataSet/modellingAndValidation/LCIMethodAndAllocation/typeOfDataSet(/#text)?,Activity.activity_kind,close,,code -> concept in scheme 'activity kinds'
 ,processDataSet/modellingAndValidation/LCIMethodAndAllocation/LCIMethodPrinciple(/#text)?,ModellingApproach.principle,close,,code -> concept in scheme 'LCI method principles'
 ,processDataSet/modellingAndValidation/LCIMethodAndAllocation/deviationsFromLCIMethodPrinciple(/#text)?,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""deviations from LCI method principle"""
 ,processDataSet/modellingAndValidation/LCIMethodAndAllocation/LCIMethodApproaches(/#text)?,ModellingApproach.approaches,close,,code -> concept in scheme 'LCI method approaches'; the allocation approaches also inform Allocation.default_method
-,processDataSet/modellingAndValidation/LCIMethodAndAllocation/deviationsFromLCIMethodApproaches(/#text)?,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""deviations from LCI method approaches"""
+,processDataSet/modellingAndValidation/LCIMethodAndAllocation/deviationsFromLCIMethodApproaches(/#text)?,Catalog.notes;DocumentationNote.text,close,,"documentation note, topic ""deviations from LCI method approaches"""
 ,processDataSet/modellingAndValidation/LCIMethodAndAllocation/modellingConstants(/#text)?,ModellingApproach.modelling_constants,exact,,
-,processDataSet/modellingAndValidation/LCIMethodAndAllocation/deviationsFromModellingConstants(/#text)?,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""deviations from modelling constants"""
+,processDataSet/modellingAndValidation/LCIMethodAndAllocation/deviationsFromModellingConstants(/#text)?,,dropped,observed-unused,"ILCD usage survey (results/ilcd_usage): only placeholders in 10,259 processes"
 ,processDataSet/modellingAndValidation/LCIMethodAndAllocation/referenceToLCAMethodDetails(/@refObjectId)?,ModellingApproach.method_details,exact,,
 ,processDataSet/modellingAndValidation/LCIMethodAndAllocation/referenceToLCAMethodDetails/@uri,ModellingApproach.method_details,close,,IRI of the reference
 ,processDataSet/modellingAndValidation/LCIMethodAndAllocation/referenceToLCAMethodDetails/@version,ModellingApproach.method_details,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it
 ,processDataSet/modellingAndValidation/LCIMethodAndAllocation/referenceToLCAMethodDetails/common:subReference,ModellingApproach.method_details,related,,points into part of the referenced dataset
-,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness(/#text)?,Activity.representativeness,exact,,"cut-off fields go to Activity.completeness, collection period to Activity.time, use advice to Purpose"
-,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/dataCutOffAndCompletenessPrinciples(/#text)?,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""cut-off principles"""
-,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/deviationsFromCutOffAndCompletenessPrinciples(/#text)?,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""deviations from cut-off principles"""
+,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness(/#text)?,Activity.representativeness,exact,,"cut-off principles go to Catalog.notes, collection period to Activity.time, use advice to DatasetRecord.use_advice"
+,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/dataCutOffAndCompletenessPrinciples(/#text)?,Catalog.notes;DocumentationNote.text,close,,"documentation note, topic ""cut-off principles"""
+,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/deviationsFromCutOffAndCompletenessPrinciples(/#text)?,,dropped,observed-unused,"ILCD usage survey (results/ilcd_usage): fewer than three informative values per provider in 10,259 processes"
 ,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/dataSelectionAndCombinationPrinciples(/#text)?,Representativeness.data_selection,exact,,
-,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/deviationsFromSelectionAndCombinationPrinciples(/#text)?,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""deviations from data selection"""
+,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/deviationsFromSelectionAndCombinationPrinciples(/#text)?,,dropped,observed-unused,"ILCD usage survey (results/ilcd_usage): 4 informative values in 10,259 processes; the rest are placeholders"
 ,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/dataTreatmentAndExtrapolationsPrinciples(/#text)?,Representativeness.data_treatment,exact,,"covers treatment and extrapolation principles; ecoSpold's separate extrapolations text is a documentation note (topic ""extrapolations"")"
-,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/deviationsFromTreatmentAndExtrapolationPrinciples(/#text)?,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""deviations from data treatment"""
+,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/deviationsFromTreatmentAndExtrapolationPrinciples(/#text)?,,dropped,observed-unused,"ILCD usage survey (results/ilcd_usage): 3 informative values in 10,259 processes; the rest are placeholders"
 ,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/referenceToDataHandlingPrinciples(/@refObjectId)?,Representativeness.data_handling_principles,exact,,
 ,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/referenceToDataHandlingPrinciples/@uri,Representativeness.data_handling_principles,close,,IRI of the reference
 ,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/referenceToDataHandlingPrinciples/@version,Representativeness.data_handling_principles,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it
@@ -164,8 +164,8 @@ dataset,pattern,target,relation,reason,note
 ,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/samplingProcedure(/#text)?,Representativeness.sampling,exact,,
 ,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/dataCollectionPeriod(/#text)?,TimeExtent.data_collection_period,exact,,Activity.time.data_collection_period
 ,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/uncertaintyAdjustments(/#text)?,Representativeness.uncertainty_adjustments,exact,,
-,[A-Za-z]+DataSet/modellingAndValidation/(dataSourcesTreatmentAndRepresentativeness/|dataSourcesTreatmentEtc/)?useAdviceForDataSet(/#text)?,Purpose.use_advice,exact,,DatasetRecord.purpose.use_advice
-,processDataSet/modellingAndValidation/completeness(/#text)?,Activity.completeness,exact,,
+,[A-Za-z]+DataSet/modellingAndValidation/(dataSourcesTreatmentAndRepresentativeness/|dataSourcesTreatmentEtc/)?useAdviceForDataSet(/#text)?,DatasetRecord.use_advice,exact,,
+,processDataSet/modellingAndValidation/completeness(/#text)?,Catalog.completeness,close,,per-dataset value lifted to the dataset's catalog (schema section 3)
 ,processDataSet/modellingAndValidation/completeness/completenessProductModel(/#text)?,Completeness.product_model,close,,code -> concept in scheme 'completeness values'
 ,processDataSet/modellingAndValidation/completeness/completenessElementaryFlows(/#text)?,Completeness.per_topic,exact,,one CompletenessStatement per impact category
 ,processDataSet/modellingAndValidation/completeness/completenessElementaryFlows/@type(/#text)?,CompletenessStatement.topic,close,,code -> concept in scheme 'completeness topics' (impact categories; not yet listed in schema section 16)
@@ -174,7 +174,7 @@ dataset,pattern,target,relation,reason,note
 ,processDataSet/modellingAndValidation/completeness/referenceToSupportedImpactAssessmentMethods/@uri,Completeness.supported_impact_methods,close,,IRI of the reference
 ,processDataSet/modellingAndValidation/completeness/referenceToSupportedImpactAssessmentMethods/@version,Completeness.supported_impact_methods,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it
 ,processDataSet/modellingAndValidation/completeness/referenceToSupportedImpactAssessmentMethods/common:subReference,Completeness.supported_impact_methods,related,,points into part of the referenced dataset
-,processDataSet/modellingAndValidation/completeness/completenessOtherProblemField(/#text)?,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""other completeness problems"""
+,processDataSet/modellingAndValidation/completeness/completenessOtherProblemField(/#text)?,,dropped,observed-unused,"ILCD usage survey (results/ilcd_usage): one provider, one constant text, in 9% of 10,259 processes"
 ,[A-Za-z]+DataSet/modellingAndValidation/validation(/#text)?,,structural,,
 ,[A-Za-z]+DataSet/modellingAndValidation/validation/review(/#text)?,Review,exact,,DatasetRecord.reviews
 ,[A-Za-z]+DataSet/modellingAndValidation/validation/review/@type(/#text)?,Review.review_type,close,,code -> concept in scheme 'review types'
@@ -211,7 +211,7 @@ dataset,pattern,target,relation,reason,note
 ,[A-Za-z]+DataSet/modellingAndValidation/complianceDeclarations/compliance/common:documentationCompliance(/#text)?,ComplianceAspect.value,close,,one ComplianceAspect with aspect = documentation; code -> concept in scheme 'compliance values'
 ,[A-Za-z]+DataSet/modellingAndValidation/complianceDeclarations/compliance/common:qualityCompliance(/#text)?,ComplianceAspect.value,close,,one ComplianceAspect with aspect = quality; code -> concept in scheme 'compliance values'
 ,[A-Za-z]+DataSet/administrativeInformation(/#text)?,,structural,,
-,[A-Za-z]+DataSet/administrativeInformation/common:commissionerAndGoal(/#text)?,DatasetRecord.purpose,exact,,
+,[A-Za-z]+DataSet/administrativeInformation/common:commissionerAndGoal(/#text)?,Catalog.purpose,close,,per-dataset value lifted to the dataset's catalog (schema section 3)
 ,[A-Za-z]+DataSet/administrativeInformation/common:commissionerAndGoal/common:referenceToCommissioner(/@refObjectId)?,Attribution.agent,exact,,one Attribution (DatasetRecord.attributions) with role = commissioner; this reference is its agent
 ,[A-Za-z]+DataSet/administrativeInformation/common:commissionerAndGoal/common:referenceToCommissioner/@uri,Attribution.agent,close,,IRI of the reference
 ,[A-Za-z]+DataSet/administrativeInformation/common:commissionerAndGoal/common:referenceToCommissioner/@version,Attribution.agent,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it
@@ -248,7 +248,7 @@ dataset,pattern,target,relation,reason,note
 ,LCIAMethodDataSet/administrativeInformation/dataEntryBy/recommendationBy/referenceToEntity/@uri,Recommendation.by,close,,IRI of the reference
 ,LCIAMethodDataSet/administrativeInformation/dataEntryBy/recommendationBy/referenceToEntity/@version,Recommendation.by,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it
 ,LCIAMethodDataSet/administrativeInformation/dataEntryBy/recommendationBy/referenceToEntity/common:subReference,Recommendation.by,related,,points into part of the referenced dataset
-,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership(/#text)?,DatasetRecord.publication,close,,"contents are split between Publication (licence, copyright, registration) and DatasetRecord (version, preceding version, URI, status, owner attribution)"
+,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership(/#text)?,Catalog.publication;DatasetRecord,close,,"contents are split: licence, copyright, access and registration authority go to Catalog.publication and workflow status to Catalog.workflow_status (lifted to the catalog, schema section 3); version, preceding version, URI, unchanged republication, registration number and owner attribution stay with the DatasetRecord"
 ,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:dataSetVersion(/#text)?,DatasetRecord.version,exact,,ILCD 'xx.yy.zzz'
 ,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:dateOfLastRevision(/#text)?,DatasetRecord.last_revision,close,,dateTime -> date
 ,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:referenceToPrecedingDataSetVersion(/@refObjectId)?,DatasetRecord.preceding_versions,exact,,
@@ -256,16 +256,16 @@ dataset,pattern,target,relation,reason,note
 ,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:referenceToPrecedingDataSetVersion/@version,DatasetRecord.preceding_versions,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it
 ,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:referenceToPrecedingDataSetVersion/common:subReference,DatasetRecord.preceding_versions,related,,points into part of the referenced dataset
 ,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:permanentDataSetURI(/#text)?,DatasetRecord.permanent_uri,exact,,
-,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:workflowAndPublicationStatus(/#text)?,DatasetRecord.workflow_status,close,,code -> concept in scheme 'workflow statuses'
-,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication(/@refObjectId)?,Publication.unchanged_republication,exact,,
-,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication/@uri,Publication.unchanged_republication,close,,IRI of the reference
-,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication/@version,Publication.unchanged_republication,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it
-,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication/common:subReference,Publication.unchanged_republication,related,,points into part of the referenced dataset
+,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:workflowAndPublicationStatus(/#text)?,Catalog.workflow_status,close,,code -> concept in scheme 'workflow statuses'; per-dataset value lifted to the dataset's catalog (schema section 3)
+,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication(/@refObjectId)?,DatasetRecord.unchanged_republication,exact,,
+,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication/@uri,DatasetRecord.unchanged_republication,close,,IRI of the reference
+,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication/@version,DatasetRecord.unchanged_republication,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it
+,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication/common:subReference,DatasetRecord.unchanged_republication,related,,points into part of the referenced dataset
 ,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:referenceToRegistrationAuthority(/@refObjectId)?,Publication.registration_authority,exact,,no XSD documentation; meaning from the element name
 ,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:referenceToRegistrationAuthority/@uri,Publication.registration_authority,close,,IRI of the reference
 ,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:referenceToRegistrationAuthority/@version,Publication.registration_authority,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it
 ,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:referenceToRegistrationAuthority/common:subReference,Publication.registration_authority,related,,points into part of the referenced dataset
-,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:registrationNumber(/#text)?,Publication.registration_number,exact,,
+,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:registrationNumber(/#text)?,Resource.other_ids;Identifier.value,close,,Identifier whose scheme is the registration authority (Catalog.publication.registration_authority)
 ,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:referenceToOwnershipOfDataSet(/@refObjectId)?,Attribution.agent,exact,,one Attribution (DatasetRecord.attributions) with role = owner; this reference is its agent (the XSD documentation of this element is a copy-paste error from qualityCompliance)
 ,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:referenceToOwnershipOfDataSet/@uri,Attribution.agent,close,,IRI of the reference
 ,[A-Za-z]+DataSet/administrativeInformation/publicationAndOwnership/common:referenceToOwnershipOfDataSet/@version,Attribution.agent,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it
@@ -297,7 +297,7 @@ dataset,pattern,target,relation,reason,note
 ,flowDataSet/flowProperties/flowProperty/referenceToFlowPropertyDataSet/@version,PropertyValue.quantity,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it
 ,flowDataSet/flowProperties/flowProperty/referenceToFlowPropertyDataSet/common:subReference,PropertyValue.quantity,related,,points into part of the referenced dataset
 ,flowDataSet/flowProperties/flowProperty/meanValue(/#text)?,PropertyValue.amount,exact,,-> PropertyValue.amount.value: amount of this quantity per unit of the flow's reference quantity
-,flowDataSet/flowProperties/flowProperty/dataDerivationTypeStatus(/#text)?,PropertyValue.data_derivation,close,,code -> concept in scheme 'data derivation'
+,flowDataSet/flowProperties/flowProperty/dataDerivationTypeStatus(/#text)?,,dropped,observed-unused,"ILCD usage survey (results/ilcd_usage): never used in 134,700 flows"
 ,flowDataSet/flowProperties/flowProperty/generalComment(/#text)?,Measure.comment,exact,,PropertyValue.amount.comment
 ,flowDataSet/modellingAndValidation/LCIMethod(/#text)?,,structural,,
 ,flowDataSet/modellingAndValidation/LCIMethod/typeOfDataSet(/#text)?,FlowObject.flow_type,close,,code -> concept in scheme 'flow types'

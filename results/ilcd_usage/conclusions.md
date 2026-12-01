@@ -6,8 +6,14 @@ sets and 134,700 flow data sets from 10 providers (12 packages), retrieved May
 dominated by EF-style packages (TianGong and Blonk hold 87 % of the processes)
 and has no EPD data, so "never used" means "never used in this corpus".
 
-Numbers below come from `common_targets.csv` (164 common schema targets reached
-from an eILCD process or flow path) and `information_content.csv`.
+Numbers below come from `common_targets.csv` and `information_content.csv`.
+They were written against common schema draft 0.2 (164 targets reached from
+an eILCD process or flow path), and target names below are 0.2 names.
+Draft 0.3 applied these findings: the per-database documentation of
+section 1 moved to `Catalog`, and the unused fields of section 4 that no
+other format or unsurveyed ILCD dataset type needs were dropped
+(`ontology/common_schema.md`, sections 3 and 19). `common_targets.csv` is
+regenerated against the current mapping, so it uses 0.3 names.
 
 ## 1. Most ILCD documentation is per database, not per data set
 
@@ -30,7 +36,8 @@ value). These are the whole of:
 
 For the common model this argues for **database-level (or collection-level)
 metadata that data sets inherit**, rather than repeating these fields in every
-activity record. In the current draft they sit on `Activity` / `DatasetRecord`.
+activity record. In draft 0.2 they sat on `Activity` / `DatasetRecord`; draft
+0.3 moved them to `Catalog`.
 Schema-derived note: ecoSpold 2 and olca also put most of these on the data set,
 so the move would be a modelling decision, not a crosswalk fix.
 
@@ -68,8 +75,8 @@ but that is rare: informative in 2 %, 1 % and < 0.1 % of processes.
 of processes and is **templated** (94 % of values contain a year, which is
 already in `referenceYear`).
 
-This supports the `DocumentationNote(topic, text)` proposal from the
-2026-12-01 design discussion (not yet in this branch's `common_schema.md`):
+This supports the `DocumentationNote(topic, text)` design of the common
+schema (section 2):
 technology description, applicability, data selection and treatment, use advice
 and the geography description are the topics with real content; the others can
 be notes or database-level text.

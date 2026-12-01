@@ -63,6 +63,7 @@ REASONS = {
     "authoring": "a mechanism of the source format's editing tools, not content (e.g. ecoSpold 2 text variable names)",
     "undocumented": "the format does not define what the field means",
     "declared-unused": "the format's own documentation says the field is not used",
+    "observed-unused": "published data never fills the field with content (usage-derived; the note cites the survey)",
     "out-of-scope": "content the common schema deliberately does not cover",
 }
 FORMATS = ["eilcd", "tidas", "ecospold1", "ecospold2", "olca"]

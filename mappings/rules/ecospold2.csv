@@ -4,9 +4,9 @@ masterdata_.*,validGeographies/geography/kml/<any>,Location.geometry,close,,the 
 activity|masterdata_.*,(.*/)?<any>,Resource.extensions,related,,format extension point (xsd:any)
 activity|masterdata_.*,.*/@xml:lang,LangString.lang,exact,,
 activity,.*OverwrittenByChild,Activity.parent,related,,"inheritance: child overrides parent value (true = the parent's reference is removed, not kept)"
-activity|masterdata_.*,.*/@\w*[cC]ontextId,DatasetRecord.source_context,related,,context of the master data ID
-activity,ecoSpold/activityDataset/administrativeInformation/fileAttributes/contextName(/#text)?,DatasetRecord.source_context,related,,context of the master data ID; name of the dataset's own context (redundant copy of context master data)
-activity,ecoSpold/activityDataset/administrativeInformation/fileAttributes/requiredContext,DatasetRecord.source_context;Catalog,exact,,a context (Catalog) the dataset needs to resolve master-data references
+activity|masterdata_.*,.*/@\w*[cC]ontextId,DatasetRecord.catalog,related,,the context (Catalog) of the master data ID
+activity,ecoSpold/activityDataset/administrativeInformation/fileAttributes/contextName(/#text)?,DatasetRecord.catalog,label,,name of the dataset's own context (Catalog)
+activity,ecoSpold/activityDataset/administrativeInformation/fileAttributes/requiredContext,Catalog.required,exact,,a context (Catalog) the dataset's catalog needs to resolve master-data references
 activity,ecoSpold/activityDataset/administrativeInformation/fileAttributes/requiredContext/requiredContextName(/#text)?,Resource.name,label,,name of the required Catalog
 activity,ecoSpold/activityDataset/administrativeInformation/fileAttributes/requiredContext/@requiredContextFileLocation,Catalog.file_location,exact,,
 activity,ecoSpold/activityDataset/administrativeInformation/fileAttributes/requiredContext/@(major|minor)(Release|Revision),DatasetRecord.version_parts,close,,required version of the Catalog (its record)
@@ -100,13 +100,13 @@ activity,ecoSpold/activityDataset/administrativeInformation/dataEntryBy/@isActiv
 activity,ecoSpold/activityDataset/administrativeInformation/(dataEntryBy|dataGeneratorAndPublication)/@personId,Attribution.agent,exact,,
 activity,ecoSpold/activityDataset/administrativeInformation/(dataEntryBy|dataGeneratorAndPublication)/@personName,Agent.name,label,,
 activity,ecoSpold/activityDataset/administrativeInformation/(dataEntryBy|dataGeneratorAndPublication)/@personEmail,ContactPoint.email,label,,
-activity,ecoSpold/activityDataset/administrativeInformation/dataGeneratorAndPublication,Publication;Attribution,close,,"split: Attribution with role = data generator (@personId), Attribution with role = exclusive access (@companyId), and DatasetRecord.publication for publication, copyright and access"
+activity,ecoSpold/activityDataset/administrativeInformation/dataGeneratorAndPublication,Publication;Attribution,close,,"split: Attribution with role = data generator (@personId), Attribution with role = exclusive access (@companyId), Catalog.publication for copyright and access (lifted to the catalog, schema section 3), and DatasetRecord.published_in / publication_scope"
 activity,ecoSpold/activityDataset/administrativeInformation/dataGeneratorAndPublication/@accessRestrictedTo,Publication.access_level,close,,code → concept in scheme 'access levels'
 activity,ecoSpold/activityDataset/administrativeInformation/dataGeneratorAndPublication/@companyId,Attribution.agent,close,,Attribution with role = exclusive access: the company the dataset is restricted to (used when accessRestrictedTo = 3)
 activity,ecoSpold/activityDataset/administrativeInformation/dataGeneratorAndPublication/@companyCode,Agent.short_name,label,,
-activity,ecoSpold/activityDataset/administrativeInformation/dataGeneratorAndPublication/@dataPublishedIn,Publication.publication_scope,close,,code → concept in scheme 'publication scopes'
+activity,ecoSpold/activityDataset/administrativeInformation/dataGeneratorAndPublication/@dataPublishedIn,DatasetRecord.publication_scope,close,,code → concept in scheme 'publication scopes'
 activity,ecoSpold/activityDataset/administrativeInformation/dataGeneratorAndPublication/@isCopyrightProtected,Publication.copyright,exact,,
-activity,ecoSpold/activityDataset/administrativeInformation/dataGeneratorAndPublication/@publishedSourceId,Publication.published_in;SourceUse.source,exact,,
+activity,ecoSpold/activityDataset/administrativeInformation/dataGeneratorAndPublication/@publishedSourceId,DatasetRecord.published_in;SourceUse.source,exact,,
 activity,ecoSpold/activityDataset/administrativeInformation/dataGeneratorAndPublication/@publishedSourceFirstAuthor,SourceUse.first_author,label,,redundant copy of Source.first_author
 activity,ecoSpold/activityDataset/administrativeInformation/dataGeneratorAndPublication/@publishedSourceYear,SourceUse.year,label,,redundant copy of Source.year; string → int
 activity,ecoSpold/activityDataset/administrativeInformation/fileAttributes,,structural,,file-level attributes of the DatasetRecord
@@ -190,7 +190,7 @@ activity,ecoSpold/activityDataset/modellingAndValidation/review/details(/(text|i
 activity,ecoSpold/activityDataset/modellingAndValidation/review/otherDetails(/#text)?,Review.other_details,exact,,
 masterdata_.*,valid\w+/@(majorRelease|minorRelease|majorRevision|minorRevision),DatasetRecord.version_parts;DatasetRecord.version,close,,"version of the master data file, same four-part scheme as the activity dataset"
 masterdata_.*,valid\w+/@originalSource,DatasetRecord.permanent_uri,related,,"location of the original master data document, for verification and updates; not necessarily a landing page"
-masterdata_.*,valid\w+/contextName,DatasetRecord.source_context,label,,name of the Catalog the master-data file belongs to
+masterdata_.*,valid\w+/contextName,DatasetRecord.catalog,label,,name of the Catalog the master-data file belongs to
 masterdata_.*,valid\w+/requiredContext,Catalog.required,exact,,contexts this master-data file (a Catalog) requires
 masterdata_.*,valid(ActivityNames|Compartments|Languages|MacroEconomicScenarios|SystemModels|Tags),ConceptScheme,related,,the master data file acts as one controlled vocabulary; file-level metadata only
 masterdata_.*,valid(ClassificationSystems|Companies|ElementaryExchanges|Geographies|IntermediateExchanges|Parameters|Persons|Properties|Sources|Units),,structural,,list of master data entries

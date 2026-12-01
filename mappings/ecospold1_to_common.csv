@@ -2,7 +2,7 @@ dataset,path,target,relation,reason,note,rule
 dataset,ecoSpold,,structural,,File root; holds 1..n datasets,ecospold1.csv:2
 dataset,ecoSpold/<any>,Resource.extensions,related,,format extension point (xsd:any namespace ##other),ecospold1.csv:3
 dataset,ecoSpold/@validationId,,dropped,undocumented,"undocumented integer (no XSD annotation); meaning unknown (schema section 18, question 7)",ecospold1.csv:5
-dataset,ecoSpold/@validationStatus,DatasetRecord.workflow_status,related,,Undocumented in the XSD (no annotation). The name suggests the status of a validation of the file; meaning uncertain,ecospold1.csv:4
+dataset,ecoSpold/@validationStatus,Catalog.workflow_status,related,,Undocumented in the XSD (no annotation). The name suggests the status of a validation of the file; meaning uncertain,ecospold1.csv:4
 dataset,ecoSpold/dataset,Activity;DatasetRecord,exact,,"One dataset = a unit process, multioutput process or terminated system (dataSetInformation/@type) plus the record documenting it",ecospold1.csv:6
 dataset,ecoSpold/dataset/<any>,Resource.extensions,related,,format extension point (xsd:any namespace ##other),ecospold1.csv:3
 dataset,ecoSpold/dataset/@generator,DatasetRecord.generator_software,exact,,Undocumented; name of the software that wrote the dataset,ecospold1.csv:10
@@ -57,10 +57,10 @@ dataset,ecoSpold/dataset/metaInformation/administrativeInformation/dataGenerator
 dataset,ecoSpold/dataset/metaInformation/administrativeInformation/dataGeneratorAndPublication/@companyCode,Attribution.agent;Agent.short_name,close,,Only if accessRestrictedTo = 3: the institute with access -> Attribution(role 'exclusive access') to the Agent with this company code,ecospold1.csv:119
 dataset,ecoSpold/dataset/metaInformation/administrativeInformation/dataGeneratorAndPublication/@copyright,Publication.copyright,exact,,,ecospold1.csv:117
 dataset,ecoSpold/dataset/metaInformation/administrativeInformation/dataGeneratorAndPublication/@countryCode,Agent.location,close,,Only if accessRestrictedTo = 3: ISO 3166 country of that institute -> Location; identifies the institute together with companyCode,ecospold1.csv:120
-dataset,ecoSpold/dataset/metaInformation/administrativeInformation/dataGeneratorAndPublication/@dataPublishedIn,Publication.publication_scope,close,,"code -> concept in scheme 'publication scopes': 0 not published (default), 1 some unit processes or subsystems published, 2 published entirely in referenceToPublishedSource",ecospold1.csv:114
-dataset,ecoSpold/dataset/metaInformation/administrativeInformation/dataGeneratorAndPublication/@pageNumbers,SourceUse.pages,exact,,Publication.published_in pages,ecospold1.csv:116
+dataset,ecoSpold/dataset/metaInformation/administrativeInformation/dataGeneratorAndPublication/@dataPublishedIn,DatasetRecord.publication_scope,close,,"code -> concept in scheme 'publication scopes': 0 not published (default), 1 some unit processes or subsystems published, 2 published entirely in referenceToPublishedSource",ecospold1.csv:114
+dataset,ecoSpold/dataset/metaInformation/administrativeInformation/dataGeneratorAndPublication/@pageNumbers,SourceUse.pages,exact,,DatasetRecord.published_in pages,ecospold1.csv:116
 dataset,ecoSpold/dataset/metaInformation/administrativeInformation/dataGeneratorAndPublication/@person,Attribution.agent,exact,,Reference to person/@number; role 'data generator',ecospold1.csv:113
-dataset,ecoSpold/dataset/metaInformation/administrativeInformation/dataGeneratorAndPublication/@referenceToPublishedSource,SourceUse.source,exact,,Publication.published_in; reference to source/@number,ecospold1.csv:115
+dataset,ecoSpold/dataset/metaInformation/administrativeInformation/dataGeneratorAndPublication/@referenceToPublishedSource,SourceUse.source,exact,,DatasetRecord.published_in; reference to source/@number,ecospold1.csv:115
 dataset,ecoSpold/dataset/metaInformation/administrativeInformation/person,Agent;ContactPoint,exact,,"Persons embedded in each dataset, referenced by number",ecospold1.csv:121
 dataset,ecoSpold/dataset/metaInformation/administrativeInformation/person/@address,ContactPoint.address,broader,,"Complete address in one string (street, zip, city, country); the schema splits city, postal code, country",ecospold1.csv:124
 dataset,ecoSpold/dataset/metaInformation/administrativeInformation/person/@companyCode,Agent.member_of,close,,7-letter code (validCompanyCodes) -> organisation Agent with short_name = code,ecospold1.csv:128
@@ -144,7 +144,7 @@ dataset,ecoSpold/dataset/metaInformation/processInformation/timePeriod/startYear
 elementary,ecoSpold,,structural,,File root; holds 1..n datasets,ecospold1.csv:2
 elementary,ecoSpold/<any>,Resource.extensions,related,,format extension point (xsd:any namespace ##other),ecospold1.csv:3
 elementary,ecoSpold/@validationId,,dropped,undocumented,"undocumented integer (no XSD annotation); meaning unknown (schema section 18, question 7)",ecospold1.csv:5
-elementary,ecoSpold/@validationStatus,DatasetRecord.workflow_status,related,,Undocumented in the XSD (no annotation). The name suggests the status of a validation of the file; meaning uncertain,ecospold1.csv:4
+elementary,ecoSpold/@validationStatus,Catalog.workflow_status,related,,Undocumented in the XSD (no annotation). The name suggests the status of a validation of the file; meaning uncertain,ecospold1.csv:4
 elementary,ecoSpold/dataset,FlowObject;DatasetRecord,exact,,"Elementary-flow variant (EcoSpold01ElementaryDataset.xsd): one dataset defines one elementary flow (pollutant or resource); metaInformation only, flowData prohibited",ecospold1.csv:7
 elementary,ecoSpold/dataset/<any>,Resource.extensions,related,,format extension point (xsd:any namespace ##other),ecospold1.csv:3
 elementary,ecoSpold/dataset/@generator,DatasetRecord.generator_software,exact,,Undocumented; name of the software that wrote the dataset,ecospold1.csv:10
@@ -202,7 +202,7 @@ elementary,ecoSpold/dataset/metaInformation/processInformation/referenceFunction
 impact,ecoSpold,,structural,,File root; holds 1..n datasets,ecospold1.csv:2
 impact,ecoSpold/<any>,Resource.extensions,related,,format extension point (xsd:any namespace ##other),ecospold1.csv:3
 impact,ecoSpold/@validationId,,dropped,undocumented,"undocumented integer (no XSD annotation); meaning unknown (schema section 18, question 7)",ecospold1.csv:5
-impact,ecoSpold/@validationStatus,DatasetRecord.workflow_status,related,,Undocumented in the XSD (no annotation). The name suggests the status of a validation of the file; meaning uncertain,ecospold1.csv:4
+impact,ecoSpold/@validationStatus,Catalog.workflow_status,related,,Undocumented in the XSD (no annotation). The name suggests the status of a validation of the file; meaning uncertain,ecospold1.csv:4
 impact,ecoSpold/dataset,ImpactCategory;DatasetRecord,exact,,"Impact variant (EcoSpold01ImpactDataset.xsd): one dataset = one impact category with its characterisation, damage or weighting factors as exchanges",ecospold1.csv:8
 impact,ecoSpold/dataset/<any>,Resource.extensions,related,,format extension point (xsd:any namespace ##other),ecospold1.csv:3
 impact,ecoSpold/dataset/@generator,DatasetRecord.generator_software,exact,,Undocumented; name of the software that wrote the dataset,ecospold1.csv:10
@@ -251,10 +251,10 @@ impact,ecoSpold/dataset/metaInformation/administrativeInformation/dataGeneratorA
 impact,ecoSpold/dataset/metaInformation/administrativeInformation/dataGeneratorAndPublication/@companyCode,Attribution.agent;Agent.short_name,close,,Only if accessRestrictedTo = 3: the institute with access -> Attribution(role 'exclusive access') to the Agent with this company code,ecospold1.csv:119
 impact,ecoSpold/dataset/metaInformation/administrativeInformation/dataGeneratorAndPublication/@copyright,Publication.copyright,exact,,,ecospold1.csv:117
 impact,ecoSpold/dataset/metaInformation/administrativeInformation/dataGeneratorAndPublication/@countryCode,Agent.location,close,,Only if accessRestrictedTo = 3: ISO 3166 country of that institute -> Location; identifies the institute together with companyCode,ecospold1.csv:120
-impact,ecoSpold/dataset/metaInformation/administrativeInformation/dataGeneratorAndPublication/@dataPublishedIn,Publication.publication_scope,close,,"code -> concept in scheme 'publication scopes': 0 not published (default), 1 some unit processes or subsystems published, 2 published entirely in referenceToPublishedSource",ecospold1.csv:114
-impact,ecoSpold/dataset/metaInformation/administrativeInformation/dataGeneratorAndPublication/@pageNumbers,SourceUse.pages,exact,,Publication.published_in pages,ecospold1.csv:116
+impact,ecoSpold/dataset/metaInformation/administrativeInformation/dataGeneratorAndPublication/@dataPublishedIn,DatasetRecord.publication_scope,close,,"code -> concept in scheme 'publication scopes': 0 not published (default), 1 some unit processes or subsystems published, 2 published entirely in referenceToPublishedSource",ecospold1.csv:114
+impact,ecoSpold/dataset/metaInformation/administrativeInformation/dataGeneratorAndPublication/@pageNumbers,SourceUse.pages,exact,,DatasetRecord.published_in pages,ecospold1.csv:116
 impact,ecoSpold/dataset/metaInformation/administrativeInformation/dataGeneratorAndPublication/@person,Attribution.agent,exact,,Reference to person/@number; role 'data generator',ecospold1.csv:113
-impact,ecoSpold/dataset/metaInformation/administrativeInformation/dataGeneratorAndPublication/@referenceToPublishedSource,SourceUse.source,exact,,Publication.published_in; reference to source/@number,ecospold1.csv:115
+impact,ecoSpold/dataset/metaInformation/administrativeInformation/dataGeneratorAndPublication/@referenceToPublishedSource,SourceUse.source,exact,,DatasetRecord.published_in; reference to source/@number,ecospold1.csv:115
 impact,ecoSpold/dataset/metaInformation/administrativeInformation/person,Agent;ContactPoint,exact,,"Persons embedded in each dataset, referenced by number",ecospold1.csv:121
 impact,ecoSpold/dataset/metaInformation/administrativeInformation/person/@address,ContactPoint.address,broader,,"Complete address in one string (street, zip, city, country); the schema splits city, postal code, country",ecospold1.csv:124
 impact,ecoSpold/dataset/metaInformation/administrativeInformation/person/@companyCode,Agent.member_of,close,,7-letter code (validCompanyCodes) -> organisation Agent with short_name = code,ecospold1.csv:128

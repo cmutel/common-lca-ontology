@@ -17,7 +17,7 @@ contacts,contactDataSet/administrativeInformation/dataEntryBy/common:referenceTo
 contacts,contactDataSet/administrativeInformation/dataEntryBy/common:referenceToDataSetFormat/common:shortDescription/@xml:lang,LangString.lang,exact,,,via eilcd
 contacts,contactDataSet/administrativeInformation/dataEntryBy/common:referenceToDataSetFormat/common:subReference,DatasetRecord.format,related,,points into part of the referenced dataset,via eilcd
 contacts,contactDataSet/administrativeInformation/dataEntryBy/common:timeStamp,DatasetRecord.modified,exact,,automated 'last saved' time stamp,via eilcd
-contacts,contactDataSet/administrativeInformation/publicationAndOwnership,DatasetRecord.publication,close,,"contents are split between Publication (licence, copyright, registration) and DatasetRecord (version, preceding version, URI, status, owner attribution)",via eilcd
+contacts,contactDataSet/administrativeInformation/publicationAndOwnership,Catalog.publication;DatasetRecord,close,,"contents are split: licence, copyright, access and registration authority go to Catalog.publication and workflow status to Catalog.workflow_status (lifted to the catalog, schema section 3); version, preceding version, URI, unchanged republication, registration number and owner attribution stay with the DatasetRecord",via eilcd
 contacts,contactDataSet/administrativeInformation/publicationAndOwnership/common:dataSetVersion,DatasetRecord.version,exact,,ILCD 'xx.yy.zzz',via eilcd
 contacts,contactDataSet/administrativeInformation/publicationAndOwnership/common:other,Resource.extensions,related,,format extension point,via eilcd
 contacts,contactDataSet/administrativeInformation/publicationAndOwnership/common:other/<any>,Resource.extensions,related,,format extension point,via eilcd
@@ -112,7 +112,7 @@ flowproperties,flowPropertyDataSet/administrativeInformation/dataEntryBy/common:
 flowproperties,flowPropertyDataSet/administrativeInformation/dataEntryBy/common:referenceToDataSetFormat/common:shortDescription/@xml:lang,LangString.lang,exact,,,via eilcd
 flowproperties,flowPropertyDataSet/administrativeInformation/dataEntryBy/common:referenceToDataSetFormat/common:subReference,DatasetRecord.format,related,,points into part of the referenced dataset,via eilcd
 flowproperties,flowPropertyDataSet/administrativeInformation/dataEntryBy/common:timeStamp,DatasetRecord.modified,exact,,automated 'last saved' time stamp,via eilcd
-flowproperties,flowPropertyDataSet/administrativeInformation/publicationAndOwnership,DatasetRecord.publication,close,,"contents are split between Publication (licence, copyright, registration) and DatasetRecord (version, preceding version, URI, status, owner attribution)",via eilcd
+flowproperties,flowPropertyDataSet/administrativeInformation/publicationAndOwnership,Catalog.publication;DatasetRecord,close,,"contents are split: licence, copyright, access and registration authority go to Catalog.publication and workflow status to Catalog.workflow_status (lifted to the catalog, schema section 3); version, preceding version, URI, unchanged republication, registration number and owner attribution stay with the DatasetRecord",via eilcd
 flowproperties,flowPropertyDataSet/administrativeInformation/publicationAndOwnership/common:dataSetVersion,DatasetRecord.version,exact,,ILCD 'xx.yy.zzz',via eilcd
 flowproperties,flowPropertyDataSet/administrativeInformation/publicationAndOwnership/common:other,Resource.extensions,related,,format extension point,via eilcd
 flowproperties,flowPropertyDataSet/administrativeInformation/publicationAndOwnership/common:other/<any>,Resource.extensions,related,,format extension point,via eilcd
@@ -230,7 +230,7 @@ flows,flowDataSet/administrativeInformation/dataEntryBy/common:referenceToPerson
 flows,flowDataSet/administrativeInformation/dataEntryBy/common:referenceToPersonOrEntityEnteringTheData/common:shortDescription/@xml:lang,LangString.lang,exact,,,via eilcd
 flows,flowDataSet/administrativeInformation/dataEntryBy/common:referenceToPersonOrEntityEnteringTheData/common:subReference,Attribution.agent,related,,points into part of the referenced dataset,via eilcd
 flows,flowDataSet/administrativeInformation/dataEntryBy/common:timeStamp,DatasetRecord.modified,exact,,automated 'last saved' time stamp,via eilcd
-flows,flowDataSet/administrativeInformation/publicationAndOwnership,DatasetRecord.publication,close,,"contents are split between Publication (licence, copyright, registration) and DatasetRecord (version, preceding version, URI, status, owner attribution)",via eilcd
+flows,flowDataSet/administrativeInformation/publicationAndOwnership,Catalog.publication;DatasetRecord,close,,"contents are split: licence, copyright, access and registration authority go to Catalog.publication and workflow status to Catalog.workflow_status (lifted to the catalog, schema section 3); version, preceding version, URI, unchanged republication, registration number and owner attribution stay with the DatasetRecord",via eilcd
 flows,flowDataSet/administrativeInformation/publicationAndOwnership/common:dataSetVersion,DatasetRecord.version,exact,,ILCD 'xx.yy.zzz',via eilcd
 flows,flowDataSet/administrativeInformation/publicationAndOwnership/common:other,Resource.extensions,related,,format extension point,via eilcd
 flows,flowDataSet/administrativeInformation/publicationAndOwnership/common:other/<any>,Resource.extensions,related,,format extension point,via eilcd
@@ -332,7 +332,7 @@ flows,flowDataSet/flowProperties/flowProperty,FlowObject.properties,exact,,one P
 flows,flowDataSet/flowProperties/flowProperty/@dataSetInternalID,,structural,,"internal index, only used by referenceToReferenceFlowProperty (-> PropertyValue.is_reference)",via eilcd
 flows,flowDataSet/flowProperties/flowProperty/common:other,Resource.extensions,related,,format extension point,via eilcd
 flows,flowDataSet/flowProperties/flowProperty/common:other/<any>,Resource.extensions,related,,format extension point,via eilcd
-flows,flowDataSet/flowProperties/flowProperty/dataDerivationTypeStatus,PropertyValue.data_derivation,close,,code -> concept in scheme 'data derivation',via eilcd
+flows,flowDataSet/flowProperties/flowProperty/dataDerivationTypeStatus,,dropped,observed-unused,"ILCD usage survey (results/ilcd_usage): never used in 134,700 flows",via eilcd
 flows,flowDataSet/flowProperties/flowProperty/generalComment,Measure.comment,exact,,PropertyValue.amount.comment,via eilcd
 flows,flowDataSet/flowProperties/flowProperty/generalComment/#text,Measure.comment,exact,,PropertyValue.amount.comment,via eilcd
 flows,flowDataSet/flowProperties/flowProperty/generalComment/@xml:lang,LangString.lang,exact,,,via eilcd
@@ -486,7 +486,7 @@ lciamethods,LCIAMethodDataSet/LCIAMethodInformation/time/timeRepresentativenessD
 lciamethods,LCIAMethodDataSet/LCIAMethodInformation/time/timeRepresentativenessDescription/#text,TimeExtent.description,exact,,,via eilcd
 lciamethods,LCIAMethodDataSet/LCIAMethodInformation/time/timeRepresentativenessDescription/@xml:lang,LangString.lang,exact,,,via eilcd
 lciamethods,LCIAMethodDataSet/administrativeInformation,,structural,,,via eilcd
-lciamethods,LCIAMethodDataSet/administrativeInformation/common:commissionerAndGoal,DatasetRecord.purpose,exact,,,via eilcd
+lciamethods,LCIAMethodDataSet/administrativeInformation/common:commissionerAndGoal,Catalog.purpose,close,,per-dataset value lifted to the dataset's catalog (schema section 3),via eilcd
 lciamethods,LCIAMethodDataSet/administrativeInformation/common:commissionerAndGoal/common:intendedApplications,Purpose.intended_applications,exact,,,via eilcd
 lciamethods,LCIAMethodDataSet/administrativeInformation/common:commissionerAndGoal/common:intendedApplications/#text,Purpose.intended_applications,exact,,,via eilcd
 lciamethods,LCIAMethodDataSet/administrativeInformation/common:commissionerAndGoal/common:intendedApplications/@xml:lang,LangString.lang,exact,,,via eilcd
@@ -563,7 +563,7 @@ lciamethods,LCIAMethodDataSet/administrativeInformation/dataGenerator/common:ref
 lciamethods,LCIAMethodDataSet/administrativeInformation/dataGenerator/common:referenceToPersonOrEntityGeneratingTheDataSet/common:shortDescription/#text,Resource.name,label,,denormalised name of the referenced resource,via eilcd
 lciamethods,LCIAMethodDataSet/administrativeInformation/dataGenerator/common:referenceToPersonOrEntityGeneratingTheDataSet/common:shortDescription/@xml:lang,LangString.lang,exact,,,via eilcd
 lciamethods,LCIAMethodDataSet/administrativeInformation/dataGenerator/common:referenceToPersonOrEntityGeneratingTheDataSet/common:subReference,Attribution.agent,related,,points into part of the referenced dataset,via eilcd
-lciamethods,LCIAMethodDataSet/administrativeInformation/publicationAndOwnership,DatasetRecord.publication,close,,"contents are split between Publication (licence, copyright, registration) and DatasetRecord (version, preceding version, URI, status, owner attribution)",via eilcd
+lciamethods,LCIAMethodDataSet/administrativeInformation/publicationAndOwnership,Catalog.publication;DatasetRecord,close,,"contents are split: licence, copyright, access and registration authority go to Catalog.publication and workflow status to Catalog.workflow_status (lifted to the catalog, schema section 3); version, preceding version, URI, unchanged republication, registration number and owner attribution stay with the DatasetRecord",via eilcd
 lciamethods,LCIAMethodDataSet/administrativeInformation/publicationAndOwnership/common:accessRestrictions,Publication.access_restrictions,exact,,,via eilcd
 lciamethods,LCIAMethodDataSet/administrativeInformation/publicationAndOwnership/common:accessRestrictions/#text,Publication.access_restrictions,exact,,,via eilcd
 lciamethods,LCIAMethodDataSet/administrativeInformation/publicationAndOwnership/common:accessRestrictions/@xml:lang,LangString.lang,exact,,,via eilcd
@@ -591,16 +591,16 @@ lciamethods,LCIAMethodDataSet/administrativeInformation/publicationAndOwnership/
 lciamethods,LCIAMethodDataSet/administrativeInformation/publicationAndOwnership/common:referenceToPrecedingDataSetVersion/common:shortDescription/#text,Resource.name,label,,denormalised name of the referenced resource,via eilcd
 lciamethods,LCIAMethodDataSet/administrativeInformation/publicationAndOwnership/common:referenceToPrecedingDataSetVersion/common:shortDescription/@xml:lang,LangString.lang,exact,,,via eilcd
 lciamethods,LCIAMethodDataSet/administrativeInformation/publicationAndOwnership/common:referenceToPrecedingDataSetVersion/common:subReference,DatasetRecord.preceding_versions,related,,points into part of the referenced dataset,via eilcd
-lciamethods,LCIAMethodDataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication,Publication.unchanged_republication,exact,,,via eilcd
-lciamethods,LCIAMethodDataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication/@refObjectId,Publication.unchanged_republication,exact,,,via eilcd
+lciamethods,LCIAMethodDataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication,DatasetRecord.unchanged_republication,exact,,,via eilcd
+lciamethods,LCIAMethodDataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication/@refObjectId,DatasetRecord.unchanged_republication,exact,,,via eilcd
 lciamethods,LCIAMethodDataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication/@type,,structural,,type of the referenced data set; fixed by the target field's type,via eilcd
-lciamethods,LCIAMethodDataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication/@uri,Publication.unchanged_republication,close,,IRI of the reference,via eilcd
-lciamethods,LCIAMethodDataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication/@version,Publication.unchanged_republication,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it,via eilcd
+lciamethods,LCIAMethodDataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication/@uri,DatasetRecord.unchanged_republication,close,,IRI of the reference,via eilcd
+lciamethods,LCIAMethodDataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication/@version,DatasetRecord.unchanged_republication,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it,via eilcd
 lciamethods,LCIAMethodDataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication/common:shortDescription,Resource.name,label,,denormalised name of the referenced resource,via eilcd
 lciamethods,LCIAMethodDataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication/common:shortDescription/#text,Resource.name,label,,denormalised name of the referenced resource,via eilcd
 lciamethods,LCIAMethodDataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication/common:shortDescription/@xml:lang,LangString.lang,exact,,,via eilcd
-lciamethods,LCIAMethodDataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication/common:subReference,Publication.unchanged_republication,related,,points into part of the referenced dataset,via eilcd
-lciamethods,LCIAMethodDataSet/administrativeInformation/publicationAndOwnership/common:workflowAndPublicationStatus,DatasetRecord.workflow_status,close,,code -> concept in scheme 'workflow statuses',via eilcd
+lciamethods,LCIAMethodDataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication/common:subReference,DatasetRecord.unchanged_republication,related,,points into part of the referenced dataset,via eilcd
+lciamethods,LCIAMethodDataSet/administrativeInformation/publicationAndOwnership/common:workflowAndPublicationStatus,Catalog.workflow_status,close,,code -> concept in scheme 'workflow statuses'; per-dataset value lifted to the dataset's catalog (schema section 3),via eilcd
 lciamethods,LCIAMethodDataSet/characterisationFactors,,structural,,,via eilcd
 lciamethods,LCIAMethodDataSet/characterisationFactors/common:other,Resource.extensions,related,,format extension point,via eilcd
 lciamethods,LCIAMethodDataSet/characterisationFactors/common:other/<any>,Resource.extensions,related,,format extension point,via eilcd
@@ -737,8 +737,8 @@ lciamethods,LCIAMethodDataSet/modellingAndValidation/dataSources/referenceToData
 lciamethods,LCIAMethodDataSet/modellingAndValidation/dataSources/referenceToDataSource/common:shortDescription/#text,Resource.name,label,,denormalised name of the referenced resource,via eilcd
 lciamethods,LCIAMethodDataSet/modellingAndValidation/dataSources/referenceToDataSource/common:shortDescription/@xml:lang,LangString.lang,exact,,,via eilcd
 lciamethods,LCIAMethodDataSet/modellingAndValidation/dataSources/referenceToDataSource/common:subReference,SourceUse.pages,related,,points into part of the referenced source,via eilcd
-lciamethods,LCIAMethodDataSet/modellingAndValidation/useAdviceForDataSet,Purpose.use_advice,exact,,DatasetRecord.purpose.use_advice,via eilcd
-lciamethods,LCIAMethodDataSet/modellingAndValidation/useAdviceForDataSet/#text,Purpose.use_advice,exact,,DatasetRecord.purpose.use_advice,via eilcd
+lciamethods,LCIAMethodDataSet/modellingAndValidation/useAdviceForDataSet,DatasetRecord.use_advice,exact,,,via eilcd
+lciamethods,LCIAMethodDataSet/modellingAndValidation/useAdviceForDataSet/#text,DatasetRecord.use_advice,exact,,,via eilcd
 lciamethods,LCIAMethodDataSet/modellingAndValidation/useAdviceForDataSet/@xml:lang,LangString.lang,exact,,,via eilcd
 lciamethods,LCIAMethodDataSet/modellingAndValidation/validation,,structural,,,via eilcd
 lciamethods,LCIAMethodDataSet/modellingAndValidation/validation/common:other,Resource.extensions,related,,format extension point,via eilcd
@@ -779,7 +779,7 @@ lifecyclemodels,lifeCycleModelDataSet,LifeCycleModel;DatasetRecord,close,,"the I
 lifecyclemodels,lifeCycleModelDataSet/@locations,Location.code_scheme,related,,data-set-level pointer to the location code list (e.g. ../ILCDLocations.xml) used by all location codes in this data set; the schema holds the scheme per Location,via eilcd
 lifecyclemodels,lifeCycleModelDataSet/@version,DatasetRecord.schema_version,exact,,ILCD format schema version (e.g. 1.1),via eilcd
 lifecyclemodels,lifeCycleModelDataSet/administrativeInformation,,structural,,,via eilcd
-lifecyclemodels,lifeCycleModelDataSet/administrativeInformation/common:commissionerAndGoal,DatasetRecord.purpose,exact,,,via eilcd
+lifecyclemodels,lifeCycleModelDataSet/administrativeInformation/common:commissionerAndGoal,Catalog.purpose,close,,per-dataset value lifted to the dataset's catalog (schema section 3),via eilcd
 lifecyclemodels,lifeCycleModelDataSet/administrativeInformation/common:commissionerAndGoal/common:intendedApplications,Purpose.intended_applications,exact,,,via eilcd
 lifecyclemodels,lifeCycleModelDataSet/administrativeInformation/common:commissionerAndGoal/common:intendedApplications/#text,Purpose.intended_applications,exact,,,via eilcd
 lifecyclemodels,lifeCycleModelDataSet/administrativeInformation/common:commissionerAndGoal/common:intendedApplications/@xml:lang,LangString.lang,exact,,,via eilcd
@@ -833,7 +833,7 @@ lifecyclemodels,lifeCycleModelDataSet/administrativeInformation/dataGenerator/co
 lifecyclemodels,lifeCycleModelDataSet/administrativeInformation/dataGenerator/common:referenceToPersonOrEntityGeneratingTheDataSet/common:shortDescription/#text,Resource.name,label,,denormalised name of the referenced resource,via eilcd
 lifecyclemodels,lifeCycleModelDataSet/administrativeInformation/dataGenerator/common:referenceToPersonOrEntityGeneratingTheDataSet/common:shortDescription/@xml:lang,LangString.lang,exact,,,via eilcd
 lifecyclemodels,lifeCycleModelDataSet/administrativeInformation/dataGenerator/common:referenceToPersonOrEntityGeneratingTheDataSet/common:subReference,Attribution.agent,related,,points into part of the referenced dataset,via eilcd
-lifecyclemodels,lifeCycleModelDataSet/administrativeInformation/publicationAndOwnership,DatasetRecord.publication,close,,"contents are split between Publication (licence, copyright, registration) and DatasetRecord (version, preceding version, URI, status, owner attribution)",via eilcd
+lifecyclemodels,lifeCycleModelDataSet/administrativeInformation/publicationAndOwnership,Catalog.publication;DatasetRecord,close,,"contents are split: licence, copyright, access and registration authority go to Catalog.publication and workflow status to Catalog.workflow_status (lifted to the catalog, schema section 3); version, preceding version, URI, unchanged republication, registration number and owner attribution stay with the DatasetRecord",via eilcd
 lifecyclemodels,lifeCycleModelDataSet/administrativeInformation/publicationAndOwnership/common:accessRestrictions,Publication.access_restrictions,exact,,,via eilcd
 lifecyclemodels,lifeCycleModelDataSet/administrativeInformation/publicationAndOwnership/common:accessRestrictions/#text,Publication.access_restrictions,exact,,,via eilcd
 lifecyclemodels,lifeCycleModelDataSet/administrativeInformation/publicationAndOwnership/common:accessRestrictions/@xml:lang,LangString.lang,exact,,,via eilcd
@@ -1006,8 +1006,8 @@ lifecyclemodels,lifeCycleModelDataSet/modellingAndValidation/complianceDeclarati
 lifecyclemodels,lifeCycleModelDataSet/modellingAndValidation/dataSourcesTreatmentEtc,,structural,,,via eilcd
 lifecyclemodels,lifeCycleModelDataSet/modellingAndValidation/dataSourcesTreatmentEtc/common:other,Resource.extensions,related,,format extension point,via eilcd
 lifecyclemodels,lifeCycleModelDataSet/modellingAndValidation/dataSourcesTreatmentEtc/common:other/<any>,Resource.extensions,related,,format extension point,via eilcd
-lifecyclemodels,lifeCycleModelDataSet/modellingAndValidation/dataSourcesTreatmentEtc/useAdviceForDataSet,Purpose.use_advice,exact,,DatasetRecord.purpose.use_advice,via eilcd
-lifecyclemodels,lifeCycleModelDataSet/modellingAndValidation/dataSourcesTreatmentEtc/useAdviceForDataSet/#text,Purpose.use_advice,exact,,DatasetRecord.purpose.use_advice,via eilcd
+lifecyclemodels,lifeCycleModelDataSet/modellingAndValidation/dataSourcesTreatmentEtc/useAdviceForDataSet,DatasetRecord.use_advice,exact,,,via eilcd
+lifecyclemodels,lifeCycleModelDataSet/modellingAndValidation/dataSourcesTreatmentEtc/useAdviceForDataSet/#text,DatasetRecord.use_advice,exact,,,via eilcd
 lifecyclemodels,lifeCycleModelDataSet/modellingAndValidation/dataSourcesTreatmentEtc/useAdviceForDataSet/@xml:lang,LangString.lang,exact,,,via eilcd
 lifecyclemodels,lifeCycleModelDataSet/modellingAndValidation/validation,,structural,,,via eilcd
 lifecyclemodels,lifeCycleModelDataSet/modellingAndValidation/validation/common:other,Resource.extensions,related,,format extension point,via eilcd
@@ -1061,7 +1061,7 @@ processes,processDataSet/LCIAResults/LCIAResult/uncertaintyDistributionType,Meas
 processes,processDataSet/LCIAResults/common:other,Resource.extensions,related,,format extension point,via eilcd
 processes,processDataSet/LCIAResults/common:other/<any>,Resource.extensions,related,,format extension point,via eilcd
 processes,processDataSet/administrativeInformation,,structural,,,via eilcd
-processes,processDataSet/administrativeInformation/common:commissionerAndGoal,DatasetRecord.purpose,exact,,,via eilcd
+processes,processDataSet/administrativeInformation/common:commissionerAndGoal,Catalog.purpose,close,,per-dataset value lifted to the dataset's catalog (schema section 3),via eilcd
 processes,processDataSet/administrativeInformation/common:commissionerAndGoal/common:intendedApplications,Purpose.intended_applications,exact,,,via eilcd
 processes,processDataSet/administrativeInformation/common:commissionerAndGoal/common:intendedApplications/#text,Purpose.intended_applications,exact,,,via eilcd
 processes,processDataSet/administrativeInformation/common:commissionerAndGoal/common:intendedApplications/@xml:lang,LangString.lang,exact,,,via eilcd
@@ -1133,7 +1133,7 @@ processes,processDataSet/administrativeInformation/dataGenerator/common:referenc
 processes,processDataSet/administrativeInformation/dataGenerator/common:referenceToPersonOrEntityGeneratingTheDataSet/common:shortDescription/#text,Resource.name,label,,denormalised name of the referenced resource,via eilcd
 processes,processDataSet/administrativeInformation/dataGenerator/common:referenceToPersonOrEntityGeneratingTheDataSet/common:shortDescription/@xml:lang,LangString.lang,exact,,,via eilcd
 processes,processDataSet/administrativeInformation/dataGenerator/common:referenceToPersonOrEntityGeneratingTheDataSet/common:subReference,Attribution.agent,related,,points into part of the referenced dataset,via eilcd
-processes,processDataSet/administrativeInformation/publicationAndOwnership,DatasetRecord.publication,close,,"contents are split between Publication (licence, copyright, registration) and DatasetRecord (version, preceding version, URI, status, owner attribution)",via eilcd
+processes,processDataSet/administrativeInformation/publicationAndOwnership,Catalog.publication;DatasetRecord,close,,"contents are split: licence, copyright, access and registration authority go to Catalog.publication and workflow status to Catalog.workflow_status (lifted to the catalog, schema section 3); version, preceding version, URI, unchanged republication, registration number and owner attribution stay with the DatasetRecord",via eilcd
 processes,processDataSet/administrativeInformation/publicationAndOwnership/common:accessRestrictions,Publication.access_restrictions,exact,,,via eilcd
 processes,processDataSet/administrativeInformation/publicationAndOwnership/common:accessRestrictions/#text,Publication.access_restrictions,exact,,,via eilcd
 processes,processDataSet/administrativeInformation/publicationAndOwnership/common:accessRestrictions/@xml:lang,LangString.lang,exact,,,via eilcd
@@ -1180,17 +1180,17 @@ processes,processDataSet/administrativeInformation/publicationAndOwnership/commo
 processes,processDataSet/administrativeInformation/publicationAndOwnership/common:referenceToRegistrationAuthority/common:shortDescription/#text,Resource.name,label,,denormalised name of the referenced resource,via eilcd
 processes,processDataSet/administrativeInformation/publicationAndOwnership/common:referenceToRegistrationAuthority/common:shortDescription/@xml:lang,LangString.lang,exact,,,via eilcd
 processes,processDataSet/administrativeInformation/publicationAndOwnership/common:referenceToRegistrationAuthority/common:subReference,Publication.registration_authority,related,,points into part of the referenced dataset,via eilcd
-processes,processDataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication,Publication.unchanged_republication,exact,,,via eilcd
-processes,processDataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication/@refObjectId,Publication.unchanged_republication,exact,,,via eilcd
+processes,processDataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication,DatasetRecord.unchanged_republication,exact,,,via eilcd
+processes,processDataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication/@refObjectId,DatasetRecord.unchanged_republication,exact,,,via eilcd
 processes,processDataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication/@type,,structural,,type of the referenced data set; fixed by the target field's type,via eilcd
-processes,processDataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication/@uri,Publication.unchanged_republication,close,,IRI of the reference,via eilcd
-processes,processDataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication/@version,Publication.unchanged_republication,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it,via eilcd
+processes,processDataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication/@uri,DatasetRecord.unchanged_republication,close,,IRI of the reference,via eilcd
+processes,processDataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication/@version,DatasetRecord.unchanged_republication,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it,via eilcd
 processes,processDataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication/common:shortDescription,Resource.name,label,,denormalised name of the referenced resource,via eilcd
 processes,processDataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication/common:shortDescription/#text,Resource.name,label,,denormalised name of the referenced resource,via eilcd
 processes,processDataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication/common:shortDescription/@xml:lang,LangString.lang,exact,,,via eilcd
-processes,processDataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication/common:subReference,Publication.unchanged_republication,related,,points into part of the referenced dataset,via eilcd
-processes,processDataSet/administrativeInformation/publicationAndOwnership/common:registrationNumber,Publication.registration_number,exact,,,via eilcd
-processes,processDataSet/administrativeInformation/publicationAndOwnership/common:workflowAndPublicationStatus,DatasetRecord.workflow_status,close,,code -> concept in scheme 'workflow statuses',via eilcd
+processes,processDataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication/common:subReference,DatasetRecord.unchanged_republication,related,,points into part of the referenced dataset,via eilcd
+processes,processDataSet/administrativeInformation/publicationAndOwnership/common:registrationNumber,Resource.other_ids;Identifier.value,close,,Identifier whose scheme is the registration authority (Catalog.publication.registration_authority),via eilcd
+processes,processDataSet/administrativeInformation/publicationAndOwnership/common:workflowAndPublicationStatus,Catalog.workflow_status,close,,code -> concept in scheme 'workflow statuses'; per-dataset value lifted to the dataset's catalog (schema section 3),via eilcd
 processes,processDataSet/common:other,Resource.extensions,related,,format extension point,via eilcd
 processes,processDataSet/common:other/<any>,Resource.extensions,related,,format extension point,via eilcd
 processes,processDataSet/exchanges,,structural,,,via eilcd
@@ -1207,7 +1207,7 @@ processes,processDataSet/exchanges/exchange/common:other/<any>,Resource.extensio
 processes,processDataSet/exchanges/exchange/dataDerivationTypeStatus,Flow.data_derivation,close,,code -> concept in scheme 'data derivation',via eilcd
 processes,processDataSet/exchanges/exchange/dataSourceType,Flow.data_source_type,close,,code -> concept in scheme 'data source types' (not yet listed in schema section 16),via eilcd
 processes,processDataSet/exchanges/exchange/exchangeDirection,Flow.direction,close,,Input/Output -> Direction.INPUT/OUTPUT,via eilcd
-processes,processDataSet/exchanges/exchange/functionType,Flow.function_type,close,,code -> concept in scheme 'flow function types' (general / allocation / system expansion reminder flow; no XSD documentation),via eilcd
+processes,processDataSet/exchanges/exchange/functionType,,dropped,observed-unused,"ILCD usage survey (results/ilcd_usage): never used in 25 million exchanges of 10,259 processes",via eilcd
 processes,processDataSet/exchanges/exchange/generalComment,Flow.comment,exact,,,via eilcd
 processes,processDataSet/exchanges/exchange/generalComment/#text,Flow.comment,exact,,,via eilcd
 processes,processDataSet/exchanges/exchange/generalComment/@xml:lang,LangString.lang,exact,,,via eilcd
@@ -1241,19 +1241,19 @@ processes,processDataSet/exchanges/exchange/relativeStandardDeviation95In,LogNor
 processes,processDataSet/exchanges/exchange/resultingAmount,Flow.amount,exact,,-> Flow.amount.value (Measure.value): meanAmount x value of referenceToVariable (x1 if none); the final inventory value,via eilcd
 processes,processDataSet/exchanges/exchange/uncertaintyDistributionType,Measure.uncertainty,close,,"code selects the Distribution subclass: undefined -> Undefined, log-normal -> LogNormal, normal -> Normal, triangular -> Triangular, uniform -> Uniform; for log-normal the mean value is the geometric mean (LogNormal.geometric_mean)",via eilcd
 processes,processDataSet/modellingAndValidation,,structural,,,via eilcd
-processes,processDataSet/modellingAndValidation/LCIMethodAndAllocation,Activity.modelling,exact,,,via eilcd
+processes,processDataSet/modellingAndValidation/LCIMethodAndAllocation,Catalog.modelling,close,,per-dataset value lifted to the dataset's catalog (schema section 3),via eilcd
 processes,processDataSet/modellingAndValidation/LCIMethodAndAllocation/LCIMethodApproaches,ModellingApproach.approaches,close,,code -> concept in scheme 'LCI method approaches'; the allocation approaches also inform Allocation.default_method,via eilcd
 processes,processDataSet/modellingAndValidation/LCIMethodAndAllocation/LCIMethodPrinciple,ModellingApproach.principle,close,,code -> concept in scheme 'LCI method principles',via eilcd
 processes,processDataSet/modellingAndValidation/LCIMethodAndAllocation/common:other,Resource.extensions,related,,format extension point,via eilcd
 processes,processDataSet/modellingAndValidation/LCIMethodAndAllocation/common:other/<any>,Resource.extensions,related,,format extension point,via eilcd
-processes,processDataSet/modellingAndValidation/LCIMethodAndAllocation/deviationsFromLCIMethodApproaches,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""deviations from LCI method approaches""",via eilcd
-processes,processDataSet/modellingAndValidation/LCIMethodAndAllocation/deviationsFromLCIMethodApproaches/#text,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""deviations from LCI method approaches""",via eilcd
+processes,processDataSet/modellingAndValidation/LCIMethodAndAllocation/deviationsFromLCIMethodApproaches,Catalog.notes;DocumentationNote.text,close,,"documentation note, topic ""deviations from LCI method approaches""",via eilcd
+processes,processDataSet/modellingAndValidation/LCIMethodAndAllocation/deviationsFromLCIMethodApproaches/#text,Catalog.notes;DocumentationNote.text,close,,"documentation note, topic ""deviations from LCI method approaches""",via eilcd
 processes,processDataSet/modellingAndValidation/LCIMethodAndAllocation/deviationsFromLCIMethodApproaches/@xml:lang,LangString.lang,exact,,,via eilcd
 processes,processDataSet/modellingAndValidation/LCIMethodAndAllocation/deviationsFromLCIMethodPrinciple,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""deviations from LCI method principle""",via eilcd
 processes,processDataSet/modellingAndValidation/LCIMethodAndAllocation/deviationsFromLCIMethodPrinciple/#text,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""deviations from LCI method principle""",via eilcd
 processes,processDataSet/modellingAndValidation/LCIMethodAndAllocation/deviationsFromLCIMethodPrinciple/@xml:lang,LangString.lang,exact,,,via eilcd
-processes,processDataSet/modellingAndValidation/LCIMethodAndAllocation/deviationsFromModellingConstants,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""deviations from modelling constants""",via eilcd
-processes,processDataSet/modellingAndValidation/LCIMethodAndAllocation/deviationsFromModellingConstants/#text,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""deviations from modelling constants""",via eilcd
+processes,processDataSet/modellingAndValidation/LCIMethodAndAllocation/deviationsFromModellingConstants,,dropped,observed-unused,"ILCD usage survey (results/ilcd_usage): only placeholders in 10,259 processes",via eilcd
+processes,processDataSet/modellingAndValidation/LCIMethodAndAllocation/deviationsFromModellingConstants/#text,,dropped,observed-unused,"ILCD usage survey (results/ilcd_usage): only placeholders in 10,259 processes",via eilcd
 processes,processDataSet/modellingAndValidation/LCIMethodAndAllocation/deviationsFromModellingConstants/@xml:lang,LangString.lang,exact,,,via eilcd
 processes,processDataSet/modellingAndValidation/LCIMethodAndAllocation/modellingConstants,ModellingApproach.modelling_constants,exact,,,via eilcd
 processes,processDataSet/modellingAndValidation/LCIMethodAndAllocation/modellingConstants/#text,ModellingApproach.modelling_constants,exact,,,via eilcd
@@ -1270,14 +1270,14 @@ processes,processDataSet/modellingAndValidation/LCIMethodAndAllocation/reference
 processes,processDataSet/modellingAndValidation/LCIMethodAndAllocation/typeOfDataSet,Activity.activity_kind,close,,code -> concept in scheme 'activity kinds',via eilcd
 processes,processDataSet/modellingAndValidation/common:other,Resource.extensions,related,,format extension point,via eilcd
 processes,processDataSet/modellingAndValidation/common:other/<any>,Resource.extensions,related,,format extension point,via eilcd
-processes,processDataSet/modellingAndValidation/completeness,Activity.completeness,exact,,,via eilcd
+processes,processDataSet/modellingAndValidation/completeness,Catalog.completeness,close,,per-dataset value lifted to the dataset's catalog (schema section 3),via eilcd
 processes,processDataSet/modellingAndValidation/completeness/common:other,Resource.extensions,related,,format extension point,via eilcd
 processes,processDataSet/modellingAndValidation/completeness/common:other/<any>,Resource.extensions,related,,format extension point,via eilcd
 processes,processDataSet/modellingAndValidation/completeness/completenessElementaryFlows,Completeness.per_topic,exact,,one CompletenessStatement per impact category,via eilcd
 processes,processDataSet/modellingAndValidation/completeness/completenessElementaryFlows/@type,CompletenessStatement.topic,close,,code -> concept in scheme 'completeness topics' (impact categories; not yet listed in schema section 16),via eilcd
 processes,processDataSet/modellingAndValidation/completeness/completenessElementaryFlows/@value,CompletenessStatement.value,close,,code -> concept in scheme 'completeness values',via eilcd
-processes,processDataSet/modellingAndValidation/completeness/completenessOtherProblemField,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""other completeness problems""",via eilcd
-processes,processDataSet/modellingAndValidation/completeness/completenessOtherProblemField/#text,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""other completeness problems""",via eilcd
+processes,processDataSet/modellingAndValidation/completeness/completenessOtherProblemField,,dropped,observed-unused,"ILCD usage survey (results/ilcd_usage): one provider, one constant text, in 9% of 10,259 processes",via eilcd
+processes,processDataSet/modellingAndValidation/completeness/completenessOtherProblemField/#text,,dropped,observed-unused,"ILCD usage survey (results/ilcd_usage): one provider, one constant text, in 9% of 10,259 processes",via eilcd
 processes,processDataSet/modellingAndValidation/completeness/completenessOtherProblemField/@xml:lang,LangString.lang,exact,,,via eilcd
 processes,processDataSet/modellingAndValidation/completeness/completenessProductModel,Completeness.product_model,close,,code -> concept in scheme 'completeness values',via eilcd
 processes,processDataSet/modellingAndValidation/completeness/referenceToSupportedImpactAssessmentMethods,Completeness.supported_impact_methods,exact,,LCIA method data sets = single indicators (ImpactCategory),via eilcd
@@ -1310,7 +1310,7 @@ processes,processDataSet/modellingAndValidation/complianceDeclarations/complianc
 processes,processDataSet/modellingAndValidation/complianceDeclarations/compliance/common:referenceToComplianceSystem/common:shortDescription/@xml:lang,LangString.lang,exact,,,via eilcd
 processes,processDataSet/modellingAndValidation/complianceDeclarations/compliance/common:referenceToComplianceSystem/common:subReference,ComplianceDeclaration.system,related,,points into part of the referenced dataset,via eilcd
 processes,processDataSet/modellingAndValidation/complianceDeclarations/compliance/common:reviewCompliance,ComplianceAspect.value,close,,one ComplianceAspect with aspect = review; code -> concept in scheme 'compliance values',via eilcd
-processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness,Activity.representativeness,exact,,"cut-off fields go to Activity.completeness, collection period to Activity.time, use advice to Purpose",via eilcd
+processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness,Activity.representativeness,exact,,"cut-off principles go to Catalog.notes, collection period to Activity.time, use advice to DatasetRecord.use_advice",via eilcd
 processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/annualSupplyOrProductionVolume,Representativeness.annual_production_volume,exact,,,via eilcd
 processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/annualSupplyOrProductionVolume/#text,Representativeness.annual_production_volume,exact,,,via eilcd
 processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/annualSupplyOrProductionVolume/@xml:lang,LangString.lang,exact,,,via eilcd
@@ -1319,8 +1319,8 @@ processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresent
 processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/dataCollectionPeriod,TimeExtent.data_collection_period,exact,,Activity.time.data_collection_period,via eilcd
 processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/dataCollectionPeriod/#text,TimeExtent.data_collection_period,exact,,Activity.time.data_collection_period,via eilcd
 processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/dataCollectionPeriod/@xml:lang,LangString.lang,exact,,,via eilcd
-processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/dataCutOffAndCompletenessPrinciples,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""cut-off principles""",via eilcd
-processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/dataCutOffAndCompletenessPrinciples/#text,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""cut-off principles""",via eilcd
+processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/dataCutOffAndCompletenessPrinciples,Catalog.notes;DocumentationNote.text,close,,"documentation note, topic ""cut-off principles""",via eilcd
+processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/dataCutOffAndCompletenessPrinciples/#text,Catalog.notes;DocumentationNote.text,close,,"documentation note, topic ""cut-off principles""",via eilcd
 processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/dataCutOffAndCompletenessPrinciples/@xml:lang,LangString.lang,exact,,,via eilcd
 processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/dataSelectionAndCombinationPrinciples,Representativeness.data_selection,exact,,,via eilcd
 processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/dataSelectionAndCombinationPrinciples/#text,Representativeness.data_selection,exact,,,via eilcd
@@ -1328,14 +1328,14 @@ processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresent
 processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/dataTreatmentAndExtrapolationsPrinciples,Representativeness.data_treatment,exact,,"covers treatment and extrapolation principles; ecoSpold's separate extrapolations text is a documentation note (topic ""extrapolations"")",via eilcd
 processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/dataTreatmentAndExtrapolationsPrinciples/#text,Representativeness.data_treatment,exact,,"covers treatment and extrapolation principles; ecoSpold's separate extrapolations text is a documentation note (topic ""extrapolations"")",via eilcd
 processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/dataTreatmentAndExtrapolationsPrinciples/@xml:lang,LangString.lang,exact,,,via eilcd
-processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/deviationsFromCutOffAndCompletenessPrinciples,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""deviations from cut-off principles""",via eilcd
-processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/deviationsFromCutOffAndCompletenessPrinciples/#text,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""deviations from cut-off principles""",via eilcd
+processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/deviationsFromCutOffAndCompletenessPrinciples,,dropped,observed-unused,"ILCD usage survey (results/ilcd_usage): fewer than three informative values per provider in 10,259 processes",via eilcd
+processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/deviationsFromCutOffAndCompletenessPrinciples/#text,,dropped,observed-unused,"ILCD usage survey (results/ilcd_usage): fewer than three informative values per provider in 10,259 processes",via eilcd
 processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/deviationsFromCutOffAndCompletenessPrinciples/@xml:lang,LangString.lang,exact,,,via eilcd
-processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/deviationsFromSelectionAndCombinationPrinciples,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""deviations from data selection""",via eilcd
-processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/deviationsFromSelectionAndCombinationPrinciples/#text,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""deviations from data selection""",via eilcd
+processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/deviationsFromSelectionAndCombinationPrinciples,,dropped,observed-unused,"ILCD usage survey (results/ilcd_usage): 4 informative values in 10,259 processes; the rest are placeholders",via eilcd
+processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/deviationsFromSelectionAndCombinationPrinciples/#text,,dropped,observed-unused,"ILCD usage survey (results/ilcd_usage): 4 informative values in 10,259 processes; the rest are placeholders",via eilcd
 processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/deviationsFromSelectionAndCombinationPrinciples/@xml:lang,LangString.lang,exact,,,via eilcd
-processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/deviationsFromTreatmentAndExtrapolationPrinciples,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""deviations from data treatment""",via eilcd
-processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/deviationsFromTreatmentAndExtrapolationPrinciples/#text,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""deviations from data treatment""",via eilcd
+processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/deviationsFromTreatmentAndExtrapolationPrinciples,,dropped,observed-unused,"ILCD usage survey (results/ilcd_usage): 3 informative values in 10,259 processes; the rest are placeholders",via eilcd
+processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/deviationsFromTreatmentAndExtrapolationPrinciples/#text,,dropped,observed-unused,"ILCD usage survey (results/ilcd_usage): 3 informative values in 10,259 processes; the rest are placeholders",via eilcd
 processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/deviationsFromTreatmentAndExtrapolationPrinciples/@xml:lang,LangString.lang,exact,,,via eilcd
 processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/percentageSupplyOrProductionCovered,Representativeness.percent_coverage,exact,,percent in both,via eilcd
 processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/referenceToDataHandlingPrinciples,Representativeness.data_handling_principles,exact,,,via eilcd
@@ -1362,8 +1362,8 @@ processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresent
 processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/uncertaintyAdjustments,Representativeness.uncertainty_adjustments,exact,,,via eilcd
 processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/uncertaintyAdjustments/#text,Representativeness.uncertainty_adjustments,exact,,,via eilcd
 processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/uncertaintyAdjustments/@xml:lang,LangString.lang,exact,,,via eilcd
-processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/useAdviceForDataSet,Purpose.use_advice,exact,,DatasetRecord.purpose.use_advice,via eilcd
-processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/useAdviceForDataSet/#text,Purpose.use_advice,exact,,DatasetRecord.purpose.use_advice,via eilcd
+processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/useAdviceForDataSet,DatasetRecord.use_advice,exact,,,via eilcd
+processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/useAdviceForDataSet/#text,DatasetRecord.use_advice,exact,,,via eilcd
 processes,processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/useAdviceForDataSet/@xml:lang,LangString.lang,exact,,,via eilcd
 processes,processDataSet/modellingAndValidation/validation,,structural,,,via eilcd
 processes,processDataSet/modellingAndValidation/validation/common:other,Resource.extensions,related,,format extension point,via eilcd
@@ -1437,7 +1437,7 @@ processes,processDataSet/processInformation/dataSetInformation/complementingProc
 processes,processDataSet/processInformation/dataSetInformation/complementingProcesses/referenceToComplementingProcess/common:shortDescription/#text,Resource.name,label,,denormalised name of the referenced resource,via eilcd
 processes,processDataSet/processInformation/dataSetInformation/complementingProcesses/referenceToComplementingProcess/common:shortDescription/@xml:lang,LangString.lang,exact,,,via eilcd
 processes,processDataSet/processInformation/dataSetInformation/complementingProcesses/referenceToComplementingProcess/common:subReference,Activity.complementing,related,,points into part of the referenced dataset,via eilcd
-processes,processDataSet/processInformation/dataSetInformation/identifierOfSubDataSet,Activity.sub_dataset_id,exact,,,via eilcd
+processes,processDataSet/processInformation/dataSetInformation/identifierOfSubDataSet,,dropped,observed-unused,"ILCD usage survey (results/ilcd_usage): only placeholders in 10,259 processes",via eilcd
 processes,processDataSet/processInformation/dataSetInformation/name,Activity.name_parts,exact,,four-part structured name; Resource.name = the parts joined,via eilcd
 processes,processDataSet/processInformation/dataSetInformation/name/baseName,StructuredName.base_name,exact,,,via eilcd
 processes,processDataSet/processInformation/dataSetInformation/name/baseName/#text,StructuredName.base_name,exact,,,via eilcd
@@ -1529,15 +1529,15 @@ processes,processDataSet/processInformation/technology/referenceToTechnologyFlow
 processes,processDataSet/processInformation/technology/referenceToTechnologyFlowDiagrammOrPicture/common:shortDescription/#text,Resource.name,label,,denormalised name of the referenced resource,via eilcd
 processes,processDataSet/processInformation/technology/referenceToTechnologyFlowDiagrammOrPicture/common:shortDescription/@xml:lang,LangString.lang,exact,,,via eilcd
 processes,processDataSet/processInformation/technology/referenceToTechnologyFlowDiagrammOrPicture/common:subReference,Technology.flow_diagrams,related,,points into part of the referenced dataset,via eilcd
-processes,processDataSet/processInformation/technology/referenceToTechnologyPictogramme,Technology.pictogram,exact,,,via eilcd
-processes,processDataSet/processInformation/technology/referenceToTechnologyPictogramme/@refObjectId,Technology.pictogram,exact,,,via eilcd
+processes,processDataSet/processInformation/technology/referenceToTechnologyPictogramme,,dropped,observed-unused,"ILCD usage survey (results/ilcd_usage): never used in 10,259 processes",via eilcd
+processes,processDataSet/processInformation/technology/referenceToTechnologyPictogramme/@refObjectId,,dropped,observed-unused,"ILCD usage survey (results/ilcd_usage): never used in 10,259 processes",via eilcd
 processes,processDataSet/processInformation/technology/referenceToTechnologyPictogramme/@type,,structural,,type of the referenced data set; fixed by the target field's type,via eilcd
-processes,processDataSet/processInformation/technology/referenceToTechnologyPictogramme/@uri,Technology.pictogram,close,,IRI of the reference,via eilcd
-processes,processDataSet/processInformation/technology/referenceToTechnologyPictogramme/@version,Technology.pictogram,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it,via eilcd
+processes,processDataSet/processInformation/technology/referenceToTechnologyPictogramme/@uri,,dropped,observed-unused,"ILCD usage survey (results/ilcd_usage): never used in 10,259 processes",via eilcd
+processes,processDataSet/processInformation/technology/referenceToTechnologyPictogramme/@version,,dropped,observed-unused,"ILCD usage survey (results/ilcd_usage): never used in 10,259 processes",via eilcd
 processes,processDataSet/processInformation/technology/referenceToTechnologyPictogramme/common:shortDescription,Resource.name,label,,denormalised name of the referenced resource,via eilcd
 processes,processDataSet/processInformation/technology/referenceToTechnologyPictogramme/common:shortDescription/#text,Resource.name,label,,denormalised name of the referenced resource,via eilcd
 processes,processDataSet/processInformation/technology/referenceToTechnologyPictogramme/common:shortDescription/@xml:lang,LangString.lang,exact,,,via eilcd
-processes,processDataSet/processInformation/technology/referenceToTechnologyPictogramme/common:subReference,Technology.pictogram,related,,points into part of the referenced dataset,via eilcd
+processes,processDataSet/processInformation/technology/referenceToTechnologyPictogramme/common:subReference,,dropped,observed-unused,"ILCD usage survey (results/ilcd_usage): never used in 10,259 processes",via eilcd
 processes,processDataSet/processInformation/technology/technologicalApplicability,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""technological applicability""",via eilcd
 processes,processDataSet/processInformation/technology/technologicalApplicability/#text,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""technological applicability""",via eilcd
 processes,processDataSet/processInformation/technology/technologicalApplicability/@xml:lang,LangString.lang,exact,,,via eilcd
@@ -1545,7 +1545,7 @@ processes,processDataSet/processInformation/technology/technologyDescriptionAndI
 processes,processDataSet/processInformation/technology/technologyDescriptionAndIncludedProcesses/#text,Technology.description,exact,,,via eilcd
 processes,processDataSet/processInformation/technology/technologyDescriptionAndIncludedProcesses/@xml:lang,LangString.lang,exact,,,via eilcd
 processes,processDataSet/processInformation/time,Activity.time,exact,,,via eilcd
-processes,processDataSet/processInformation/time/common:dataSetValidUntil,TimeExtent.valid_until,close,,year -> date (end of that year),via eilcd
+processes,processDataSet/processInformation/time/common:dataSetValidUntil,Catalog.valid_until,close,,year -> date (end of that year); per-dataset value lifted to the dataset's catalog (schema section 3),via eilcd
 processes,processDataSet/processInformation/time/common:other,Resource.extensions,related,,format extension point,via eilcd
 processes,processDataSet/processInformation/time/common:other/<any>,Resource.extensions,related,,format extension point,via eilcd
 processes,processDataSet/processInformation/time/common:referenceYear,TimeExtent.reference_year,exact,,,via eilcd
@@ -1570,7 +1570,7 @@ sources,sourceDataSet/administrativeInformation/dataEntryBy/common:referenceToDa
 sources,sourceDataSet/administrativeInformation/dataEntryBy/common:referenceToDataSetFormat/common:shortDescription/@xml:lang,LangString.lang,exact,,,via eilcd
 sources,sourceDataSet/administrativeInformation/dataEntryBy/common:referenceToDataSetFormat/common:subReference,DatasetRecord.format,related,,points into part of the referenced dataset,via eilcd
 sources,sourceDataSet/administrativeInformation/dataEntryBy/common:timeStamp,DatasetRecord.modified,exact,,automated 'last saved' time stamp,via eilcd
-sources,sourceDataSet/administrativeInformation/publicationAndOwnership,DatasetRecord.publication,close,,"contents are split between Publication (licence, copyright, registration) and DatasetRecord (version, preceding version, URI, status, owner attribution)",via eilcd
+sources,sourceDataSet/administrativeInformation/publicationAndOwnership,Catalog.publication;DatasetRecord,close,,"contents are split: licence, copyright, access and registration authority go to Catalog.publication and workflow status to Catalog.workflow_status (lifted to the catalog, schema section 3); version, preceding version, URI, unchanged republication, registration number and owner attribution stay with the DatasetRecord",via eilcd
 sources,sourceDataSet/administrativeInformation/publicationAndOwnership/common:dataSetVersion,DatasetRecord.version,exact,,ILCD 'xx.yy.zzz',via eilcd
 sources,sourceDataSet/administrativeInformation/publicationAndOwnership/common:other,Resource.extensions,related,,format extension point,via eilcd
 sources,sourceDataSet/administrativeInformation/publicationAndOwnership/common:other/<any>,Resource.extensions,related,,format extension point,via eilcd
@@ -1656,7 +1656,7 @@ unitgroups,unitGroupDataSet/administrativeInformation/dataEntryBy/common:referen
 unitgroups,unitGroupDataSet/administrativeInformation/dataEntryBy/common:referenceToDataSetFormat/common:shortDescription/@xml:lang,LangString.lang,exact,,,via eilcd
 unitgroups,unitGroupDataSet/administrativeInformation/dataEntryBy/common:referenceToDataSetFormat/common:subReference,DatasetRecord.format,related,,points into part of the referenced dataset,via eilcd
 unitgroups,unitGroupDataSet/administrativeInformation/dataEntryBy/common:timeStamp,DatasetRecord.modified,exact,,automated 'last saved' time stamp,via eilcd
-unitgroups,unitGroupDataSet/administrativeInformation/publicationAndOwnership,DatasetRecord.publication,close,,"contents are split between Publication (licence, copyright, registration) and DatasetRecord (version, preceding version, URI, status, owner attribution)",via eilcd
+unitgroups,unitGroupDataSet/administrativeInformation/publicationAndOwnership,Catalog.publication;DatasetRecord,close,,"contents are split: licence, copyright, access and registration authority go to Catalog.publication and workflow status to Catalog.workflow_status (lifted to the catalog, schema section 3); version, preceding version, URI, unchanged republication, registration number and owner attribution stay with the DatasetRecord",via eilcd
 unitgroups,unitGroupDataSet/administrativeInformation/publicationAndOwnership/common:dataSetVersion,DatasetRecord.version,exact,,ILCD 'xx.yy.zzz',via eilcd
 unitgroups,unitGroupDataSet/administrativeInformation/publicationAndOwnership/common:other,Resource.extensions,related,,format extension point,via eilcd
 unitgroups,unitGroupDataSet/administrativeInformation/publicationAndOwnership/common:other/<any>,Resource.extensions,related,,format extension point,via eilcd

@@ -219,21 +219,21 @@ all,ProcessDocumentation.dataSelectionDescription,Activity.representativeness;Re
 all,ProcessDocumentation.dataSetOwner,DatasetRecord.attributions;Attribution.agent,close,,Ref[Actor] → Attribution with role 'owner',olca.csv:91
 all,ProcessDocumentation.dataTreatmentDescription,Representativeness.data_treatment,exact,,,olca.csv:92
 all,ProcessDocumentation.geographyDescription,Activity.geography;Geography.description,exact,,,olca.csv:93
-all,ProcessDocumentation.intendedApplication,DatasetRecord.purpose;Purpose.intended_applications,exact,,,olca.csv:94
+all,ProcessDocumentation.intendedApplication,Catalog.purpose;Purpose.intended_applications,close,,per-dataset value lifted to the dataset's catalog (schema section 3),olca.csv:94
 all,ProcessDocumentation.inventoryMethodDescription,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""LCI method""",olca.csv:95
-all,ProcessDocumentation.isCopyrightProtected,DatasetRecord.publication;Publication.copyright,exact,,,olca.csv:96
-all,ProcessDocumentation.modelingConstantsDescription,Activity.modelling;ModellingApproach.modelling_constants,exact,,,olca.csv:97
+all,ProcessDocumentation.isCopyrightProtected,Catalog.publication;Publication.copyright,close,,per-dataset value lifted to the dataset's catalog (schema section 3),olca.csv:96
+all,ProcessDocumentation.modelingConstantsDescription,Catalog.modelling;ModellingApproach.modelling_constants,close,,per-dataset value lifted to the dataset's catalog (schema section 3),olca.csv:97
 all,ProcessDocumentation.projectDescription,Purpose.project,exact,,,olca.csv:98
-all,ProcessDocumentation.publication,Publication.published_in;SourceUse.source,close,,Ref[Source] wrapped in a SourceUse (no pages),olca.csv:99
+all,ProcessDocumentation.publication,DatasetRecord.published_in;SourceUse.source,close,,Ref[Source] wrapped in a SourceUse (no pages),olca.csv:99
 all,ProcessDocumentation.restrictionsDescription,Publication.access_restrictions,exact,,olca-schema gives no definition; read as access and use restrictions - uncertain,olca.csv:100
 all,ProcessDocumentation.samplingDescription,Representativeness.sampling,exact,,,olca.csv:101
 all,ProcessDocumentation.sources,Representativeness.data_sources;SourceUse.source,close,,each Ref[Source] wrapped in a SourceUse (no pages),olca.csv:102
 all,ProcessDocumentation.technologyDescription,Activity.technology;Technology.description,exact,,,olca.csv:103
 all,ProcessDocumentation.timeDescription,Activity.time;TimeExtent.description,exact,,,olca.csv:104
 all,ProcessDocumentation.validFrom,TimeExtent.start,exact,,start of the time period the process data are valid for (not dataset validity),olca.csv:105
-all,ProcessDocumentation.validUntil,TimeExtent.end,exact,,end of the time period the process data are valid for; not ILCD 'data set valid until' (TimeExtent.valid_until) - olca-schema gives no definition,olca.csv:106
-all,ProcessDocumentation.useAdvice,Purpose.use_advice,exact,,,olca.csv:107
-all,ProcessDocumentation.flowCompleteness,Activity.completeness;Completeness.per_topic,exact,,list of AspectValue key/value pairs,olca.csv:108
+all,ProcessDocumentation.validUntil,TimeExtent.end,exact,,end of the time period the process data are valid for; not ILCD 'data set valid until' (Catalog.valid_until) - olca-schema gives no definition,olca.csv:106
+all,ProcessDocumentation.useAdvice,DatasetRecord.use_advice,exact,,,olca.csv:107
+all,ProcessDocumentation.flowCompleteness,Catalog.completeness;Completeness.per_topic,close,,list of AspectValue key/value pairs; per-dataset value lifted to the dataset's catalog (schema section 3),olca.csv:108
 all,ProcessDocumentation.complianceDeclarations,DatasetRecord.compliance,exact,,,olca.csv:109
 all,ProcessDocumentation.reviews,DatasetRecord.reviews,exact,,,olca.csv:110
 all,ProcessLink,ActivityLink,exact,,,olca.csv:234
@@ -274,7 +274,7 @@ all,Ref.refUnit,FlowObject.reference_unit;ImpactCategory.reference_unit;Quantity
 all,Ref.location,Location.code,label,,location name or code of the referenced process or flow,olca.csv:18
 all,Ref.flowType,FlowObject.flow_type,label,,flow type of the referenced flow,olca.csv:19
 all,Ref.processType,Activity.activity_kind,label,,process type of the referenced process,olca.csv:20
-all,Ref.library,DatasetRecord.library,label,,library of the referenced data set (service APIs only),olca.csv:21
+all,Ref.library,DatasetRecord.catalog,label,,library of the referenced data set (service APIs only),olca.csv:21
 all,RefEntity,Resource,exact,,abstract base of all identifiable entities,olca.csv:4
 all,RefEntity.@id,Resource.id,exact,,"declared once, applies to all RefEntity/RootEntity subclasses",olca.csv:5
 all,RefEntity.name,Resource.name,exact,,applies to all subclasses; in a Ref it is a label of the referenced resource; for Parameter the name is also the formula variable name (Measure.variable_name),olca.csv:6
@@ -300,7 +300,7 @@ all,RootEntity.category,Resource.classifications;Classification.path,close,,'/'-
 all,RootEntity.lastChange,DatasetRecord.modified,exact,,applies to all subclasses,olca.csv:10
 all,RootEntity.tags,Resource.tags,exact,,applies to all subclasses,olca.csv:11
 all,RootEntity.version,DatasetRecord.version,exact,,MAJOR.MINOR.PATCH with optional leading zeros; normalise (01.00.00 = 1.0.0); applies to all subclasses,olca.csv:12
-all,RootEntity.library,DatasetRecord.library,exact,,service-API only; applies to all subclasses,olca.csv:13
+all,RootEntity.library,DatasetRecord.catalog,close,,service-API only; applies to all subclasses; the library name identifies the Catalog,olca.csv:13
 all,RootEntity.otherProperties,Resource.extensions,related,,format extension point; arbitrary JSON; applies to all subclasses,olca.csv:14
 all,SocialAspect,SocialAspect,exact,,,olca.csv:291
 all,SocialAspect.activityValue,SocialAspect.activity_value,exact,,,olca.csv:292

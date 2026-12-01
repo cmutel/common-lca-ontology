@@ -48,6 +48,7 @@ from an oversight.
 | `authoring` | A mechanism of the format's editing tools, not content. Example: ecoSpold 2 text variable names; their values are substituted into the text |
 | `undocumented` | The format does not say what the field means |
 | `declared-unused` | The format's own documentation says the field is not used. This is a schema-derived statement, not a usage measurement |
+| `observed-unused` | Published data never fills the field with content: never used, only placeholders, or too few informative values. This is a usage-derived statement; the note cites the survey (for ILCD: `results/ilcd_usage/`) |
 | `out-of-scope` | Content the common schema deliberately does not cover |
 
 The list is checked by `scripts/apply_mappings.py` (`REASONS`).
@@ -90,8 +91,8 @@ The list is checked by `scripts/apply_mappings.py` (`REASONS`).
 - **Enumerations** become SKOS concepts: an enumerated field maps to the
   `Ref[Concept]` field, relation `close`, note "code → concept in scheme X".
 - **ecoSpold 2 context IDs** (`...ContextId`, `contextName`,
-  `requiredContext`) → `DatasetRecord.source_context`, relation `related`,
-  note "context of the master data ID".
+  `requiredContext`) → `DatasetRecord.catalog` (the dataset's own context)
+  or `Catalog.required` (required contexts).
 - **ecoSpold 2 `...OverwrittenByChild` flags** → `Activity.parent`, relation
   `related`, note "inheritance: child overrides parent value".
 - **Uncertainty** subtrees repeat under every quantity; map them with one

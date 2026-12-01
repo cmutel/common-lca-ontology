@@ -10,7 +10,7 @@ dataset,pattern,target,relation,reason,note
 ,RootEntity\.lastChange,DatasetRecord.modified,exact,,applies to all subclasses
 ,RootEntity\.tags,Resource.tags,exact,,applies to all subclasses
 ,RootEntity\.version,DatasetRecord.version,exact,,MAJOR.MINOR.PATCH with optional leading zeros; normalise (01.00.00 = 1.0.0); applies to all subclasses
-,RootEntity\.library,DatasetRecord.library,exact,,service-API only; applies to all subclasses
+,RootEntity\.library,DatasetRecord.catalog,close,,service-API only; applies to all subclasses; the library name identifies the Catalog
 ,RootEntity\.otherProperties,Resource.extensions,related,,format extension point; arbitrary JSON; applies to all subclasses
 ,Ref,,structural,,reference construct; each Ref-typed field maps to the schema Ref[T] field that holds it; @id → the IRI
 ,Ref\.category,Resource.classifications,label,,category path of the referenced entity
@@ -18,7 +18,7 @@ dataset,pattern,target,relation,reason,note
 ,Ref\.location,Location.code,label,,location name or code of the referenced process or flow
 ,Ref\.flowType,FlowObject.flow_type,label,,flow type of the referenced flow
 ,Ref\.processType,Activity.activity_kind,label,,process type of the referenced process
-,Ref\.library,DatasetRecord.library,label,,library of the referenced data set (service APIs only)
+,Ref\.library,DatasetRecord.catalog,label,,library of the referenced data set (service APIs only)
 ,ExchangeRef,,structural,,reference construct for an exchange within a process; the using field maps to a Ref[Flow] field
 ,ExchangeRef\.internalId,Flow.internal_id,close,,int → string; together with the process reference identifies the schema Flow (IRI of the Ref[Flow])
 ,ModelType,,structural,,"enum of root entity types; corresponds to schema classes, not to data values (not used by any property in olca-schema)"
@@ -91,21 +91,21 @@ dataset,pattern,target,relation,reason,note
 ,ProcessDocumentation\.dataSetOwner,DatasetRecord.attributions;Attribution.agent,close,,Ref[Actor] → Attribution with role 'owner'
 ,ProcessDocumentation\.dataTreatmentDescription,Representativeness.data_treatment,exact,,
 ,ProcessDocumentation\.geographyDescription,Activity.geography;Geography.description,exact,,
-,ProcessDocumentation\.intendedApplication,DatasetRecord.purpose;Purpose.intended_applications,exact,,
+,ProcessDocumentation\.intendedApplication,Catalog.purpose;Purpose.intended_applications,close,,per-dataset value lifted to the dataset's catalog (schema section 3)
 ,ProcessDocumentation\.inventoryMethodDescription,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""LCI method"""
-,ProcessDocumentation\.isCopyrightProtected,DatasetRecord.publication;Publication.copyright,exact,,
-,ProcessDocumentation\.modelingConstantsDescription,Activity.modelling;ModellingApproach.modelling_constants,exact,,
+,ProcessDocumentation\.isCopyrightProtected,Catalog.publication;Publication.copyright,close,,per-dataset value lifted to the dataset's catalog (schema section 3)
+,ProcessDocumentation\.modelingConstantsDescription,Catalog.modelling;ModellingApproach.modelling_constants,close,,per-dataset value lifted to the dataset's catalog (schema section 3)
 ,ProcessDocumentation\.projectDescription,Purpose.project,exact,,
-,ProcessDocumentation\.publication,Publication.published_in;SourceUse.source,close,,Ref[Source] wrapped in a SourceUse (no pages)
+,ProcessDocumentation\.publication,DatasetRecord.published_in;SourceUse.source,close,,Ref[Source] wrapped in a SourceUse (no pages)
 ,ProcessDocumentation\.restrictionsDescription,Publication.access_restrictions,exact,,olca-schema gives no definition; read as access and use restrictions - uncertain
 ,ProcessDocumentation\.samplingDescription,Representativeness.sampling,exact,,
 ,ProcessDocumentation\.sources,Representativeness.data_sources;SourceUse.source,close,,each Ref[Source] wrapped in a SourceUse (no pages)
 ,ProcessDocumentation\.technologyDescription,Activity.technology;Technology.description,exact,,
 ,ProcessDocumentation\.timeDescription,Activity.time;TimeExtent.description,exact,,
 ,ProcessDocumentation\.validFrom,TimeExtent.start,exact,,start of the time period the process data are valid for (not dataset validity)
-,ProcessDocumentation\.validUntil,TimeExtent.end,exact,,end of the time period the process data are valid for; not ILCD 'data set valid until' (TimeExtent.valid_until) - olca-schema gives no definition
-,ProcessDocumentation\.useAdvice,Purpose.use_advice,exact,,
-,ProcessDocumentation\.flowCompleteness,Activity.completeness;Completeness.per_topic,exact,,list of AspectValue key/value pairs
+,ProcessDocumentation\.validUntil,TimeExtent.end,exact,,end of the time period the process data are valid for; not ILCD 'data set valid until' (Catalog.valid_until) - olca-schema gives no definition
+,ProcessDocumentation\.useAdvice,DatasetRecord.use_advice,exact,,
+,ProcessDocumentation\.flowCompleteness,Catalog.completeness;Completeness.per_topic,close,,list of AspectValue key/value pairs; per-dataset value lifted to the dataset's catalog (schema section 3)
 ,ProcessDocumentation\.complianceDeclarations,DatasetRecord.compliance,exact,,
 ,ProcessDocumentation\.reviews,DatasetRecord.reviews,exact,,
 ,AspectValue,CompletenessStatement;ComplianceAspect;Review.assessment,related,,"generic key/value pair; target depends on the using field (flowCompleteness → CompletenessStatement, ComplianceDeclaration.aspects → ComplianceAspect, Review.assessment → dict entry)"

@@ -1,7 +1,7 @@
 dataset,pattern,target,relation,reason,note
 ,ecoSpold,,structural,,File root; holds 1..n datasets
 ,(.*/)?<any>,Resource.extensions,related,,format extension point (xsd:any namespace ##other)
-,ecoSpold/@validationStatus,DatasetRecord.workflow_status,related,,Undocumented in the XSD (no annotation). The name suggests the status of a validation of the file; meaning uncertain
+,ecoSpold/@validationStatus,Catalog.workflow_status,related,,Undocumented in the XSD (no annotation). The name suggests the status of a validation of the file; meaning uncertain
 ,ecoSpold/@validationId,,dropped,undocumented,"undocumented integer (no XSD annotation); meaning unknown (schema section 18, question 7)"
 dataset,ecoSpold/dataset,Activity;DatasetRecord,exact,,"One dataset = a unit process, multioutput process or terminated system (dataSetInformation/@type) plus the record documenting it"
 elementary,ecoSpold/dataset,FlowObject;DatasetRecord,exact,,"Elementary-flow variant (EcoSpold01ElementaryDataset.xsd): one dataset defines one elementary flow (pollutant or resource); metaInformation only, flowData prohibited"
@@ -111,9 +111,9 @@ impact,ecoSpold/dataset/metaInformation/processInformation/geography/@text,Impac
 ,ecoSpold/dataset/metaInformation/administrativeInformation/dataEntryBy/@qualityNetwork,Agent.member_of,close,,"code -> organisation Agent: 1 = ecoinvent (only code); the project team the entering person belongs to, also used to restrict access"
 ,ecoSpold/dataset/metaInformation/administrativeInformation/dataGeneratorAndPublication,Attribution;Publication,exact,,Attribution with role 'data generator' plus the record's Publication
 ,ecoSpold/dataset/metaInformation/administrativeInformation/dataGeneratorAndPublication/@person,Attribution.agent,exact,,Reference to person/@number; role 'data generator'
-,ecoSpold/dataset/metaInformation/administrativeInformation/dataGeneratorAndPublication/@dataPublishedIn,Publication.publication_scope,close,,"code -> concept in scheme 'publication scopes': 0 not published (default), 1 some unit processes or subsystems published, 2 published entirely in referenceToPublishedSource"
-,ecoSpold/dataset/metaInformation/administrativeInformation/dataGeneratorAndPublication/@referenceToPublishedSource,SourceUse.source,exact,,Publication.published_in; reference to source/@number
-,ecoSpold/dataset/metaInformation/administrativeInformation/dataGeneratorAndPublication/@pageNumbers,SourceUse.pages,exact,,Publication.published_in pages
+,ecoSpold/dataset/metaInformation/administrativeInformation/dataGeneratorAndPublication/@dataPublishedIn,DatasetRecord.publication_scope,close,,"code -> concept in scheme 'publication scopes': 0 not published (default), 1 some unit processes or subsystems published, 2 published entirely in referenceToPublishedSource"
+,ecoSpold/dataset/metaInformation/administrativeInformation/dataGeneratorAndPublication/@referenceToPublishedSource,SourceUse.source,exact,,DatasetRecord.published_in; reference to source/@number
+,ecoSpold/dataset/metaInformation/administrativeInformation/dataGeneratorAndPublication/@pageNumbers,SourceUse.pages,exact,,DatasetRecord.published_in pages
 ,ecoSpold/dataset/metaInformation/administrativeInformation/dataGeneratorAndPublication/@copyright,Publication.copyright,exact,,
 ,ecoSpold/dataset/metaInformation/administrativeInformation/dataGeneratorAndPublication/@accessRestrictedTo,Publication.access_level,close,,"code -> concept in scheme 'access levels': 0 public, 1 ETH domain, 2 ecoinvent 2000, 3 institute (companyCode + countryCode)"
 ,ecoSpold/dataset/metaInformation/administrativeInformation/dataGeneratorAndPublication/@companyCode,Attribution.agent;Agent.short_name,close,,Only if accessRestrictedTo = 3: the institute with access -> Attribution(role 'exclusive access') to the Agent with this company code
