@@ -1,0 +1,20 @@
+path,min,max,type,enum,note,doc
+validCompartments,1,1,TValidCompartments,,,
+validCompartments/<any>,0,n,any,,,
+validCompartments/@contextId,0,1,TUuid,,,Reference to the context of the master data file.
+validCompartments/@majorRelease,1,1,integer,,,"This version number can be used to make sure that the necessary master data entries are present for an activity. They are referenced by the valid... elements of the fileAttributes element in activity datasets. The release version number is used as follows: with a major update (e.g. every second year) the major release number is increased by one (1.00, 2.00, etc.)."
+validCompartments/@majorRevision,0,1,integer,,,This version number can be used to make sure that the necessary master data entries are present for an activity. They are referenced by the valid... elements of the fileAttributes element in activity datasets. The revision version number is used to discern different versions during the working period until the dataset is entered into the database). The revision is generated automatically with each change made in the dataset or related file.
+validCompartments/@minorRelease,1,1,integer,,,This version number can be used to make sure that the necessary master data entries are present for an activity. They are referenced by the valid... elements of the fileAttributes element in activity datasets. The release version number is used as follows: minor updates (corrected errors) within the period of two major updates increase the minor release version.
+validCompartments/@minorRevision,0,1,integer,,,This version number can be used to make sure that the necessary master data entries are present for an activity. They are referenced by the valid... elements of the fileAttributes element in activity datasets. The revision Version number is used to discern different versions during the working period until the dataset is entered into the database). The revision is generated automatically with each change made in the dataset or related file.
+validCompartments/@originalSource,0,1,anyURI,,,Reference to the location of the original document. Can be used to verify the data and/or to check for updates in the future.
+validCompartments/compartment,1,n,TValidCompartment,,,Compartments are used as the first database structuring element for activities (only structuring function) and elementary flows. This element provides hierarchical grouping only and contains no information on its own. See details in complex data type TValidCompartment.
+validCompartments/compartment/<any>,0,n,any,,,
+validCompartments/compartment/@id,1,1,TUuid,,,Unique identifier for this compartment.
+validCompartments/compartment/comment,0,n,TString32000,,,Description of the compartment
+validCompartments/compartment/name,1,n,TCompartmentName,,,The name of the compartment.
+validCompartments/compartment/subcompartment,1,n,TValidSubcompartment,,,A list of subcompartments of the current compartment defined above.
+validCompartments/compartment/subcompartment/<any>,0,n,any,,,
+validCompartments/compartment/subcompartment/@id,1,1,TUuid,,,Unique identifier for this subcompartment.
+validCompartments/compartment/subcompartment/comment,0,n,TString32000,,,Description of the subcompartment
+validCompartments/compartment/subcompartment/name,1,n,TCompartmentName,,,Subcompartments are used as a substructure (below the database structuring element 'compartment') for activities (only structuring function) and elementary flows.
+validCompartments/contextName,0,n,TString80,,,The name of the context referenced by field 3880.

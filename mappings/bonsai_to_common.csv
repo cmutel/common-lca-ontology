@@ -1,0 +1,22 @@
+dataset,path,target,relation,note,rule
+core,Activity,Activity,exact,"BONSAI declares it a subclass of skos:ConceptScheme (bonsai_gaps.md, issue 1); the schema follows the comment, not the subclass axiom",bonsai.csv:2
+core,Activity.hasActivityType,Activity.activity_type,exact,BONSAI does not declare it functional; the schema allows one activity type,bonsai.csv:3
+core,Activity.hasDeterminingFlow,Activity.quantitative_reference;QuantitativeReference.flows,close,"BONSAI links the activity to its determining flow directly; the schema puts the determining flow(s) in the activity's QuantitativeReference. BONSAI's property is functional (one determining flow), the schema allows several",bonsai.csv:4
+core,Activity.hasLocation,Activity.geography;Geography.location,close,"the schema wraps the location in Geography (sub-locations, description); BONSAI's range is schema:location, a property, not a class (bonsai_gaps.md, issue 2)",bonsai.csv:5
+core,Activity.hasTemporalExtent,Activity.time,exact,range time:ProperInterval = TimeExtent,bonsai.csv:6
+core,ActivityType,ActivityType,exact,,bonsai.csv:7
+core,Agent,Agent,narrower,"BONSAI Agent is defined as who performs an activity; schema Agent is any prov:Agent (data owners, reviewers ...); the performer role is kept by Activity.performed_by",bonsai.csv:8
+core,Agent.hasLocation,Agent.location,exact,same range problem as Activity.hasLocation,bonsai.csv:9
+core,Agent.performs,Activity.performed_by,close,inverse direction: the schema stores performers on the activity,bonsai.csv:10
+core,BalanceableProperty,PropertyValue,close,"PropertyValue is an amount of a quantity kind per reference unit; it is balanceable only if its QuantityKind.is_balanceable is true (bonsai_gaps.md, issue 4)",bonsai.csv:11
+core,BalanceableProperty.hasPropertyType,PropertyValue.quantity;QuantityKind.is_balanceable,close,the referenced quantity kind must have is_balanceable = true,bonsai.csv:12
+core,BalanceableProperty.isProportionalTo,PropertyValue.amount,related,"BONSAI names the reference unit explicitly; in the schema the amount is implicitly per reference unit of the flow object or flow that owns the PropertyValue (bonsai_gaps.md, issue 5)",bonsai.csv:13
+core,BalanceablePropertyType,QuantityKind;QuantityKind.is_balanceable,close,a QuantityKind with is_balanceable = true,bonsai.csv:14
+core,Flow,Flow,exact,both are om:Measure,bonsai.csv:15
+core,Flow.hasBalanceableProperty,Flow.properties,close,"BONSAI's property is functional (at most one balanceable property per flow); the schema allows a list (bonsai_gaps.md, issue 3)",bonsai.csv:16
+core,Flow.hasObjectType,Flow.flow_object,exact,,bonsai.csv:17
+core,Flow.isInputOf,Activity.flows;Flow.direction,close,one BONSAI predicate carries both the link to the activity and the direction; the schema stores the flow in Activity.flows and the direction in Flow.direction (whose values are these two predicates),bonsai.csv:18
+core,Flow.isOutputOf,Activity.flows;Flow.direction,close,one BONSAI predicate carries both the link to the activity and the direction; the schema stores the flow in Activity.flows and the direction in Flow.direction (whose values are these two predicates),bonsai.csv:18
+core,FlowObject,FlowObject,exact,BONSAI distinguishes no product / waste / elementary flow objects; FlowObject.flow_type is left empty,bonsai.csv:19
+core,ReferenceUnit,QuantitativeReference,close,"BONSAI ReferenceUnit is an om2:Measure (e.g. 1 t steel, 1 year); the schema's QuantitativeReference holds the determining flow(s) and a reference amount. They coincide when the reference is a flow",bonsai.csv:20
+core,ReferenceUnit.hasReferenceFlowObject,QuantitativeReference.flows,related,"BONSAI points to the flow object; the schema points to the determining flow, whose flow_object is that flow object",bonsai.csv:21

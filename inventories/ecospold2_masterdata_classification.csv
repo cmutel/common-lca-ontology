@@ -1,0 +1,21 @@
+path,min,max,type,enum,note,doc
+validClassificationSystems,1,1,TValidClassificationSystems,,,
+validClassificationSystems/<any>,0,n,any,,,
+validClassificationSystems/@contextId,0,1,TUuid,,,Reference to the context of the master data file.
+validClassificationSystems/@majorRelease,1,1,integer,,,"This version number can be used to make sure that the necessary master data entries are present for an activity. They are referenced by the valid... elements of the fileAttributes element in activity datasets. The release version number is used as follows: with a major update (e.g. every second year) the major release number is increased by one (1.00, 2.00, etc.)."
+validClassificationSystems/@majorRevision,0,1,integer,,,This version number can be used to make sure that the necessary master data entries are present for an activity. They are referenced by the valid... elements of the fileAttributes element in activity datasets. The revision version number is used to discern different versions during the working period until the dataset is entered into the database). The revision is generated automatically with each change made in the dataset or related file.
+validClassificationSystems/@minorRelease,1,1,integer,,,This version number can be used to make sure that the necessary master data entries are present for an activity. They are referenced by the valid... elements of the fileAttributes element in activity datasets. The release version number is used as follows: minor updates (corrected errors) within the period of two major updates increase the minor release version.
+validClassificationSystems/@minorRevision,0,1,integer,,,This version number can be used to make sure that the necessary master data entries are present for an activity. They are referenced by the valid... elements of the fileAttributes element in activity datasets. The revision Version number is used to discern different versions during the working period until the dataset is entered into the database). The revision is generated automatically with each change made in the dataset or related file.
+validClassificationSystems/@originalSource,0,1,anyURI,,,Reference to the location of the original document. Can be used to verify the data and/or to check for updates in the future.
+validClassificationSystems/classificationSystem,1,n,TValidClassificationSystem,,,A list of valid classifications and their values. This element provides hierarchical grouping only and contains no information on its own. See details in complex data type TValidClassificationSystem.
+validClassificationSystems/classificationSystem/<any>,0,n,any,,,
+validClassificationSystems/classificationSystem/@id,1,1,TUuid,,,Unique identifier for this classification system.
+validClassificationSystems/classificationSystem/@type,1,1,integer,,,Indicates to what kind of target this classification system can be applied.
+validClassificationSystems/classificationSystem/classificationValue,1,n,TValidClassificationValue,,,A specific class within the classification system that can be assigned to activities or products depending on the type of the classification system (relates to field 5160).
+validClassificationSystems/classificationSystem/classificationValue/<any>,0,n,any,,,
+validClassificationSystems/classificationSystem/classificationValue/@id,1,1,TUuid,,,Unique identifier for this classification system value.
+validClassificationSystems/classificationSystem/classificationValue/comment,0,n,TString32000,,,Description of the classification value.
+validClassificationSystems/classificationSystem/classificationValue/name,1,n,TString120,,,"The name of the classification value, e.g. 01:Crop and animal production, hunting and related service activities."
+validClassificationSystems/classificationSystem/comment,0,n,TString32000,,,Description of the classification system.
+validClassificationSystems/classificationSystem/name,1,n,TString255,,,"The name of the classification system used, e.g. ISIC Rev. 4."
+validClassificationSystems/contextName,0,n,TString80,,,The name of the context referenced by field 3880.

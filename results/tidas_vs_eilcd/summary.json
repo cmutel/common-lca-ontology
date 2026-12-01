@@ -1,0 +1,836 @@
+{
+  "processes": {
+    "counts": {
+      "eilcd_paths": 569,
+      "tidas_paths": 516,
+      "shared_paths": 516,
+      "tidas_only": 0,
+      "eilcd_only": 53,
+      "made_required": 44,
+      "made_optional": 2,
+      "max_changed": 5,
+      "type_changed": 6,
+      "enum_changed": 3,
+      "category_constrained": 4
+    },
+    "systemic": {
+      "reference parts required (type, id, version, uri, shortDescription)": 160,
+      "inside common:other extension point": 62,
+      "language attribute restricted to ISO 639-1 list": 63,
+      "reference element accepts single-or-array": 26
+    },
+    "tidas_only": [],
+    "eilcd_only": [
+      "processDataSet/@metaDataOnly",
+      "processDataSet/LCIAResults/LCIAResult/referenceToLCIAMethodDataSet/common:other",
+      "processDataSet/LCIAResults/LCIAResult/referenceToLCIAMethodDataSet/common:other/<any>",
+      "processDataSet/administrativeInformation/common:commissionerAndGoal/common:referenceToCommissioner/common:other",
+      "processDataSet/administrativeInformation/common:commissionerAndGoal/common:referenceToCommissioner/common:other/<any>",
+      "processDataSet/administrativeInformation/dataEntryBy/common:referenceToConvertedOriginalDataSetFrom/common:other",
+      "processDataSet/administrativeInformation/dataEntryBy/common:referenceToConvertedOriginalDataSetFrom/common:other/<any>",
+      "processDataSet/administrativeInformation/dataEntryBy/common:referenceToDataSetFormat/common:other",
+      "processDataSet/administrativeInformation/dataEntryBy/common:referenceToDataSetFormat/common:other/<any>",
+      "processDataSet/administrativeInformation/dataEntryBy/common:referenceToDataSetUseApproval/common:other",
+      "processDataSet/administrativeInformation/dataEntryBy/common:referenceToDataSetUseApproval/common:other/<any>",
+      "processDataSet/administrativeInformation/dataEntryBy/common:referenceToPersonOrEntityEnteringTheData/common:other",
+      "processDataSet/administrativeInformation/dataEntryBy/common:referenceToPersonOrEntityEnteringTheData/common:other/<any>",
+      "processDataSet/administrativeInformation/dataGenerator/common:referenceToPersonOrEntityGeneratingTheDataSet/common:other",
+      "processDataSet/administrativeInformation/dataGenerator/common:referenceToPersonOrEntityGeneratingTheDataSet/common:other/<any>",
+      "processDataSet/administrativeInformation/publicationAndOwnership/common:referenceToEntitiesWithExclusiveAccess/common:other",
+      "processDataSet/administrativeInformation/publicationAndOwnership/common:referenceToEntitiesWithExclusiveAccess/common:other/<any>",
+      "processDataSet/administrativeInformation/publicationAndOwnership/common:referenceToOwnershipOfDataSet/common:other",
+      "processDataSet/administrativeInformation/publicationAndOwnership/common:referenceToOwnershipOfDataSet/common:other/<any>",
+      "processDataSet/administrativeInformation/publicationAndOwnership/common:referenceToPrecedingDataSetVersion/common:other",
+      "processDataSet/administrativeInformation/publicationAndOwnership/common:referenceToPrecedingDataSetVersion/common:other/<any>",
+      "processDataSet/administrativeInformation/publicationAndOwnership/common:referenceToRegistrationAuthority/common:other",
+      "processDataSet/administrativeInformation/publicationAndOwnership/common:referenceToRegistrationAuthority/common:other/<any>",
+      "processDataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication/common:other",
+      "processDataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication/common:other/<any>",
+      "processDataSet/exchanges/exchange/referenceToFlowDataSet/common:other",
+      "processDataSet/exchanges/exchange/referenceToFlowDataSet/common:other/<any>",
+      "processDataSet/exchanges/exchange/referencesToDataSource/referenceToDataSource/common:other",
+      "processDataSet/exchanges/exchange/referencesToDataSource/referenceToDataSource/common:other/<any>",
+      "processDataSet/modellingAndValidation/LCIMethodAndAllocation/referenceToLCAMethodDetails/common:other",
+      "processDataSet/modellingAndValidation/LCIMethodAndAllocation/referenceToLCAMethodDetails/common:other/<any>",
+      "processDataSet/modellingAndValidation/completeness/referenceToSupportedImpactAssessmentMethods/common:other",
+      "processDataSet/modellingAndValidation/completeness/referenceToSupportedImpactAssessmentMethods/common:other/<any>",
+      "processDataSet/modellingAndValidation/complianceDeclarations/compliance/common:referenceToComplianceSystem/common:other",
+      "processDataSet/modellingAndValidation/complianceDeclarations/compliance/common:referenceToComplianceSystem/common:other/<any>",
+      "processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/referenceToDataHandlingPrinciples/common:other",
+      "processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/referenceToDataHandlingPrinciples/common:other/<any>",
+      "processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/referenceToDataSource/common:other",
+      "processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/referenceToDataSource/common:other/<any>",
+      "processDataSet/modellingAndValidation/validation/review/common:referenceToCompleteReviewReport/common:other",
+      "processDataSet/modellingAndValidation/validation/review/common:referenceToCompleteReviewReport/common:other/<any>",
+      "processDataSet/modellingAndValidation/validation/review/common:referenceToNameOfReviewerAndInstitution/common:other",
+      "processDataSet/modellingAndValidation/validation/review/common:referenceToNameOfReviewerAndInstitution/common:other/<any>",
+      "processDataSet/processInformation/dataSetInformation/complementingProcesses/referenceToComplementingProcess/common:other",
+      "processDataSet/processInformation/dataSetInformation/complementingProcesses/referenceToComplementingProcess/common:other/<any>",
+      "processDataSet/processInformation/dataSetInformation/referenceToExternalDocumentation/common:other",
+      "processDataSet/processInformation/dataSetInformation/referenceToExternalDocumentation/common:other/<any>",
+      "processDataSet/processInformation/technology/referenceToIncludedProcesses/common:other",
+      "processDataSet/processInformation/technology/referenceToIncludedProcesses/common:other/<any>",
+      "processDataSet/processInformation/technology/referenceToTechnologyFlowDiagrammOrPicture/common:other",
+      "processDataSet/processInformation/technology/referenceToTechnologyFlowDiagrammOrPicture/common:other/<any>",
+      "processDataSet/processInformation/technology/referenceToTechnologyPictogramme/common:other",
+      "processDataSet/processInformation/technology/referenceToTechnologyPictogramme/common:other/<any>"
+    ],
+    "made_required": [
+      "processDataSet/@locations [ILCD: m]",
+      "processDataSet/administrativeInformation [ILCD: r]",
+      "processDataSet/administrativeInformation/common:commissionerAndGoal [ILCD: r]",
+      "processDataSet/administrativeInformation/common:commissionerAndGoal/common:intendedApplications [ILCD: r]",
+      "processDataSet/administrativeInformation/dataEntryBy [ILCD: r]",
+      "processDataSet/administrativeInformation/dataEntryBy/common:timeStamp [ILCD: r]",
+      "processDataSet/administrativeInformation/publicationAndOwnership [ILCD: r]",
+      "processDataSet/administrativeInformation/publicationAndOwnership/common:copyright [ILCD: r]",
+      "processDataSet/administrativeInformation/publicationAndOwnership/common:licenseType [ILCD: r]",
+      "processDataSet/administrativeInformation/publicationAndOwnership/common:permanentDataSetURI [ILCD: r]",
+      "processDataSet/exchanges [ILCD: r]",
+      "processDataSet/exchanges/exchange [ILCD: r]",
+      "processDataSet/exchanges/exchange/dataDerivationTypeStatus [ILCD: o]",
+      "processDataSet/exchanges/exchange/exchangeDirection [ILCD: r]",
+      "processDataSet/exchanges/exchange/resultingAmount [ILCD: r]",
+      "processDataSet/modellingAndValidation [ILCD: r]",
+      "processDataSet/modellingAndValidation/LCIMethodAndAllocation [ILCD: r]",
+      "processDataSet/modellingAndValidation/complianceDeclarations [ILCD: r]",
+      "processDataSet/modellingAndValidation/complianceDeclarations/compliance/common:approvalOfOverallCompliance [ILCD: o]",
+      "processDataSet/modellingAndValidation/complianceDeclarations/compliance/common:documentationCompliance [ILCD: r]",
+      "processDataSet/modellingAndValidation/complianceDeclarations/compliance/common:methodologicalCompliance [ILCD: r]",
+      "processDataSet/modellingAndValidation/complianceDeclarations/compliance/common:nomenclatureCompliance [ILCD: r]",
+      "processDataSet/modellingAndValidation/complianceDeclarations/compliance/common:qualityCompliance [ILCD: r]",
+      "processDataSet/modellingAndValidation/complianceDeclarations/compliance/common:reviewCompliance [ILCD: r]",
+      "processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/annualSupplyOrProductionVolume [ILCD: o]",
+      "processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/dataCutOffAndCompletenessPrinciples [ILCD: r]",
+      "processDataSet/modellingAndValidation/validation [ILCD: r]",
+      "processDataSet/modellingAndValidation/validation/review [ILCD: r]",
+      "processDataSet/modellingAndValidation/validation/review/common:scope/common:method [ILCD: r]",
+      "processDataSet/processInformation/dataSetInformation/classificationInformation [ILCD: r]",
+      "processDataSet/processInformation/dataSetInformation/classificationInformation/common:classification [ILCD: r]",
+      "processDataSet/processInformation/dataSetInformation/classificationInformation/common:classification/@name [ILCD: r]",
+      "processDataSet/processInformation/dataSetInformation/classificationInformation/common:classification/common:class/@classId [ILCD: r]",
+      "processDataSet/processInformation/dataSetInformation/common:generalComment [ILCD: -]",
+      "processDataSet/processInformation/dataSetInformation/name [ILCD: r]",
+      "processDataSet/processInformation/dataSetInformation/name/mixAndLocationTypes [ILCD: r]",
+      "processDataSet/processInformation/dataSetInformation/name/treatmentStandardsRoutes [ILCD: r]",
+      "processDataSet/processInformation/geography [ILCD: r]",
+      "processDataSet/processInformation/geography/locationOfOperationSupplyOrProduction [ILCD: r]",
+      "processDataSet/processInformation/geography/locationOfOperationSupplyOrProduction/@location [ILCD: r]",
+      "processDataSet/processInformation/quantitativeReference [ILCD: r]",
+      "processDataSet/processInformation/technology/technologyDescriptionAndIncludedProcesses [ILCD: r]",
+      "processDataSet/processInformation/time [ILCD: r]",
+      "processDataSet/processInformation/time/common:referenceYear [ILCD: r]"
+    ],
+    "made_optional": [
+      "processDataSet/exchanges/exchange/allocations/allocation",
+      "processDataSet/processInformation/mathematicalRelations/variableParameter/@name"
+    ],
+    "max_changed": [
+      "processDataSet/modellingAndValidation/LCIMethodAndAllocation/LCIMethodApproaches: eILCD unbounded -> TIDAS 1",
+      "processDataSet/modellingAndValidation/completeness/completenessElementaryFlows: eILCD unbounded -> TIDAS 1",
+      "processDataSet/processInformation/geography/subLocationOfOperationSupplyOrProduction: eILCD unbounded -> TIDAS 1",
+      "processDataSet/processInformation/mathematicalRelations/variableParameter: eILCD unbounded -> TIDAS 1",
+      "processDataSet/processInformation/quantitativeReference/referenceToReferenceFlow: eILCD unbounded -> TIDAS 1"
+    ],
+    "type_changed": [
+      "processDataSet/exchanges/exchange/location: String -> tidas_locations_category",
+      "processDataSet/exchanges/exchange/referenceToVariable: string -> String",
+      "processDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/annualSupplyOrProductionVolume: StringMultiLang -> AnnualSupplyOrProductionVolumeMultiLang",
+      "processDataSet/modellingAndValidation/validation/review: ReviewType -> ProcessReview",
+      "processDataSet/processInformation/geography/locationOfOperationSupplyOrProduction/@location: NullableString -> tidas_locations_category",
+      "processDataSet/processInformation/geography/subLocationOfOperationSupplyOrProduction/@subLocation: String -> tidas_locations_category"
+    ],
+    "enum_changed": [
+      {
+        "path": "processDataSet/administrativeInformation/publicationAndOwnership/common:copyright",
+        "added_in_tidas": [
+          "false",
+          "true"
+        ],
+        "missing_in_tidas": []
+      },
+      {
+        "path": "processDataSet/modellingAndValidation/validation/review/common:scope/@name",
+        "added_in_tidas": [
+          "Documentation",
+          "Goal and scope definition",
+          "LCI results or Partly terminated system",
+          "LCIA results",
+          "LCIA results calculation",
+          "Life cycle inventory methods",
+          "Raw data",
+          "Unit process(es), black box",
+          "Unit process(es), single operation"
+        ],
+        "missing_in_tidas": []
+      },
+      {
+        "path": "processDataSet/modellingAndValidation/validation/review/common:scope/common:method/@name",
+        "added_in_tidas": [
+          "Compliance with ISO 14040 to 14044",
+          "Compliance with legal limits",
+          "Cross-check with other data set",
+          "Cross-check with other source",
+          "Documentation",
+          "Element balance",
+          "Energy balance",
+          "Evidence collection by means of plant visits and/or interviews",
+          "Expert judgement",
+          "Mass balance",
+          "Sample tests on calculations",
+          "Validation of data sources"
+        ],
+        "missing_in_tidas": []
+      }
+    ],
+    "category_constrained": [
+      "processDataSet/exchanges/exchange/location: values constrained by tidas_locations_category",
+      "processDataSet/processInformation/dataSetInformation/classificationInformation/common:classification/common:class: values constrained by tidas_processes_category",
+      "processDataSet/processInformation/geography/locationOfOperationSupplyOrProduction/@location: values constrained by tidas_locations_category",
+      "processDataSet/processInformation/geography/subLocationOfOperationSupplyOrProduction/@subLocation: values constrained by tidas_locations_category"
+    ]
+  },
+  "flows": {
+    "counts": {
+      "eilcd_paths": 189,
+      "tidas_paths": 171,
+      "shared_paths": 171,
+      "tidas_only": 0,
+      "eilcd_only": 18,
+      "made_required": 19,
+      "made_optional": 1,
+      "max_changed": 2,
+      "type_changed": 1,
+      "enum_changed": 0,
+      "category_constrained": 3
+    },
+    "systemic": {
+      "reference parts required (type, id, version, uri, shortDescription)": 43,
+      "inside common:other extension point": 36,
+      "reference element accepts single-or-array": 7,
+      "language attribute restricted to ISO 639-1 list": 15
+    },
+    "tidas_only": [],
+    "eilcd_only": [
+      "flowDataSet/administrativeInformation/dataEntryBy/common:referenceToDataSetFormat/common:other",
+      "flowDataSet/administrativeInformation/dataEntryBy/common:referenceToDataSetFormat/common:other/<any>",
+      "flowDataSet/administrativeInformation/dataEntryBy/common:referenceToPersonOrEntityEnteringTheData/common:other",
+      "flowDataSet/administrativeInformation/dataEntryBy/common:referenceToPersonOrEntityEnteringTheData/common:other/<any>",
+      "flowDataSet/administrativeInformation/publicationAndOwnership/common:referenceToOwnershipOfDataSet/common:other",
+      "flowDataSet/administrativeInformation/publicationAndOwnership/common:referenceToOwnershipOfDataSet/common:other/<any>",
+      "flowDataSet/administrativeInformation/publicationAndOwnership/common:referenceToPrecedingDataSetVersion/common:other",
+      "flowDataSet/administrativeInformation/publicationAndOwnership/common:referenceToPrecedingDataSetVersion/common:other/<any>",
+      "flowDataSet/flowInformation/dataSetInformation/classificationInformation/common:elementaryFlowCategorization/@categories",
+      "flowDataSet/flowInformation/dataSetInformation/classificationInformation/common:elementaryFlowCategorization/@name",
+      "flowDataSet/flowInformation/geography/locationOfSupply/#text",
+      "flowDataSet/flowInformation/geography/locationOfSupply/@xml:lang",
+      "flowDataSet/flowInformation/technology/referenceToTechnicalSpecification/common:other",
+      "flowDataSet/flowInformation/technology/referenceToTechnicalSpecification/common:other/<any>",
+      "flowDataSet/flowProperties/flowProperty/referenceToFlowPropertyDataSet/common:other",
+      "flowDataSet/flowProperties/flowProperty/referenceToFlowPropertyDataSet/common:other/<any>",
+      "flowDataSet/modellingAndValidation/complianceDeclarations/compliance/common:referenceToComplianceSystem/common:other",
+      "flowDataSet/modellingAndValidation/complianceDeclarations/compliance/common:referenceToComplianceSystem/common:other/<any>"
+    ],
+    "made_required": [
+      "flowDataSet/@locations [ILCD: -]",
+      "flowDataSet/administrativeInformation [ILCD: r]",
+      "flowDataSet/administrativeInformation/dataEntryBy [ILCD: r]",
+      "flowDataSet/administrativeInformation/dataEntryBy/common:timeStamp [ILCD: r]",
+      "flowDataSet/administrativeInformation/publicationAndOwnership [ILCD: r]",
+      "flowDataSet/flowInformation/dataSetInformation/classificationInformation [ILCD: r]",
+      "flowDataSet/flowInformation/dataSetInformation/classificationInformation/common:classification [ILCD: r]",
+      "flowDataSet/flowInformation/dataSetInformation/classificationInformation/common:classification/@name [ILCD: r]",
+      "flowDataSet/flowInformation/dataSetInformation/classificationInformation/common:classification/common:class/@classId [ILCD: r]",
+      "flowDataSet/flowInformation/dataSetInformation/classificationInformation/common:elementaryFlowCategorization [ILCD: r]",
+      "flowDataSet/flowInformation/dataSetInformation/classificationInformation/common:elementaryFlowCategorization/common:category/@catId [ILCD: r]",
+      "flowDataSet/flowInformation/dataSetInformation/name [ILCD: r]",
+      "flowDataSet/flowInformation/quantitativeReference [ILCD: r]",
+      "flowDataSet/flowProperties [ILCD: r]",
+      "flowDataSet/flowProperties/flowProperty/@dataSetInternalID [ILCD: r]",
+      "flowDataSet/modellingAndValidation [ILCD: r]",
+      "flowDataSet/modellingAndValidation/LCIMethod [ILCD: r]",
+      "flowDataSet/modellingAndValidation/complianceDeclarations [ILCD: r]",
+      "flowDataSet/modellingAndValidation/complianceDeclarations/compliance/common:approvalOfOverallCompliance [ILCD: o]"
+    ],
+    "made_optional": [
+      "flowDataSet/flowInformation/geography/locationOfSupply"
+    ],
+    "max_changed": [
+      "flowDataSet/flowInformation/dataSetInformation/classificationInformation/common:elementaryFlowCategorization: eILCD unbounded -> TIDAS 1",
+      "flowDataSet/flowInformation/geography/locationOfSupply: eILCD 100 -> TIDAS 1"
+    ],
+    "type_changed": [
+      "flowDataSet/flowInformation/geography/locationOfSupply: StringMultiLang -> tidas_locations_category"
+    ],
+    "enum_changed": [],
+    "category_constrained": [
+      "flowDataSet/flowInformation/dataSetInformation/classificationInformation/common:classification/common:class: values constrained by tidas_flows_product_category",
+      "flowDataSet/flowInformation/dataSetInformation/classificationInformation/common:elementaryFlowCategorization/common:category: values constrained by tidas_flows_elementary_category",
+      "flowDataSet/flowInformation/geography/locationOfSupply: values constrained by tidas_locations_category"
+    ]
+  },
+  "flowproperties": {
+    "counts": {
+      "eilcd_paths": 122,
+      "tidas_paths": 108,
+      "shared_paths": 108,
+      "tidas_only": 0,
+      "eilcd_only": 14,
+      "made_required": 11,
+      "made_optional": 0,
+      "max_changed": 2,
+      "type_changed": 0,
+      "enum_changed": 0,
+      "category_constrained": 1
+    },
+    "systemic": {
+      "reference parts required (type, id, version, uri, shortDescription)": 37,
+      "inside common:other extension point": 22,
+      "reference element accepts single-or-array": 6,
+      "language attribute restricted to ISO 639-1 list": 9
+    },
+    "tidas_only": [],
+    "eilcd_only": [
+      "flowPropertyDataSet/administrativeInformation/dataEntryBy/common:referenceToDataSetFormat/common:other",
+      "flowPropertyDataSet/administrativeInformation/dataEntryBy/common:referenceToDataSetFormat/common:other/<any>",
+      "flowPropertyDataSet/administrativeInformation/publicationAndOwnership/common:referenceToOwnershipOfDataSet/common:other",
+      "flowPropertyDataSet/administrativeInformation/publicationAndOwnership/common:referenceToOwnershipOfDataSet/common:other/<any>",
+      "flowPropertyDataSet/administrativeInformation/publicationAndOwnership/common:referenceToPrecedingDataSetVersion/common:other",
+      "flowPropertyDataSet/administrativeInformation/publicationAndOwnership/common:referenceToPrecedingDataSetVersion/common:other/<any>",
+      "flowPropertyDataSet/flowPropertiesInformation/dataSetInformation/classificationInformation/common:classification/@classes",
+      "flowPropertyDataSet/flowPropertiesInformation/dataSetInformation/classificationInformation/common:classification/@name",
+      "flowPropertyDataSet/flowPropertiesInformation/quantitativeReference/referenceToReferenceUnitGroup/common:other",
+      "flowPropertyDataSet/flowPropertiesInformation/quantitativeReference/referenceToReferenceUnitGroup/common:other/<any>",
+      "flowPropertyDataSet/modellingAndValidation/complianceDeclarations/compliance/common:referenceToComplianceSystem/common:other",
+      "flowPropertyDataSet/modellingAndValidation/complianceDeclarations/compliance/common:referenceToComplianceSystem/common:other/<any>",
+      "flowPropertyDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/referenceToDataSource/common:other",
+      "flowPropertyDataSet/modellingAndValidation/dataSourcesTreatmentAndRepresentativeness/referenceToDataSource/common:other/<any>"
+    ],
+    "made_required": [
+      "flowPropertyDataSet/administrativeInformation [ILCD: r]",
+      "flowPropertyDataSet/administrativeInformation/dataEntryBy [ILCD: r]",
+      "flowPropertyDataSet/administrativeInformation/dataEntryBy/common:timeStamp [ILCD: r]",
+      "flowPropertyDataSet/administrativeInformation/publicationAndOwnership [ILCD: r]",
+      "flowPropertyDataSet/flowPropertiesInformation/dataSetInformation/classificationInformation [ILCD: r]",
+      "flowPropertyDataSet/flowPropertiesInformation/dataSetInformation/classificationInformation/common:classification [ILCD: r]",
+      "flowPropertyDataSet/flowPropertiesInformation/dataSetInformation/classificationInformation/common:classification/common:class/@classId [ILCD: r]",
+      "flowPropertyDataSet/flowPropertiesInformation/dataSetInformation/common:name [ILCD: -]",
+      "flowPropertyDataSet/flowPropertiesInformation/quantitativeReference [ILCD: r]",
+      "flowPropertyDataSet/modellingAndValidation/complianceDeclarations [ILCD: r]",
+      "flowPropertyDataSet/modellingAndValidation/complianceDeclarations/compliance/common:approvalOfOverallCompliance [ILCD: o]"
+    ],
+    "made_optional": [],
+    "max_changed": [
+      "flowPropertyDataSet/flowPropertiesInformation/dataSetInformation/classificationInformation/common:classification: eILCD unbounded -> TIDAS 1",
+      "flowPropertyDataSet/flowPropertiesInformation/dataSetInformation/classificationInformation/common:classification/common:class: eILCD unbounded -> TIDAS 1"
+    ],
+    "type_changed": [],
+    "enum_changed": [],
+    "category_constrained": [
+      "flowPropertyDataSet/flowPropertiesInformation/dataSetInformation/classificationInformation/common:classification/common:class: values constrained by tidas_flowproperties_category"
+    ]
+  },
+  "unitgroups": {
+    "counts": {
+      "eilcd_paths": 109,
+      "tidas_paths": 99,
+      "shared_paths": 99,
+      "tidas_only": 0,
+      "eilcd_only": 10,
+      "made_required": 12,
+      "made_optional": 3,
+      "max_changed": 2,
+      "type_changed": 0,
+      "enum_changed": 0,
+      "category_constrained": 1
+    },
+    "systemic": {
+      "reference parts required (type, id, version, uri, shortDescription)": 25,
+      "inside common:other extension point": 26,
+      "reference element accepts single-or-array": 4,
+      "language attribute restricted to ISO 639-1 list": 7
+    },
+    "tidas_only": [],
+    "eilcd_only": [
+      "unitGroupDataSet/administrativeInformation/dataEntryBy/common:referenceToDataSetFormat/common:other",
+      "unitGroupDataSet/administrativeInformation/dataEntryBy/common:referenceToDataSetFormat/common:other/<any>",
+      "unitGroupDataSet/administrativeInformation/publicationAndOwnership/common:referenceToOwnershipOfDataSet/common:other",
+      "unitGroupDataSet/administrativeInformation/publicationAndOwnership/common:referenceToOwnershipOfDataSet/common:other/<any>",
+      "unitGroupDataSet/administrativeInformation/publicationAndOwnership/common:referenceToPrecedingDataSetVersion/common:other",
+      "unitGroupDataSet/administrativeInformation/publicationAndOwnership/common:referenceToPrecedingDataSetVersion/common:other/<any>",
+      "unitGroupDataSet/modellingAndValidation/complianceDeclarations/compliance/common:referenceToComplianceSystem/common:other",
+      "unitGroupDataSet/modellingAndValidation/complianceDeclarations/compliance/common:referenceToComplianceSystem/common:other/<any>",
+      "unitGroupDataSet/unitGroupInformation/dataSetInformation/classificationInformation/common:classification/@classes",
+      "unitGroupDataSet/unitGroupInformation/dataSetInformation/classificationInformation/common:classification/@name"
+    ],
+    "made_required": [
+      "unitGroupDataSet/administrativeInformation [ILCD: r]",
+      "unitGroupDataSet/administrativeInformation/dataEntryBy [ILCD: r]",
+      "unitGroupDataSet/administrativeInformation/dataEntryBy/common:timeStamp [ILCD: r]",
+      "unitGroupDataSet/administrativeInformation/publicationAndOwnership [ILCD: r]",
+      "unitGroupDataSet/modellingAndValidation [ILCD: r]",
+      "unitGroupDataSet/modellingAndValidation/complianceDeclarations [ILCD: r]",
+      "unitGroupDataSet/modellingAndValidation/complianceDeclarations/compliance/common:approvalOfOverallCompliance [ILCD: o]",
+      "unitGroupDataSet/unitGroupInformation/dataSetInformation/classificationInformation [ILCD: r]",
+      "unitGroupDataSet/unitGroupInformation/dataSetInformation/classificationInformation/common:classification [ILCD: r]",
+      "unitGroupDataSet/unitGroupInformation/dataSetInformation/classificationInformation/common:classification/common:class/@classId [ILCD: r]",
+      "unitGroupDataSet/unitGroupInformation/dataSetInformation/common:name [ILCD: -]",
+      "unitGroupDataSet/unitGroupInformation/quantitativeReference [ILCD: r]"
+    ],
+    "made_optional": [
+      "unitGroupDataSet/units/unit",
+      "unitGroupDataSet/units/unit/meanValue",
+      "unitGroupDataSet/units/unit/name"
+    ],
+    "max_changed": [
+      "unitGroupDataSet/unitGroupInformation/dataSetInformation/classificationInformation/common:classification: eILCD unbounded -> TIDAS 1",
+      "unitGroupDataSet/unitGroupInformation/dataSetInformation/classificationInformation/common:classification/common:class: eILCD unbounded -> TIDAS 1"
+    ],
+    "type_changed": [],
+    "enum_changed": [],
+    "category_constrained": [
+      "unitGroupDataSet/unitGroupInformation/dataSetInformation/classificationInformation/common:classification/common:class: values constrained by tidas_unitgroups_category"
+    ]
+  },
+  "contacts": {
+    "counts": {
+      "eilcd_paths": 107,
+      "tidas_paths": 95,
+      "shared_paths": 93,
+      "tidas_only": 2,
+      "eilcd_only": 14,
+      "made_required": 9,
+      "made_optional": 0,
+      "max_changed": 1,
+      "type_changed": 0,
+      "enum_changed": 0,
+      "category_constrained": 1
+    },
+    "systemic": {
+      "reference parts required (type, id, version, uri, shortDescription)": 31,
+      "inside common:other extension point": 12,
+      "reference element accepts single-or-array": 5,
+      "language attribute restricted to ISO 639-1 list": 10
+    },
+    "tidas_only": [
+      "contactDataSet/contactInformation/dataSetInformation/classificationInformation/common:other",
+      "contactDataSet/contactInformation/dataSetInformation/classificationInformation/common:other/<any>"
+    ],
+    "eilcd_only": [
+      "contactDataSet/administrativeInformation/dataEntryBy/common:referenceToDataSetFormat/common:other",
+      "contactDataSet/administrativeInformation/dataEntryBy/common:referenceToDataSetFormat/common:other/<any>",
+      "contactDataSet/administrativeInformation/publicationAndOwnership/common:referenceToOwnershipOfDataSet/common:other",
+      "contactDataSet/administrativeInformation/publicationAndOwnership/common:referenceToOwnershipOfDataSet/common:other/<any>",
+      "contactDataSet/administrativeInformation/publicationAndOwnership/common:referenceToPrecedingDataSetVersion/common:other",
+      "contactDataSet/administrativeInformation/publicationAndOwnership/common:referenceToPrecedingDataSetVersion/common:other/<any>",
+      "contactDataSet/contactInformation/dataSetInformation/classificationInformation/common:classification/@classes",
+      "contactDataSet/contactInformation/dataSetInformation/classificationInformation/common:classification/@name",
+      "contactDataSet/contactInformation/dataSetInformation/classificationInformation/common:classification/common:other",
+      "contactDataSet/contactInformation/dataSetInformation/classificationInformation/common:classification/common:other/<any>",
+      "contactDataSet/contactInformation/dataSetInformation/referenceToContact/common:other",
+      "contactDataSet/contactInformation/dataSetInformation/referenceToContact/common:other/<any>",
+      "contactDataSet/contactInformation/dataSetInformation/referenceToLogo/common:other",
+      "contactDataSet/contactInformation/dataSetInformation/referenceToLogo/common:other/<any>"
+    ],
+    "made_required": [
+      "contactDataSet/administrativeInformation [ILCD: r]",
+      "contactDataSet/administrativeInformation/dataEntryBy [ILCD: r]",
+      "contactDataSet/administrativeInformation/dataEntryBy/common:timeStamp [ILCD: r]",
+      "contactDataSet/administrativeInformation/publicationAndOwnership [ILCD: r]",
+      "contactDataSet/contactInformation/dataSetInformation/classificationInformation [ILCD: r]",
+      "contactDataSet/contactInformation/dataSetInformation/classificationInformation/common:classification [ILCD: r]",
+      "contactDataSet/contactInformation/dataSetInformation/classificationInformation/common:classification/common:class/@classId [ILCD: r]",
+      "contactDataSet/contactInformation/dataSetInformation/common:name [ILCD: -]",
+      "contactDataSet/contactInformation/dataSetInformation/common:shortName [ILCD: -]"
+    ],
+    "made_optional": [],
+    "max_changed": [
+      "contactDataSet/contactInformation/dataSetInformation/classificationInformation/common:classification: eILCD unbounded -> TIDAS 1"
+    ],
+    "type_changed": [],
+    "enum_changed": [],
+    "category_constrained": [
+      "contactDataSet/contactInformation/dataSetInformation/classificationInformation/common:classification/common:class: values constrained by tidas_contacts_category"
+    ]
+  },
+  "sources": {
+    "counts": {
+      "eilcd_paths": 98,
+      "tidas_paths": 86,
+      "shared_paths": 86,
+      "tidas_only": 0,
+      "eilcd_only": 12,
+      "made_required": 8,
+      "made_optional": 0,
+      "max_changed": 2,
+      "type_changed": 0,
+      "enum_changed": 0,
+      "category_constrained": 1
+    },
+    "systemic": {
+      "reference parts required (type, id, version, uri, shortDescription)": 32,
+      "inside common:other extension point": 14,
+      "reference element accepts single-or-array": 5,
+      "language attribute restricted to ISO 639-1 list": 7
+    },
+    "tidas_only": [],
+    "eilcd_only": [
+      "sourceDataSet/administrativeInformation/dataEntryBy/common:referenceToDataSetFormat/common:other",
+      "sourceDataSet/administrativeInformation/dataEntryBy/common:referenceToDataSetFormat/common:other/<any>",
+      "sourceDataSet/administrativeInformation/publicationAndOwnership/common:referenceToOwnershipOfDataSet/common:other",
+      "sourceDataSet/administrativeInformation/publicationAndOwnership/common:referenceToOwnershipOfDataSet/common:other/<any>",
+      "sourceDataSet/administrativeInformation/publicationAndOwnership/common:referenceToPrecedingDataSetVersion/common:other",
+      "sourceDataSet/administrativeInformation/publicationAndOwnership/common:referenceToPrecedingDataSetVersion/common:other/<any>",
+      "sourceDataSet/sourceInformation/dataSetInformation/classificationInformation/common:classification/@classes",
+      "sourceDataSet/sourceInformation/dataSetInformation/classificationInformation/common:classification/@name",
+      "sourceDataSet/sourceInformation/dataSetInformation/referenceToContact/common:other",
+      "sourceDataSet/sourceInformation/dataSetInformation/referenceToContact/common:other/<any>",
+      "sourceDataSet/sourceInformation/dataSetInformation/referenceToLogo/common:other",
+      "sourceDataSet/sourceInformation/dataSetInformation/referenceToLogo/common:other/<any>"
+    ],
+    "made_required": [
+      "sourceDataSet/administrativeInformation [ILCD: r]",
+      "sourceDataSet/administrativeInformation/dataEntryBy [ILCD: r]",
+      "sourceDataSet/administrativeInformation/dataEntryBy/common:timeStamp [ILCD: r]",
+      "sourceDataSet/administrativeInformation/publicationAndOwnership [ILCD: r]",
+      "sourceDataSet/sourceInformation/dataSetInformation/classificationInformation [ILCD: r]",
+      "sourceDataSet/sourceInformation/dataSetInformation/classificationInformation/common:classification [ILCD: r]",
+      "sourceDataSet/sourceInformation/dataSetInformation/classificationInformation/common:classification/common:class/@classId [ILCD: r]",
+      "sourceDataSet/sourceInformation/dataSetInformation/common:shortName [ILCD: -]"
+    ],
+    "made_optional": [],
+    "max_changed": [
+      "sourceDataSet/sourceInformation/dataSetInformation/classificationInformation/common:classification: eILCD unbounded -> TIDAS 1",
+      "sourceDataSet/sourceInformation/dataSetInformation/classificationInformation/common:classification/common:class: eILCD unbounded -> TIDAS 1"
+    ],
+    "type_changed": [],
+    "enum_changed": [],
+    "category_constrained": [
+      "sourceDataSet/sourceInformation/dataSetInformation/classificationInformation/common:classification/common:class: values constrained by tidas_sources_category"
+    ]
+  },
+  "lciamethods": {
+    "counts": {
+      "eilcd_paths": 448,
+      "tidas_paths": 402,
+      "shared_paths": 377,
+      "tidas_only": 25,
+      "eilcd_only": 71,
+      "made_required": 32,
+      "made_optional": 3,
+      "max_changed": 6,
+      "type_changed": 2,
+      "enum_changed": 2,
+      "category_constrained": 1
+    },
+    "systemic": {
+      "reference parts required (type, id, version, uri, shortDescription)": 140,
+      "inside common:other extension point": 42,
+      "language attribute restricted to ISO 639-1 list": 42,
+      "reference element accepts single-or-array": 23
+    },
+    "tidas_only": [
+      "LCIAMethodDataSet/LCIAMethodInformation/geography/intervensionSubLocation",
+      "LCIAMethodDataSet/LCIAMethodInformation/geography/intervensionSubLocation/#text",
+      "LCIAMethodDataSet/LCIAMethodInformation/geography/intervensionSubLocation/@latitudeAndLongitude",
+      "LCIAMethodDataSet/characterisationFactors/factor/referenceToDataSource",
+      "LCIAMethodDataSet/characterisationFactors/factor/referenceToDataSource/@refObjectId",
+      "LCIAMethodDataSet/characterisationFactors/factor/referenceToDataSource/@type",
+      "LCIAMethodDataSet/characterisationFactors/factor/referenceToDataSource/@uri",
+      "LCIAMethodDataSet/characterisationFactors/factor/referenceToDataSource/@version",
+      "LCIAMethodDataSet/characterisationFactors/factor/referenceToDataSource/common:shortDescription",
+      "LCIAMethodDataSet/characterisationFactors/factor/referenceToDataSource/common:shortDescription/#text",
+      "LCIAMethodDataSet/characterisationFactors/factor/referenceToDataSource/common:shortDescription/@xml:lang",
+      "LCIAMethodDataSet/characterisationFactors/factor/referenceToDataSource/common:subReference",
+      "LCIAMethodDataSet/characterisationFactors/factor/referenceToDataSource/referenceToDataSource",
+      "LCIAMethodDataSet/characterisationFactors/factor/referenceToDataSource/referenceToDataSource/@refObjectId",
+      "LCIAMethodDataSet/characterisationFactors/factor/referenceToDataSource/referenceToDataSource/@type",
+      "LCIAMethodDataSet/characterisationFactors/factor/referenceToDataSource/referenceToDataSource/@uri",
+      "LCIAMethodDataSet/characterisationFactors/factor/referenceToDataSource/referenceToDataSource/@version",
+      "LCIAMethodDataSet/characterisationFactors/factor/referenceToDataSource/referenceToDataSource/common:shortDescription",
+      "LCIAMethodDataSet/characterisationFactors/factor/referenceToDataSource/referenceToDataSource/common:shortDescription/#text",
+      "LCIAMethodDataSet/characterisationFactors/factor/referenceToDataSource/referenceToDataSource/common:shortDescription/@xml:lang",
+      "LCIAMethodDataSet/characterisationFactors/factor/referenceToDataSource/referenceToDataSource/common:subReference",
+      "LCIAMethodDataSet/modellingAndValidation/validation/review/common:scope",
+      "LCIAMethodDataSet/modellingAndValidation/validation/review/common:scope/@name",
+      "LCIAMethodDataSet/modellingAndValidation/validation/review/common:scope/common:method",
+      "LCIAMethodDataSet/modellingAndValidation/validation/review/common:scope/common:method/@name"
+    ],
+    "eilcd_only": [
+      "LCIAMethodDataSet/@LCIAMethodologies",
+      "LCIAMethodDataSet/@locations",
+      "LCIAMethodDataSet/LCIAMethodInformation/dataSetInformation/classificationInformation/common:classification/@classes",
+      "LCIAMethodDataSet/LCIAMethodInformation/dataSetInformation/classificationInformation/common:classification/@name",
+      "LCIAMethodDataSet/LCIAMethodInformation/dataSetInformation/referenceToExternalDocumentation/common:other",
+      "LCIAMethodDataSet/LCIAMethodInformation/dataSetInformation/referenceToExternalDocumentation/common:other/<any>",
+      "LCIAMethodDataSet/LCIAMethodInformation/geography/interventionSubLocation",
+      "LCIAMethodDataSet/LCIAMethodInformation/geography/interventionSubLocation/#text",
+      "LCIAMethodDataSet/LCIAMethodInformation/geography/interventionSubLocation/@latitudeAndLongitude",
+      "LCIAMethodDataSet/LCIAMethodInformation/impactModel/referenceToIncludedMethods/common:other",
+      "LCIAMethodDataSet/LCIAMethodInformation/impactModel/referenceToIncludedMethods/common:other/<any>",
+      "LCIAMethodDataSet/LCIAMethodInformation/impactModel/referenceToMethodologyFlowChart/common:other",
+      "LCIAMethodDataSet/LCIAMethodInformation/impactModel/referenceToMethodologyFlowChart/common:other/<any>",
+      "LCIAMethodDataSet/LCIAMethodInformation/impactModel/referenceToModelSource/common:other",
+      "LCIAMethodDataSet/LCIAMethodInformation/impactModel/referenceToModelSource/common:other/<any>",
+      "LCIAMethodDataSet/LCIAMethodInformation/quantitativeReference/referenceQuantity/common:other",
+      "LCIAMethodDataSet/LCIAMethodInformation/quantitativeReference/referenceQuantity/common:other/<any>",
+      "LCIAMethodDataSet/administrativeInformation/common:commissionerAndGoal/common:referenceToCommissioner/common:other",
+      "LCIAMethodDataSet/administrativeInformation/common:commissionerAndGoal/common:referenceToCommissioner/common:other/<any>",
+      "LCIAMethodDataSet/administrativeInformation/dataEntryBy/common:referenceToConvertedOriginalDataSetFrom/common:other",
+      "LCIAMethodDataSet/administrativeInformation/dataEntryBy/common:referenceToConvertedOriginalDataSetFrom/common:other/<any>",
+      "LCIAMethodDataSet/administrativeInformation/dataEntryBy/common:referenceToDataSetFormat/common:other",
+      "LCIAMethodDataSet/administrativeInformation/dataEntryBy/common:referenceToDataSetFormat/common:other/<any>",
+      "LCIAMethodDataSet/administrativeInformation/dataEntryBy/common:referenceToPersonOrEntityEnteringTheData/common:other",
+      "LCIAMethodDataSet/administrativeInformation/dataEntryBy/common:referenceToPersonOrEntityEnteringTheData/common:other/<any>",
+      "LCIAMethodDataSet/administrativeInformation/dataEntryBy/recommendationBy/referenceToEntity/common:other",
+      "LCIAMethodDataSet/administrativeInformation/dataEntryBy/recommendationBy/referenceToEntity/common:other/<any>",
+      "LCIAMethodDataSet/administrativeInformation/dataGenerator/common:referenceToPersonOrEntityGeneratingTheDataSet/common:other",
+      "LCIAMethodDataSet/administrativeInformation/dataGenerator/common:referenceToPersonOrEntityGeneratingTheDataSet/common:other/<any>",
+      "LCIAMethodDataSet/administrativeInformation/publicationAndOwnership/common:referenceToOwnershipOfDataSet/common:other",
+      "LCIAMethodDataSet/administrativeInformation/publicationAndOwnership/common:referenceToOwnershipOfDataSet/common:other/<any>",
+      "LCIAMethodDataSet/administrativeInformation/publicationAndOwnership/common:referenceToPrecedingDataSetVersion/common:other",
+      "LCIAMethodDataSet/administrativeInformation/publicationAndOwnership/common:referenceToPrecedingDataSetVersion/common:other/<any>",
+      "LCIAMethodDataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication/common:other",
+      "LCIAMethodDataSet/administrativeInformation/publicationAndOwnership/common:referenceToUnchangedRepublication/common:other/<any>",
+      "LCIAMethodDataSet/characterisationFactors/factor/referenceToFlowDataSet/common:other",
+      "LCIAMethodDataSet/characterisationFactors/factor/referenceToFlowDataSet/common:other/<any>",
+      "LCIAMethodDataSet/characterisationFactors/factor/referencesToDataSource",
+      "LCIAMethodDataSet/characterisationFactors/factor/referencesToDataSource/common:other",
+      "LCIAMethodDataSet/characterisationFactors/factor/referencesToDataSource/common:other/<any>",
+      "LCIAMethodDataSet/characterisationFactors/factor/referencesToDataSource/referenceToDataSource",
+      "LCIAMethodDataSet/characterisationFactors/factor/referencesToDataSource/referenceToDataSource/@refObjectId",
+      "LCIAMethodDataSet/characterisationFactors/factor/referencesToDataSource/referenceToDataSource/@type",
+      "LCIAMethodDataSet/characterisationFactors/factor/referencesToDataSource/referenceToDataSource/@uri",
+      "LCIAMethodDataSet/characterisationFactors/factor/referencesToDataSource/referenceToDataSource/@version",
+      "LCIAMethodDataSet/characterisationFactors/factor/referencesToDataSource/referenceToDataSource/common:other",
+      "LCIAMethodDataSet/characterisationFactors/factor/referencesToDataSource/referenceToDataSource/common:other/<any>",
+      "LCIAMethodDataSet/characterisationFactors/factor/referencesToDataSource/referenceToDataSource/common:shortDescription",
+      "LCIAMethodDataSet/characterisationFactors/factor/referencesToDataSource/referenceToDataSource/common:shortDescription/#text",
+      "LCIAMethodDataSet/characterisationFactors/factor/referencesToDataSource/referenceToDataSource/common:shortDescription/@xml:lang",
+      "LCIAMethodDataSet/characterisationFactors/factor/referencesToDataSource/referenceToDataSource/common:subReference",
+      "LCIAMethodDataSet/modellingAndValidation/LCIAMethodNormalisationAndWeighting/referenceToIncludedNormalisationDataSets/common:other",
+      "LCIAMethodDataSet/modellingAndValidation/LCIAMethodNormalisationAndWeighting/referenceToIncludedNormalisationDataSets/common:other/<any>",
+      "LCIAMethodDataSet/modellingAndValidation/LCIAMethodNormalisationAndWeighting/referenceToIncludedWeightingDataSets/common:other",
+      "LCIAMethodDataSet/modellingAndValidation/LCIAMethodNormalisationAndWeighting/referenceToIncludedWeightingDataSets/common:other/<any>",
+      "LCIAMethodDataSet/modellingAndValidation/LCIAMethodNormalisationAndWeighting/referenceToUsableNormalisationDataSets/common:other",
+      "LCIAMethodDataSet/modellingAndValidation/LCIAMethodNormalisationAndWeighting/referenceToUsableNormalisationDataSets/common:other/<any>",
+      "LCIAMethodDataSet/modellingAndValidation/LCIAMethodNormalisationAndWeighting/referenceToUsableWeightingDataSets/common:other",
+      "LCIAMethodDataSet/modellingAndValidation/LCIAMethodNormalisationAndWeighting/referenceToUsableWeightingDataSets/common:other/<any>",
+      "LCIAMethodDataSet/modellingAndValidation/complianceDeclarations/compliance/common:referenceToComplianceSystem/common:other",
+      "LCIAMethodDataSet/modellingAndValidation/complianceDeclarations/compliance/common:referenceToComplianceSystem/common:other/<any>",
+      "LCIAMethodDataSet/modellingAndValidation/dataSources/referenceToDataSource/common:other",
+      "LCIAMethodDataSet/modellingAndValidation/dataSources/referenceToDataSource/common:other/<any>",
+      "LCIAMethodDataSet/modellingAndValidation/validation/review/common:referenceToCompleteReviewReport/common:other",
+      "LCIAMethodDataSet/modellingAndValidation/validation/review/common:referenceToCompleteReviewReport/common:other/<any>",
+      "LCIAMethodDataSet/modellingAndValidation/validation/review/common:referenceToNameOfReviewerAndInstitution/common:other",
+      "LCIAMethodDataSet/modellingAndValidation/validation/review/common:referenceToNameOfReviewerAndInstitution/common:other/<any>",
+      "LCIAMethodDataSet/modellingAndValidation/validation/review/scope",
+      "LCIAMethodDataSet/modellingAndValidation/validation/review/scope/@name",
+      "LCIAMethodDataSet/modellingAndValidation/validation/review/scope/method",
+      "LCIAMethodDataSet/modellingAndValidation/validation/review/scope/method/@name"
+    ],
+    "made_required": [
+      "LCIAMethodDataSet/LCIAMethodInformation/dataSetInformation/classificationInformation [ILCD: -]",
+      "LCIAMethodDataSet/LCIAMethodInformation/dataSetInformation/classificationInformation/common:classification [ILCD: r]",
+      "LCIAMethodDataSet/LCIAMethodInformation/dataSetInformation/classificationInformation/common:classification/common:class/@classId [ILCD: r]",
+      "LCIAMethodDataSet/LCIAMethodInformation/dataSetInformation/common:name [ILCD: -]",
+      "LCIAMethodDataSet/LCIAMethodInformation/impactModel [ILCD: -]",
+      "LCIAMethodDataSet/LCIAMethodInformation/impactModel/modelDescription [ILCD: r]",
+      "LCIAMethodDataSet/LCIAMethodInformation/impactModel/modelName [ILCD: r]",
+      "LCIAMethodDataSet/LCIAMethodInformation/quantitativeReference [ILCD: -]",
+      "LCIAMethodDataSet/LCIAMethodInformation/time [ILCD: -]",
+      "LCIAMethodDataSet/LCIAMethodInformation/time/duration [ILCD: r]",
+      "LCIAMethodDataSet/LCIAMethodInformation/time/referenceYear [ILCD: r]",
+      "LCIAMethodDataSet/LCIAMethodInformation/time/timeRepresentativenessDescription [ILCD: 0]",
+      "LCIAMethodDataSet/administrativeInformation [ILCD: r]",
+      "LCIAMethodDataSet/administrativeInformation/dataEntryBy/common:timeStamp [ILCD: r]",
+      "LCIAMethodDataSet/administrativeInformation/dataEntryBy/recommendationBy [ILCD: r]",
+      "LCIAMethodDataSet/administrativeInformation/dataEntryBy/recommendationBy/level [ILCD: r]",
+      "LCIAMethodDataSet/administrativeInformation/dataEntryBy/recommendationBy/meaning [ILCD: r]",
+      "LCIAMethodDataSet/administrativeInformation/publicationAndOwnership/common:dateOfLastRevision [ILCD: r]",
+      "LCIAMethodDataSet/characterisationFactors [ILCD: -]",
+      "LCIAMethodDataSet/characterisationFactors/factor/deviatingRecommendation [ILCD: m]",
+      "LCIAMethodDataSet/modellingAndValidation/LCIAMethodNormalisationAndWeighting [ILCD: r]",
+      "LCIAMethodDataSet/modellingAndValidation/LCIAMethodNormalisationAndWeighting/LCIAMethodPrinciple [ILCD: r]",
+      "LCIAMethodDataSet/modellingAndValidation/LCIAMethodNormalisationAndWeighting/typeOfDataSet [ILCD: r]",
+      "LCIAMethodDataSet/modellingAndValidation/complianceDeclarations [ILCD: -]",
+      "LCIAMethodDataSet/modellingAndValidation/complianceDeclarations/compliance/common:approvalOfOverallCompliance [ILCD: o]",
+      "LCIAMethodDataSet/modellingAndValidation/complianceDeclarations/compliance/common:documentationCompliance [ILCD: r]",
+      "LCIAMethodDataSet/modellingAndValidation/complianceDeclarations/compliance/common:methodologicalCompliance [ILCD: r]",
+      "LCIAMethodDataSet/modellingAndValidation/complianceDeclarations/compliance/common:nomenclatureCompliance [ILCD: r]",
+      "LCIAMethodDataSet/modellingAndValidation/complianceDeclarations/compliance/common:qualityCompliance [ILCD: r]",
+      "LCIAMethodDataSet/modellingAndValidation/complianceDeclarations/compliance/common:reviewCompliance [ILCD: r]",
+      "LCIAMethodDataSet/modellingAndValidation/dataSources [ILCD: -]",
+      "LCIAMethodDataSet/modellingAndValidation/validation [ILCD: -]"
+    ],
+    "made_optional": [
+      "LCIAMethodDataSet/LCIAMethodInformation/geography",
+      "LCIAMethodDataSet/LCIAMethodInformation/geography/impactLocation/#text",
+      "LCIAMethodDataSet/LCIAMethodInformation/geography/interventionLocation/#text"
+    ],
+    "max_changed": [
+      "LCIAMethodDataSet/LCIAMethodInformation/dataSetInformation/areaOfProtection: eILCD unbounded -> TIDAS 1",
+      "LCIAMethodDataSet/LCIAMethodInformation/dataSetInformation/classificationInformation/common:classification: eILCD unbounded -> TIDAS 1",
+      "LCIAMethodDataSet/LCIAMethodInformation/dataSetInformation/impactCategory: eILCD unbounded -> TIDAS 1",
+      "LCIAMethodDataSet/LCIAMethodInformation/dataSetInformation/methodology: eILCD unbounded -> TIDAS 1",
+      "LCIAMethodDataSet/modellingAndValidation/LCIAMethodNormalisationAndWeighting/LCIAMethodPrinciple: eILCD unbounded -> TIDAS 1",
+      "LCIAMethodDataSet/modellingAndValidation/validation/review: eILCD unbounded -> TIDAS 1"
+    ],
+    "type_changed": [
+      "LCIAMethodDataSet/LCIAMethodInformation/time/duration: StringMultiLang -> STMultiLang",
+      "LCIAMethodDataSet/LCIAMethodInformation/time/referenceYear: StringMultiLang -> STMultiLang"
+    ],
+    "enum_changed": [
+      {
+        "path": "LCIAMethodDataSet/LCIAMethodInformation/dataSetInformation/impactCategory",
+        "added_in_tidas": [],
+        "missing_in_tidas": [
+          ""
+        ]
+      },
+      {
+        "path": "LCIAMethodDataSet/administrativeInformation/publicationAndOwnership/common:copyright",
+        "added_in_tidas": [
+          "false",
+          "true"
+        ],
+        "missing_in_tidas": []
+      }
+    ],
+    "category_constrained": [
+      "LCIAMethodDataSet/LCIAMethodInformation/dataSetInformation/classificationInformation/common:classification/common:class: values constrained by tidas_lciamethods_category"
+    ]
+  },
+  "lifecyclemodels": {
+    "counts": {
+      "eilcd_paths": 289,
+      "tidas_paths": 261,
+      "shared_paths": 259,
+      "tidas_only": 2,
+      "eilcd_only": 30,
+      "made_required": 32,
+      "made_optional": 3,
+      "max_changed": 4,
+      "type_changed": 0,
+      "enum_changed": 3,
+      "category_constrained": 1
+    },
+    "systemic": {
+      "reference parts required (type, id, version, uri, shortDescription)": 87,
+      "language attribute restricted to ISO 639-1 list": 25,
+      "inside common:other extension point": 36,
+      "reference element accepts single-or-array": 14
+    },
+    "tidas_only": [
+      "lifeCycleModelDataSet/lifeCycleModelInformation/technology/processes/processInstance/parameters/parameter/parameter",
+      "lifeCycleModelDataSet/lifeCycleModelInformation/technology/processes/processInstance/scalingFactors"
+    ],
+    "eilcd_only": [
+      "lifeCycleModelDataSet/administrativeInformation/common:commissionerAndGoal/common:referenceToCommissioner/common:other",
+      "lifeCycleModelDataSet/administrativeInformation/common:commissionerAndGoal/common:referenceToCommissioner/common:other/<any>",
+      "lifeCycleModelDataSet/administrativeInformation/dataEntryBy/common:referenceToDataSetFormat/common:other",
+      "lifeCycleModelDataSet/administrativeInformation/dataEntryBy/common:referenceToDataSetFormat/common:other/<any>",
+      "lifeCycleModelDataSet/administrativeInformation/dataEntryBy/common:referenceToPersonOrEntityEnteringTheData/common:other",
+      "lifeCycleModelDataSet/administrativeInformation/dataEntryBy/common:referenceToPersonOrEntityEnteringTheData/common:other/<any>",
+      "lifeCycleModelDataSet/administrativeInformation/dataGenerator/common:referenceToPersonOrEntityGeneratingTheDataSet/common:other",
+      "lifeCycleModelDataSet/administrativeInformation/dataGenerator/common:referenceToPersonOrEntityGeneratingTheDataSet/common:other/<any>",
+      "lifeCycleModelDataSet/administrativeInformation/publicationAndOwnership/common:referenceToEntitiesWithExclusiveAccess/common:other",
+      "lifeCycleModelDataSet/administrativeInformation/publicationAndOwnership/common:referenceToEntitiesWithExclusiveAccess/common:other/<any>",
+      "lifeCycleModelDataSet/administrativeInformation/publicationAndOwnership/common:referenceToOwnershipOfDataSet/common:other",
+      "lifeCycleModelDataSet/administrativeInformation/publicationAndOwnership/common:referenceToOwnershipOfDataSet/common:other/<any>",
+      "lifeCycleModelDataSet/administrativeInformation/publicationAndOwnership/common:referenceToPrecedingDataSetVersion/common:other",
+      "lifeCycleModelDataSet/administrativeInformation/publicationAndOwnership/common:referenceToPrecedingDataSetVersion/common:other/<any>",
+      "lifeCycleModelDataSet/lifeCycleModelInformation/dataSetInformation/referenceToExternalDocumentation/common:other",
+      "lifeCycleModelDataSet/lifeCycleModelInformation/dataSetInformation/referenceToExternalDocumentation/common:other/<any>",
+      "lifeCycleModelDataSet/lifeCycleModelInformation/dataSetInformation/referenceToResultingProcess/common:other",
+      "lifeCycleModelDataSet/lifeCycleModelInformation/dataSetInformation/referenceToResultingProcess/common:other/<any>",
+      "lifeCycleModelDataSet/lifeCycleModelInformation/technology/processes/processInstance/parameters/parameter/#text",
+      "lifeCycleModelDataSet/lifeCycleModelInformation/technology/processes/processInstance/referenceToProcess/common:other",
+      "lifeCycleModelDataSet/lifeCycleModelInformation/technology/processes/processInstance/referenceToProcess/common:other/<any>",
+      "lifeCycleModelDataSet/lifeCycleModelInformation/technology/processes/processInstance/scalingFactor",
+      "lifeCycleModelDataSet/lifeCycleModelInformation/technology/referenceToDiagram/common:other",
+      "lifeCycleModelDataSet/lifeCycleModelInformation/technology/referenceToDiagram/common:other/<any>",
+      "lifeCycleModelDataSet/modellingAndValidation/complianceDeclarations/compliance/common:referenceToComplianceSystem/common:other",
+      "lifeCycleModelDataSet/modellingAndValidation/complianceDeclarations/compliance/common:referenceToComplianceSystem/common:other/<any>",
+      "lifeCycleModelDataSet/modellingAndValidation/validation/review/common:referenceToCompleteReviewReport/common:other",
+      "lifeCycleModelDataSet/modellingAndValidation/validation/review/common:referenceToCompleteReviewReport/common:other/<any>",
+      "lifeCycleModelDataSet/modellingAndValidation/validation/review/common:referenceToNameOfReviewerAndInstitution/common:other",
+      "lifeCycleModelDataSet/modellingAndValidation/validation/review/common:referenceToNameOfReviewerAndInstitution/common:other/<any>"
+    ],
+    "made_required": [
+      "lifeCycleModelDataSet/administrativeInformation/common:commissionerAndGoal [ILCD: r]",
+      "lifeCycleModelDataSet/administrativeInformation/common:commissionerAndGoal/common:intendedApplications [ILCD: r]",
+      "lifeCycleModelDataSet/administrativeInformation/dataEntryBy [ILCD: o]",
+      "lifeCycleModelDataSet/administrativeInformation/dataEntryBy/common:timeStamp [ILCD: r]",
+      "lifeCycleModelDataSet/administrativeInformation/publicationAndOwnership [ILCD: r]",
+      "lifeCycleModelDataSet/administrativeInformation/publicationAndOwnership/common:copyright [ILCD: r]",
+      "lifeCycleModelDataSet/administrativeInformation/publicationAndOwnership/common:licenseType [ILCD: r]",
+      "lifeCycleModelDataSet/administrativeInformation/publicationAndOwnership/common:permanentDataSetURI [ILCD: r]",
+      "lifeCycleModelDataSet/lifeCycleModelInformation/dataSetInformation/classificationInformation [ILCD: r]",
+      "lifeCycleModelDataSet/lifeCycleModelInformation/dataSetInformation/classificationInformation/common:classification [ILCD: r]",
+      "lifeCycleModelDataSet/lifeCycleModelInformation/dataSetInformation/classificationInformation/common:classification/@name [ILCD: r]",
+      "lifeCycleModelDataSet/lifeCycleModelInformation/dataSetInformation/classificationInformation/common:classification/common:class/@classId [ILCD: r]",
+      "lifeCycleModelDataSet/lifeCycleModelInformation/dataSetInformation/name [ILCD: r]",
+      "lifeCycleModelDataSet/lifeCycleModelInformation/dataSetInformation/name/baseName [ILCD: r]",
+      "lifeCycleModelDataSet/lifeCycleModelInformation/dataSetInformation/name/mixAndLocationTypes [ILCD: r]",
+      "lifeCycleModelDataSet/lifeCycleModelInformation/dataSetInformation/name/treatmentStandardsRoutes [ILCD: r]",
+      "lifeCycleModelDataSet/lifeCycleModelInformation/quantitativeReference [ILCD: r]",
+      "lifeCycleModelDataSet/lifeCycleModelInformation/quantitativeReference/referenceToReferenceProcess [ILCD: r]",
+      "lifeCycleModelDataSet/lifeCycleModelInformation/technology [ILCD: r]",
+      "lifeCycleModelDataSet/lifeCycleModelInformation/technology/processes [ILCD: r]",
+      "lifeCycleModelDataSet/lifeCycleModelInformation/technology/processes/processInstance/connections/outputExchange [ILCD: r]",
+      "lifeCycleModelDataSet/lifeCycleModelInformation/technology/processes/processInstance/connections/outputExchange/downstreamProcess [ILCD: r]",
+      "lifeCycleModelDataSet/modellingAndValidation/complianceDeclarations [ILCD: r]",
+      "lifeCycleModelDataSet/modellingAndValidation/complianceDeclarations/compliance [ILCD: r]",
+      "lifeCycleModelDataSet/modellingAndValidation/complianceDeclarations/compliance/common:approvalOfOverallCompliance [ILCD: o]",
+      "lifeCycleModelDataSet/modellingAndValidation/complianceDeclarations/compliance/common:documentationCompliance [ILCD: r]",
+      "lifeCycleModelDataSet/modellingAndValidation/complianceDeclarations/compliance/common:methodologicalCompliance [ILCD: r]",
+      "lifeCycleModelDataSet/modellingAndValidation/complianceDeclarations/compliance/common:nomenclatureCompliance [ILCD: r]",
+      "lifeCycleModelDataSet/modellingAndValidation/complianceDeclarations/compliance/common:qualityCompliance [ILCD: r]",
+      "lifeCycleModelDataSet/modellingAndValidation/complianceDeclarations/compliance/common:reviewCompliance [ILCD: r]",
+      "lifeCycleModelDataSet/modellingAndValidation/validation [ILCD: r]",
+      "lifeCycleModelDataSet/modellingAndValidation/validation/review [ILCD: r]"
+    ],
+    "made_optional": [
+      "lifeCycleModelDataSet/lifeCycleModelInformation/technology/groupDeclarations/group/@id",
+      "lifeCycleModelDataSet/lifeCycleModelInformation/technology/processes/processInstance/groups/memberOf/@groupId",
+      "lifeCycleModelDataSet/lifeCycleModelInformation/technology/processes/processInstance/parameters/parameter/@name"
+    ],
+    "max_changed": [
+      "lifeCycleModelDataSet/lifeCycleModelInformation/dataSetInformation/common:generalComment: eILCD 1 -> TIDAS unbounded",
+      "lifeCycleModelDataSet/modellingAndValidation/complianceDeclarations: eILCD unbounded -> TIDAS 1",
+      "lifeCycleModelDataSet/modellingAndValidation/complianceDeclarations/compliance: eILCD 1 -> TIDAS unbounded",
+      "lifeCycleModelDataSet/modellingAndValidation/dataSourcesTreatmentEtc/useAdviceForDataSet: eILCD 1 -> TIDAS unbounded"
+    ],
+    "type_changed": [],
+    "enum_changed": [
+      {
+        "path": "lifeCycleModelDataSet/administrativeInformation/publicationAndOwnership/common:copyright",
+        "added_in_tidas": [
+          "false",
+          "true"
+        ],
+        "missing_in_tidas": []
+      },
+      {
+        "path": "lifeCycleModelDataSet/lifeCycleModelInformation/technology/processes/processInstance/connections/outputExchange/@dominant",
+        "added_in_tidas": [
+          "false",
+          "true"
+        ],
+        "missing_in_tidas": []
+      },
+      {
+        "path": "lifeCycleModelDataSet/lifeCycleModelInformation/technology/processes/processInstance/connections/outputExchange/downstreamProcess/@dominant",
+        "added_in_tidas": [
+          "false",
+          "true"
+        ],
+        "missing_in_tidas": []
+      }
+    ],
+    "category_constrained": [
+      "lifeCycleModelDataSet/lifeCycleModelInformation/dataSetInformation/classificationInformation/common:classification/common:class: values constrained by tidas_processes_category"
+    ]
+  }
+}

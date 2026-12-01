@@ -1,0 +1,809 @@
+path,min,max,type,enum,note,doc
+ecoSpold/childActivityDataset,0,1,TActivityDataset,,,
+ecoSpold/childActivityDataset/<any>,0,n,any,,,
+ecoSpold/childActivityDataset/activityDescription,0,1,TActivityDescription,,,Contains content-related metainformation for the activity.
+ecoSpold/childActivityDataset/activityDescription/<any>,0,n,any,,,
+ecoSpold/childActivityDataset/activityDescription/activity,0,1,TActivity,,,Comprises information which identifies and characterises one particular dataset (=unit process or system terminated).
+ecoSpold/childActivityDataset/activityDescription/activity/<any>,0,n,any,,,
+ecoSpold/childActivityDataset/activityDescription/activity/@activityNameContextId,0,1,TUuid,,,Reference to the context of the activity name.
+ecoSpold/childActivityDataset/activityDescription/activity/@activityNameId,0,1,TUuid,,,Reference to the activity name master data entry for this activity.
+ecoSpold/childActivityDataset/activityDescription/activity/@datasetIcon,0,1,anyURI,,,"The URL of the dataset icon. A dataset icon serves a quick identification of the specific dataset, and may also be used for product brands and company logos. The icon is not directly part of the dataset, but is stored locally or on the ecoinvent web-server, from where it is retrievable via the Http protocol."
+ecoSpold/childActivityDataset/activityDescription/activity/@energyValues,0,1,integer,,,Indicates the way energy values are applied in the dataset. The codes are: 0=Undefined (default). 1=Net (lower) heating value. 2=Gross (higher) heating value.
+ecoSpold/childActivityDataset/activityDescription/activity/@id,0,1,TUuid,,,Unique identifier for this activity. The datat type UUID is a 36 characters string with hexadecimal characters and ensures a world-wide unique identifier. A UUID for a new item must be supplied by external software. There are several UUID generators on the web and implementations in most programming languages.
+ecoSpold/childActivityDataset/activityDescription/activity/@inheritanceDepth,1,1,integer,,,"The inheritance depth expresses the maximum number of parent datasets for the current dataset. The following values are used in the ecoinvent context: 0 = not a child, 1 = a geography child, 2 = a temporal child, 3 = a macro-economic scenario child."
+ecoSpold/childActivityDataset/activityDescription/activity/@masterAllocationPropertyContextId,0,1,TUuid,,,Reference to the context of the master allocation property.
+ecoSpold/childActivityDataset/activityDescription/activity/@masterAllocationPropertyId,0,1,TUuid,,,References the default Allocation Property (via UUID) for all exchanges of this dataset. The Allocation Property can be overwritten for each exchange (see field 1150 specificAllocationPropertyId).
+ecoSpold/childActivityDataset/activityDescription/activity/@masterAllocationPropertyIdOverwrittenByChild,0,1,boolean,,,"If a reference to a master data entity must be removed in a child dataset it is required to set the corresponding xxxOverwrittenByChild attribute to true. Otherwise the removed referenced will be interpreted as ""Keep the Parent Value""."
+ecoSpold/childActivityDataset/activityDescription/activity/@parentActivityContextId,0,1,TUuid,,,Reference to the context of the parent activity.
+ecoSpold/childActivityDataset/activityDescription/activity/@parentActivityId,1,1,TUuid,,,"The parentActivityId is a UUID to the parent activity dataset. When this field is filled with a UUID, all the field content from the parent activity dataset is taken over by the child activity dataset (the activity that calls the parent via the UUID)."
+ecoSpold/childActivityDataset/activityDescription/activity/@specialActivityType,1,1,integer,,,"The special activity types are: 0 = “ordinary” transforming activities. Transforming activities are human activities that transform inputs, so that the output of the activity is different from the inputs, e.g. a hard coal mine that transforms hard coal in ground to the marketable product hard coal. Transforming activities are here understood in the widest possible sense, including extraction, production, transport, consumption and waste treatment activities, i.e. any human activity where the intermediate output is different from the intermediate input. The concept “transforming activities” is introduced here simply to distinguish – in the further modelling and linking of activities – these “ordinary” activities from the market activities, production and supply mixes, import and export activities, and correction datasets.1 = market activity. Market activities do not transform their inputs, but simply transfer the intermediate output from a transforming activity to the transforming activities that consume this intermediate output as an input, e.g. from hard coal at the supplier to hard coal at the consumer. Market activities typically mix similar intermediate outputs from different transforming activities. Market activities therefore supply consumption mixes of the intermediate outputs.10 = market group. Market groups are to markets what markets are to transforming activities. In the undefined system model a market group only contains a reference product. The linking algorithm will add supplying markets as inputs which are contained in the location of the market group and have the same reference product.2 = IO activity. An IO activity represents an activity dataset from a national supply-use table, i.e. typically the supply and use of one specific industry.3 = Residual activity. A residual activity is the resulting activity when subtracting all available unit processes within an activity class from the supply-use data (IO activity) of the same activity class, for the same year and geo-graphical area. 4 = production mix. A production mix represents the production-volume-weighted average of the suppliers of a specific product within a geographical area.5 = import activity. An import activity represents the import of a specified product to a specified geographical area, solely for use in national balancing (not contributing to any auto-generated consumption mixes). Imports to administratively constrained markets and from partly isolated markets are modelled as ordinary transforming activities in order to be included in the relevant market activities (consumption mixes).6 = supply mix. A supply mix is a production mix with the addition of the import of a specified product to a specified geographical area.7 = export activity. An export activity represents the export volume of a national production mix that has the national area as its geographical location and does not contribute to any auto-generated consumption mixes. To give the correct value of the export, the same activities and data that are included with the market activities are added directly to the export activity. This includes transport activities, production losses, wholesaler and retailer activities, and product taxes and subsidies.8 = re-export activity. A re-export activity represents the re-export volume of a geographical area and does not contribute to any auto-generated consumption mixes.9 = correction activity. A correction activity is an activity that is added twice to a product system, one with a positive and once with a negative flow, in order to move one or more exchanges from one part of the system to another, e.g. to correct for downstream effects of an upstream activity, or to correct a bias in the mass-balance introduced by an allocation. More details on this is provided in the Chapters on ""Downstream changes caused by differences in product quality"" and ""Allocation corrections"" in the ecoinvent Data Quality Guidelines."
+ecoSpold/childActivityDataset/activityDescription/activity/@type,0,1,integer,,,"Indicates the kind of data (1 = Unit process; 2 = System terminated) that is represented by this dataset. Data are always entered by the data providers as Unit process. The database-generated, attributional and consequential datasets are available both at the unit process level and as aggregated (terminated) system dataset (i.e. the life cycle inventory results) containing the aggregated elementary exchanges and impacts of the product system related to one specific product from the unit process. The terminated product systems include all upstream activity datasets, as linked by the intermediate exchanges, and therefore do not themselves have any intermediate exchanges, only environmental exchanges and accumulated impact assessment results."
+ecoSpold/childActivityDataset/activityDescription/activity/activityName,0,n,TString120,,,A name for the activity that is represented by this dataset.
+ecoSpold/childActivityDataset/activityDescription/activity/activityName/#text,1,1,TBaseString120,,,
+ecoSpold/childActivityDataset/activityDescription/activity/activityName/@xml:lang,0,1,,,,
+ecoSpold/childActivityDataset/activityDescription/activity/allocationComment,0,1,TTextAndImage,,,"Text and image field for further information about the allocation procedure and the allocation properties chosen. An eventual coincidence in allocation factors when comparing different allocation parameters (like physical and economic ones) may be reported here as well.Text and image fields are list of text, imageUri and variable elements. The text and imageUri elements can used to describe the current section and they can be combined in any order given by their index attribute. Text variables are defined by the variable elements, which may be used in the text as {{variablename}}. If a parent text field includes a variable, this variable may be redefined by the child activity dataset while keeping the rest of the parent text intact. This allows easy changes of text parts in child processes."
+ecoSpold/childActivityDataset/activityDescription/activity/allocationComment/<any>,0,n,any,,,
+ecoSpold/childActivityDataset/activityDescription/activity/allocationComment/imageUrl,0,1,,,,Can be used to mix images between texts. Its index attribute is used to enforce a specific order of text and image elements.
+ecoSpold/childActivityDataset/activityDescription/activity/allocationComment/imageUrl/#text,1,1,anyURI,,,
+ecoSpold/childActivityDataset/activityDescription/activity/allocationComment/imageUrl/@index,0,1,integer,,,
+ecoSpold/childActivityDataset/activityDescription/activity/allocationComment/text,0,1,TIndexedString32000,,,Free text used to describe the current section. Its index attribute is used to enforce a specific order of text and image elements.
+ecoSpold/childActivityDataset/activityDescription/activity/allocationComment/text/#text,1,1,TBaseString32000,,,
+ecoSpold/childActivityDataset/activityDescription/activity/allocationComment/text/@index,0,1,integer,,,
+ecoSpold/childActivityDataset/activityDescription/activity/allocationComment/text/@xml:lang,0,1,,,,
+ecoSpold/childActivityDataset/activityDescription/activity/allocationComment/variable,0,1,TNamedString32000,,,Defines a varible name and its value used in a text element in this section. These can be overriden by derived datasets to change the value of variables.
+ecoSpold/childActivityDataset/activityDescription/activity/allocationComment/variable/#text,1,1,TBaseString32000,,,
+ecoSpold/childActivityDataset/activityDescription/activity/allocationComment/variable/@name,0,1,TBaseString40,,,
+ecoSpold/childActivityDataset/activityDescription/activity/allocationComment/variable/@xml:lang,0,1,,,,
+ecoSpold/childActivityDataset/activityDescription/activity/generalComment,0,1,TTextAndImage,,,"Text and image field for general information about the dataset. Only comments and references of more general nature that cannot be placed in any of the more specific comment fields, should be placed here. In general, the information in the dataset should be sufficient to judge the appropriateness of a dataset for a specific application.Text and image fields are list of text, imageUri and variable elements. The text and imageUri elements can used to describe the current section and they can be combined in any order given by their index attribute. Text variables are defined by the variable elements, which may be used in the text as {{variablename}}. If a parent text field includes a variable, this variable may be redefined by the child activity dataset while keeping the rest of the parent text intact. This allows easy changes of text parts in child processes."
+ecoSpold/childActivityDataset/activityDescription/activity/generalComment/<any>,0,n,any,,,
+ecoSpold/childActivityDataset/activityDescription/activity/generalComment/imageUrl,0,1,,,,Can be used to mix images between texts. Its index attribute is used to enforce a specific order of text and image elements.
+ecoSpold/childActivityDataset/activityDescription/activity/generalComment/imageUrl/#text,1,1,anyURI,,,
+ecoSpold/childActivityDataset/activityDescription/activity/generalComment/imageUrl/@index,0,1,integer,,,
+ecoSpold/childActivityDataset/activityDescription/activity/generalComment/text,0,1,TIndexedString32000,,,Free text used to describe the current section. Its index attribute is used to enforce a specific order of text and image elements.
+ecoSpold/childActivityDataset/activityDescription/activity/generalComment/text/#text,1,1,TBaseString32000,,,
+ecoSpold/childActivityDataset/activityDescription/activity/generalComment/text/@index,0,1,integer,,,
+ecoSpold/childActivityDataset/activityDescription/activity/generalComment/text/@xml:lang,0,1,,,,
+ecoSpold/childActivityDataset/activityDescription/activity/generalComment/variable,0,1,TNamedString32000,,,Defines a varible name and its value used in a text element in this section. These can be overriden by derived datasets to change the value of variables.
+ecoSpold/childActivityDataset/activityDescription/activity/generalComment/variable/#text,1,1,TBaseString32000,,,
+ecoSpold/childActivityDataset/activityDescription/activity/generalComment/variable/@name,0,1,TBaseString40,,,
+ecoSpold/childActivityDataset/activityDescription/activity/generalComment/variable/@xml:lang,0,1,,,,
+ecoSpold/childActivityDataset/activityDescription/activity/includedActivitiesEnd,0,n,TString32000,,,"Describes the included activities to the extent that this is not self-explanatory from the activity name, as well as activities or inputs that are intentionally excluded, e.g. if the activity “application of pesticides” as a service excludes the pesticide, in order to be applicable for many different active ingredients. The description ends by mentioning the last activity and/or point of delivery, e.g. “until and including loading of the product on lorries”."
+ecoSpold/childActivityDataset/activityDescription/activity/includedActivitiesEnd/#text,1,1,TBaseString32000,,,
+ecoSpold/childActivityDataset/activityDescription/activity/includedActivitiesEnd/@xml:lang,0,1,,,,
+ecoSpold/childActivityDataset/activityDescription/activity/includedActivitiesStart,0,n,TString32000,,,"Describes the starting point of the activity. For ""system terminated"" the starting point is always ""From cradle, i.e. including all upstream activities"". For unit processes, the starting point may be described in terms of the nature of the inputs, e.g. ""From reception of [e.g. raw material X]..."" or ""Service starting with the input of [e.g. labour and energy]."
+ecoSpold/childActivityDataset/activityDescription/activity/includedActivitiesStart/#text,1,1,TBaseString32000,,,
+ecoSpold/childActivityDataset/activityDescription/activity/includedActivitiesStart/@xml:lang,0,1,,,,
+ecoSpold/childActivityDataset/activityDescription/activity/synonym,0,n,TSynonym,,,"List of synonyms for the name. Contrary to normal multi language strings, synonyms may contain more than one element with the same xml:lang attribute value."
+ecoSpold/childActivityDataset/activityDescription/activity/synonym/#text,1,1,TBaseString80,,,
+ecoSpold/childActivityDataset/activityDescription/activity/synonym/@xml:lang,0,1,,,,
+ecoSpold/childActivityDataset/activityDescription/activity/tag,0,n,TTag,,,"The tag field allows an open list of keywords which describes the activity and can be used for filtering, grouping and searching. The validTags file reference provides a list of predefined tags, but the semantic validation procedure should only display an information (not an error) if a tag entry cannot be found in the validTags master file."
+ecoSpold/childActivityDataset/activityDescription/activity/tag/#text,1,1,TBaseString40,,,
+ecoSpold/childActivityDataset/activityDescription/classification,0,n,TClassification,,,Contains classification pairs to specify the activity.
+ecoSpold/childActivityDataset/activityDescription/classification/@classificationContextId,0,1,TUuid,,,Reference to the context of the classification.
+ecoSpold/childActivityDataset/activityDescription/classification/@classificationId,0,1,TUuid,,,Reference to the value of a classification system. Must be defined in list of valid classifications (see field 5160).
+ecoSpold/childActivityDataset/activityDescription/classification/classificationSystem,0,n,TString255,,,"The name of the classification system used, e.g. ISIC Rev. 4. This is an optional plaintext value of the referenced classification system (field 320)."
+ecoSpold/childActivityDataset/activityDescription/classification/classificationSystem/#text,1,1,TBaseString255,,,
+ecoSpold/childActivityDataset/activityDescription/classification/classificationSystem/@xml:lang,0,1,,,,
+ecoSpold/childActivityDataset/activityDescription/classification/classificationValue,0,n,TString120,,,The class that the activity belongs to within the specified classification system. This is an optional plaintext value of the referenced classification value (field 320).
+ecoSpold/childActivityDataset/activityDescription/classification/classificationValue/#text,1,1,TBaseString120,,,
+ecoSpold/childActivityDataset/activityDescription/classification/classificationValue/@xml:lang,0,1,,,,
+ecoSpold/childActivityDataset/activityDescription/geography,0,1,TGeography,,,Describes the geographic location for which the dataset is supposed to be valid.
+ecoSpold/childActivityDataset/activityDescription/geography/<any>,0,n,any,,,
+ecoSpold/childActivityDataset/activityDescription/geography/@geographyContextId,0,1,TUuid,,,Reference to the context of the geography.
+ecoSpold/childActivityDataset/activityDescription/geography/@geographyId,0,1,TUuid,,,Reference to valid locations file with detailed geography information.
+ecoSpold/childActivityDataset/activityDescription/geography/comment,0,1,TTextAndImage,,,"Text and image field for further explanations of the geography. Especially for area descriptions, the nature of the geographical delimitation may be given, especially when this is not an administrative area. Justifications for market boundaries may also be provided here.Text and image fields are list of text, imageUri and variable elements. The text and imageUri elements can used to describe the current section and they can be combined in any order given by their index attribute. Text variables are defined by the variable elements, which may be used in the text as {{variablename}}. If a parent text field includes a variable, this variable may be redefined by the child activity dataset while keeping the rest of the parent text intact. This allows easy changes of text parts in child processes."
+ecoSpold/childActivityDataset/activityDescription/geography/comment/<any>,0,n,any,,,
+ecoSpold/childActivityDataset/activityDescription/geography/comment/imageUrl,0,1,,,,Can be used to mix images between texts. Its index attribute is used to enforce a specific order of text and image elements.
+ecoSpold/childActivityDataset/activityDescription/geography/comment/imageUrl/#text,1,1,anyURI,,,
+ecoSpold/childActivityDataset/activityDescription/geography/comment/imageUrl/@index,0,1,integer,,,
+ecoSpold/childActivityDataset/activityDescription/geography/comment/text,0,1,TIndexedString32000,,,Free text used to describe the current section. Its index attribute is used to enforce a specific order of text and image elements.
+ecoSpold/childActivityDataset/activityDescription/geography/comment/text/#text,1,1,TBaseString32000,,,
+ecoSpold/childActivityDataset/activityDescription/geography/comment/text/@index,0,1,integer,,,
+ecoSpold/childActivityDataset/activityDescription/geography/comment/text/@xml:lang,0,1,,,,
+ecoSpold/childActivityDataset/activityDescription/geography/comment/variable,0,1,TNamedString32000,,,Defines a varible name and its value used in a text element in this section. These can be overriden by derived datasets to change the value of variables.
+ecoSpold/childActivityDataset/activityDescription/geography/comment/variable/#text,1,1,TBaseString32000,,,
+ecoSpold/childActivityDataset/activityDescription/geography/comment/variable/@name,0,1,TBaseString40,,,
+ecoSpold/childActivityDataset/activityDescription/geography/comment/variable/@xml:lang,0,1,,,,
+ecoSpold/childActivityDataset/activityDescription/geography/shortname,0,n,TString40,,,"Descriptive shortname of the location referenced by geographyId, e.g. the regional codes of EcoSpold version 1."
+ecoSpold/childActivityDataset/activityDescription/geography/shortname/#text,1,1,TBaseString40,,,
+ecoSpold/childActivityDataset/activityDescription/geography/shortname/@xml:lang,0,1,,,,
+ecoSpold/childActivityDataset/activityDescription/macroEconomicScenario,0,1,TMacroEconomicScenario,,,
+ecoSpold/childActivityDataset/activityDescription/macroEconomicScenario/<any>,0,n,any,,,
+ecoSpold/childActivityDataset/activityDescription/macroEconomicScenario/@macroEconomicScenarioContextId,0,1,TUuid,,,Reference to the context of the macro-economic scenario. If this attribute is omitted the context of the dataset itself will be used instead.
+ecoSpold/childActivityDataset/activityDescription/macroEconomicScenario/@macroEconomicScenarioId,0,1,TUuid,,,A reference to a macro-economic scenario defined in the list of valid scenarios (see field 3715).
+ecoSpold/childActivityDataset/activityDescription/macroEconomicScenario/comment,0,n,TString32000,,,Description of how a macro-economic child dataset deviates from the default scenario of the parent dataset.
+ecoSpold/childActivityDataset/activityDescription/macroEconomicScenario/comment/#text,1,1,TBaseString32000,,,
+ecoSpold/childActivityDataset/activityDescription/macroEconomicScenario/comment/@xml:lang,0,1,,,,
+ecoSpold/childActivityDataset/activityDescription/macroEconomicScenario/name,0,n,TString80,,,Name of the macro-economic scenario that this dataset belongs to.
+ecoSpold/childActivityDataset/activityDescription/macroEconomicScenario/name/#text,1,1,TBaseString80,,,
+ecoSpold/childActivityDataset/activityDescription/macroEconomicScenario/name/@xml:lang,0,1,,,,
+ecoSpold/childActivityDataset/activityDescription/technology,0,1,TTechnology,,,Describes the technological properties of the unit process.
+ecoSpold/childActivityDataset/activityDescription/technology/<any>,0,n,any,,,
+ecoSpold/childActivityDataset/activityDescription/technology/@technologyLevel,0,1,integer,,,"Label that grossly classifies the technology of the described activity and can be used in modelling to select processes with a specific technological level. The codes used are:0=Undefined. For market activities that do not have a technology level.1=New. For a technology assumed to be on some aspects technically superior to modern technology, but not yet the most commonly installed when investment is based on purely economic considerations.2=Modern. For a technology currently used when installing new capacity, when investment is based on purely economic considerations (most competitive technology). 3=Current (default). For a technology in between modern and old.4=Old. For a technology that is currently taken out of use, when decommissioning is based on purely economic considerations (least competitive technology).5=Outdated. For a technology no longer in use.The terms used does not necessarily reflect the age of the technologies. A modern technology can be a century old, if it is still the most competitive technology, and an old technology can be relatively young, if it is one that has quickly become superseded by other more competitive ones. The technology level is relative to the year for which the data are valid, as given under Time Period. In a time series, the same technology can move between different technology levels over time. The same technology can also be given different technology levels in different geographical locations, even in the same year."
+ecoSpold/childActivityDataset/activityDescription/technology/comment,0,1,TTextAndImage,,,"Text and image field to describe the technology of the activity. The text should cover information necessary to identify the properties and particularities of the technology(ies) underlying the activity data. Describes the technological properties of the unit process. If the activity comprises several subactivities, the corresponding technologies should be reported as well. Professional nomenclature should be used for the description.Text and image fields are list of text, imageUri and variable elements. The text and imageUri elements can used to describe the current section and they can be combined in any order given by their index attribute. Text variables are defined by the variable elements, which may be used in the text as {{variablename}}. If a parent text field includes a variable, this variable may be redefined by the child activity dataset while keeping the rest of the parent text intact. This allows easy changes of text parts in child processes."
+ecoSpold/childActivityDataset/activityDescription/technology/comment/<any>,0,n,any,,,
+ecoSpold/childActivityDataset/activityDescription/technology/comment/imageUrl,0,1,,,,Can be used to mix images between texts. Its index attribute is used to enforce a specific order of text and image elements.
+ecoSpold/childActivityDataset/activityDescription/technology/comment/imageUrl/#text,1,1,anyURI,,,
+ecoSpold/childActivityDataset/activityDescription/technology/comment/imageUrl/@index,0,1,integer,,,
+ecoSpold/childActivityDataset/activityDescription/technology/comment/text,0,1,TIndexedString32000,,,Free text used to describe the current section. Its index attribute is used to enforce a specific order of text and image elements.
+ecoSpold/childActivityDataset/activityDescription/technology/comment/text/#text,1,1,TBaseString32000,,,
+ecoSpold/childActivityDataset/activityDescription/technology/comment/text/@index,0,1,integer,,,
+ecoSpold/childActivityDataset/activityDescription/technology/comment/text/@xml:lang,0,1,,,,
+ecoSpold/childActivityDataset/activityDescription/technology/comment/variable,0,1,TNamedString32000,,,Defines a varible name and its value used in a text element in this section. These can be overriden by derived datasets to change the value of variables.
+ecoSpold/childActivityDataset/activityDescription/technology/comment/variable/#text,1,1,TBaseString32000,,,
+ecoSpold/childActivityDataset/activityDescription/technology/comment/variable/@name,0,1,TBaseString40,,,
+ecoSpold/childActivityDataset/activityDescription/technology/comment/variable/@xml:lang,0,1,,,,
+ecoSpold/childActivityDataset/activityDescription/timePeriod,0,1,TTimePeriod,,,Characterises the temporal properties of the unit activity (or system terminated) at issue.
+ecoSpold/childActivityDataset/activityDescription/timePeriod/<any>,0,n,any,,,
+ecoSpold/childActivityDataset/activityDescription/timePeriod/@endDate,0,1,date,,,"End date of the time period for which the dataset is valid, presented as a complete date (year-month-day)."
+ecoSpold/childActivityDataset/activityDescription/timePeriod/@isDataValidForEntirePeriod,0,1,boolean,,,"Indicates whether or not the activity data (elementary and intermediate exchanges reported under flow data) are valid for the entire time period stated. If not, explanations may be given under 'comment'."
+ecoSpold/childActivityDataset/activityDescription/timePeriod/@startDate,0,1,date,,,"Start date of the time period for which the dataset is valid, presented as a complete date (year-month-day)."
+ecoSpold/childActivityDataset/activityDescription/timePeriod/comment,0,1,TTextAndImage,,,"Text and image field for additional explanations concerning the temporal validity of the data reported. It may e.g. include information about:- how strong the temporal correlation is for the unit process at issue (e.g., are four year old data still adequate for the activity operated today?),- why data is not valid for the entire period, and for which smaller periods data are then valid. Text and image fields are list of text, imageUri and variable elements. The text and imageUri elements can used to describe the current section and they can be combined in any order given by their index attribute. Text variables are defined by the variable elements, which may be used in the text as {{variablename}}. If a parent text field includes a variable, this variable may be redefined by the child activity dataset while keeping the rest of the parent text intact. This allows easy changes of text parts in child processes."
+ecoSpold/childActivityDataset/activityDescription/timePeriod/comment/<any>,0,n,any,,,
+ecoSpold/childActivityDataset/activityDescription/timePeriod/comment/imageUrl,0,1,,,,Can be used to mix images between texts. Its index attribute is used to enforce a specific order of text and image elements.
+ecoSpold/childActivityDataset/activityDescription/timePeriod/comment/imageUrl/#text,1,1,anyURI,,,
+ecoSpold/childActivityDataset/activityDescription/timePeriod/comment/imageUrl/@index,0,1,integer,,,
+ecoSpold/childActivityDataset/activityDescription/timePeriod/comment/text,0,1,TIndexedString32000,,,Free text used to describe the current section. Its index attribute is used to enforce a specific order of text and image elements.
+ecoSpold/childActivityDataset/activityDescription/timePeriod/comment/text/#text,1,1,TBaseString32000,,,
+ecoSpold/childActivityDataset/activityDescription/timePeriod/comment/text/@index,0,1,integer,,,
+ecoSpold/childActivityDataset/activityDescription/timePeriod/comment/text/@xml:lang,0,1,,,,
+ecoSpold/childActivityDataset/activityDescription/timePeriod/comment/variable,0,1,TNamedString32000,,,Defines a varible name and its value used in a text element in this section. These can be overriden by derived datasets to change the value of variables.
+ecoSpold/childActivityDataset/activityDescription/timePeriod/comment/variable/#text,1,1,TBaseString32000,,,
+ecoSpold/childActivityDataset/activityDescription/timePeriod/comment/variable/@name,0,1,TBaseString40,,,
+ecoSpold/childActivityDataset/activityDescription/timePeriod/comment/variable/@xml:lang,0,1,,,,
+ecoSpold/childActivityDataset/administrativeInformation,0,1,TAdministrativeInformation,,,"Contains the administrative information about the dataset at issue: The persons that compiled and entered the dataset in the database and about kind of publication and the accessibility of the dataset, timestamp, version and internalVersion number as well as language and localLanguage code."
+ecoSpold/childActivityDataset/administrativeInformation/<any>,0,n,any,,,
+ecoSpold/childActivityDataset/administrativeInformation/dataEntryBy,0,1,TDataEntryBy,,,"Contains information about the author of the dataset, i.e. the person that entered the dataset into the database format and thereby is the person responsible for the data."
+ecoSpold/childActivityDataset/administrativeInformation/dataEntryBy/<any>,0,n,any,,,
+ecoSpold/childActivityDataset/administrativeInformation/dataEntryBy/@isActiveAuthor,0,1,boolean,,,This field defines if the person specified by field 3400 is the active author for this dataset. The active author will be consulted in case of future changes to the dataset by different data providers.
+ecoSpold/childActivityDataset/administrativeInformation/dataEntryBy/@personContextId,0,1,TUuid,,,Reference to the context of the person.
+ecoSpold/childActivityDataset/administrativeInformation/dataEntryBy/@personEmail,0,1,TBaseString80,,,Complete email address of the person.
+ecoSpold/childActivityDataset/administrativeInformation/dataEntryBy/@personId,0,1,TUuid,,,ID number for the person that prepared the dataset and enters the dataset into the database.
+ecoSpold/childActivityDataset/administrativeInformation/dataEntryBy/@personName,0,1,TBaseString40,,,Name and surname of the person.
+ecoSpold/childActivityDataset/administrativeInformation/dataGeneratorAndPublication,0,1,TDataGeneratorAndPublication,,,"Contains information about who collected, compiled or published the orginal data. This may or may not be the same person as under 'DataEntryBy'. Furthermore contains information about kind of publication underlying the dataset and the accessibility of the dataset."
+ecoSpold/childActivityDataset/administrativeInformation/dataGeneratorAndPublication/<any>,0,n,any,,,
+ecoSpold/childActivityDataset/administrativeInformation/dataGeneratorAndPublication/@accessRestrictedTo,0,1,integer,,,Indicates possible access restrictions for the dataset.
+ecoSpold/childActivityDataset/administrativeInformation/dataGeneratorAndPublication/@companyCode,0,1,TCompanyCode,,,Optional 7 letter code plaintext of the referenced company (field 3560)
+ecoSpold/childActivityDataset/administrativeInformation/dataGeneratorAndPublication/@companyContextId,0,1,TUuid,,,Reference to the context of the company.
+ecoSpold/childActivityDataset/administrativeInformation/dataGeneratorAndPublication/@companyId,0,1,TUuid,,,Reference to an organisation/institute that the use of this dataset is restricted to.
+ecoSpold/childActivityDataset/administrativeInformation/dataGeneratorAndPublication/@companyIdOverwrittenByChild,0,1,boolean,,,"If a reference to a master data entity must be removed in a child dataset it is required to set the corresponding xxxOverwrittenByChild attribute to true. Otherwise the removed referenced will be interpreted as ""Keep the Parent Value""."
+ecoSpold/childActivityDataset/administrativeInformation/dataGeneratorAndPublication/@dataPublishedIn,0,1,integer,,,"Indicates whether the dataset has been published (not, partly, entirely)."
+ecoSpold/childActivityDataset/administrativeInformation/dataGeneratorAndPublication/@isCopyrightProtected,0,1,boolean,,,Indicates whether or not a copyright exists. '1' (Yes) or '0' (No) should be entered correspondingly.
+ecoSpold/childActivityDataset/administrativeInformation/dataGeneratorAndPublication/@pageNumbers,0,1,TBaseString30,,,The relevant page numbers if the data are sourced on specific pages in an article or larger publication.
+ecoSpold/childActivityDataset/administrativeInformation/dataGeneratorAndPublication/@personContextId,0,1,TUuid,,,Reference to the context of the person.
+ecoSpold/childActivityDataset/administrativeInformation/dataGeneratorAndPublication/@personEmail,0,1,TBaseString80,,,Complete email address of the person.
+ecoSpold/childActivityDataset/administrativeInformation/dataGeneratorAndPublication/@personId,0,1,TUuid,,,ID number for the person that generated the dataset. It must correspond to an ID number of a person listed in the respective dataset.
+ecoSpold/childActivityDataset/administrativeInformation/dataGeneratorAndPublication/@personName,0,1,TBaseString40,,,Name and surname of the person.
+ecoSpold/childActivityDataset/administrativeInformation/dataGeneratorAndPublication/@publishedSourceContextId,0,1,TUuid,,,Reference to the context of the published source.
+ecoSpold/childActivityDataset/administrativeInformation/dataGeneratorAndPublication/@publishedSourceFirstAuthor,0,1,TBaseString40,,,"Indicates the first author by surname and abbreviated name (e.g., Einstein A.). In case of measurement on site, oral communication, personal written communication and questionnaries ('sourceType'=4, 5, 6, 7) the name of the communicating person is mentioned here."
+ecoSpold/childActivityDataset/administrativeInformation/dataGeneratorAndPublication/@publishedSourceId,0,1,TUuid,,,ID number for the report in which the dataset is documented.
+ecoSpold/childActivityDataset/administrativeInformation/dataGeneratorAndPublication/@publishedSourceIdOverwrittenByChild,0,1,boolean,,,"If a reference to a master data entity must be removed in a child dataset it is required to set the corresponding xxxOverwrittenByChild attribute to true. Otherwise the removed referenced will be interpreted as ""Keep the Parent Value""."
+ecoSpold/childActivityDataset/administrativeInformation/dataGeneratorAndPublication/@publishedSourceYear,0,1,TBaseString30,,,"Indicates the year of publication and communication, respectively. For web-sites: last visited."
+ecoSpold/childActivityDataset/administrativeInformation/fileAttributes,0,1,TFileAttributes,,,
+ecoSpold/childActivityDataset/administrativeInformation/fileAttributes/<any>,0,n,any,,,
+ecoSpold/childActivityDataset/administrativeInformation/fileAttributes/@contextId,0,1,TUuid,,,"Indicates the context for which this dataset is designed. The information is used, e.g. for restricting the accessibility of dataset information to one particular context and to determine which master data files are needed to access it. If this attribute is omitted the dataset is assumed to be a standalone dataset and masterdata references can not be dereferenced."
+ecoSpold/childActivityDataset/administrativeInformation/fileAttributes/@creationTimestamp,0,1,dateTime,,,Automatically generated date when dataset is created.
+ecoSpold/childActivityDataset/administrativeInformation/fileAttributes/@defaultLanguage,0,1,string,,,"Default language for all multi language fields of this dataset. Any multi language field should contain a value at least for the default language. If no defaultLanguage is given, the default value (""en"") will be used."
+ecoSpold/childActivityDataset/administrativeInformation/fileAttributes/@fileGenerator,0,1,TBaseString255,,,Description of the program which created this file. Preferably including version.
+ecoSpold/childActivityDataset/administrativeInformation/fileAttributes/@fileTimestamp,0,1,dateTime,,,Time and date this file was created.
+ecoSpold/childActivityDataset/administrativeInformation/fileAttributes/@internalSchemaVersion,0,1,TBaseString80,,,Dataset is generated based on this internal schema version.
+ecoSpold/childActivityDataset/administrativeInformation/fileAttributes/@lastEditTimestamp,0,1,dateTime,,,Automatically generated date when dataset is saved.
+ecoSpold/childActivityDataset/administrativeInformation/fileAttributes/@majorRelease,0,1,integer,,,The major release number is increased by one with each major update (e.g. every second year).
+ecoSpold/childActivityDataset/administrativeInformation/fileAttributes/@majorRevision,0,1,integer,,,The revision number is specific to each dataset and is independent of the overall database release version and is used to discern different versions of the dataset within the database major/minor release versions. The major revision number reflects the amount of accepted changes to the dataset. It will only increase over time and must not be changed manually. In the ecoinvent context the major revision is increased each time changes to an activity are added to the database (i.e. after they passed the review process). This also resets the minor revision to 1.
+ecoSpold/childActivityDataset/administrativeInformation/fileAttributes/@minorRelease,0,1,integer,,,The minor release number is increased by one for each release within the period of two major updates.
+ecoSpold/childActivityDataset/administrativeInformation/fileAttributes/@minorRevision,0,1,integer,,,The minor revision number describes versions of the dataset during the editing process before it is submitted for review. In th eecoinvent context it is increased automatically every time the data provider saves changes made to the dataset either locally or as a draft on the ecoinvent server. The minor revision number is reset to “1” each time the major revision number is increased (when changes to a dataset are accepted by a reviewer).
+ecoSpold/childActivityDataset/administrativeInformation/fileAttributes/contextName,0,n,TString80,,,The name of the context referenced by field 3880.
+ecoSpold/childActivityDataset/administrativeInformation/fileAttributes/contextName/#text,1,1,TBaseString80,,,
+ecoSpold/childActivityDataset/administrativeInformation/fileAttributes/contextName/@xml:lang,0,1,,,,
+ecoSpold/childActivityDataset/administrativeInformation/fileAttributes/requiredContext,0,n,TRequiredContextReference,,,Reference to a context required to load this document with all its master data references intact.
+ecoSpold/childActivityDataset/administrativeInformation/fileAttributes/requiredContext/<any>,0,n,any,,,
+ecoSpold/childActivityDataset/administrativeInformation/fileAttributes/requiredContext/@majorRelease,0,1,integer,,,This version number can be used to make sure that the necessary master data entries are present for an activity.
+ecoSpold/childActivityDataset/administrativeInformation/fileAttributes/requiredContext/@majorRevision,0,1,integer,,,This version number can be used to make sure that the necessary master data entries are present for an activity.
+ecoSpold/childActivityDataset/administrativeInformation/fileAttributes/requiredContext/@minorRelease,0,1,integer,,,This version number can be used to make sure that the necessary master data entries are present for an activity.
+ecoSpold/childActivityDataset/administrativeInformation/fileAttributes/requiredContext/@minorRevision,0,1,integer,,,This version number can be used to make sure that the necessary master data entries are present for an activity.
+ecoSpold/childActivityDataset/administrativeInformation/fileAttributes/requiredContext/@requiredContextFileLocation,0,1,anyURI,,,Optional URI reference to the directory containing the master data files of this context.
+ecoSpold/childActivityDataset/administrativeInformation/fileAttributes/requiredContext/@requiredContextId,0,1,TUuid,,,Reference to the context of the master data file.
+ecoSpold/childActivityDataset/administrativeInformation/fileAttributes/requiredContext/requiredContextName,0,n,TString80,,,The name of the context referenced by field 7850.
+ecoSpold/childActivityDataset/administrativeInformation/fileAttributes/requiredContext/requiredContextName/#text,1,1,TBaseString80,,,
+ecoSpold/childActivityDataset/administrativeInformation/fileAttributes/requiredContext/requiredContextName/@xml:lang,0,1,,,,
+ecoSpold/childActivityDataset/flowData,0,1,TFlowData,,,"Contains information about inputs and outputs of the given activity (exchanges with environment as well as intermediate exchanges) as well as their properties, allocations, transfer coefficients, uncertainties and parameters for the use in mathematical formulas."
+ecoSpold/childActivityDataset/flowData/<any>,0,n,any,,,
+ecoSpold/childActivityDataset/flowData/elementaryExchange,0,n,TElementaryExchange,,,Comprises elementary inputs and outputs (exchanges with the environment) for the activity.
+ecoSpold/childActivityDataset/flowData/elementaryExchange/<any>,0,n,any,,,
+ecoSpold/childActivityDataset/flowData/elementaryExchange/@amount,0,1,TFloatNumber,,,Amount of an elementary or intermediate exchange.
+ecoSpold/childActivityDataset/flowData/elementaryExchange/@casNumber,0,1,TCasNumber,,,"Indicates the number according to the Chemical Abstract Service (CAS). The Format of the CAS-number: 000000-00-0, where the first string of digits needs not to be complete (i.e. less than six digits are admitted)."
+ecoSpold/childActivityDataset/flowData/elementaryExchange/@elementaryExchangeContextId,0,1,TUuid,,,Reference to the context of the elementary exchange.
+ecoSpold/childActivityDataset/flowData/elementaryExchange/@elementaryExchangeId,0,1,TUuid,,,Reference to the master data entry for this elementary exchange
+ecoSpold/childActivityDataset/flowData/elementaryExchange/@formula,0,1,TBaseString40,,,Chemical formula (e.g. sum formula) may be entered.
+ecoSpold/childActivityDataset/flowData/elementaryExchange/@id,0,1,TUuid,,,Unique identifier for this exchange. The intermediateExchangeId or the elementaryExchangeId can not be used to identify an exchange because one master data entry can be referenced by more than one exchange of a dataset.
+ecoSpold/childActivityDataset/flowData/elementaryExchange/@isCalculatedAmount,0,1,boolean,,,If true the value of the amount field is the calculated value of the mathematicalRelation or the transferCoefficient.
+ecoSpold/childActivityDataset/flowData/elementaryExchange/@mathematicalRelation,0,1,TBaseString32000,,,"Defines a mathematical formula with references to values of flows, parameters or properties by variable names or REF function."
+ecoSpold/childActivityDataset/flowData/elementaryExchange/@pageNumbers,0,1,TBaseString30,,,The relevant page numbers if the data are sourced on specific pages in an article or larger publication.
+ecoSpold/childActivityDataset/flowData/elementaryExchange/@sourceContextId,0,1,TUuid,,,Reference to the context of the source.
+ecoSpold/childActivityDataset/flowData/elementaryExchange/@sourceFirstAuthor,0,1,TBaseString40,,,"Indicates the first author by surname and abbreviated name (e.g., Einstein A.). In case of measurement on site, oral communication, personal written communication and questionnaries ('sourceType'=4, 5, 6, 7) the name of the communicating person is mentioned here."
+ecoSpold/childActivityDataset/flowData/elementaryExchange/@sourceId,0,1,TUuid,,,A reference to a valid source.
+ecoSpold/childActivityDataset/flowData/elementaryExchange/@sourceIdOverwrittenByChild,0,1,boolean,,,"If a reference to a master data entity must be removed in a child dataset it is required to set the corresponding xxxOverwrittenByChild attribute to true. Otherwise the removed referenced will be interpreted as ""Keep the Parent Value""."
+ecoSpold/childActivityDataset/flowData/elementaryExchange/@sourceYear,0,1,TBaseString30,,,"Indicates the year of publication and communication, respectively. For web-sites: last visited."
+ecoSpold/childActivityDataset/flowData/elementaryExchange/@specificAllocationPropertyContextId,0,1,TUuid,,,Reference to the context of the property.
+ecoSpold/childActivityDataset/flowData/elementaryExchange/@specificAllocationPropertyId,0,1,TUuid,,,Reference to the Property used by the allocation. This overrides the dataset wide default defined by masterAllocationPropertyId.
+ecoSpold/childActivityDataset/flowData/elementaryExchange/@specificAllocationPropertyIdOverwrittenByChild,0,1,boolean,,,"If a reference to a master data entity must be removed in a child dataset it is required to set the corresponding xxxOverwrittenByChild attribute to true. Otherwise the removed referenced will be interpreted as ""Keep the Parent Value""."
+ecoSpold/childActivityDataset/flowData/elementaryExchange/@unitContextId,0,1,TUuid,,,Reference to the context of the unit.
+ecoSpold/childActivityDataset/flowData/elementaryExchange/@unitId,0,1,TUuid,,,Reference to the unit of the amount.
+ecoSpold/childActivityDataset/flowData/elementaryExchange/@variableName,0,1,TVariableName,,,"The variable name is a short name for the exchange, used when refering to the exchange amount in mathematical relations (formulas). Variables may contain characters, numbers and underscores (_). Variable names must start with a character (a-z). Variable names are not case sensitive (calorific_Value equals Calorific_value)."
+ecoSpold/childActivityDataset/flowData/elementaryExchange/comment,0,n,TString32000,,,A general comment can be made about each individual exchange.
+ecoSpold/childActivityDataset/flowData/elementaryExchange/comment/#text,1,1,TBaseString32000,,,
+ecoSpold/childActivityDataset/flowData/elementaryExchange/comment/@xml:lang,0,1,,,,
+ecoSpold/childActivityDataset/flowData/elementaryExchange/compartment,0,1,TCompartment,,,Name of the compartment and subcompartment of the exchange. The xml document referenced by validCompartments contains definitions of valid compartment/subcompartment pairs for a given language.
+ecoSpold/childActivityDataset/flowData/elementaryExchange/compartment/@subcompartmentContextId,0,1,TUuid,,,Reference to the context of the subcompartment
+ecoSpold/childActivityDataset/flowData/elementaryExchange/compartment/@subcompartmentId,0,1,TUuid,,,Reference to the compartment/subcompartment pair. Must be defined in list of valid compartments (see field 5330).
+ecoSpold/childActivityDataset/flowData/elementaryExchange/compartment/compartment,0,n,TCompartmentName,,,The name of the compartment.This is the plaintext value of the referenced compartment (field 5315).
+ecoSpold/childActivityDataset/flowData/elementaryExchange/compartment/compartment/#text,1,1,TBaseString40,,,
+ecoSpold/childActivityDataset/flowData/elementaryExchange/compartment/compartment/@xml:lang,0,1,,,,
+ecoSpold/childActivityDataset/flowData/elementaryExchange/compartment/subcompartment,0,n,TCompartmentName,,,The name of the subcompartment.This is the plaintext value of the referenced subcompartment (field 5325).
+ecoSpold/childActivityDataset/flowData/elementaryExchange/compartment/subcompartment/#text,1,1,TBaseString40,,,
+ecoSpold/childActivityDataset/flowData/elementaryExchange/compartment/subcompartment/@xml:lang,0,1,,,,
+ecoSpold/childActivityDataset/flowData/elementaryExchange/inputGroup,0,1,integer,,,Indicates the kind of input flow. The codes are: 4=From Environment
+ecoSpold/childActivityDataset/flowData/elementaryExchange/name,0,n,TString120,,,Name of the exchange.
+ecoSpold/childActivityDataset/flowData/elementaryExchange/name/#text,1,1,TBaseString120,,,
+ecoSpold/childActivityDataset/flowData/elementaryExchange/name/@xml:lang,0,1,,,,
+ecoSpold/childActivityDataset/flowData/elementaryExchange/outputGroup,0,1,integer,4,,Indicates the kind of output flow. The codes are: 4=ToEnvironment
+ecoSpold/childActivityDataset/flowData/elementaryExchange/property,0,n,TProperty,,,"Properties of the exchange, e.g. dry mass, water content, price, content of specific elements or substances."
+ecoSpold/childActivityDataset/flowData/elementaryExchange/property/<any>,0,n,any,,,
+ecoSpold/childActivityDataset/flowData/elementaryExchange/property/@amount,0,1,TFloatNumber,,,The value of the property.
+ecoSpold/childActivityDataset/flowData/elementaryExchange/property/@isCalculatedAmount,0,1,boolean,,,If true the value of the amount field is the calculated value of the mathematicalRelation.
+ecoSpold/childActivityDataset/flowData/elementaryExchange/property/@isDefiningValue,0,1,boolean,,,"If this field is true, the value of this property is a part of the definition of the exchange and therefore has a fixed relation to the amount of the exchange that cannot be changed for individual instances of the exchange in different datasets."
+ecoSpold/childActivityDataset/flowData/elementaryExchange/property/@mathematicalRelation,0,1,TBaseString32000,,,"Defines a mathematical formula with references to values of flows, parameters or properties by variable names or REF function."
+ecoSpold/childActivityDataset/flowData/elementaryExchange/property/@propertyContextId,0,1,TUuid,,,Reference to the context of the property.
+ecoSpold/childActivityDataset/flowData/elementaryExchange/property/@propertyId,0,1,TUuid,,,Reference to the master data entry for this property.
+ecoSpold/childActivityDataset/flowData/elementaryExchange/property/@sourceContextId,0,1,TUuid,,,Reference to the context of the source.
+ecoSpold/childActivityDataset/flowData/elementaryExchange/property/@sourceFirstAuthor,0,1,TBaseString40,,,"Indicates the first author by surname and abbreviated name (e.g., Einstein A.). In case of measurement on site, oral communication, personal written communication and questionnaries ('sourceType'=4, 5, 6, 7) the name of the communicating person is mentioned here."
+ecoSpold/childActivityDataset/flowData/elementaryExchange/property/@sourceId,0,1,TUuid,,,A reference to a valid source. It indicates the publication where the property is documented.
+ecoSpold/childActivityDataset/flowData/elementaryExchange/property/@sourceIdOverwrittenByChild,0,1,boolean,,,"If a reference to a master data entity must be removed in a child dataset it is required to set the corresponding xxxOverwrittenByChild attribute to true. Otherwise the removed referenced will be interpreted as ""Keep the Parent Value""."
+ecoSpold/childActivityDataset/flowData/elementaryExchange/property/@sourceYear,0,1,TBaseString30,,,"Indicates the year of publication and communication, respectively. For web-sites: last visited."
+ecoSpold/childActivityDataset/flowData/elementaryExchange/property/@unitContextId,0,1,TUuid,,,Reference to the context of the unit.
+ecoSpold/childActivityDataset/flowData/elementaryExchange/property/@unitId,0,1,TUuid,,,Reference to the unit of the amount.
+ecoSpold/childActivityDataset/flowData/elementaryExchange/property/@variableName,0,1,TVariableName,,,Defines a variable name for referencing the property amount in a mathematicalrelation.
+ecoSpold/childActivityDataset/flowData/elementaryExchange/property/comment,0,n,TString32000,,,A general comment can be made about each individual property of a particular exchange.
+ecoSpold/childActivityDataset/flowData/elementaryExchange/property/comment/#text,1,1,TBaseString32000,,,
+ecoSpold/childActivityDataset/flowData/elementaryExchange/property/comment/@xml:lang,0,1,,,,
+ecoSpold/childActivityDataset/flowData/elementaryExchange/property/name,0,n,TString80,,,Descriptive name of the property.
+ecoSpold/childActivityDataset/flowData/elementaryExchange/property/name/#text,1,1,TBaseString80,,,
+ecoSpold/childActivityDataset/flowData/elementaryExchange/property/name/@xml:lang,0,1,,,,
+ecoSpold/childActivityDataset/flowData/elementaryExchange/property/uncertainty,0,1,TUncertainty,,,Uncertainty of the property value.
+ecoSpold/childActivityDataset/flowData/elementaryExchange/property/uncertainty/<any>,0,n,any,,,
+ecoSpold/childActivityDataset/flowData/elementaryExchange/property/uncertainty/beta,0,1,,,,"Beta distribution using minValue (a), maxValue (b) and mostFrequentValue (m) parameters to calculate the two shape parameters of the underlying Gamma distributions. The parameters must follow this condition: ((a <= m) and (m <= b)) or (a = b). The shape values will be calculated by these formulas: Shape1 = 1 + 4 * ((m-a) / (b-a)). Shape2 = 6 - Shape1."
+ecoSpold/childActivityDataset/flowData/elementaryExchange/property/uncertainty/beta/@maxValue,0,1,TFloatNumber,,,Maximum value (b)
+ecoSpold/childActivityDataset/flowData/elementaryExchange/property/uncertainty/beta/@minValue,0,1,TFloatNumber,,,Minimum value (a)
+ecoSpold/childActivityDataset/flowData/elementaryExchange/property/uncertainty/beta/@mostFrequentValue,0,1,TFloatNumber,,,Most Frequent value (m)
+ecoSpold/childActivityDataset/flowData/elementaryExchange/property/uncertainty/binomial,0,1,,,,Binomial distribution using n and p parameter.
+ecoSpold/childActivityDataset/flowData/elementaryExchange/property/uncertainty/binomial/@n,0,1,integer,,,Number of independant trials
+ecoSpold/childActivityDataset/flowData/elementaryExchange/property/uncertainty/binomial/@p,0,1,TFloatNumber,,,Probability of success in each trial
+ecoSpold/childActivityDataset/flowData/elementaryExchange/property/uncertainty/comment,0,n,TString32000,,,A general comment can be made about each uncertainty information
+ecoSpold/childActivityDataset/flowData/elementaryExchange/property/uncertainty/comment/#text,1,1,TBaseString32000,,,
+ecoSpold/childActivityDataset/flowData/elementaryExchange/property/uncertainty/comment/@xml:lang,0,1,,,,
+ecoSpold/childActivityDataset/flowData/elementaryExchange/property/uncertainty/gamma,0,1,,,,Gamma distribution using scale and shape parameter. Absolute values of the values entered here will be used. The value of the minimum parameter will be added to all samples.
+ecoSpold/childActivityDataset/flowData/elementaryExchange/property/uncertainty/gamma/@minValue,0,1,TFloatNumber,,,Minimum value (location parameter)
+ecoSpold/childActivityDataset/flowData/elementaryExchange/property/uncertainty/gamma/@scale,0,1,TFloatNumber,,,Scale parameter
+ecoSpold/childActivityDataset/flowData/elementaryExchange/property/uncertainty/gamma/@shape,0,1,TFloatNumber,,,Shape parameter
+ecoSpold/childActivityDataset/flowData/elementaryExchange/property/uncertainty/lognormal,0,1,,,,"The Lognormal-distribution with average value μ (Mu parameter) and variance σ (Variance parameter) is a Normal-distribution, shaping the natural logarithm of the characteristic values ln(x) instead of x-values."
+ecoSpold/childActivityDataset/flowData/elementaryExchange/property/uncertainty/lognormal/<any>,0,n,any,,,
+ecoSpold/childActivityDataset/flowData/elementaryExchange/property/uncertainty/lognormal/@meanValue,0,1,TFloatNumber,,,Geometric mean
+ecoSpold/childActivityDataset/flowData/elementaryExchange/property/uncertainty/lognormal/@mu,0,1,TFloatNumber,,,Arithmetic mean of the underlying normal distribution
+ecoSpold/childActivityDataset/flowData/elementaryExchange/property/uncertainty/lognormal/@variance,0,1,TFloatNumber,,,Unbiased variance of the underlying normal distribution
+ecoSpold/childActivityDataset/flowData/elementaryExchange/property/uncertainty/lognormal/@varianceWithPedigreeUncertainty,0,1,TFloatNumber,,,"Unbiased variance of the underlying normal distribution, basic uncertainty with pedigree uncertainty"
+ecoSpold/childActivityDataset/flowData/elementaryExchange/property/uncertainty/normal,0,1,,,,"Normal (also known as ""Gaussian"") distribution. It is a family of distributions of the same general form, differing in their location and scale parameters: the mean (""MeanValue"") and standard deviation (""Deviation""), respectively."
+ecoSpold/childActivityDataset/flowData/elementaryExchange/property/uncertainty/normal/<any>,0,n,any,,,
+ecoSpold/childActivityDataset/flowData/elementaryExchange/property/uncertainty/normal/@meanValue,0,1,TFloatNumber,,,Arithemtic mean
+ecoSpold/childActivityDataset/flowData/elementaryExchange/property/uncertainty/normal/@variance,0,1,TFloatNumber,,,Unbiased variance
+ecoSpold/childActivityDataset/flowData/elementaryExchange/property/uncertainty/normal/@varianceWithPedigreeUncertainty,0,1,TFloatNumber,,,"Unbiased variance, basic uncertainty with pedigree uncertainty"
+ecoSpold/childActivityDataset/flowData/elementaryExchange/property/uncertainty/pedigreeMatrix,0,1,,,,"The data quality indicators provides a qualitative assessment of data quality. This can be converted to a quantitative additional uncertainty, which can be added to the basic uncertainty. The pedigreeMatrix element groups the 5 data quality indicators and contains no data itself."
+ecoSpold/childActivityDataset/flowData/elementaryExchange/property/uncertainty/pedigreeMatrix/@completeness,0,1,integer,,,1=Representative data from all sites relevant for the market considered over an adequate period to even out normal fluctuations
+ecoSpold/childActivityDataset/flowData/elementaryExchange/property/uncertainty/pedigreeMatrix/@furtherTechnologyCorrelation,0,1,integer,,,"1=Data from enterprises, processes and materials under study"
+ecoSpold/childActivityDataset/flowData/elementaryExchange/property/uncertainty/pedigreeMatrix/@geographicalCorrelation,0,1,integer,,,1=Data from area under study
+ecoSpold/childActivityDataset/flowData/elementaryExchange/property/uncertainty/pedigreeMatrix/@reliability,0,1,integer,,,1=Verified data based on measurements
+ecoSpold/childActivityDataset/flowData/elementaryExchange/property/uncertainty/pedigreeMatrix/@temporalCorrelation,0,1,integer,,,1=Less than 3 years of difference to the time period of the dataset (fields 600-610)
+ecoSpold/childActivityDataset/flowData/elementaryExchange/property/uncertainty/triangular,0,1,,,,"Parameter are minValue, mostLikelyValue, maxValue."
+ecoSpold/childActivityDataset/flowData/elementaryExchange/property/uncertainty/triangular/@maxValue,0,1,TFloatNumber,,,Maximum value
+ecoSpold/childActivityDataset/flowData/elementaryExchange/property/uncertainty/triangular/@minValue,0,1,TFloatNumber,,,Minimum value
+ecoSpold/childActivityDataset/flowData/elementaryExchange/property/uncertainty/triangular/@mostLikelyValue,0,1,TFloatNumber,,,Mode
+ecoSpold/childActivityDataset/flowData/elementaryExchange/property/uncertainty/undefined,0,1,,,,"This ""distribution"" can be used to hold legacy data of the EcoSpold01 format which reused the minValue, maxValue and standardDeviation95 fields to store undefined distribution data."
+ecoSpold/childActivityDataset/flowData/elementaryExchange/property/uncertainty/undefined/@maxValue,0,1,TFloatNumber,,,Maximum value
+ecoSpold/childActivityDataset/flowData/elementaryExchange/property/uncertainty/undefined/@minValue,0,1,TFloatNumber,,,Minimum value
+ecoSpold/childActivityDataset/flowData/elementaryExchange/property/uncertainty/undefined/@standardDeviation95,0,1,TFloatNumber,,,"The value, extended from both sides of the mean, that would be necessary to cover 95% of the population"
+ecoSpold/childActivityDataset/flowData/elementaryExchange/property/uncertainty/uniform,0,1,,,,Uniform distribution of values between the minValue and the maxValue parameter. If the maxValue parameter is smaller than the minValue parameter their values will be swapped.
+ecoSpold/childActivityDataset/flowData/elementaryExchange/property/uncertainty/uniform/@maxValue,0,1,TFloatNumber,,,Maximum value
+ecoSpold/childActivityDataset/flowData/elementaryExchange/property/uncertainty/uniform/@minValue,0,1,TFloatNumber,,,Minimum value
+ecoSpold/childActivityDataset/flowData/elementaryExchange/property/unitName,0,n,TString40,,,Unit name of the property amount.
+ecoSpold/childActivityDataset/flowData/elementaryExchange/property/unitName/#text,1,1,TBaseString40,,,
+ecoSpold/childActivityDataset/flowData/elementaryExchange/property/unitName/@xml:lang,0,1,,,,
+ecoSpold/childActivityDataset/flowData/elementaryExchange/synonym,0,n,TSynonym,,,"List of synonyms for the name. Contrary to normal multi language strings, synonyms may contain more than one element with the same xml:lang attribute value."
+ecoSpold/childActivityDataset/flowData/elementaryExchange/synonym/#text,1,1,TBaseString80,,,
+ecoSpold/childActivityDataset/flowData/elementaryExchange/synonym/@xml:lang,0,1,,,,
+ecoSpold/childActivityDataset/flowData/elementaryExchange/tag,0,n,TTag,,,"The tag field allows an open list of keywords which describes the activity and can be used for filtering, grouping and searching. The validTags file reference provides a list of predefined tags, but the semantic validation procedure should only display an information (not an error) if a tag entry cannot be found in the validTags master file."
+ecoSpold/childActivityDataset/flowData/elementaryExchange/tag/#text,1,1,TBaseString40,,,
+ecoSpold/childActivityDataset/flowData/elementaryExchange/transferCoefficient,0,n,TTransferCoefficient,,,Transfer coefficients relate specific inputs to specific outputs and record the share of this specific input that contributes to this specific output.
+ecoSpold/childActivityDataset/flowData/elementaryExchange/transferCoefficient/<any>,0,n,any,,,
+ecoSpold/childActivityDataset/flowData/elementaryExchange/transferCoefficient/@amount,0,1,TFloatNumber,,,The amount of the transfer coefficient is to be multiplied with the amount of this referenced exchange.
+ecoSpold/childActivityDataset/flowData/elementaryExchange/transferCoefficient/@exchangeId,0,1,TUuid,,,Reference to the UUID of an exchange.
+ecoSpold/childActivityDataset/flowData/elementaryExchange/transferCoefficient/@isCalculatedAmount,0,1,boolean,,,If true the value of the amount field is the calculated value of the mathematicalRelation.
+ecoSpold/childActivityDataset/flowData/elementaryExchange/transferCoefficient/@mathematicalRelation,0,1,TBaseString32000,,,"defines a mathematical formula with references to values of flows, parameters or properties by variable names or REF function"
+ecoSpold/childActivityDataset/flowData/elementaryExchange/transferCoefficient/@sourceContextId,0,1,TUuid,,,Reference to the context of the source.
+ecoSpold/childActivityDataset/flowData/elementaryExchange/transferCoefficient/@sourceFirstAuthor,0,1,TBaseString40,,,"Indicates the first author by surname and abbreviated name (e.g., Einstein A.). In case of measurement on site, oral communication, personal written communication and questionnaries ('sourceType'=4, 5, 6, 7) the name of the communicating person is mentioned here."
+ecoSpold/childActivityDataset/flowData/elementaryExchange/transferCoefficient/@sourceId,0,1,TUuid,,,A reference to a valid source.
+ecoSpold/childActivityDataset/flowData/elementaryExchange/transferCoefficient/@sourceIdOverwrittenByChild,0,1,boolean,,,"If a reference to a master data entity must be removed in a child dataset it is required to set the corresponding xxxOverwrittenByChild attribute to true. Otherwise the removed referenced will be interpreted as ""Keep the Parent Value""."
+ecoSpold/childActivityDataset/flowData/elementaryExchange/transferCoefficient/@sourceYear,0,1,TBaseString30,,,"Indicates the year of publication and communication, respectively. For web-sites: last visited."
+ecoSpold/childActivityDataset/flowData/elementaryExchange/transferCoefficient/comment,0,n,TString32000,,,A general comment can be made about each individual transfer coefficient.
+ecoSpold/childActivityDataset/flowData/elementaryExchange/transferCoefficient/comment/#text,1,1,TBaseString32000,,,
+ecoSpold/childActivityDataset/flowData/elementaryExchange/transferCoefficient/comment/@xml:lang,0,1,,,,
+ecoSpold/childActivityDataset/flowData/elementaryExchange/transferCoefficient/uncertainty,0,1,TUncertainty,,,Uncertainty of the transfer coefficient amount.
+ecoSpold/childActivityDataset/flowData/elementaryExchange/transferCoefficient/uncertainty/<any>,0,n,any,,,
+ecoSpold/childActivityDataset/flowData/elementaryExchange/transferCoefficient/uncertainty/beta,0,1,,,,"Beta distribution using minValue (a), maxValue (b) and mostFrequentValue (m) parameters to calculate the two shape parameters of the underlying Gamma distributions. The parameters must follow this condition: ((a <= m) and (m <= b)) or (a = b). The shape values will be calculated by these formulas: Shape1 = 1 + 4 * ((m-a) / (b-a)). Shape2 = 6 - Shape1."
+ecoSpold/childActivityDataset/flowData/elementaryExchange/transferCoefficient/uncertainty/beta/@maxValue,0,1,TFloatNumber,,,Maximum value (b)
+ecoSpold/childActivityDataset/flowData/elementaryExchange/transferCoefficient/uncertainty/beta/@minValue,0,1,TFloatNumber,,,Minimum value (a)
+ecoSpold/childActivityDataset/flowData/elementaryExchange/transferCoefficient/uncertainty/beta/@mostFrequentValue,0,1,TFloatNumber,,,Most Frequent value (m)
+ecoSpold/childActivityDataset/flowData/elementaryExchange/transferCoefficient/uncertainty/binomial,0,1,,,,Binomial distribution using n and p parameter.
+ecoSpold/childActivityDataset/flowData/elementaryExchange/transferCoefficient/uncertainty/binomial/@n,0,1,integer,,,Number of independant trials
+ecoSpold/childActivityDataset/flowData/elementaryExchange/transferCoefficient/uncertainty/binomial/@p,0,1,TFloatNumber,,,Probability of success in each trial
+ecoSpold/childActivityDataset/flowData/elementaryExchange/transferCoefficient/uncertainty/comment,0,n,TString32000,,,A general comment can be made about each uncertainty information
+ecoSpold/childActivityDataset/flowData/elementaryExchange/transferCoefficient/uncertainty/comment/#text,1,1,TBaseString32000,,,
+ecoSpold/childActivityDataset/flowData/elementaryExchange/transferCoefficient/uncertainty/comment/@xml:lang,0,1,,,,
+ecoSpold/childActivityDataset/flowData/elementaryExchange/transferCoefficient/uncertainty/gamma,0,1,,,,Gamma distribution using scale and shape parameter. Absolute values of the values entered here will be used. The value of the minimum parameter will be added to all samples.
+ecoSpold/childActivityDataset/flowData/elementaryExchange/transferCoefficient/uncertainty/gamma/@minValue,0,1,TFloatNumber,,,Minimum value (location parameter)
+ecoSpold/childActivityDataset/flowData/elementaryExchange/transferCoefficient/uncertainty/gamma/@scale,0,1,TFloatNumber,,,Scale parameter
+ecoSpold/childActivityDataset/flowData/elementaryExchange/transferCoefficient/uncertainty/gamma/@shape,0,1,TFloatNumber,,,Shape parameter
+ecoSpold/childActivityDataset/flowData/elementaryExchange/transferCoefficient/uncertainty/lognormal,0,1,,,,"The Lognormal-distribution with average value μ (Mu parameter) and variance σ (Variance parameter) is a Normal-distribution, shaping the natural logarithm of the characteristic values ln(x) instead of x-values."
+ecoSpold/childActivityDataset/flowData/elementaryExchange/transferCoefficient/uncertainty/lognormal/<any>,0,n,any,,,
+ecoSpold/childActivityDataset/flowData/elementaryExchange/transferCoefficient/uncertainty/lognormal/@meanValue,0,1,TFloatNumber,,,Geometric mean
+ecoSpold/childActivityDataset/flowData/elementaryExchange/transferCoefficient/uncertainty/lognormal/@mu,0,1,TFloatNumber,,,Arithmetic mean of the underlying normal distribution
+ecoSpold/childActivityDataset/flowData/elementaryExchange/transferCoefficient/uncertainty/lognormal/@variance,0,1,TFloatNumber,,,Unbiased variance of the underlying normal distribution
+ecoSpold/childActivityDataset/flowData/elementaryExchange/transferCoefficient/uncertainty/lognormal/@varianceWithPedigreeUncertainty,0,1,TFloatNumber,,,"Unbiased variance of the underlying normal distribution, basic uncertainty with pedigree uncertainty"
+ecoSpold/childActivityDataset/flowData/elementaryExchange/transferCoefficient/uncertainty/normal,0,1,,,,"Normal (also known as ""Gaussian"") distribution. It is a family of distributions of the same general form, differing in their location and scale parameters: the mean (""MeanValue"") and standard deviation (""Deviation""), respectively."
+ecoSpold/childActivityDataset/flowData/elementaryExchange/transferCoefficient/uncertainty/normal/<any>,0,n,any,,,
+ecoSpold/childActivityDataset/flowData/elementaryExchange/transferCoefficient/uncertainty/normal/@meanValue,0,1,TFloatNumber,,,Arithemtic mean
+ecoSpold/childActivityDataset/flowData/elementaryExchange/transferCoefficient/uncertainty/normal/@variance,0,1,TFloatNumber,,,Unbiased variance
+ecoSpold/childActivityDataset/flowData/elementaryExchange/transferCoefficient/uncertainty/normal/@varianceWithPedigreeUncertainty,0,1,TFloatNumber,,,"Unbiased variance, basic uncertainty with pedigree uncertainty"
+ecoSpold/childActivityDataset/flowData/elementaryExchange/transferCoefficient/uncertainty/pedigreeMatrix,0,1,,,,"The data quality indicators provides a qualitative assessment of data quality. This can be converted to a quantitative additional uncertainty, which can be added to the basic uncertainty. The pedigreeMatrix element groups the 5 data quality indicators and contains no data itself."
+ecoSpold/childActivityDataset/flowData/elementaryExchange/transferCoefficient/uncertainty/pedigreeMatrix/@completeness,0,1,integer,,,1=Representative data from all sites relevant for the market considered over an adequate period to even out normal fluctuations
+ecoSpold/childActivityDataset/flowData/elementaryExchange/transferCoefficient/uncertainty/pedigreeMatrix/@furtherTechnologyCorrelation,0,1,integer,,,"1=Data from enterprises, processes and materials under study"
+ecoSpold/childActivityDataset/flowData/elementaryExchange/transferCoefficient/uncertainty/pedigreeMatrix/@geographicalCorrelation,0,1,integer,,,1=Data from area under study
+ecoSpold/childActivityDataset/flowData/elementaryExchange/transferCoefficient/uncertainty/pedigreeMatrix/@reliability,0,1,integer,,,1=Verified data based on measurements
+ecoSpold/childActivityDataset/flowData/elementaryExchange/transferCoefficient/uncertainty/pedigreeMatrix/@temporalCorrelation,0,1,integer,,,1=Less than 3 years of difference to the time period of the dataset (fields 600-610)
+ecoSpold/childActivityDataset/flowData/elementaryExchange/transferCoefficient/uncertainty/triangular,0,1,,,,"Parameter are minValue, mostLikelyValue, maxValue."
+ecoSpold/childActivityDataset/flowData/elementaryExchange/transferCoefficient/uncertainty/triangular/@maxValue,0,1,TFloatNumber,,,Maximum value
+ecoSpold/childActivityDataset/flowData/elementaryExchange/transferCoefficient/uncertainty/triangular/@minValue,0,1,TFloatNumber,,,Minimum value
+ecoSpold/childActivityDataset/flowData/elementaryExchange/transferCoefficient/uncertainty/triangular/@mostLikelyValue,0,1,TFloatNumber,,,Mode
+ecoSpold/childActivityDataset/flowData/elementaryExchange/transferCoefficient/uncertainty/undefined,0,1,,,,"This ""distribution"" can be used to hold legacy data of the EcoSpold01 format which reused the minValue, maxValue and standardDeviation95 fields to store undefined distribution data."
+ecoSpold/childActivityDataset/flowData/elementaryExchange/transferCoefficient/uncertainty/undefined/@maxValue,0,1,TFloatNumber,,,Maximum value
+ecoSpold/childActivityDataset/flowData/elementaryExchange/transferCoefficient/uncertainty/undefined/@minValue,0,1,TFloatNumber,,,Minimum value
+ecoSpold/childActivityDataset/flowData/elementaryExchange/transferCoefficient/uncertainty/undefined/@standardDeviation95,0,1,TFloatNumber,,,"The value, extended from both sides of the mean, that would be necessary to cover 95% of the population"
+ecoSpold/childActivityDataset/flowData/elementaryExchange/transferCoefficient/uncertainty/uniform,0,1,,,,Uniform distribution of values between the minValue and the maxValue parameter. If the maxValue parameter is smaller than the minValue parameter their values will be swapped.
+ecoSpold/childActivityDataset/flowData/elementaryExchange/transferCoefficient/uncertainty/uniform/@maxValue,0,1,TFloatNumber,,,Maximum value
+ecoSpold/childActivityDataset/flowData/elementaryExchange/transferCoefficient/uncertainty/uniform/@minValue,0,1,TFloatNumber,,,Minimum value
+ecoSpold/childActivityDataset/flowData/elementaryExchange/uncertainty,0,1,TUncertainty,,,Uncertainty information in the form of distribution functions and their parameters and/or pedigree data.
+ecoSpold/childActivityDataset/flowData/elementaryExchange/uncertainty/<any>,0,n,any,,,
+ecoSpold/childActivityDataset/flowData/elementaryExchange/uncertainty/beta,0,1,,,,"Beta distribution using minValue (a), maxValue (b) and mostFrequentValue (m) parameters to calculate the two shape parameters of the underlying Gamma distributions. The parameters must follow this condition: ((a <= m) and (m <= b)) or (a = b). The shape values will be calculated by these formulas: Shape1 = 1 + 4 * ((m-a) / (b-a)). Shape2 = 6 - Shape1."
+ecoSpold/childActivityDataset/flowData/elementaryExchange/uncertainty/beta/@maxValue,0,1,TFloatNumber,,,Maximum value (b)
+ecoSpold/childActivityDataset/flowData/elementaryExchange/uncertainty/beta/@minValue,0,1,TFloatNumber,,,Minimum value (a)
+ecoSpold/childActivityDataset/flowData/elementaryExchange/uncertainty/beta/@mostFrequentValue,0,1,TFloatNumber,,,Most Frequent value (m)
+ecoSpold/childActivityDataset/flowData/elementaryExchange/uncertainty/binomial,0,1,,,,Binomial distribution using n and p parameter.
+ecoSpold/childActivityDataset/flowData/elementaryExchange/uncertainty/binomial/@n,0,1,integer,,,Number of independant trials
+ecoSpold/childActivityDataset/flowData/elementaryExchange/uncertainty/binomial/@p,0,1,TFloatNumber,,,Probability of success in each trial
+ecoSpold/childActivityDataset/flowData/elementaryExchange/uncertainty/comment,0,n,TString32000,,,A general comment can be made about each uncertainty information
+ecoSpold/childActivityDataset/flowData/elementaryExchange/uncertainty/comment/#text,1,1,TBaseString32000,,,
+ecoSpold/childActivityDataset/flowData/elementaryExchange/uncertainty/comment/@xml:lang,0,1,,,,
+ecoSpold/childActivityDataset/flowData/elementaryExchange/uncertainty/gamma,0,1,,,,Gamma distribution using scale and shape parameter. Absolute values of the values entered here will be used. The value of the minimum parameter will be added to all samples.
+ecoSpold/childActivityDataset/flowData/elementaryExchange/uncertainty/gamma/@minValue,0,1,TFloatNumber,,,Minimum value (location parameter)
+ecoSpold/childActivityDataset/flowData/elementaryExchange/uncertainty/gamma/@scale,0,1,TFloatNumber,,,Scale parameter
+ecoSpold/childActivityDataset/flowData/elementaryExchange/uncertainty/gamma/@shape,0,1,TFloatNumber,,,Shape parameter
+ecoSpold/childActivityDataset/flowData/elementaryExchange/uncertainty/lognormal,0,1,,,,"The Lognormal-distribution with average value μ (Mu parameter) and variance σ (Variance parameter) is a Normal-distribution, shaping the natural logarithm of the characteristic values ln(x) instead of x-values."
+ecoSpold/childActivityDataset/flowData/elementaryExchange/uncertainty/lognormal/<any>,0,n,any,,,
+ecoSpold/childActivityDataset/flowData/elementaryExchange/uncertainty/lognormal/@meanValue,0,1,TFloatNumber,,,Geometric mean
+ecoSpold/childActivityDataset/flowData/elementaryExchange/uncertainty/lognormal/@mu,0,1,TFloatNumber,,,Arithmetic mean of the underlying normal distribution
+ecoSpold/childActivityDataset/flowData/elementaryExchange/uncertainty/lognormal/@variance,0,1,TFloatNumber,,,Unbiased variance of the underlying normal distribution
+ecoSpold/childActivityDataset/flowData/elementaryExchange/uncertainty/lognormal/@varianceWithPedigreeUncertainty,0,1,TFloatNumber,,,"Unbiased variance of the underlying normal distribution, basic uncertainty with pedigree uncertainty"
+ecoSpold/childActivityDataset/flowData/elementaryExchange/uncertainty/normal,0,1,,,,"Normal (also known as ""Gaussian"") distribution. It is a family of distributions of the same general form, differing in their location and scale parameters: the mean (""MeanValue"") and standard deviation (""Deviation""), respectively."
+ecoSpold/childActivityDataset/flowData/elementaryExchange/uncertainty/normal/<any>,0,n,any,,,
+ecoSpold/childActivityDataset/flowData/elementaryExchange/uncertainty/normal/@meanValue,0,1,TFloatNumber,,,Arithemtic mean
+ecoSpold/childActivityDataset/flowData/elementaryExchange/uncertainty/normal/@variance,0,1,TFloatNumber,,,Unbiased variance
+ecoSpold/childActivityDataset/flowData/elementaryExchange/uncertainty/normal/@varianceWithPedigreeUncertainty,0,1,TFloatNumber,,,"Unbiased variance, basic uncertainty with pedigree uncertainty"
+ecoSpold/childActivityDataset/flowData/elementaryExchange/uncertainty/pedigreeMatrix,0,1,,,,"The data quality indicators provides a qualitative assessment of data quality. This can be converted to a quantitative additional uncertainty, which can be added to the basic uncertainty. The pedigreeMatrix element groups the 5 data quality indicators and contains no data itself."
+ecoSpold/childActivityDataset/flowData/elementaryExchange/uncertainty/pedigreeMatrix/@completeness,0,1,integer,,,1=Representative data from all sites relevant for the market considered over an adequate period to even out normal fluctuations
+ecoSpold/childActivityDataset/flowData/elementaryExchange/uncertainty/pedigreeMatrix/@furtherTechnologyCorrelation,0,1,integer,,,"1=Data from enterprises, processes and materials under study"
+ecoSpold/childActivityDataset/flowData/elementaryExchange/uncertainty/pedigreeMatrix/@geographicalCorrelation,0,1,integer,,,1=Data from area under study
+ecoSpold/childActivityDataset/flowData/elementaryExchange/uncertainty/pedigreeMatrix/@reliability,0,1,integer,,,1=Verified data based on measurements
+ecoSpold/childActivityDataset/flowData/elementaryExchange/uncertainty/pedigreeMatrix/@temporalCorrelation,0,1,integer,,,1=Less than 3 years of difference to the time period of the dataset (fields 600-610)
+ecoSpold/childActivityDataset/flowData/elementaryExchange/uncertainty/triangular,0,1,,,,"Parameter are minValue, mostLikelyValue, maxValue."
+ecoSpold/childActivityDataset/flowData/elementaryExchange/uncertainty/triangular/@maxValue,0,1,TFloatNumber,,,Maximum value
+ecoSpold/childActivityDataset/flowData/elementaryExchange/uncertainty/triangular/@minValue,0,1,TFloatNumber,,,Minimum value
+ecoSpold/childActivityDataset/flowData/elementaryExchange/uncertainty/triangular/@mostLikelyValue,0,1,TFloatNumber,,,Mode
+ecoSpold/childActivityDataset/flowData/elementaryExchange/uncertainty/undefined,0,1,,,,"This ""distribution"" can be used to hold legacy data of the EcoSpold01 format which reused the minValue, maxValue and standardDeviation95 fields to store undefined distribution data."
+ecoSpold/childActivityDataset/flowData/elementaryExchange/uncertainty/undefined/@maxValue,0,1,TFloatNumber,,,Maximum value
+ecoSpold/childActivityDataset/flowData/elementaryExchange/uncertainty/undefined/@minValue,0,1,TFloatNumber,,,Minimum value
+ecoSpold/childActivityDataset/flowData/elementaryExchange/uncertainty/undefined/@standardDeviation95,0,1,TFloatNumber,,,"The value, extended from both sides of the mean, that would be necessary to cover 95% of the population"
+ecoSpold/childActivityDataset/flowData/elementaryExchange/uncertainty/uniform,0,1,,,,Uniform distribution of values between the minValue and the maxValue parameter. If the maxValue parameter is smaller than the minValue parameter their values will be swapped.
+ecoSpold/childActivityDataset/flowData/elementaryExchange/uncertainty/uniform/@maxValue,0,1,TFloatNumber,,,Maximum value
+ecoSpold/childActivityDataset/flowData/elementaryExchange/uncertainty/uniform/@minValue,0,1,TFloatNumber,,,Minimum value
+ecoSpold/childActivityDataset/flowData/elementaryExchange/unitName,0,n,TString40,,,Unit name of the amount.
+ecoSpold/childActivityDataset/flowData/elementaryExchange/unitName/#text,1,1,TBaseString40,,,
+ecoSpold/childActivityDataset/flowData/elementaryExchange/unitName/@xml:lang,0,1,,,,
+ecoSpold/childActivityDataset/flowData/impactIndicator,0,n,TImpactIndicatorResult,,,
+ecoSpold/childActivityDataset/flowData/impactIndicator/@amount,0,1,TFloatNumber,,,The value of the impact indicator.
+ecoSpold/childActivityDataset/flowData/impactIndicator/@impactCategoryContextId,0,1,TUuid,,,Reference to the context of the impact category. If this attribute is omitted the context of the dataset itself will be used instead.
+ecoSpold/childActivityDataset/flowData/impactIndicator/@impactCategoryId,0,1,TUuid,,,Reference to the method of the impact category.
+ecoSpold/childActivityDataset/flowData/impactIndicator/@impactIndicatorContextId,0,1,TUuid,,,Reference to the context of the impact indicator. If this attribute is omitted the context of the dataset itself will be used instead.
+ecoSpold/childActivityDataset/flowData/impactIndicator/@impactIndicatorId,0,1,TUuid,,,Reference to the impact indicator.
+ecoSpold/childActivityDataset/flowData/impactIndicator/@impactMethodContextId,0,1,TUuid,,,Reference to the context of the impact method. If this attribute is omitted the context of the dataset itself will be used instead.
+ecoSpold/childActivityDataset/flowData/impactIndicator/@impactMethodId,0,1,TUuid,,,Reference to the method of the impact indicator.
+ecoSpold/childActivityDataset/flowData/impactIndicator/impactCategoryName,0,n,TString40,,,Name of the impact category.
+ecoSpold/childActivityDataset/flowData/impactIndicator/impactCategoryName/#text,1,1,TBaseString40,,,
+ecoSpold/childActivityDataset/flowData/impactIndicator/impactCategoryName/@xml:lang,0,1,,,,
+ecoSpold/childActivityDataset/flowData/impactIndicator/impactMethodName,0,n,TString40,,,Name of the impact method.
+ecoSpold/childActivityDataset/flowData/impactIndicator/impactMethodName/#text,1,1,TBaseString40,,,
+ecoSpold/childActivityDataset/flowData/impactIndicator/impactMethodName/@xml:lang,0,1,,,,
+ecoSpold/childActivityDataset/flowData/impactIndicator/name,0,n,TString40,,,Name of the impact indicator.
+ecoSpold/childActivityDataset/flowData/impactIndicator/name/#text,1,1,TBaseString40,,,
+ecoSpold/childActivityDataset/flowData/impactIndicator/name/@xml:lang,0,1,,,,
+ecoSpold/childActivityDataset/flowData/impactIndicator/unitName,0,n,TString40,,,Unit name of the impact indicator amount.
+ecoSpold/childActivityDataset/flowData/impactIndicator/unitName/#text,1,1,TBaseString40,,,
+ecoSpold/childActivityDataset/flowData/impactIndicator/unitName/@xml:lang,0,1,,,,
+ecoSpold/childActivityDataset/flowData/intermediateExchange,0,n,TIntermediateExchange,,,Comprises intermediate product and waste inputs and outputs for the activity.
+ecoSpold/childActivityDataset/flowData/intermediateExchange/<any>,0,n,any,,,
+ecoSpold/childActivityDataset/flowData/intermediateExchange/@activityLinkContextId,0,1,TUuid,,,Reference to the context of the activity link.
+ecoSpold/childActivityDataset/flowData/intermediateExchange/@activityLinkId,0,1,TUuid,,,"Explicit reference to the activity which supplies the intermediate product. If this field is empty the activity will determined by a linking rule, which uses geographical and temporal information of this activity."
+ecoSpold/childActivityDataset/flowData/intermediateExchange/@activityLinkIdOverwrittenByChild,0,1,boolean,,,"If a reference to a master data entity must be removed in a child dataset it is required to set the corresponding xxxOverwrittenByChild attribute to true. Otherwise the removed referenced will be interpreted as ""Keep the Parent Value""."
+ecoSpold/childActivityDataset/flowData/intermediateExchange/@amount,0,1,TFloatNumber,,,Amount of an elementary or intermediate exchange.
+ecoSpold/childActivityDataset/flowData/intermediateExchange/@casNumber,0,1,TCasNumber,,,"Indicates the number according to the Chemical Abstract Service (CAS). The Format of the CAS-number: 000000-00-0, where the first string of digits needs not to be complete (i.e. less than six digits are admitted)."
+ecoSpold/childActivityDataset/flowData/intermediateExchange/@id,0,1,TUuid,,,Unique identifier for this exchange. The intermediateExchangeId or the elementaryExchangeId can not be used to identify an exchange because one master data entry can be referenced by more than one exchange of a dataset.
+ecoSpold/childActivityDataset/flowData/intermediateExchange/@intermediateExchangeContextId,0,1,TUuid,,,Reference to the context of the intermediate exchange.
+ecoSpold/childActivityDataset/flowData/intermediateExchange/@intermediateExchangeId,0,1,TUuid,,,Reference to the master data entry for this intermediate exchange
+ecoSpold/childActivityDataset/flowData/intermediateExchange/@isCalculatedAmount,0,1,boolean,,,If true the value of the amount field is the calculated value of the mathematicalRelation or the transferCoefficient.
+ecoSpold/childActivityDataset/flowData/intermediateExchange/@mathematicalRelation,0,1,TBaseString32000,,,"Defines a mathematical formula with references to values of flows, parameters or properties by variable names or REF function."
+ecoSpold/childActivityDataset/flowData/intermediateExchange/@pageNumbers,0,1,TBaseString30,,,The relevant page numbers if the data are sourced on specific pages in an article or larger publication.
+ecoSpold/childActivityDataset/flowData/intermediateExchange/@productionVolumeAmount,0,1,TFloatNumber,,,The product volume expressed per year in the same unit as the exchange.
+ecoSpold/childActivityDataset/flowData/intermediateExchange/@productionVolumeMathematicalRelation,0,1,TBaseString32000,,,"Defines a mathematical formula which references to values of flows, parameters or properties by variable names or REF function."
+ecoSpold/childActivityDataset/flowData/intermediateExchange/@productionVolumeSourceContextId,0,1,TUuid,,,Reference to the context of the source.
+ecoSpold/childActivityDataset/flowData/intermediateExchange/@productionVolumeSourceFirstAuthor,0,1,TBaseString40,,,"Indicates the first author by surname and abbreviated name (e.g., Einstein A.). In case of measurement on site, oral communication, personal written communication and questionnaries ('sourceType'=4, 5, 6, 7) the name of the communicating person is mentioned here."
+ecoSpold/childActivityDataset/flowData/intermediateExchange/@productionVolumeSourceId,0,1,TUuid,,,A reference to a valid source.
+ecoSpold/childActivityDataset/flowData/intermediateExchange/@productionVolumeSourceIdOverwrittenByChild,0,1,boolean,,,"If a reference to a master data entity must be removed in a child dataset it is required to set the corresponding xxxOverwrittenByChild attribute to true. Otherwise the removed referenced will be interpreted as ""Keep the Parent Value""."
+ecoSpold/childActivityDataset/flowData/intermediateExchange/@productionVolumeSourceYear,0,1,TBaseString30,,,"Indicates the year of publication and communication, respectively. For web-sites: last visited."
+ecoSpold/childActivityDataset/flowData/intermediateExchange/@productionVolumeVariableName,0,1,TVariableName,,,"The variable name is a short name for the production volume of the exchange, used when refering to the production volume amount in mathematical relations (formulas). Variables may contain characters, numbers and underscores (_). Variable names must start with a character (a-z). Variable names are not case sensitive (calorific_Value equals Calorific_value)."
+ecoSpold/childActivityDataset/flowData/intermediateExchange/@sourceContextId,0,1,TUuid,,,Reference to the context of the source.
+ecoSpold/childActivityDataset/flowData/intermediateExchange/@sourceFirstAuthor,0,1,TBaseString40,,,"Indicates the first author by surname and abbreviated name (e.g., Einstein A.). In case of measurement on site, oral communication, personal written communication and questionnaries ('sourceType'=4, 5, 6, 7) the name of the communicating person is mentioned here."
+ecoSpold/childActivityDataset/flowData/intermediateExchange/@sourceId,0,1,TUuid,,,A reference to a valid source.
+ecoSpold/childActivityDataset/flowData/intermediateExchange/@sourceIdOverwrittenByChild,0,1,boolean,,,"If a reference to a master data entity must be removed in a child dataset it is required to set the corresponding xxxOverwrittenByChild attribute to true. Otherwise the removed referenced will be interpreted as ""Keep the Parent Value""."
+ecoSpold/childActivityDataset/flowData/intermediateExchange/@sourceYear,0,1,TBaseString30,,,"Indicates the year of publication and communication, respectively. For web-sites: last visited."
+ecoSpold/childActivityDataset/flowData/intermediateExchange/@specificAllocationPropertyContextId,0,1,TUuid,,,Reference to the context of the property.
+ecoSpold/childActivityDataset/flowData/intermediateExchange/@specificAllocationPropertyId,0,1,TUuid,,,Reference to the Property used by the allocation. This overrides the dataset wide default defined by masterAllocationPropertyId.
+ecoSpold/childActivityDataset/flowData/intermediateExchange/@specificAllocationPropertyIdOverwrittenByChild,0,1,boolean,,,"If a reference to a master data entity must be removed in a child dataset it is required to set the corresponding xxxOverwrittenByChild attribute to true. Otherwise the removed referenced will be interpreted as ""Keep the Parent Value""."
+ecoSpold/childActivityDataset/flowData/intermediateExchange/@unitContextId,0,1,TUuid,,,Reference to the context of the unit.
+ecoSpold/childActivityDataset/flowData/intermediateExchange/@unitId,0,1,TUuid,,,Reference to the unit of the amount.
+ecoSpold/childActivityDataset/flowData/intermediateExchange/@variableName,0,1,TVariableName,,,"The variable name is a short name for the exchange, used when refering to the exchange amount in mathematical relations (formulas). Variables may contain characters, numbers and underscores (_). Variable names must start with a character (a-z). Variable names are not case sensitive (calorific_Value equals Calorific_value)."
+ecoSpold/childActivityDataset/flowData/intermediateExchange/classification,0,n,TClassification,,,Contains classification pairs to specify the product.
+ecoSpold/childActivityDataset/flowData/intermediateExchange/classification/@classificationContextId,0,1,TUuid,,,Reference to the context of the classification.
+ecoSpold/childActivityDataset/flowData/intermediateExchange/classification/@classificationId,0,1,TUuid,,,Reference to the value of a classification system. Must be defined in list of valid classifications (see field 5160).
+ecoSpold/childActivityDataset/flowData/intermediateExchange/classification/classificationSystem,0,n,TString255,,,"The name of the classification system used, e.g. ISIC Rev. 4. This is an optional plaintext value of the referenced classification system (field 320)."
+ecoSpold/childActivityDataset/flowData/intermediateExchange/classification/classificationSystem/#text,1,1,TBaseString255,,,
+ecoSpold/childActivityDataset/flowData/intermediateExchange/classification/classificationSystem/@xml:lang,0,1,,,,
+ecoSpold/childActivityDataset/flowData/intermediateExchange/classification/classificationValue,0,n,TString120,,,The class that the activity belongs to within the specified classification system. This is an optional plaintext value of the referenced classification value (field 320).
+ecoSpold/childActivityDataset/flowData/intermediateExchange/classification/classificationValue/#text,1,1,TBaseString120,,,
+ecoSpold/childActivityDataset/flowData/intermediateExchange/classification/classificationValue/@xml:lang,0,1,,,,
+ecoSpold/childActivityDataset/flowData/intermediateExchange/comment,0,n,TString32000,,,A general comment can be made about each individual exchange.
+ecoSpold/childActivityDataset/flowData/intermediateExchange/comment/#text,1,1,TBaseString32000,,,
+ecoSpold/childActivityDataset/flowData/intermediateExchange/comment/@xml:lang,0,1,,,,
+ecoSpold/childActivityDataset/flowData/intermediateExchange/inputGroup,0,1,integer,1|2|3|5,,"Indicates the kind of input flow. The codes are: 1=Materials/Fuels, 2=Electricity/Heat, 3=Services, 5=From Technosphere (unspecified)."
+ecoSpold/childActivityDataset/flowData/intermediateExchange/name,0,n,TString120,,,Name of the exchange.
+ecoSpold/childActivityDataset/flowData/intermediateExchange/name/#text,1,1,TBaseString120,,,
+ecoSpold/childActivityDataset/flowData/intermediateExchange/name/@xml:lang,0,1,,,,
+ecoSpold/childActivityDataset/flowData/intermediateExchange/outputGroup,0,1,integer,0|2|3|5,,"Indicates the kind of output flow. The codes are: 0=ReferenceProduct, 2=By-product, 3=MaterialForTreatment, 5=Stock Additions"
+ecoSpold/childActivityDataset/flowData/intermediateExchange/productionVolumeComment,0,n,TString32000,,,"A general comment can be made on the data source, assumptions and calculations for the production volume data."
+ecoSpold/childActivityDataset/flowData/intermediateExchange/productionVolumeComment/#text,1,1,TBaseString32000,,,
+ecoSpold/childActivityDataset/flowData/intermediateExchange/productionVolumeComment/@xml:lang,0,1,,,,
+ecoSpold/childActivityDataset/flowData/intermediateExchange/productionVolumeUncertainty,0,1,TUncertainty,,,Uncertainty information in the form of distribution functions and their parameters and/or pedigree data.
+ecoSpold/childActivityDataset/flowData/intermediateExchange/productionVolumeUncertainty/<any>,0,n,any,,,
+ecoSpold/childActivityDataset/flowData/intermediateExchange/productionVolumeUncertainty/beta,0,1,,,,"Beta distribution using minValue (a), maxValue (b) and mostFrequentValue (m) parameters to calculate the two shape parameters of the underlying Gamma distributions. The parameters must follow this condition: ((a <= m) and (m <= b)) or (a = b). The shape values will be calculated by these formulas: Shape1 = 1 + 4 * ((m-a) / (b-a)). Shape2 = 6 - Shape1."
+ecoSpold/childActivityDataset/flowData/intermediateExchange/productionVolumeUncertainty/beta/@maxValue,0,1,TFloatNumber,,,Maximum value (b)
+ecoSpold/childActivityDataset/flowData/intermediateExchange/productionVolumeUncertainty/beta/@minValue,0,1,TFloatNumber,,,Minimum value (a)
+ecoSpold/childActivityDataset/flowData/intermediateExchange/productionVolumeUncertainty/beta/@mostFrequentValue,0,1,TFloatNumber,,,Most Frequent value (m)
+ecoSpold/childActivityDataset/flowData/intermediateExchange/productionVolumeUncertainty/binomial,0,1,,,,Binomial distribution using n and p parameter.
+ecoSpold/childActivityDataset/flowData/intermediateExchange/productionVolumeUncertainty/binomial/@n,0,1,integer,,,Number of independant trials
+ecoSpold/childActivityDataset/flowData/intermediateExchange/productionVolumeUncertainty/binomial/@p,0,1,TFloatNumber,,,Probability of success in each trial
+ecoSpold/childActivityDataset/flowData/intermediateExchange/productionVolumeUncertainty/comment,0,n,TString32000,,,A general comment can be made about each uncertainty information
+ecoSpold/childActivityDataset/flowData/intermediateExchange/productionVolumeUncertainty/comment/#text,1,1,TBaseString32000,,,
+ecoSpold/childActivityDataset/flowData/intermediateExchange/productionVolumeUncertainty/comment/@xml:lang,0,1,,,,
+ecoSpold/childActivityDataset/flowData/intermediateExchange/productionVolumeUncertainty/gamma,0,1,,,,Gamma distribution using scale and shape parameter. Absolute values of the values entered here will be used. The value of the minimum parameter will be added to all samples.
+ecoSpold/childActivityDataset/flowData/intermediateExchange/productionVolumeUncertainty/gamma/@minValue,0,1,TFloatNumber,,,Minimum value (location parameter)
+ecoSpold/childActivityDataset/flowData/intermediateExchange/productionVolumeUncertainty/gamma/@scale,0,1,TFloatNumber,,,Scale parameter
+ecoSpold/childActivityDataset/flowData/intermediateExchange/productionVolumeUncertainty/gamma/@shape,0,1,TFloatNumber,,,Shape parameter
+ecoSpold/childActivityDataset/flowData/intermediateExchange/productionVolumeUncertainty/lognormal,0,1,,,,"The Lognormal-distribution with average value μ (Mu parameter) and variance σ (Variance parameter) is a Normal-distribution, shaping the natural logarithm of the characteristic values ln(x) instead of x-values."
+ecoSpold/childActivityDataset/flowData/intermediateExchange/productionVolumeUncertainty/lognormal/<any>,0,n,any,,,
+ecoSpold/childActivityDataset/flowData/intermediateExchange/productionVolumeUncertainty/lognormal/@meanValue,0,1,TFloatNumber,,,Geometric mean
+ecoSpold/childActivityDataset/flowData/intermediateExchange/productionVolumeUncertainty/lognormal/@mu,0,1,TFloatNumber,,,Arithmetic mean of the underlying normal distribution
+ecoSpold/childActivityDataset/flowData/intermediateExchange/productionVolumeUncertainty/lognormal/@variance,0,1,TFloatNumber,,,Unbiased variance of the underlying normal distribution
+ecoSpold/childActivityDataset/flowData/intermediateExchange/productionVolumeUncertainty/lognormal/@varianceWithPedigreeUncertainty,0,1,TFloatNumber,,,"Unbiased variance of the underlying normal distribution, basic uncertainty with pedigree uncertainty"
+ecoSpold/childActivityDataset/flowData/intermediateExchange/productionVolumeUncertainty/normal,0,1,,,,"Normal (also known as ""Gaussian"") distribution. It is a family of distributions of the same general form, differing in their location and scale parameters: the mean (""MeanValue"") and standard deviation (""Deviation""), respectively."
+ecoSpold/childActivityDataset/flowData/intermediateExchange/productionVolumeUncertainty/normal/<any>,0,n,any,,,
+ecoSpold/childActivityDataset/flowData/intermediateExchange/productionVolumeUncertainty/normal/@meanValue,0,1,TFloatNumber,,,Arithemtic mean
+ecoSpold/childActivityDataset/flowData/intermediateExchange/productionVolumeUncertainty/normal/@variance,0,1,TFloatNumber,,,Unbiased variance
+ecoSpold/childActivityDataset/flowData/intermediateExchange/productionVolumeUncertainty/normal/@varianceWithPedigreeUncertainty,0,1,TFloatNumber,,,"Unbiased variance, basic uncertainty with pedigree uncertainty"
+ecoSpold/childActivityDataset/flowData/intermediateExchange/productionVolumeUncertainty/pedigreeMatrix,0,1,,,,"The data quality indicators provides a qualitative assessment of data quality. This can be converted to a quantitative additional uncertainty, which can be added to the basic uncertainty. The pedigreeMatrix element groups the 5 data quality indicators and contains no data itself."
+ecoSpold/childActivityDataset/flowData/intermediateExchange/productionVolumeUncertainty/pedigreeMatrix/@completeness,0,1,integer,,,1=Representative data from all sites relevant for the market considered over an adequate period to even out normal fluctuations
+ecoSpold/childActivityDataset/flowData/intermediateExchange/productionVolumeUncertainty/pedigreeMatrix/@furtherTechnologyCorrelation,0,1,integer,,,"1=Data from enterprises, processes and materials under study"
+ecoSpold/childActivityDataset/flowData/intermediateExchange/productionVolumeUncertainty/pedigreeMatrix/@geographicalCorrelation,0,1,integer,,,1=Data from area under study
+ecoSpold/childActivityDataset/flowData/intermediateExchange/productionVolumeUncertainty/pedigreeMatrix/@reliability,0,1,integer,,,1=Verified data based on measurements
+ecoSpold/childActivityDataset/flowData/intermediateExchange/productionVolumeUncertainty/pedigreeMatrix/@temporalCorrelation,0,1,integer,,,1=Less than 3 years of difference to the time period of the dataset (fields 600-610)
+ecoSpold/childActivityDataset/flowData/intermediateExchange/productionVolumeUncertainty/triangular,0,1,,,,"Parameter are minValue, mostLikelyValue, maxValue."
+ecoSpold/childActivityDataset/flowData/intermediateExchange/productionVolumeUncertainty/triangular/@maxValue,0,1,TFloatNumber,,,Maximum value
+ecoSpold/childActivityDataset/flowData/intermediateExchange/productionVolumeUncertainty/triangular/@minValue,0,1,TFloatNumber,,,Minimum value
+ecoSpold/childActivityDataset/flowData/intermediateExchange/productionVolumeUncertainty/triangular/@mostLikelyValue,0,1,TFloatNumber,,,Mode
+ecoSpold/childActivityDataset/flowData/intermediateExchange/productionVolumeUncertainty/undefined,0,1,,,,"This ""distribution"" can be used to hold legacy data of the EcoSpold01 format which reused the minValue, maxValue and standardDeviation95 fields to store undefined distribution data."
+ecoSpold/childActivityDataset/flowData/intermediateExchange/productionVolumeUncertainty/undefined/@maxValue,0,1,TFloatNumber,,,Maximum value
+ecoSpold/childActivityDataset/flowData/intermediateExchange/productionVolumeUncertainty/undefined/@minValue,0,1,TFloatNumber,,,Minimum value
+ecoSpold/childActivityDataset/flowData/intermediateExchange/productionVolumeUncertainty/undefined/@standardDeviation95,0,1,TFloatNumber,,,"The value, extended from both sides of the mean, that would be necessary to cover 95% of the population"
+ecoSpold/childActivityDataset/flowData/intermediateExchange/productionVolumeUncertainty/uniform,0,1,,,,Uniform distribution of values between the minValue and the maxValue parameter. If the maxValue parameter is smaller than the minValue parameter their values will be swapped.
+ecoSpold/childActivityDataset/flowData/intermediateExchange/productionVolumeUncertainty/uniform/@maxValue,0,1,TFloatNumber,,,Maximum value
+ecoSpold/childActivityDataset/flowData/intermediateExchange/productionVolumeUncertainty/uniform/@minValue,0,1,TFloatNumber,,,Minimum value
+ecoSpold/childActivityDataset/flowData/intermediateExchange/property,0,n,TProperty,,,"Properties of the exchange, e.g. dry mass, water content, price, content of specific elements or substances."
+ecoSpold/childActivityDataset/flowData/intermediateExchange/property/<any>,0,n,any,,,
+ecoSpold/childActivityDataset/flowData/intermediateExchange/property/@amount,0,1,TFloatNumber,,,The value of the property.
+ecoSpold/childActivityDataset/flowData/intermediateExchange/property/@isCalculatedAmount,0,1,boolean,,,If true the value of the amount field is the calculated value of the mathematicalRelation.
+ecoSpold/childActivityDataset/flowData/intermediateExchange/property/@isDefiningValue,0,1,boolean,,,"If this field is true, the value of this property is a part of the definition of the exchange and therefore has a fixed relation to the amount of the exchange that cannot be changed for individual instances of the exchange in different datasets."
+ecoSpold/childActivityDataset/flowData/intermediateExchange/property/@mathematicalRelation,0,1,TBaseString32000,,,"Defines a mathematical formula with references to values of flows, parameters or properties by variable names or REF function."
+ecoSpold/childActivityDataset/flowData/intermediateExchange/property/@propertyContextId,0,1,TUuid,,,Reference to the context of the property.
+ecoSpold/childActivityDataset/flowData/intermediateExchange/property/@propertyId,0,1,TUuid,,,Reference to the master data entry for this property.
+ecoSpold/childActivityDataset/flowData/intermediateExchange/property/@sourceContextId,0,1,TUuid,,,Reference to the context of the source.
+ecoSpold/childActivityDataset/flowData/intermediateExchange/property/@sourceFirstAuthor,0,1,TBaseString40,,,"Indicates the first author by surname and abbreviated name (e.g., Einstein A.). In case of measurement on site, oral communication, personal written communication and questionnaries ('sourceType'=4, 5, 6, 7) the name of the communicating person is mentioned here."
+ecoSpold/childActivityDataset/flowData/intermediateExchange/property/@sourceId,0,1,TUuid,,,A reference to a valid source. It indicates the publication where the property is documented.
+ecoSpold/childActivityDataset/flowData/intermediateExchange/property/@sourceIdOverwrittenByChild,0,1,boolean,,,"If a reference to a master data entity must be removed in a child dataset it is required to set the corresponding xxxOverwrittenByChild attribute to true. Otherwise the removed referenced will be interpreted as ""Keep the Parent Value""."
+ecoSpold/childActivityDataset/flowData/intermediateExchange/property/@sourceYear,0,1,TBaseString30,,,"Indicates the year of publication and communication, respectively. For web-sites: last visited."
+ecoSpold/childActivityDataset/flowData/intermediateExchange/property/@unitContextId,0,1,TUuid,,,Reference to the context of the unit.
+ecoSpold/childActivityDataset/flowData/intermediateExchange/property/@unitId,0,1,TUuid,,,Reference to the unit of the amount.
+ecoSpold/childActivityDataset/flowData/intermediateExchange/property/@variableName,0,1,TVariableName,,,Defines a variable name for referencing the property amount in a mathematicalrelation.
+ecoSpold/childActivityDataset/flowData/intermediateExchange/property/comment,0,n,TString32000,,,A general comment can be made about each individual property of a particular exchange.
+ecoSpold/childActivityDataset/flowData/intermediateExchange/property/comment/#text,1,1,TBaseString32000,,,
+ecoSpold/childActivityDataset/flowData/intermediateExchange/property/comment/@xml:lang,0,1,,,,
+ecoSpold/childActivityDataset/flowData/intermediateExchange/property/name,0,n,TString80,,,Descriptive name of the property.
+ecoSpold/childActivityDataset/flowData/intermediateExchange/property/name/#text,1,1,TBaseString80,,,
+ecoSpold/childActivityDataset/flowData/intermediateExchange/property/name/@xml:lang,0,1,,,,
+ecoSpold/childActivityDataset/flowData/intermediateExchange/property/uncertainty,0,1,TUncertainty,,,Uncertainty of the property value.
+ecoSpold/childActivityDataset/flowData/intermediateExchange/property/uncertainty/<any>,0,n,any,,,
+ecoSpold/childActivityDataset/flowData/intermediateExchange/property/uncertainty/beta,0,1,,,,"Beta distribution using minValue (a), maxValue (b) and mostFrequentValue (m) parameters to calculate the two shape parameters of the underlying Gamma distributions. The parameters must follow this condition: ((a <= m) and (m <= b)) or (a = b). The shape values will be calculated by these formulas: Shape1 = 1 + 4 * ((m-a) / (b-a)). Shape2 = 6 - Shape1."
+ecoSpold/childActivityDataset/flowData/intermediateExchange/property/uncertainty/beta/@maxValue,0,1,TFloatNumber,,,Maximum value (b)
+ecoSpold/childActivityDataset/flowData/intermediateExchange/property/uncertainty/beta/@minValue,0,1,TFloatNumber,,,Minimum value (a)
+ecoSpold/childActivityDataset/flowData/intermediateExchange/property/uncertainty/beta/@mostFrequentValue,0,1,TFloatNumber,,,Most Frequent value (m)
+ecoSpold/childActivityDataset/flowData/intermediateExchange/property/uncertainty/binomial,0,1,,,,Binomial distribution using n and p parameter.
+ecoSpold/childActivityDataset/flowData/intermediateExchange/property/uncertainty/binomial/@n,0,1,integer,,,Number of independant trials
+ecoSpold/childActivityDataset/flowData/intermediateExchange/property/uncertainty/binomial/@p,0,1,TFloatNumber,,,Probability of success in each trial
+ecoSpold/childActivityDataset/flowData/intermediateExchange/property/uncertainty/comment,0,n,TString32000,,,A general comment can be made about each uncertainty information
+ecoSpold/childActivityDataset/flowData/intermediateExchange/property/uncertainty/comment/#text,1,1,TBaseString32000,,,
+ecoSpold/childActivityDataset/flowData/intermediateExchange/property/uncertainty/comment/@xml:lang,0,1,,,,
+ecoSpold/childActivityDataset/flowData/intermediateExchange/property/uncertainty/gamma,0,1,,,,Gamma distribution using scale and shape parameter. Absolute values of the values entered here will be used. The value of the minimum parameter will be added to all samples.
+ecoSpold/childActivityDataset/flowData/intermediateExchange/property/uncertainty/gamma/@minValue,0,1,TFloatNumber,,,Minimum value (location parameter)
+ecoSpold/childActivityDataset/flowData/intermediateExchange/property/uncertainty/gamma/@scale,0,1,TFloatNumber,,,Scale parameter
+ecoSpold/childActivityDataset/flowData/intermediateExchange/property/uncertainty/gamma/@shape,0,1,TFloatNumber,,,Shape parameter
+ecoSpold/childActivityDataset/flowData/intermediateExchange/property/uncertainty/lognormal,0,1,,,,"The Lognormal-distribution with average value μ (Mu parameter) and variance σ (Variance parameter) is a Normal-distribution, shaping the natural logarithm of the characteristic values ln(x) instead of x-values."
+ecoSpold/childActivityDataset/flowData/intermediateExchange/property/uncertainty/lognormal/<any>,0,n,any,,,
+ecoSpold/childActivityDataset/flowData/intermediateExchange/property/uncertainty/lognormal/@meanValue,0,1,TFloatNumber,,,Geometric mean
+ecoSpold/childActivityDataset/flowData/intermediateExchange/property/uncertainty/lognormal/@mu,0,1,TFloatNumber,,,Arithmetic mean of the underlying normal distribution
+ecoSpold/childActivityDataset/flowData/intermediateExchange/property/uncertainty/lognormal/@variance,0,1,TFloatNumber,,,Unbiased variance of the underlying normal distribution
+ecoSpold/childActivityDataset/flowData/intermediateExchange/property/uncertainty/lognormal/@varianceWithPedigreeUncertainty,0,1,TFloatNumber,,,"Unbiased variance of the underlying normal distribution, basic uncertainty with pedigree uncertainty"
+ecoSpold/childActivityDataset/flowData/intermediateExchange/property/uncertainty/normal,0,1,,,,"Normal (also known as ""Gaussian"") distribution. It is a family of distributions of the same general form, differing in their location and scale parameters: the mean (""MeanValue"") and standard deviation (""Deviation""), respectively."
+ecoSpold/childActivityDataset/flowData/intermediateExchange/property/uncertainty/normal/<any>,0,n,any,,,
+ecoSpold/childActivityDataset/flowData/intermediateExchange/property/uncertainty/normal/@meanValue,0,1,TFloatNumber,,,Arithemtic mean
+ecoSpold/childActivityDataset/flowData/intermediateExchange/property/uncertainty/normal/@variance,0,1,TFloatNumber,,,Unbiased variance
+ecoSpold/childActivityDataset/flowData/intermediateExchange/property/uncertainty/normal/@varianceWithPedigreeUncertainty,0,1,TFloatNumber,,,"Unbiased variance, basic uncertainty with pedigree uncertainty"
+ecoSpold/childActivityDataset/flowData/intermediateExchange/property/uncertainty/pedigreeMatrix,0,1,,,,"The data quality indicators provides a qualitative assessment of data quality. This can be converted to a quantitative additional uncertainty, which can be added to the basic uncertainty. The pedigreeMatrix element groups the 5 data quality indicators and contains no data itself."
+ecoSpold/childActivityDataset/flowData/intermediateExchange/property/uncertainty/pedigreeMatrix/@completeness,0,1,integer,,,1=Representative data from all sites relevant for the market considered over an adequate period to even out normal fluctuations
+ecoSpold/childActivityDataset/flowData/intermediateExchange/property/uncertainty/pedigreeMatrix/@furtherTechnologyCorrelation,0,1,integer,,,"1=Data from enterprises, processes and materials under study"
+ecoSpold/childActivityDataset/flowData/intermediateExchange/property/uncertainty/pedigreeMatrix/@geographicalCorrelation,0,1,integer,,,1=Data from area under study
+ecoSpold/childActivityDataset/flowData/intermediateExchange/property/uncertainty/pedigreeMatrix/@reliability,0,1,integer,,,1=Verified data based on measurements
+ecoSpold/childActivityDataset/flowData/intermediateExchange/property/uncertainty/pedigreeMatrix/@temporalCorrelation,0,1,integer,,,1=Less than 3 years of difference to the time period of the dataset (fields 600-610)
+ecoSpold/childActivityDataset/flowData/intermediateExchange/property/uncertainty/triangular,0,1,,,,"Parameter are minValue, mostLikelyValue, maxValue."
+ecoSpold/childActivityDataset/flowData/intermediateExchange/property/uncertainty/triangular/@maxValue,0,1,TFloatNumber,,,Maximum value
+ecoSpold/childActivityDataset/flowData/intermediateExchange/property/uncertainty/triangular/@minValue,0,1,TFloatNumber,,,Minimum value
+ecoSpold/childActivityDataset/flowData/intermediateExchange/property/uncertainty/triangular/@mostLikelyValue,0,1,TFloatNumber,,,Mode
+ecoSpold/childActivityDataset/flowData/intermediateExchange/property/uncertainty/undefined,0,1,,,,"This ""distribution"" can be used to hold legacy data of the EcoSpold01 format which reused the minValue, maxValue and standardDeviation95 fields to store undefined distribution data."
+ecoSpold/childActivityDataset/flowData/intermediateExchange/property/uncertainty/undefined/@maxValue,0,1,TFloatNumber,,,Maximum value
+ecoSpold/childActivityDataset/flowData/intermediateExchange/property/uncertainty/undefined/@minValue,0,1,TFloatNumber,,,Minimum value
+ecoSpold/childActivityDataset/flowData/intermediateExchange/property/uncertainty/undefined/@standardDeviation95,0,1,TFloatNumber,,,"The value, extended from both sides of the mean, that would be necessary to cover 95% of the population"
+ecoSpold/childActivityDataset/flowData/intermediateExchange/property/uncertainty/uniform,0,1,,,,Uniform distribution of values between the minValue and the maxValue parameter. If the maxValue parameter is smaller than the minValue parameter their values will be swapped.
+ecoSpold/childActivityDataset/flowData/intermediateExchange/property/uncertainty/uniform/@maxValue,0,1,TFloatNumber,,,Maximum value
+ecoSpold/childActivityDataset/flowData/intermediateExchange/property/uncertainty/uniform/@minValue,0,1,TFloatNumber,,,Minimum value
+ecoSpold/childActivityDataset/flowData/intermediateExchange/property/unitName,0,n,TString40,,,Unit name of the property amount.
+ecoSpold/childActivityDataset/flowData/intermediateExchange/property/unitName/#text,1,1,TBaseString40,,,
+ecoSpold/childActivityDataset/flowData/intermediateExchange/property/unitName/@xml:lang,0,1,,,,
+ecoSpold/childActivityDataset/flowData/intermediateExchange/synonym,0,n,TSynonym,,,"List of synonyms for the name. Contrary to normal multi language strings, synonyms may contain more than one element with the same xml:lang attribute value."
+ecoSpold/childActivityDataset/flowData/intermediateExchange/synonym/#text,1,1,TBaseString80,,,
+ecoSpold/childActivityDataset/flowData/intermediateExchange/synonym/@xml:lang,0,1,,,,
+ecoSpold/childActivityDataset/flowData/intermediateExchange/tag,0,n,TTag,,,"The tag field allows an open list of keywords which describes the activity and can be used for filtering, grouping and searching. The validTags file reference provides a list of predefined tags, but the semantic validation procedure should only display an information (not an error) if a tag entry cannot be found in the validTags master file."
+ecoSpold/childActivityDataset/flowData/intermediateExchange/tag/#text,1,1,TBaseString40,,,
+ecoSpold/childActivityDataset/flowData/intermediateExchange/transferCoefficient,0,n,TTransferCoefficient,,,Transfer coefficients relate specific inputs to specific outputs and record the share of this specific input that contributes to this specific output.
+ecoSpold/childActivityDataset/flowData/intermediateExchange/transferCoefficient/<any>,0,n,any,,,
+ecoSpold/childActivityDataset/flowData/intermediateExchange/transferCoefficient/@amount,0,1,TFloatNumber,,,The amount of the transfer coefficient is to be multiplied with the amount of this referenced exchange.
+ecoSpold/childActivityDataset/flowData/intermediateExchange/transferCoefficient/@exchangeId,0,1,TUuid,,,Reference to the UUID of an exchange.
+ecoSpold/childActivityDataset/flowData/intermediateExchange/transferCoefficient/@isCalculatedAmount,0,1,boolean,,,If true the value of the amount field is the calculated value of the mathematicalRelation.
+ecoSpold/childActivityDataset/flowData/intermediateExchange/transferCoefficient/@mathematicalRelation,0,1,TBaseString32000,,,"defines a mathematical formula with references to values of flows, parameters or properties by variable names or REF function"
+ecoSpold/childActivityDataset/flowData/intermediateExchange/transferCoefficient/@sourceContextId,0,1,TUuid,,,Reference to the context of the source.
+ecoSpold/childActivityDataset/flowData/intermediateExchange/transferCoefficient/@sourceFirstAuthor,0,1,TBaseString40,,,"Indicates the first author by surname and abbreviated name (e.g., Einstein A.). In case of measurement on site, oral communication, personal written communication and questionnaries ('sourceType'=4, 5, 6, 7) the name of the communicating person is mentioned here."
+ecoSpold/childActivityDataset/flowData/intermediateExchange/transferCoefficient/@sourceId,0,1,TUuid,,,A reference to a valid source.
+ecoSpold/childActivityDataset/flowData/intermediateExchange/transferCoefficient/@sourceIdOverwrittenByChild,0,1,boolean,,,"If a reference to a master data entity must be removed in a child dataset it is required to set the corresponding xxxOverwrittenByChild attribute to true. Otherwise the removed referenced will be interpreted as ""Keep the Parent Value""."
+ecoSpold/childActivityDataset/flowData/intermediateExchange/transferCoefficient/@sourceYear,0,1,TBaseString30,,,"Indicates the year of publication and communication, respectively. For web-sites: last visited."
+ecoSpold/childActivityDataset/flowData/intermediateExchange/transferCoefficient/comment,0,n,TString32000,,,A general comment can be made about each individual transfer coefficient.
+ecoSpold/childActivityDataset/flowData/intermediateExchange/transferCoefficient/comment/#text,1,1,TBaseString32000,,,
+ecoSpold/childActivityDataset/flowData/intermediateExchange/transferCoefficient/comment/@xml:lang,0,1,,,,
+ecoSpold/childActivityDataset/flowData/intermediateExchange/transferCoefficient/uncertainty,0,1,TUncertainty,,,Uncertainty of the transfer coefficient amount.
+ecoSpold/childActivityDataset/flowData/intermediateExchange/transferCoefficient/uncertainty/<any>,0,n,any,,,
+ecoSpold/childActivityDataset/flowData/intermediateExchange/transferCoefficient/uncertainty/beta,0,1,,,,"Beta distribution using minValue (a), maxValue (b) and mostFrequentValue (m) parameters to calculate the two shape parameters of the underlying Gamma distributions. The parameters must follow this condition: ((a <= m) and (m <= b)) or (a = b). The shape values will be calculated by these formulas: Shape1 = 1 + 4 * ((m-a) / (b-a)). Shape2 = 6 - Shape1."
+ecoSpold/childActivityDataset/flowData/intermediateExchange/transferCoefficient/uncertainty/beta/@maxValue,0,1,TFloatNumber,,,Maximum value (b)
+ecoSpold/childActivityDataset/flowData/intermediateExchange/transferCoefficient/uncertainty/beta/@minValue,0,1,TFloatNumber,,,Minimum value (a)
+ecoSpold/childActivityDataset/flowData/intermediateExchange/transferCoefficient/uncertainty/beta/@mostFrequentValue,0,1,TFloatNumber,,,Most Frequent value (m)
+ecoSpold/childActivityDataset/flowData/intermediateExchange/transferCoefficient/uncertainty/binomial,0,1,,,,Binomial distribution using n and p parameter.
+ecoSpold/childActivityDataset/flowData/intermediateExchange/transferCoefficient/uncertainty/binomial/@n,0,1,integer,,,Number of independant trials
+ecoSpold/childActivityDataset/flowData/intermediateExchange/transferCoefficient/uncertainty/binomial/@p,0,1,TFloatNumber,,,Probability of success in each trial
+ecoSpold/childActivityDataset/flowData/intermediateExchange/transferCoefficient/uncertainty/comment,0,n,TString32000,,,A general comment can be made about each uncertainty information
+ecoSpold/childActivityDataset/flowData/intermediateExchange/transferCoefficient/uncertainty/comment/#text,1,1,TBaseString32000,,,
+ecoSpold/childActivityDataset/flowData/intermediateExchange/transferCoefficient/uncertainty/comment/@xml:lang,0,1,,,,
+ecoSpold/childActivityDataset/flowData/intermediateExchange/transferCoefficient/uncertainty/gamma,0,1,,,,Gamma distribution using scale and shape parameter. Absolute values of the values entered here will be used. The value of the minimum parameter will be added to all samples.
+ecoSpold/childActivityDataset/flowData/intermediateExchange/transferCoefficient/uncertainty/gamma/@minValue,0,1,TFloatNumber,,,Minimum value (location parameter)
+ecoSpold/childActivityDataset/flowData/intermediateExchange/transferCoefficient/uncertainty/gamma/@scale,0,1,TFloatNumber,,,Scale parameter
+ecoSpold/childActivityDataset/flowData/intermediateExchange/transferCoefficient/uncertainty/gamma/@shape,0,1,TFloatNumber,,,Shape parameter
+ecoSpold/childActivityDataset/flowData/intermediateExchange/transferCoefficient/uncertainty/lognormal,0,1,,,,"The Lognormal-distribution with average value μ (Mu parameter) and variance σ (Variance parameter) is a Normal-distribution, shaping the natural logarithm of the characteristic values ln(x) instead of x-values."
+ecoSpold/childActivityDataset/flowData/intermediateExchange/transferCoefficient/uncertainty/lognormal/<any>,0,n,any,,,
+ecoSpold/childActivityDataset/flowData/intermediateExchange/transferCoefficient/uncertainty/lognormal/@meanValue,0,1,TFloatNumber,,,Geometric mean
+ecoSpold/childActivityDataset/flowData/intermediateExchange/transferCoefficient/uncertainty/lognormal/@mu,0,1,TFloatNumber,,,Arithmetic mean of the underlying normal distribution
+ecoSpold/childActivityDataset/flowData/intermediateExchange/transferCoefficient/uncertainty/lognormal/@variance,0,1,TFloatNumber,,,Unbiased variance of the underlying normal distribution
+ecoSpold/childActivityDataset/flowData/intermediateExchange/transferCoefficient/uncertainty/lognormal/@varianceWithPedigreeUncertainty,0,1,TFloatNumber,,,"Unbiased variance of the underlying normal distribution, basic uncertainty with pedigree uncertainty"
+ecoSpold/childActivityDataset/flowData/intermediateExchange/transferCoefficient/uncertainty/normal,0,1,,,,"Normal (also known as ""Gaussian"") distribution. It is a family of distributions of the same general form, differing in their location and scale parameters: the mean (""MeanValue"") and standard deviation (""Deviation""), respectively."
+ecoSpold/childActivityDataset/flowData/intermediateExchange/transferCoefficient/uncertainty/normal/<any>,0,n,any,,,
+ecoSpold/childActivityDataset/flowData/intermediateExchange/transferCoefficient/uncertainty/normal/@meanValue,0,1,TFloatNumber,,,Arithemtic mean
+ecoSpold/childActivityDataset/flowData/intermediateExchange/transferCoefficient/uncertainty/normal/@variance,0,1,TFloatNumber,,,Unbiased variance
+ecoSpold/childActivityDataset/flowData/intermediateExchange/transferCoefficient/uncertainty/normal/@varianceWithPedigreeUncertainty,0,1,TFloatNumber,,,"Unbiased variance, basic uncertainty with pedigree uncertainty"
+ecoSpold/childActivityDataset/flowData/intermediateExchange/transferCoefficient/uncertainty/pedigreeMatrix,0,1,,,,"The data quality indicators provides a qualitative assessment of data quality. This can be converted to a quantitative additional uncertainty, which can be added to the basic uncertainty. The pedigreeMatrix element groups the 5 data quality indicators and contains no data itself."
+ecoSpold/childActivityDataset/flowData/intermediateExchange/transferCoefficient/uncertainty/pedigreeMatrix/@completeness,0,1,integer,,,1=Representative data from all sites relevant for the market considered over an adequate period to even out normal fluctuations
+ecoSpold/childActivityDataset/flowData/intermediateExchange/transferCoefficient/uncertainty/pedigreeMatrix/@furtherTechnologyCorrelation,0,1,integer,,,"1=Data from enterprises, processes and materials under study"
+ecoSpold/childActivityDataset/flowData/intermediateExchange/transferCoefficient/uncertainty/pedigreeMatrix/@geographicalCorrelation,0,1,integer,,,1=Data from area under study
+ecoSpold/childActivityDataset/flowData/intermediateExchange/transferCoefficient/uncertainty/pedigreeMatrix/@reliability,0,1,integer,,,1=Verified data based on measurements
+ecoSpold/childActivityDataset/flowData/intermediateExchange/transferCoefficient/uncertainty/pedigreeMatrix/@temporalCorrelation,0,1,integer,,,1=Less than 3 years of difference to the time period of the dataset (fields 600-610)
+ecoSpold/childActivityDataset/flowData/intermediateExchange/transferCoefficient/uncertainty/triangular,0,1,,,,"Parameter are minValue, mostLikelyValue, maxValue."
+ecoSpold/childActivityDataset/flowData/intermediateExchange/transferCoefficient/uncertainty/triangular/@maxValue,0,1,TFloatNumber,,,Maximum value
+ecoSpold/childActivityDataset/flowData/intermediateExchange/transferCoefficient/uncertainty/triangular/@minValue,0,1,TFloatNumber,,,Minimum value
+ecoSpold/childActivityDataset/flowData/intermediateExchange/transferCoefficient/uncertainty/triangular/@mostLikelyValue,0,1,TFloatNumber,,,Mode
+ecoSpold/childActivityDataset/flowData/intermediateExchange/transferCoefficient/uncertainty/undefined,0,1,,,,"This ""distribution"" can be used to hold legacy data of the EcoSpold01 format which reused the minValue, maxValue and standardDeviation95 fields to store undefined distribution data."
+ecoSpold/childActivityDataset/flowData/intermediateExchange/transferCoefficient/uncertainty/undefined/@maxValue,0,1,TFloatNumber,,,Maximum value
+ecoSpold/childActivityDataset/flowData/intermediateExchange/transferCoefficient/uncertainty/undefined/@minValue,0,1,TFloatNumber,,,Minimum value
+ecoSpold/childActivityDataset/flowData/intermediateExchange/transferCoefficient/uncertainty/undefined/@standardDeviation95,0,1,TFloatNumber,,,"The value, extended from both sides of the mean, that would be necessary to cover 95% of the population"
+ecoSpold/childActivityDataset/flowData/intermediateExchange/transferCoefficient/uncertainty/uniform,0,1,,,,Uniform distribution of values between the minValue and the maxValue parameter. If the maxValue parameter is smaller than the minValue parameter their values will be swapped.
+ecoSpold/childActivityDataset/flowData/intermediateExchange/transferCoefficient/uncertainty/uniform/@maxValue,0,1,TFloatNumber,,,Maximum value
+ecoSpold/childActivityDataset/flowData/intermediateExchange/transferCoefficient/uncertainty/uniform/@minValue,0,1,TFloatNumber,,,Minimum value
+ecoSpold/childActivityDataset/flowData/intermediateExchange/uncertainty,0,1,TUncertainty,,,Uncertainty information in the form of distribution functions and their parameters and/or pedigree data.
+ecoSpold/childActivityDataset/flowData/intermediateExchange/uncertainty/<any>,0,n,any,,,
+ecoSpold/childActivityDataset/flowData/intermediateExchange/uncertainty/beta,0,1,,,,"Beta distribution using minValue (a), maxValue (b) and mostFrequentValue (m) parameters to calculate the two shape parameters of the underlying Gamma distributions. The parameters must follow this condition: ((a <= m) and (m <= b)) or (a = b). The shape values will be calculated by these formulas: Shape1 = 1 + 4 * ((m-a) / (b-a)). Shape2 = 6 - Shape1."
+ecoSpold/childActivityDataset/flowData/intermediateExchange/uncertainty/beta/@maxValue,0,1,TFloatNumber,,,Maximum value (b)
+ecoSpold/childActivityDataset/flowData/intermediateExchange/uncertainty/beta/@minValue,0,1,TFloatNumber,,,Minimum value (a)
+ecoSpold/childActivityDataset/flowData/intermediateExchange/uncertainty/beta/@mostFrequentValue,0,1,TFloatNumber,,,Most Frequent value (m)
+ecoSpold/childActivityDataset/flowData/intermediateExchange/uncertainty/binomial,0,1,,,,Binomial distribution using n and p parameter.
+ecoSpold/childActivityDataset/flowData/intermediateExchange/uncertainty/binomial/@n,0,1,integer,,,Number of independant trials
+ecoSpold/childActivityDataset/flowData/intermediateExchange/uncertainty/binomial/@p,0,1,TFloatNumber,,,Probability of success in each trial
+ecoSpold/childActivityDataset/flowData/intermediateExchange/uncertainty/comment,0,n,TString32000,,,A general comment can be made about each uncertainty information
+ecoSpold/childActivityDataset/flowData/intermediateExchange/uncertainty/comment/#text,1,1,TBaseString32000,,,
+ecoSpold/childActivityDataset/flowData/intermediateExchange/uncertainty/comment/@xml:lang,0,1,,,,
+ecoSpold/childActivityDataset/flowData/intermediateExchange/uncertainty/gamma,0,1,,,,Gamma distribution using scale and shape parameter. Absolute values of the values entered here will be used. The value of the minimum parameter will be added to all samples.
+ecoSpold/childActivityDataset/flowData/intermediateExchange/uncertainty/gamma/@minValue,0,1,TFloatNumber,,,Minimum value (location parameter)
+ecoSpold/childActivityDataset/flowData/intermediateExchange/uncertainty/gamma/@scale,0,1,TFloatNumber,,,Scale parameter
+ecoSpold/childActivityDataset/flowData/intermediateExchange/uncertainty/gamma/@shape,0,1,TFloatNumber,,,Shape parameter
+ecoSpold/childActivityDataset/flowData/intermediateExchange/uncertainty/lognormal,0,1,,,,"The Lognormal-distribution with average value μ (Mu parameter) and variance σ (Variance parameter) is a Normal-distribution, shaping the natural logarithm of the characteristic values ln(x) instead of x-values."
+ecoSpold/childActivityDataset/flowData/intermediateExchange/uncertainty/lognormal/<any>,0,n,any,,,
+ecoSpold/childActivityDataset/flowData/intermediateExchange/uncertainty/lognormal/@meanValue,0,1,TFloatNumber,,,Geometric mean
+ecoSpold/childActivityDataset/flowData/intermediateExchange/uncertainty/lognormal/@mu,0,1,TFloatNumber,,,Arithmetic mean of the underlying normal distribution
+ecoSpold/childActivityDataset/flowData/intermediateExchange/uncertainty/lognormal/@variance,0,1,TFloatNumber,,,Unbiased variance of the underlying normal distribution
+ecoSpold/childActivityDataset/flowData/intermediateExchange/uncertainty/lognormal/@varianceWithPedigreeUncertainty,0,1,TFloatNumber,,,"Unbiased variance of the underlying normal distribution, basic uncertainty with pedigree uncertainty"
+ecoSpold/childActivityDataset/flowData/intermediateExchange/uncertainty/normal,0,1,,,,"Normal (also known as ""Gaussian"") distribution. It is a family of distributions of the same general form, differing in their location and scale parameters: the mean (""MeanValue"") and standard deviation (""Deviation""), respectively."
+ecoSpold/childActivityDataset/flowData/intermediateExchange/uncertainty/normal/<any>,0,n,any,,,
+ecoSpold/childActivityDataset/flowData/intermediateExchange/uncertainty/normal/@meanValue,0,1,TFloatNumber,,,Arithemtic mean
+ecoSpold/childActivityDataset/flowData/intermediateExchange/uncertainty/normal/@variance,0,1,TFloatNumber,,,Unbiased variance
+ecoSpold/childActivityDataset/flowData/intermediateExchange/uncertainty/normal/@varianceWithPedigreeUncertainty,0,1,TFloatNumber,,,"Unbiased variance, basic uncertainty with pedigree uncertainty"
+ecoSpold/childActivityDataset/flowData/intermediateExchange/uncertainty/pedigreeMatrix,0,1,,,,"The data quality indicators provides a qualitative assessment of data quality. This can be converted to a quantitative additional uncertainty, which can be added to the basic uncertainty. The pedigreeMatrix element groups the 5 data quality indicators and contains no data itself."
+ecoSpold/childActivityDataset/flowData/intermediateExchange/uncertainty/pedigreeMatrix/@completeness,0,1,integer,,,1=Representative data from all sites relevant for the market considered over an adequate period to even out normal fluctuations
+ecoSpold/childActivityDataset/flowData/intermediateExchange/uncertainty/pedigreeMatrix/@furtherTechnologyCorrelation,0,1,integer,,,"1=Data from enterprises, processes and materials under study"
+ecoSpold/childActivityDataset/flowData/intermediateExchange/uncertainty/pedigreeMatrix/@geographicalCorrelation,0,1,integer,,,1=Data from area under study
+ecoSpold/childActivityDataset/flowData/intermediateExchange/uncertainty/pedigreeMatrix/@reliability,0,1,integer,,,1=Verified data based on measurements
+ecoSpold/childActivityDataset/flowData/intermediateExchange/uncertainty/pedigreeMatrix/@temporalCorrelation,0,1,integer,,,1=Less than 3 years of difference to the time period of the dataset (fields 600-610)
+ecoSpold/childActivityDataset/flowData/intermediateExchange/uncertainty/triangular,0,1,,,,"Parameter are minValue, mostLikelyValue, maxValue."
+ecoSpold/childActivityDataset/flowData/intermediateExchange/uncertainty/triangular/@maxValue,0,1,TFloatNumber,,,Maximum value
+ecoSpold/childActivityDataset/flowData/intermediateExchange/uncertainty/triangular/@minValue,0,1,TFloatNumber,,,Minimum value
+ecoSpold/childActivityDataset/flowData/intermediateExchange/uncertainty/triangular/@mostLikelyValue,0,1,TFloatNumber,,,Mode
+ecoSpold/childActivityDataset/flowData/intermediateExchange/uncertainty/undefined,0,1,,,,"This ""distribution"" can be used to hold legacy data of the EcoSpold01 format which reused the minValue, maxValue and standardDeviation95 fields to store undefined distribution data."
+ecoSpold/childActivityDataset/flowData/intermediateExchange/uncertainty/undefined/@maxValue,0,1,TFloatNumber,,,Maximum value
+ecoSpold/childActivityDataset/flowData/intermediateExchange/uncertainty/undefined/@minValue,0,1,TFloatNumber,,,Minimum value
+ecoSpold/childActivityDataset/flowData/intermediateExchange/uncertainty/undefined/@standardDeviation95,0,1,TFloatNumber,,,"The value, extended from both sides of the mean, that would be necessary to cover 95% of the population"
+ecoSpold/childActivityDataset/flowData/intermediateExchange/uncertainty/uniform,0,1,,,,Uniform distribution of values between the minValue and the maxValue parameter. If the maxValue parameter is smaller than the minValue parameter their values will be swapped.
+ecoSpold/childActivityDataset/flowData/intermediateExchange/uncertainty/uniform/@maxValue,0,1,TFloatNumber,,,Maximum value
+ecoSpold/childActivityDataset/flowData/intermediateExchange/uncertainty/uniform/@minValue,0,1,TFloatNumber,,,Minimum value
+ecoSpold/childActivityDataset/flowData/intermediateExchange/unitName,0,n,TString40,,,Unit name of the amount.
+ecoSpold/childActivityDataset/flowData/intermediateExchange/unitName/#text,1,1,TBaseString40,,,
+ecoSpold/childActivityDataset/flowData/intermediateExchange/unitName/@xml:lang,0,1,,,,
+ecoSpold/childActivityDataset/flowData/parameter,0,n,TParameter,,,Ccomprises all parameters of the activity.
+ecoSpold/childActivityDataset/flowData/parameter/<any>,0,n,any,,,
+ecoSpold/childActivityDataset/flowData/parameter/@amount,0,1,TFloatNumber,,,The current value of the parameter.
+ecoSpold/childActivityDataset/flowData/parameter/@isCalculatedAmount,0,1,boolean,,,If true the value of the amount field is the calculated value of the mathematicalRelation.
+ecoSpold/childActivityDataset/flowData/parameter/@mathematicalRelation,0,1,TBaseString32000,,,"Defines a mathematical formula with references to values of flows, parameters or properties by variable names or REF function."
+ecoSpold/childActivityDataset/flowData/parameter/@parameterContextId,0,1,TUuid,,,Reference to the context of the parameter.
+ecoSpold/childActivityDataset/flowData/parameter/@parameterId,0,1,TUuid,,,A reference to a valid master data parameter.
+ecoSpold/childActivityDataset/flowData/parameter/@unitContextId,0,1,TUuid,,,Reference to the context of the unit. If this attribute is omitted the context of the dataset itself will be used instead.
+ecoSpold/childActivityDataset/flowData/parameter/@unitId,0,1,TUuid,,,Reference to the unit of the parameter amount.
+ecoSpold/childActivityDataset/flowData/parameter/@variableName,0,1,TVariableName,,,"The variable name is a short name for the exchange, used when refering to the exchange amount in mathematical relations (formulas). Variables may contain characters, numbers and underscores (_). Variable names must start with a character (a-z). Variable names are not case sensitive (calorific_Value equals Calorific_value)."
+ecoSpold/childActivityDataset/flowData/parameter/comment,0,n,TString32000,,,A general comment can be made about each individual parameter.
+ecoSpold/childActivityDataset/flowData/parameter/comment/#text,1,1,TBaseString32000,,,
+ecoSpold/childActivityDataset/flowData/parameter/comment/@xml:lang,0,1,,,,
+ecoSpold/childActivityDataset/flowData/parameter/name,0,n,TString80,,,Descriptive name of the parameter.
+ecoSpold/childActivityDataset/flowData/parameter/name/#text,1,1,TBaseString80,,,
+ecoSpold/childActivityDataset/flowData/parameter/name/@xml:lang,0,1,,,,
+ecoSpold/childActivityDataset/flowData/parameter/uncertainty,0,1,TUncertainty,,,Uncertainty of the parameter amount.
+ecoSpold/childActivityDataset/flowData/parameter/uncertainty/<any>,0,n,any,,,
+ecoSpold/childActivityDataset/flowData/parameter/uncertainty/beta,0,1,,,,"Beta distribution using minValue (a), maxValue (b) and mostFrequentValue (m) parameters to calculate the two shape parameters of the underlying Gamma distributions. The parameters must follow this condition: ((a <= m) and (m <= b)) or (a = b). The shape values will be calculated by these formulas: Shape1 = 1 + 4 * ((m-a) / (b-a)). Shape2 = 6 - Shape1."
+ecoSpold/childActivityDataset/flowData/parameter/uncertainty/beta/@maxValue,0,1,TFloatNumber,,,Maximum value (b)
+ecoSpold/childActivityDataset/flowData/parameter/uncertainty/beta/@minValue,0,1,TFloatNumber,,,Minimum value (a)
+ecoSpold/childActivityDataset/flowData/parameter/uncertainty/beta/@mostFrequentValue,0,1,TFloatNumber,,,Most Frequent value (m)
+ecoSpold/childActivityDataset/flowData/parameter/uncertainty/binomial,0,1,,,,Binomial distribution using n and p parameter.
+ecoSpold/childActivityDataset/flowData/parameter/uncertainty/binomial/@n,0,1,integer,,,Number of independant trials
+ecoSpold/childActivityDataset/flowData/parameter/uncertainty/binomial/@p,0,1,TFloatNumber,,,Probability of success in each trial
+ecoSpold/childActivityDataset/flowData/parameter/uncertainty/comment,0,n,TString32000,,,A general comment can be made about each uncertainty information
+ecoSpold/childActivityDataset/flowData/parameter/uncertainty/comment/#text,1,1,TBaseString32000,,,
+ecoSpold/childActivityDataset/flowData/parameter/uncertainty/comment/@xml:lang,0,1,,,,
+ecoSpold/childActivityDataset/flowData/parameter/uncertainty/gamma,0,1,,,,Gamma distribution using scale and shape parameter. Absolute values of the values entered here will be used. The value of the minimum parameter will be added to all samples.
+ecoSpold/childActivityDataset/flowData/parameter/uncertainty/gamma/@minValue,0,1,TFloatNumber,,,Minimum value (location parameter)
+ecoSpold/childActivityDataset/flowData/parameter/uncertainty/gamma/@scale,0,1,TFloatNumber,,,Scale parameter
+ecoSpold/childActivityDataset/flowData/parameter/uncertainty/gamma/@shape,0,1,TFloatNumber,,,Shape parameter
+ecoSpold/childActivityDataset/flowData/parameter/uncertainty/lognormal,0,1,,,,"The Lognormal-distribution with average value μ (Mu parameter) and variance σ (Variance parameter) is a Normal-distribution, shaping the natural logarithm of the characteristic values ln(x) instead of x-values."
+ecoSpold/childActivityDataset/flowData/parameter/uncertainty/lognormal/<any>,0,n,any,,,
+ecoSpold/childActivityDataset/flowData/parameter/uncertainty/lognormal/@meanValue,0,1,TFloatNumber,,,Geometric mean
+ecoSpold/childActivityDataset/flowData/parameter/uncertainty/lognormal/@mu,0,1,TFloatNumber,,,Arithmetic mean of the underlying normal distribution
+ecoSpold/childActivityDataset/flowData/parameter/uncertainty/lognormal/@variance,0,1,TFloatNumber,,,Unbiased variance of the underlying normal distribution
+ecoSpold/childActivityDataset/flowData/parameter/uncertainty/lognormal/@varianceWithPedigreeUncertainty,0,1,TFloatNumber,,,"Unbiased variance of the underlying normal distribution, basic uncertainty with pedigree uncertainty"
+ecoSpold/childActivityDataset/flowData/parameter/uncertainty/normal,0,1,,,,"Normal (also known as ""Gaussian"") distribution. It is a family of distributions of the same general form, differing in their location and scale parameters: the mean (""MeanValue"") and standard deviation (""Deviation""), respectively."
+ecoSpold/childActivityDataset/flowData/parameter/uncertainty/normal/<any>,0,n,any,,,
+ecoSpold/childActivityDataset/flowData/parameter/uncertainty/normal/@meanValue,0,1,TFloatNumber,,,Arithemtic mean
+ecoSpold/childActivityDataset/flowData/parameter/uncertainty/normal/@variance,0,1,TFloatNumber,,,Unbiased variance
+ecoSpold/childActivityDataset/flowData/parameter/uncertainty/normal/@varianceWithPedigreeUncertainty,0,1,TFloatNumber,,,"Unbiased variance, basic uncertainty with pedigree uncertainty"
+ecoSpold/childActivityDataset/flowData/parameter/uncertainty/pedigreeMatrix,0,1,,,,"The data quality indicators provides a qualitative assessment of data quality. This can be converted to a quantitative additional uncertainty, which can be added to the basic uncertainty. The pedigreeMatrix element groups the 5 data quality indicators and contains no data itself."
+ecoSpold/childActivityDataset/flowData/parameter/uncertainty/pedigreeMatrix/@completeness,0,1,integer,,,1=Representative data from all sites relevant for the market considered over an adequate period to even out normal fluctuations
+ecoSpold/childActivityDataset/flowData/parameter/uncertainty/pedigreeMatrix/@furtherTechnologyCorrelation,0,1,integer,,,"1=Data from enterprises, processes and materials under study"
+ecoSpold/childActivityDataset/flowData/parameter/uncertainty/pedigreeMatrix/@geographicalCorrelation,0,1,integer,,,1=Data from area under study
+ecoSpold/childActivityDataset/flowData/parameter/uncertainty/pedigreeMatrix/@reliability,0,1,integer,,,1=Verified data based on measurements
+ecoSpold/childActivityDataset/flowData/parameter/uncertainty/pedigreeMatrix/@temporalCorrelation,0,1,integer,,,1=Less than 3 years of difference to the time period of the dataset (fields 600-610)
+ecoSpold/childActivityDataset/flowData/parameter/uncertainty/triangular,0,1,,,,"Parameter are minValue, mostLikelyValue, maxValue."
+ecoSpold/childActivityDataset/flowData/parameter/uncertainty/triangular/@maxValue,0,1,TFloatNumber,,,Maximum value
+ecoSpold/childActivityDataset/flowData/parameter/uncertainty/triangular/@minValue,0,1,TFloatNumber,,,Minimum value
+ecoSpold/childActivityDataset/flowData/parameter/uncertainty/triangular/@mostLikelyValue,0,1,TFloatNumber,,,Mode
+ecoSpold/childActivityDataset/flowData/parameter/uncertainty/undefined,0,1,,,,"This ""distribution"" can be used to hold legacy data of the EcoSpold01 format which reused the minValue, maxValue and standardDeviation95 fields to store undefined distribution data."
+ecoSpold/childActivityDataset/flowData/parameter/uncertainty/undefined/@maxValue,0,1,TFloatNumber,,,Maximum value
+ecoSpold/childActivityDataset/flowData/parameter/uncertainty/undefined/@minValue,0,1,TFloatNumber,,,Minimum value
+ecoSpold/childActivityDataset/flowData/parameter/uncertainty/undefined/@standardDeviation95,0,1,TFloatNumber,,,"The value, extended from both sides of the mean, that would be necessary to cover 95% of the population"
+ecoSpold/childActivityDataset/flowData/parameter/uncertainty/uniform,0,1,,,,Uniform distribution of values between the minValue and the maxValue parameter. If the maxValue parameter is smaller than the minValue parameter their values will be swapped.
+ecoSpold/childActivityDataset/flowData/parameter/uncertainty/uniform/@maxValue,0,1,TFloatNumber,,,Maximum value
+ecoSpold/childActivityDataset/flowData/parameter/uncertainty/uniform/@minValue,0,1,TFloatNumber,,,Minimum value
+ecoSpold/childActivityDataset/flowData/parameter/unitName,0,n,TString40,,,Unit name of the parameter amount.
+ecoSpold/childActivityDataset/flowData/parameter/unitName/#text,1,1,TBaseString40,,,
+ecoSpold/childActivityDataset/flowData/parameter/unitName/@xml:lang,0,1,,,,
+ecoSpold/childActivityDataset/modellingAndValidation,0,1,TModellingAndValidation,,,Contains metainformation about how unit processes are modelled and about the review/validation of the dataset.
+ecoSpold/childActivityDataset/modellingAndValidation/<any>,0,n,any,,,
+ecoSpold/childActivityDataset/modellingAndValidation/representativeness,0,1,TRepresentativeness,,,Contains information about the representativeness of the unit process data (meta information and flow data).
+ecoSpold/childActivityDataset/modellingAndValidation/representativeness/<any>,0,n,any,,,
+ecoSpold/childActivityDataset/modellingAndValidation/representativeness/@percent,0,1,TPercent,,,"Percent of data sampled out of the total that the activity is intended to represent (as given by the fields under Geography, Technology and Time Period)."
+ecoSpold/childActivityDataset/modellingAndValidation/representativeness/@systemModelContextId,0,1,TUuid,,,Reference to the context of the system model.
+ecoSpold/childActivityDataset/modellingAndValidation/representativeness/@systemModelId,0,1,TUuid,,,"The system model describes how activity datasets are linked to form product systems. Some options in the ecoinvent network are 'undefined', 'attributional, average current suppliers, revenue allocation', 'consequential, small-scale, long-term decisions'."
+ecoSpold/childActivityDataset/modellingAndValidation/representativeness/extrapolations,0,n,TString32000,,,"Describes extrapolations of data from another time period, another geographical area or another technology and the way these extrapolations have been carried out."
+ecoSpold/childActivityDataset/modellingAndValidation/representativeness/extrapolations/#text,1,1,TBaseString32000,,,
+ecoSpold/childActivityDataset/modellingAndValidation/representativeness/extrapolations/@xml:lang,0,1,,,,
+ecoSpold/childActivityDataset/modellingAndValidation/representativeness/samplingProcedure,0,n,TString32000,,,"Text describing the sampling and calculation procedures applied for quantifying the exchanges. Reports whether the sampling procedure for particular elementary and intermediate exchanges differ from the general procedure. Mentions possible problems in combining different sampling procedures.Text and image fields are list of text, imageUri and variable elements. The text and imageUri elements can used to describe the current section and they can be combined in any order given by their index attribute. Text variables are defined by the variable elements, which may be used in the text as {{variablename}}. If a parent text field includes a variable, this variable may be redefined by the child activity dataset while keeping the rest of the parent text intact. This allows easy changes of text parts in child processes."
+ecoSpold/childActivityDataset/modellingAndValidation/representativeness/samplingProcedure/#text,1,1,TBaseString32000,,,
+ecoSpold/childActivityDataset/modellingAndValidation/representativeness/samplingProcedure/@xml:lang,0,1,,,,
+ecoSpold/childActivityDataset/modellingAndValidation/representativeness/systemModelName,0,n,TString120,,,This is the plaintext value of the referenced system model (field 3000).
+ecoSpold/childActivityDataset/modellingAndValidation/representativeness/systemModelName/#text,1,1,TBaseString120,,,
+ecoSpold/childActivityDataset/modellingAndValidation/representativeness/systemModelName/@xml:lang,0,1,,,,
+ecoSpold/childActivityDataset/modellingAndValidation/review,0,n,TReview,,,Contains information about the reviewers' comments on the dataset content.
+ecoSpold/childActivityDataset/modellingAndValidation/review/<any>,0,n,any,,,
+ecoSpold/childActivityDataset/modellingAndValidation/review/@reviewDate,0,1,date,,,Date of validation or review.
+ecoSpold/childActivityDataset/modellingAndValidation/review/@reviewedMajorRelease,0,1,integer,,,The dataset version validated or reviewed. Refers to 3800.
+ecoSpold/childActivityDataset/modellingAndValidation/review/@reviewedMajorRevision,0,1,integer,,,The dataset version validated or reviewed. Refers to 3810.
+ecoSpold/childActivityDataset/modellingAndValidation/review/@reviewedMinorRelease,0,1,integer,,,The dataset version validated or reviewed. Refers to 3805.
+ecoSpold/childActivityDataset/modellingAndValidation/review/@reviewedMinorRevision,0,1,integer,,,The dataset version validated or reviewed. Refers to 3815.
+ecoSpold/childActivityDataset/modellingAndValidation/review/@reviewerContextId,0,1,TUuid,,,Reference to the context of the reviewer.
+ecoSpold/childActivityDataset/modellingAndValidation/review/@reviewerEmail,0,1,TBaseString80,,,Complete email address of the person.
+ecoSpold/childActivityDataset/modellingAndValidation/review/@reviewerId,0,1,TUuid,,,Indicates the person who carried out the review.
+ecoSpold/childActivityDataset/modellingAndValidation/review/@reviewerName,0,1,TBaseString40,,,Name and surname of the person.
+ecoSpold/childActivityDataset/modellingAndValidation/review/details,0,1,TTextAndImage,,,"Text and image field for the comment of the reviewer of the dataset. Text and image fields are list of text, imageUri and variable elements. The text and imageUri elements can used to describe the current section and they can be combined in any order given by their index attribute. Text variables are defined by the variable elements, which may be used in the text as {{variablename}}. If a parent text field includes a variable, this variable may be redefined by the child activity dataset while keeping the rest of the parent text intact. This allows easy changes of text parts in child processes."
+ecoSpold/childActivityDataset/modellingAndValidation/review/details/<any>,0,n,any,,,
+ecoSpold/childActivityDataset/modellingAndValidation/review/details/imageUrl,0,1,,,,Can be used to mix images between texts. Its index attribute is used to enforce a specific order of text and image elements.
+ecoSpold/childActivityDataset/modellingAndValidation/review/details/imageUrl/#text,1,1,anyURI,,,
+ecoSpold/childActivityDataset/modellingAndValidation/review/details/imageUrl/@index,0,1,integer,,,
+ecoSpold/childActivityDataset/modellingAndValidation/review/details/text,0,1,TIndexedString32000,,,Free text used to describe the current section. Its index attribute is used to enforce a specific order of text and image elements.
+ecoSpold/childActivityDataset/modellingAndValidation/review/details/text/#text,1,1,TBaseString32000,,,
+ecoSpold/childActivityDataset/modellingAndValidation/review/details/text/@index,0,1,integer,,,
+ecoSpold/childActivityDataset/modellingAndValidation/review/details/text/@xml:lang,0,1,,,,
+ecoSpold/childActivityDataset/modellingAndValidation/review/details/variable,0,1,TNamedString32000,,,Defines a varible name and its value used in a text element in this section. These can be overriden by derived datasets to change the value of variables.
+ecoSpold/childActivityDataset/modellingAndValidation/review/details/variable/#text,1,1,TBaseString32000,,,
+ecoSpold/childActivityDataset/modellingAndValidation/review/details/variable/@name,0,1,TBaseString40,,,
+ecoSpold/childActivityDataset/modellingAndValidation/review/details/variable/@xml:lang,0,1,,,,
+ecoSpold/childActivityDataset/modellingAndValidation/review/otherDetails,0,n,TString32000,,,"Contains further information from the review process, e.g. on smaller corrections added after the first publication of the dataset."
+ecoSpold/childActivityDataset/modellingAndValidation/review/otherDetails/#text,1,1,TBaseString32000,,,
+ecoSpold/childActivityDataset/modellingAndValidation/review/otherDetails/@xml:lang,0,1,,,,

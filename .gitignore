@@ -1,0 +1,13 @@
+# Third-party material: kept locally, not redistributed (see README.md)
+/software/
+/literature/
+/mappings/Mapping_ES2ILCD.xlsx
+
+# Licensed datasets for usage analysis (planned)
+/data/
+
+# Local tooling and OS files
+/.claude/
+.DS_Store
+__pycache__/
+*.pyc

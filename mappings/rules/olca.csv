@@ -1,0 +1,340 @@
+dataset,pattern,target,relation,note
+,Entity,,structural,abstract base class of the openLCA model; no content
+,Entity\.@type,,structural,serialisation plumbing: JSON-LD type; fixed by the schema class (applies to all subclasses)
+,RefEntity,Resource,exact,abstract base of all identifiable entities
+,RefEntity\.@id,Resource.id,exact,"declared once, applies to all RefEntity/RootEntity subclasses"
+,RefEntity\.name,Resource.name,exact,applies to all subclasses; in a Ref it is a label of the referenced resource; for Parameter the name is also the formula variable name (Measure.variable_name)
+,RefEntity\.description,Resource.description,exact,applies to all subclasses
+,RootEntity,Resource;DatasetRecord,close,a stand-alone data set: split into the Resource and its DatasetRecord (Resource.record); applies to all root entity types
+,RootEntity\.category,Resource.classifications;Classification.path,close,'/'-separated category path → list of concepts (top level first) in a per-model-type olca category scheme; applies to all subclasses
+,RootEntity\.lastChange,DatasetRecord.modified,exact,applies to all subclasses
+,RootEntity\.tags,Resource.tags,exact,applies to all subclasses
+,RootEntity\.version,DatasetRecord.version,exact,MAJOR.MINOR.PATCH with optional leading zeros; normalise (01.00.00 = 1.0.0); applies to all subclasses
+,RootEntity\.library,DatasetRecord.library,exact,service-API only; applies to all subclasses
+,RootEntity\.otherProperties,Resource.extensions,related,format extension point; arbitrary JSON; applies to all subclasses
+,Ref,,structural,reference construct; each Ref-typed field maps to the schema Ref[T] field that holds it; @id → the IRI
+,Ref\.category,Resource.classifications,label,category path of the referenced entity
+,Ref\.refUnit,FlowObject.reference_unit;ImpactCategory.reference_unit;QuantityKind.default_unit,label,"reference unit name of the referenced flow, impact category or flow property"
+,Ref\.location,Location.code,label,location name or code of the referenced process or flow
+,Ref\.flowType,FlowObject.flow_type,label,flow type of the referenced flow
+,Ref\.processType,Activity.activity_kind,label,process type of the referenced process
+,Ref\.library,DatasetRecord.library,label,library of the referenced data set (service APIs only)
+,ExchangeRef,,structural,reference construct for an exchange within a process; the using field maps to a Ref[Flow] field
+,ExchangeRef\.internalId,Flow.internal_id,close,int → string; together with the process reference identifies the schema Flow (IRI of the Ref[Flow])
+,ModelType,,structural,"enum of root entity types; corresponds to schema classes, not to data values (not used by any property in olca-schema)"
+,Actor,Agent,exact,person or organisation; olca has no person/organisation kind
+,Actor\.address,Agent.contact;ContactPoint.address,exact,
+,Actor\.city,ContactPoint.city,exact,
+,Actor\.country,ContactPoint.country,exact,
+,Actor\.email,ContactPoint.email,exact,
+,Actor\.telefax,ContactPoint.telefax,exact,
+,Actor\.telephone,ContactPoint.telephone,exact,
+,Actor\.website,ContactPoint.website,exact,
+,Actor\.zipCode,ContactPoint.postal_code,exact,
+,Source,Source,exact,
+,Source\.externalFile,Source.file,exact,relative or absolute URL of the attached file
+,Source\.textReference,Source.citation,exact,full text reference
+,Source\.url,Source.url,exact,
+,Source\.year,Source.year,exact,
+,Location,Location,exact,
+,Location\.code,Location.code,exact,
+,Location\.latitude,Location.latitude,exact,
+,Location\.longitude,Location.longitude,exact,
+,Location\.geometry,Location.geometry,close,"GeoJSON object → geometry literal; schema term is geo:asWKT, so conversion to WKT (or use geo:asGeoJSON)"
+,UnitGroup,UnitGroup,exact,
+,UnitGroup\.defaultFlowProperty,UnitGroup.default_quantity,exact,
+,UnitGroup\.units,UnitGroup.units,exact,
+,Unit,Unit,exact,"olca Unit is a RefEntity (id, name, description), not a root entity"
+,Unit\.conversionFactor,Unit.factor_to_reference,exact,conversion factor to the reference unit of the unit group
+,Unit\.isRefUnit,Unit.is_reference;UnitGroup.reference_unit,close,true → also set UnitGroup.reference_unit to this unit
+,Unit\.synonyms,Resource.synonyms,exact,
+,FlowProperty,QuantityKind,exact,
+,FlowProperty\.flowPropertyType,QuantityKind.kind,close,enum → concept in scheme 'flow property types'
+,FlowProperty\.unitGroup,QuantityKind.unit_group,exact,
+,FlowPropertyType,QuantityKind.kind,close,"enum → concept (ECONOMIC_QUANTITY, PHYSICAL_QUANTITY)"
+,FlowPropertyFactor,PropertyValue,exact,
+,FlowPropertyFactor\.conversionFactor,PropertyValue.amount;Measure.value,close,amount of this flow property (in its unit group's reference unit) per reference unit of the flow's reference flow property; reference property has 1.0
+,FlowPropertyFactor\.isRefFlowProperty,PropertyValue.is_reference;FlowObject.reference_quantity,close,true → also set FlowObject.reference_quantity
+,FlowPropertyFactor\.flowProperty,PropertyValue.quantity,exact,
+,Flow,FlowObject,exact,"olca Flow is the thing that flows (schema FlowObject), not the schema Flow"
+,Flow\.cas,FlowObject.cas_number,exact,
+,Flow\.flowProperties,FlowObject.properties,exact,
+,Flow\.flowType,FlowObject.flow_type,close,enum → concept in scheme 'flow types'
+,Flow\.formula,FlowObject.formula,exact,chemical formula
+,Flow\.isInfrastructureFlow,FlowObject.is_infrastructure,exact,
+,Flow\.location,FlowObject.location,exact,
+,Flow\.synonyms,Resource.synonyms,close,one packed string → split on ';' into LangStrings
+,FlowType,FlowObject.flow_type,close,"enum → concept (ELEMENTARY_FLOW, PRODUCT_FLOW, WASTE_FLOW) in scheme 'flow types'"
+,Process,Activity,exact,
+,Process\.allocationFactors,Activity.allocation;Allocation.factors,exact,
+,Process\.defaultAllocationMethod,Allocation.default_method,close,enum → concept in scheme 'allocation methods'
+,Process\.exchanges,Activity.flows,exact,
+,Process\.lastInternalId,,structural,bookkeeping counter for exchange internal IDs; no content
+,Process\.location,Activity.geography;Geography.location,exact,
+,Process\.parameters,Activity.parameters,exact,process-scope parameters
+,Process\.processDocumentation,,structural,"container; its fields map to DatasetRecord, Purpose, Publication, Representativeness, Completeness, ModellingApproach, Technology, TimeExtent, Geography"
+,Process\.processType,Activity.activity_kind,close,enum → concept in scheme 'activity kinds'
+,Process\.dqSystem,Activity.dq_system,exact,
+,Process\.exchangeDqSystem,Activity.flow_dq_system,exact,
+,Process\.socialDqSystem,Activity.social_dq_system,exact,
+,Process\.dqEntry,Activity.data_quality;QualityScore.value,close,vector '(1;3;2;5;1)' → one QualityScore per position; indicator = the indicator at that position of Process.dqSystem
+,Process\.isInfrastructureProcess,Activity.is_infrastructure,exact,
+,Process\.socialAspects,Activity.social_aspects,exact,
+,ProcessType,Activity.activity_kind,close,"enum → concept (LCI_RESULT, UNIT_PROCESS) in scheme 'activity kinds'"
+,ProcessDocumentation,,structural,container of process documentation; fields map to the documentation modules of Activity and its DatasetRecord
+,ProcessDocumentation\.completenessDescription,Activity.completeness;Completeness.description,exact,free text; olca-schema gives no definition
+,ProcessDocumentation\.creationDate,DatasetRecord.created,exact,
+,ProcessDocumentation\.dataCollectionDescription,Activity.representativeness;Representativeness.data_collection,exact,olca-schema gives no definition; may be used for the data collection period (TimeExtent.data_collection_period) in practice - uncertain
+,ProcessDocumentation\.dataDocumentor,DatasetRecord.attributions;Attribution.agent,close,Ref[Actor] → Attribution with role 'documentor'
+,ProcessDocumentation\.dataGenerator,DatasetRecord.attributions;Attribution.agent,close,Ref[Actor] → Attribution with role 'data generator'
+,ProcessDocumentation\.dataSelectionDescription,Representativeness.data_selection,exact,
+,ProcessDocumentation\.dataSetOwner,DatasetRecord.attributions;Attribution.agent,close,Ref[Actor] → Attribution with role 'owner'
+,ProcessDocumentation\.dataTreatmentDescription,Representativeness.data_treatment,exact,
+,ProcessDocumentation\.geographyDescription,Activity.geography;Geography.description,close,plain string → RichText
+,ProcessDocumentation\.intendedApplication,DatasetRecord.purpose;Purpose.intended_applications,exact,
+,ProcessDocumentation\.inventoryMethodDescription,Activity.modelling;ModellingApproach.description,exact,
+,ProcessDocumentation\.isCopyrightProtected,DatasetRecord.publication;Publication.copyright,exact,
+,ProcessDocumentation\.modelingConstantsDescription,ModellingApproach.modelling_constants,exact,
+,ProcessDocumentation\.projectDescription,Purpose.project,exact,
+,ProcessDocumentation\.publication,Publication.published_in;SourceUse.source,close,Ref[Source] wrapped in a SourceUse (no pages)
+,ProcessDocumentation\.restrictionsDescription,Publication.access_restrictions,exact,olca-schema gives no definition; read as access and use restrictions - uncertain
+,ProcessDocumentation\.samplingDescription,Representativeness.sampling,close,plain string → RichText
+,ProcessDocumentation\.sources,Representativeness.data_sources;SourceUse.source,close,each Ref[Source] wrapped in a SourceUse (no pages)
+,ProcessDocumentation\.technologyDescription,Activity.technology;Technology.description,close,plain string → RichText
+,ProcessDocumentation\.timeDescription,Activity.time;TimeExtent.description,close,plain string → RichText
+,ProcessDocumentation\.validFrom,TimeExtent.start,exact,start of the time period the process data are valid for (not dataset validity)
+,ProcessDocumentation\.validUntil,TimeExtent.end,exact,end of the time period the process data are valid for; not ILCD 'data set valid until' (TimeExtent.valid_until) - olca-schema gives no definition
+,ProcessDocumentation\.useAdvice,Purpose.use_advice,exact,
+,ProcessDocumentation\.flowCompleteness,Completeness.per_topic,exact,list of AspectValue key/value pairs
+,ProcessDocumentation\.complianceDeclarations,DatasetRecord.compliance,exact,
+,ProcessDocumentation\.reviews,DatasetRecord.reviews,exact,
+,AspectValue,CompletenessStatement;ComplianceAspect;Review.assessment,related,"generic key/value pair; target depends on the using field (flowCompleteness → CompletenessStatement, ComplianceDeclaration.aspects → ComplianceAspect, Review.assessment → dict entry)"
+,AspectValue\.aspect,CompletenessStatement.topic;ComplianceAspect.aspect;Review.assessment,close,"free string → concept (or dict key for Review.assessment), depending on context"
+,AspectValue\.value,CompletenessStatement.value;ComplianceAspect.value;Review.assessment,close,"free string → concept (or dict value for Review.assessment), depending on context"
+,Review,Review,exact,
+,Review\.reviewType,Review.review_type,close,free string (no enum in olca) → concept in scheme 'review types'
+,Review\.scopes,Review.scopes,exact,
+,Review\.details,Review.details,close,plain string → RichText
+,Review\.report,Review.report,exact,
+,Review\.assessment,Review.assessment,close,list of AspectValue → dict aspect → value
+,Review\.reviewers,Review.reviewers,exact,
+,ReviewScope,ReviewScope,exact,
+,ReviewScope\.name,ReviewScope.scope,close,free string → concept in scheme 'review scopes'
+,ReviewScope\.methods,ReviewScope.methods,close,free strings → concepts in scheme 'review methods'
+,ComplianceDeclaration,ComplianceDeclaration,exact,
+,ComplianceDeclaration\.system,ComplianceDeclaration.system,exact,
+,ComplianceDeclaration\.comment,ComplianceDeclaration.comment,exact,
+,ComplianceDeclaration\.aspects,ComplianceDeclaration.aspects,exact,list of AspectValue
+,Exchange,Flow,exact,olca Exchange = schema Flow (a quantity of a flow object in an activity)
+,Exchange\.amount,Flow.amount;Measure.value,exact,
+,Exchange\.amountFormula,Measure.formula;Formula.expression,close,formula text; Formula.language = 'olca'
+,Exchange\.baseUncertainty,LogNormal.variance,related,undocumented in olca-schema; presumably the basic uncertainty used with the exchange dqEntry to derive a distribution (pedigree approach); exact definition and unit (variance vs GSD) uncertain
+,Exchange\.costFormula,Flow.cost;Measure.formula;Formula.expression,close,cost formula text; Formula.language = 'olca'
+,Exchange\.costValue,Flow.cost;Measure.value,exact,
+,Exchange\.currency,Flow.cost;Measure.unit,close,Ref[Currency] as the unit of the cost measure (Currency ⊑ om:Unit)
+,Exchange\.defaultProvider,Flow.provider,exact,only a default; product systems may link other providers
+,Exchange\.description,Flow.comment,exact,
+,Exchange\.dqEntry,Flow.data_quality;QualityScore.value,close,vector '(1;3;2;5;1)' → one QualityScore per position; indicator = the indicator at that position of Process.exchangeDqSystem
+,Exchange\.flow,Flow.flow_object,exact,
+,Exchange\.flowProperty,Measure.quantity,exact,
+,Exchange\.internalId,Flow.internal_id,close,int → string
+,Exchange\.isAvoidedProduct,Flow.is_avoided,exact,note: avoided products are stored with isInput=true (see isInput)
+,Exchange\.isInput,Flow.direction,close,"true → INPUT, false → OUTPUT; for avoided products/wastes the direction follows olca's linking logic (avoided product = input), not the UI display"
+,Exchange\.isQuantitativeReference,Flow.is_reference;QuantitativeReference.flows,close,true → Flow.is_reference and add the flow to Activity.quantitative_reference.flows
+,Exchange\.location,Flow.location,exact,
+,Exchange\.uncertainty,Measure.uncertainty,exact,
+,Exchange\.unit,Measure.unit,exact,
+,Uncertainty,Distribution,close,one class for all types → Distribution subclass chosen by distributionType
+,Uncertainty\.distributionType,Measure.uncertainty,close,"LOG_NORMAL → LogNormal, NORMAL → Normal, TRIANGLE → Triangular, UNIFORM → Uniform (class of the distribution)"
+,Uncertainty\.geomMean,LogNormal.geometric_mean,exact,
+,Uncertainty\.geomSd,LogNormal.geometric_sd,exact,"geometric standard deviation exp(sigma), not squared (unlike ILCD)"
+,Uncertainty\.maximum,Triangular.maximum;Uniform.maximum,exact,
+,Uncertainty\.mean,Normal.mean,exact,arithmetic mean
+,Uncertainty\.minimum,Triangular.minimum;Uniform.minimum,exact,
+,Uncertainty\.mode,Triangular.mode,exact,
+,Uncertainty\.sd,Normal.sd,exact,arithmetic standard deviation
+,UncertaintyType,Measure.uncertainty,close,enum → class of the distribution (scheme 'uncertainty types')
+,AllocationFactor,AllocationFactor,exact,
+,AllocationFactor\.allocationType,AllocationFactor.method,close,enum → concept in scheme 'allocation methods'
+,AllocationFactor\.exchange,AllocationFactor.applies_to,close,one ExchangeRef (causal allocation only) → one-element list; missing = all non-product flows
+,AllocationFactor\.formula,AllocationFactor.fraction;Measure.formula;Formula.expression,close,formula text; Formula.language = 'olca'
+,AllocationFactor\.product,AllocationFactor.product,exact,the product flow object (olca Flow); the exchange is AllocationFactor.co_product
+,AllocationFactor\.value,AllocationFactor.fraction;Measure.value,exact,fraction 0..1
+,AllocationType,Allocation.default_method;AllocationFactor.method;ProjectVariant.allocation_method,close,enum → concept in scheme 'allocation methods'
+,Parameter,Parameter,exact,name (RefEntity.name) is the formula variable name
+,Parameter\.formula,Parameter.value;Measure.formula;Formula.expression,close,formula text; Formula.language = 'olca'; only dependent parameters
+,Parameter\.isInputParameter,Parameter.is_input,exact,
+,Parameter\.parameterScope,Parameter.scope,close,enum → concept in scheme 'parameter scopes'
+,Parameter\.uncertainty,Parameter.value;Measure.uncertainty,exact,input parameters only
+,Parameter\.value,Parameter.value;Measure.value,exact,
+,ParameterScope,Parameter.scope,close,"enum → concept (PROCESS_SCOPE, IMPACT_SCOPE, GLOBAL_SCOPE) in scheme 'parameter scopes'"
+,ParameterRedef,ParameterRedefinition,exact,
+,ParameterRedef\.context,ParameterRedefinition.context,exact,process or LCIA method/category; none = global
+,ParameterRedef\.description,ParameterRedefinition.description,exact,
+,ParameterRedef\.isProtected,ParameterRedefinition.is_protected,exact,
+,ParameterRedef\.name,ParameterRedefinition.name,exact,
+,ParameterRedef\.uncertainty,ParameterRedefinition.value;Measure.uncertainty,exact,
+,ParameterRedef\.value,ParameterRedefinition.value;Measure.value,exact,
+,ParameterRedefSet,ParameterSet,exact,
+,ParameterRedefSet\.description,ParameterSet.description,exact,
+,ParameterRedefSet\.isBaseline,ParameterSet.is_baseline,exact,
+,ParameterRedefSet\.name,ParameterSet.name,exact,
+,ParameterRedefSet\.parameters,ParameterSet.parameters,exact,
+,DQSystem,DQSystem,exact,
+,DQSystem\.hasUncertainties,DQSystem.has_uncertainties,exact,
+,DQSystem\.source,DQSystem.source,exact,
+,DQSystem\.indicators,DQSystem.indicators,exact,
+,DQIndicator,DQIndicator,exact,
+,DQIndicator\.name,DQIndicator.name,exact,
+,DQIndicator\.position,DQIndicator.position,exact,
+,DQIndicator\.scores,DQIndicator.scores,exact,
+,DQScore,DQScoreDefinition,exact,
+,DQScore\.description,DQScoreDefinition.description,exact,
+,DQScore\.label,DQScoreDefinition.label,exact,
+,DQScore\.position,DQScoreDefinition.position,exact,
+,DQScore\.uncertainty,DQScoreDefinition.uncertainty,exact,
+,ImpactMethod,ImpactMethod,exact,
+,ImpactMethod\.code,ImpactMethod.code,exact,
+,ImpactMethod\.impactCategories,ImpactMethod.categories,exact,
+,ImpactMethod\.nwSets,ImpactMethod.nw_sets,exact,
+,ImpactMethod\.source,ImpactMethod.source,exact,
+,ImpactCategory,ImpactCategory,exact,
+,ImpactCategory\.code,ImpactCategory.code,exact,
+,ImpactCategory\.impactFactors,ImpactCategory.factors,exact,
+,ImpactCategory\.parameters,ImpactCategory.parameters,exact,impact-scope parameters
+,ImpactCategory\.refUnit,ImpactCategory.reference_unit,exact,"unit name as string, e.g. 'kg CO2-eq.'"
+,ImpactCategory\.direction,ImpactCategory.direction,exact,
+,ImpactCategory\.source,ImpactCategory.source,exact,
+,ImpactFactor,CharacterisationFactor,exact,direction is taken from ImpactCategory.direction
+,ImpactFactor\.flow,CharacterisationFactor.flow_object,exact,
+,ImpactFactor\.flowProperty,Measure.quantity,exact,quantity of the flow the factor is related to
+,ImpactFactor\.location,CharacterisationFactor.location,exact,
+,ImpactFactor\.unit,Measure.unit,exact,flow unit the factor is related to (denominator unit)
+,ImpactFactor\.value,CharacterisationFactor.value;Measure.value,exact,
+,ImpactFactor\.formula,Measure.formula;Formula.expression,close,formula text; Formula.language = 'olca'
+,ImpactFactor\.uncertainty,Measure.uncertainty,exact,
+,Direction,Direction;ImpactCategory.direction,close,enum INPUT/OUTPUT → Direction.INPUT/OUTPUT
+,NwSet,NwSet,exact,olca NwSet is a RefEntity embedded in its ImpactMethod
+,NwSet\.factors,NwSet.factors,exact,
+,NwSet\.weightedScoreUnit,NwSet.weighted_score_unit,exact,
+,NwFactor,NwFactor,exact,
+,NwFactor\.impactCategory,NwFactor.category,exact,
+,NwFactor\.normalisationFactor,NwFactor.normalisation,exact,
+,NwFactor\.weightingFactor,NwFactor.weighting,exact,
+,ProductSystem,LifeCycleModel,exact,
+,ProductSystem\.parameterSets,LifeCycleModel.parameter_sets,exact,
+,ProductSystem\.processLinks,LifeCycleModel.links,exact,
+,ProductSystem\.processes,LifeCycleModel.instances;ActivityInstance.activity,close,list of Refs → one ActivityInstance per process; refs may also be sub-systems or results (ActivityInstance.activity allows both)
+,ProductSystem\.refExchange,LifeCycleModel.reference_flow,close,ExchangeRef (internalId in refProcess) → Ref[Flow]
+,ProductSystem\.refProcess,LifeCycleModel.reference_activity,exact,
+,ProductSystem\.targetAmount,LifeCycleModel.target_amount;Measure.value,exact,
+,ProductSystem\.targetFlowProperty,Measure.quantity,exact,
+,ProductSystem\.targetUnit,Measure.unit,exact,
+,ProductSystem\.analysisGroups,LifeCycleModel.groups,exact,
+,ProcessLink,ActivityLink,exact,
+,ProcessLink\.exchange,ActivityLink.consumer_flow,close,ExchangeRef (internalId in the linked process) → Ref[Flow]
+,ProcessLink\.flow,ActivityLink.flow_object,exact,
+,ProcessLink\.process,ActivityLink.consumer,close,Ref[Process] → the ActivityInstance of that process in the model
+,ProcessLink\.provider,ActivityLink.provider,close,"Ref to the provider process, product system or result → its ActivityInstance"
+,AnalysisGroup,ActivityGroup,exact,
+,AnalysisGroup\.name,ActivityGroup.name,exact,
+,AnalysisGroup\.color,ActivityGroup.color,exact,#RRGGBB
+,AnalysisGroup\.processes,ActivityGroup.members,close,process Refs → the ActivityInstances of those processes (members may be sub-systems or results)
+,LinkingConfig,LinkingConfig,exact,
+,LinkingConfig\.providerLinking,LinkingConfig.provider_linking,close,enum → concept in scheme 'provider linking'
+,LinkingConfig\.preferUnitProcesses,LinkingConfig.prefer_unit_processes,exact,
+,LinkingConfig\.cutoff,LinkingConfig.cutoff,exact,
+,ProviderLinking,LinkingConfig.provider_linking,close,"enum → concept (IGNORE_DEFAULTS, PREFER_DEFAULTS, ONLY_DEFAULTS)"
+,Project,Project,exact,
+,Project\.impactMethod,Project.method,exact,
+,Project\.isWithCosts,Project.with_costs,exact,
+,Project\.isWithRegionalization,Project.with_regionalization,exact,
+,Project\.nwSet,Project.nw_set,close,olca embeds the NwSet (of the impact method); schema holds a Ref[NwSet]
+,Project\.variants,Project.variants,exact,
+,ProjectVariant,ProjectVariant,exact,
+,ProjectVariant\.allocationMethod,ProjectVariant.allocation_method,close,enum → concept in scheme 'allocation methods'
+,ProjectVariant\.amount,ProjectVariant.amount;Measure.value,exact,
+,ProjectVariant\.description,ProjectVariant.description,exact,
+,ProjectVariant\.isDisabled,ProjectVariant.is_disabled,exact,
+,ProjectVariant\.name,ProjectVariant.name,exact,
+,ProjectVariant\.parameterRedefs,ProjectVariant.parameters,exact,
+,ProjectVariant\.productSystem,ProjectVariant.model,exact,
+,ProjectVariant\.unit,Measure.unit,exact,unit of the variant's amount
+,Result,CalculationResult,exact,
+,Result\.flowResults,CalculationResult.inventory,exact,
+,Result\.impactMethod,CalculationResult.method,exact,
+,Result\.impactResults,CalculationResult.impacts,exact,
+,Result\.productSystem,CalculationResult.model,exact,
+,FlowResult,Flow,exact,an inventory flow of a CalculationResult
+,FlowResult\.amount,Flow.amount;Measure.value,exact,
+,FlowResult\.description,Flow.comment,exact,
+,FlowResult\.flow,Flow.flow_object,exact,
+,FlowResult\.flowProperty,Measure.quantity,exact,missing = reference flow property of the flow
+,FlowResult\.isInput,Flow.direction,close,"true → INPUT, false → OUTPUT"
+,FlowResult\.isRefFlow,Flow.is_reference,exact,
+,FlowResult\.location,Flow.location,exact,regionalised results
+,FlowResult\.unit,Measure.unit,exact,missing = reference unit
+,ImpactResult,ImpactResult,exact,
+,ImpactResult\.amount,ImpactResult.amount;Measure.value,exact,
+,ImpactResult\.description,ImpactResult.comment,exact,
+,ImpactResult\.indicator,ImpactResult.category,exact,
+,Currency,Currency,exact,
+,Currency\.code,Currency.code,exact,
+,Currency\.conversionFactor,Currency.factor_to_reference,exact,factor relative to refCurrency; olca-schema does not state the direction (assumed: multiply to get the reference currency)
+,Currency\.refCurrency,Currency.reference_currency,exact,
+,SocialIndicator,SocialIndicator,exact,
+,SocialIndicator\.activityQuantity,SocialIndicator.activity_quantity,exact,
+,SocialIndicator\.activityUnit,SocialIndicator.activity_unit,exact,
+,SocialIndicator\.activityVariable,SocialIndicator.activity_variable,exact,
+,SocialIndicator\.evaluationScheme,SocialIndicator.evaluation_scheme,exact,
+,SocialIndicator\.unitOfMeasurement,SocialIndicator.unit_of_measurement,exact,
+,SocialAspect,SocialAspect,exact,
+,SocialAspect\.activityValue,SocialAspect.activity_value,exact,
+,SocialAspect\.comment,SocialAspect.comment,exact,
+,SocialAspect\.quality,SocialAspect.quality;QualityScore.value,close,"vector '(3,1,2,4,1)' → one QualityScore per position; indicator = the indicator at that position of Process.socialDqSystem"
+,SocialAspect\.rawAmount,SocialAspect.raw_amount,exact,
+,SocialAspect\.riskLevel,SocialAspect.risk_level,close,enum → concept in scheme 'risk levels'
+,SocialAspect\.socialIndicator,SocialAspect.indicator,exact,
+,SocialAspect\.source,SocialAspect.source,exact,
+,RiskLevel,SocialAspect.risk_level,close,enum → concept in scheme 'risk levels'
+,Epd,EPD,exact,
+,Epd\.manufacturer,DatasetRecord.attributions;Attribution.agent,close,Ref[Actor] → Attribution with role 'manufacturer'
+,Epd\.modules,EPD.modules,exact,
+,Epd\.pcr,EPD.pcr,exact,
+,Epd\.product,EPD.product,exact,
+,Epd\.programOperator,DatasetRecord.attributions;Attribution.agent,close,Ref[Actor] → Attribution with role 'programme operator'
+,Epd\.urn,EPD.urn,exact,
+,Epd\.verifier,DatasetRecord.attributions;Attribution.agent,close,Ref[Actor] → Attribution with role 'verifier'
+,Epd\.epdType,EPD.epd_type,close,enum → concept in scheme 'EPD types'
+,Epd\.validFrom,EPD.valid;TimeExtent.start,exact,
+,Epd\.validUntil,EPD.valid;TimeExtent.end,exact,
+,Epd\.location,EPD.location,exact,
+,Epd\.originalEpd,EPD.original,exact,
+,Epd\.manufacturing,EPD.manufacturing,exact,
+,Epd\.productUsage,EPD.product_usage,exact,
+,Epd\.useAdvice,EPD.use_advice,exact,
+,Epd\.registrationId,EPD.registration_id,exact,
+,Epd\.dataGenerator,DatasetRecord.attributions;Attribution.agent,close,Ref[Actor] → Attribution with role 'data generator'
+,EpdType,EPD.epd_type,close,enum → concept in scheme 'EPD types'
+,EpdModule,EPDModule,exact,
+,EpdModule\.multiplier,EPDModule.multiplier,exact,
+,EpdModule\.name,EPDModule.name,exact,
+,EpdModule\.result,EPDModule.result,exact,
+,EpdProduct,EPDProduct,exact,
+,EpdProduct\.amount,EPDProduct.amount;Measure.value,exact,
+,EpdProduct\.flow,EPDProduct.flow_object,exact,
+,EpdProduct\.flowProperty,Measure.quantity,exact,missing = reference flow property
+,EpdProduct\.unit,Measure.unit,exact,missing = reference unit
+,FlowMap,FlowMapping,exact,
+,FlowMap\.mappings,FlowMapping.entries,exact,
+,FlowMap\.source,FlowMapping.source_list,close,"untyped Ref (id, name, description) of a flow list → Ref[ConceptScheme]"
+,FlowMap\.target,FlowMapping.target_list,close,"untyped Ref (id, name, description) of a flow list → Ref[ConceptScheme]"
+,FlowMapEntry,FlowMappingEntry,exact,olca has no mapping relation; FlowMappingEntry.relation stays empty (implicitly exact)
+,FlowMapEntry\.conversionFactor,FlowMappingEntry.conversion_factor,exact,
+,FlowMapEntry\.from,,structural,container FlowMapRef; its fields map to FlowMappingEntry.source_*
+,FlowMapEntry\.to,,structural,container FlowMapRef; its fields map to FlowMappingEntry.target_*
+,FlowMapRef,,structural,container for one side of a mapping; fields map to source_* (under from) or target_* (under to)
+,FlowMapRef\.flow,FlowMappingEntry.source_flow;FlowMappingEntry.target_flow,exact,"source_flow under from, target_flow under to"
+,FlowMapRef\.flowProperty,FlowMappingEntry.source_quantity;FlowMappingEntry.target_quantity,exact,"source_* under from, target_* under to"
+,FlowMapRef\.unit,FlowMappingEntry.source_unit;FlowMappingEntry.target_unit,exact,"source_* under from, target_* under to"
+,FlowMapRef\.provider,FlowMappingEntry.source_provider;FlowMappingEntry.target_provider,exact,"source_provider under from, target_provider under to"

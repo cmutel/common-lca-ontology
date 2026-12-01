@@ -1,0 +1,46 @@
+source_schema,source_field,openlineage_target,relation,note
+export_manifest,started_at,RunEvent(eventType=START).eventTime,exact,
+export_manifest,finished_at,RunEvent(eventType=COMPLETE|FAIL).eventTime,exact,
+export_manifest,status,RunEvent.eventType,close,passed->COMPLETE; failed->FAIL; running has no terminal event
+export_manifest,(none),run.runId,missing,No run identifier; OL requires a UUID
+export_manifest,(none),job.namespace + job.name,missing,Job identity implicit in the script name
+export_manifest,scripts{file: sha256},job.facets.sourceCodeLocation,close,"SourceCodeLocationJobFacet wants repo URL + version (git commit), which the manifest does not record; per-file hashes need a custom facet"
+export_manifest,versions{bw2data;bw2io;pyecospold;lxml},run.facets.processing_engine,narrower,ProcessingEngineRunFacet holds one engine (name; version); the other library versions need a custom facet
+export_manifest,source / source_files[{file; sha256}],inputs[] (namespace=file; name=path) + DatasetVersionDatasetFacet.datasetVersion=sha256,close,Either one dataset per file (11947 inputs) or one directory dataset whose version is a hash of the file list
+export_manifest,mappings[{file; sha256}],inputs[] + DatasetVersionDatasetFacet,exact,Each mapping file is an input dataset with its checksum as version
+export_manifest,schema / schema_files,inputs[] or custom run facet,related,XSDs used for validation; OL has no "validated against" concept
+export_manifest,biosphere / biosphere_catalog_sha256,inputs[] + DatasetVersionDatasetFacet,exact,ecoinvent-3.10-biosphere as an input dataset
+export_manifest,output / files[{file; sha256}],outputs[] + DatasetVersionDatasetFacet,close,
+export_manifest,database / project,outputs[] (Brightway database as a dataset),close,Needs a naming convention; OL Naming.md has no Brightway entry
+export_manifest,audit_files,outputs[] + DatasetVersionDatasetFacet,exact,
+export_manifest,before_exclusions / retained / excluded,inputs[].inputFacets.inputStatistics / outputs[].outputFacets.outputStatistics.rowCount,narrower,"OL statistics hold rowCount/size/fileCount, not the per-exchange-type breakdown; the rest needs a custom facet"
+export_manifest,roundtrip{...},DataQualityAssertionsDatasetFacet or TestRunFacet,close,"Each check (unlinked=0, exact amounts, uncertainty tolerance) becomes one assertion with success=true"
+export_manifest,exclusion_policy,job.facets.documentation.description,close,
+export_manifest,shortened_*_names,custom dataset facet,unmapped,Label aliasing has no OL equivalent
+export_manifest,export_context_uuid,custom job facet,unmapped,
+repair_step_report,repair / rule,job.name,close,One OL job per repair step
+repair_step_report,started_at,START.eventTime,exact,
+repair_step_report,(none),COMPLETE.eventTime,missing,No finished_at
+repair_step_report,input / output (directories),inputs[] / outputs[] (namespace=file),close,The intermediate directories link consecutive steps into a graph
+repair_step_report,files[].input_sha256 / output_sha256,DatasetVersionDatasetFacet,close,Per file; or aggregate per directory
+repair_step_report,files[].changes[],custom run or dataset facet,unmapped,Record-level change log; OL has no row-level lineage
+repair_step_report,errors[],run.facets.errorMessage,narrower,ErrorMessageRunFacet holds one message per run; per-file errors need a custom facet
+repair_all.py,STEPS sequence,run.facets.parent (ParentRunFacet),close,Each step run points to the repair_all parent run; root run supported in ParentRunFacet 1-2-0
+validation_report,status / started_at / finished_at,RunEvent eventType / eventTime,exact,
+validation_report,files[].schema_valid / inventory_unchanged,DataQualityAssertionsDatasetFacet,close,
+migration_stage_report,migration_file / migration_sha256,inputs[] + DatasetVersionDatasetFacet,exact,
+migration_stage_report,before / after counts,DataQualityMetricsInputDatasetFacet / custom,related,linked/unlinked counts are domain metrics; no standard field
+migration_stage_report,unlinked[],custom facet,unmapped,
+mapping_rule_file,fields / data (rule),ColumnLineageDatasetFacet transformations (type=DIRECT; subtype=TRANSFORMATION; description),broader,"OL column lineage says output field X is derived from input field Y, not which rule changed which row"
+mapping_rule_file,bafu original biosphere / bafu * assumption,custom facet,unmapped,Per-exchange provenance and conversion assumptions
+excluded_exchange_record,all,custom dataset facet or separate audit dataset,unmapped,Could be modelled as an output dataset of the export job (it already is a file)
+retained_inventory_record,all,separate audit dataset,unmapped,
+xml_repair_comment,all,(none),unmapped,In-band element-level lineage; outside OL scope
+ecospold2_embedded_lineage,generalComment Source / exchange comment audit,(none),unmapped,In-band lineage inside the data format; OL is out-of-band
+exchange_source_metadata,source{...} / pedigreeMatrix,(none),unmapped,Data-point provenance (bibliographic source and data quality); OL has no concept for it
+documentation_status_edge,all,(none),unmapped,Analysis output about data points; not lineage events
+ol_run_event,run.runId,run.runId,non-conformant,"""run-1"" fails format: uuid"
+ol_run_event,inputs[].namespace,Dataset.namespace,non-conformant,"Naming.md: local file namespace is ""file"" and name is the full path; here namespace=file:///home/laurenz/... and name=filename"
+ol_run_event,outputs[].namespace,Dataset.namespace,non-conformant,"""sentier-importers"" is a job namespace, not a datasource namespace"
+ol_run_event,outputs[].facets.dataSource,DatasourceDatasetFacet,questionable,The output dataset "parsed" claims BAFU's website as its datasource
+ol_run_event,facets._schemaURL (1-0-0),facet schemaURL 1-0-1,minor,1-0-0 facets reference core 1-0-2 while the event declares 2-0-2

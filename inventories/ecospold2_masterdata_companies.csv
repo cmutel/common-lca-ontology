@@ -1,0 +1,17 @@
+path,min,max,type,enum,note,doc
+validCompanies,1,1,TValidCompanies,,,
+validCompanies/<any>,0,n,any,,,
+validCompanies/@contextId,0,1,TUuid,,,Reference to the context of the master data file.
+validCompanies/@majorRelease,1,1,integer,,,"This version number can be used to make sure that the necessary master data entries are present for an activity. They are referenced by the valid... elements of the fileAttributes element in activity datasets. The release version number is used as follows: with a major update (e.g. every second year) the major release number is increased by one (1.00, 2.00, etc.)."
+validCompanies/@majorRevision,0,1,integer,,,This version number can be used to make sure that the necessary master data entries are present for an activity. They are referenced by the valid... elements of the fileAttributes element in activity datasets. The revision version number is used to discern different versions during the working period until the dataset is entered into the database). The revision is generated automatically with each change made in the dataset or related file.
+validCompanies/@minorRelease,1,1,integer,,,This version number can be used to make sure that the necessary master data entries are present for an activity. They are referenced by the valid... elements of the fileAttributes element in activity datasets. The release version number is used as follows: minor updates (corrected errors) within the period of two major updates increase the minor release version.
+validCompanies/@minorRevision,0,1,integer,,,This version number can be used to make sure that the necessary master data entries are present for an activity. They are referenced by the valid... elements of the fileAttributes element in activity datasets. The revision Version number is used to discern different versions during the working period until the dataset is entered into the database). The revision is generated automatically with each change made in the dataset or related file.
+validCompanies/@originalSource,0,1,anyURI,,,Reference to the location of the original document. Can be used to verify the data and/or to check for updates in the future.
+validCompanies/company,1,n,TValidCompany,,,A list of valid companies. This element provides hierarchical grouping only and contains no information on its own. See details in complex data type TValidCompany.
+validCompanies/company/<any>,0,n,any,,,
+validCompanies/company/@code,1,1,TCompanyCode,,,7 letter codes are used to identify the organisations/institutes co-operating within one of the database context (see also field 3410).
+validCompanies/company/@id,1,1,TUuid,,,Unique identifier for this company.
+validCompanies/company/@website,0,1,TBaseString255,,,Company website.
+validCompanies/company/comment,0,n,TString32000,,,Description of the company code.
+validCompanies/company/name,0,n,TString255,,,Explanatory name of the 7 letter company code.
+validCompanies/contextName,0,n,TString80,,,The name of the context referenced by field 3880.

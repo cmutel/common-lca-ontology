@@ -1,0 +1,31 @@
+{
+    "eventTime": "2026-09-22T14:21:21Z",
+    "eventType": "START",
+    "producer": "https://github.com/sentier-dev/sentier-importers",
+    "schemaURL": "https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/RunEvent",
+    "run": { "runId": "run-1" },
+    "job": {
+      "namespace": "sentier-importers",
+      "name": "bafu.parse",
+      "facets": {
+        "documentation": {
+          "_producer": "https://github.com/sentier-dev/sentier-importers",
+          "_schemaURL": "https://openlineage.io/spec/facets/1-0-0/DocumentationJobFacet.json",
+          "description": "Parse BAFU EcoSpold XML export into flat records."
+        }
+      }
+    },
+    "inputs": [{
+      "namespace": "file:///home/laurenz/dds/sources/bafu-2026",
+      "name": "BAFU-2026 v1_ecoSpold v1.zip",
+      "facets": {
+        "dataSource": {
+          "_producer": "https://github.com/sentier-dev/sentier-importers",
+          "_schemaURL": "https://openlineage.io/spec/facets/1-0-0/DatasourceDatasetFacet.json",
+          "name": "BAFU",
+          "uri": "https://www.bafu.admin.ch"
+        }
+      }
+    }],
+    "outputs": []
+  }

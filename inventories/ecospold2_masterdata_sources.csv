@@ -1,0 +1,28 @@
+path,min,max,type,enum,note,doc
+validSources,1,1,TValidSources,,,
+validSources/<any>,0,n,any,,,
+validSources/@contextId,0,1,TUuid,,,Reference to the context of the master data file.
+validSources/@majorRelease,1,1,integer,,,"This version number can be used to make sure that the necessary master data entries are present for an activity. They are referenced by the valid... elements of the fileAttributes element in activity datasets. The release version number is used as follows: with a major update (e.g. every second year) the major release number is increased by one (1.00, 2.00, etc.)."
+validSources/@majorRevision,0,1,integer,,,This version number can be used to make sure that the necessary master data entries are present for an activity. They are referenced by the valid... elements of the fileAttributes element in activity datasets. The revision version number is used to discern different versions during the working period until the dataset is entered into the database). The revision is generated automatically with each change made in the dataset or related file.
+validSources/@minorRelease,1,1,integer,,,This version number can be used to make sure that the necessary master data entries are present for an activity. They are referenced by the valid... elements of the fileAttributes element in activity datasets. The release version number is used as follows: minor updates (corrected errors) within the period of two major updates increase the minor release version.
+validSources/@minorRevision,0,1,integer,,,This version number can be used to make sure that the necessary master data entries are present for an activity. They are referenced by the valid... elements of the fileAttributes element in activity datasets. The revision Version number is used to discern different versions during the working period until the dataset is entered into the database). The revision is generated automatically with each change made in the dataset or related file.
+validSources/@originalSource,0,1,anyURI,,,Reference to the location of the original document. Can be used to verify the data and/or to check for updates in the future.
+validSources/contextName,0,n,TString80,,,The name of the context referenced by field 3880.
+validSources/source,1,n,TValidSource,,,Contains multiple entries of valid sources. This element provides hierarchical grouping only and contains no information on its own. For details see complex type TValidSource below.
+validSources/source/<any>,0,n,any,,,
+validSources/source/@additionalAuthors,0,1,TBaseString255,,,"List of additional authors (surname and abbreviated name, e.g. Newton I.), separated by commas. 'Et al.' may be used, if more than five additonal authors contributed to the cited publication."
+validSources/source/@firstAuthor,1,1,TBaseString40,,,"Indicates the first author by surname and abbreviated name (e.g., Einstein A.). In case of measurement on site, oral communication, personal written communication and questionnaries ('sourceType'=4, 5, 6, 7) the name of the communicating person is mentioned here."
+validSources/source/@id,1,1,TUuid,,,"ID number to identify the source. It is referenced by various ""sourceId"" attributes, e.g. 2370, 1120, 2440, 3520."
+validSources/source/@issueNo,0,1,TBaseString40,,,Indicates the issue number of the journal an article is published in.
+validSources/source/@journal,0,1,TBaseString40,,,Indicates the name of the journal an article is published in.
+validSources/source/@namesOfEditors,0,1,TBaseString255,,,Contains the names of the editors (if any).
+validSources/source/@pageNumbers,0,1,TBaseString30,,,"If an article or a chapter in an anthology, list the relevant page numbers. In case of separate publications the total number of pages may be entered."
+validSources/source/@placeOfPublications,0,1,TBaseString32000,,,"Indicates the place(s) of publication. In case of measurements on site, oral communication, personal written communication or questionnaires, it is the location of the company which provided the information. If available via the web add the web-address."
+validSources/source/@publisher,0,1,TBaseString40,,,Lists the name of the publisher (if any).
+validSources/source/@shortName,0,1,TBaseString80,,,A shortname based on title for list views etc.
+validSources/source/@sourceType,0,1,integer,,,Indicates the kind of source.
+validSources/source/@title,1,1,TBaseString255,,,Contains the complete title of the publication.
+validSources/source/@titleOfAnthology,0,1,TBaseString255,,,"If the publication is a chapter in an anthology, the title of the anthology is reported here."
+validSources/source/@volumeNo,0,1,integer,,,Indicates the volume of the journal an article is published in.
+validSources/source/@year,1,1,TBaseString30,,,"Indicates the year of publication and communication, respectively."
+validSources/source/comment,0,n,TString32000,,,"Free text for additional description of the source. It may contain a brief summary of the publication and the kind of medium used (e.g. CD-ROM, hard copy)"

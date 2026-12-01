@@ -1,0 +1,255 @@
+# Lineage record schemas extracted from the Brightcon 2026 "lca-lineage" hackathon folder.
+#
+# Source: https://github.com/Depart-de-Sentier/brightcon-2026-material/tree/main/hackathon/lca-lineage
+# Commit: 794d90f2c2dbb90f0c56ba8cc527fa1494aa8ef6 (2026-10-08), retrieved 2026-10-20.
+#
+# None of these schemas is declared anywhere in the repository (schemas/candidates/ is empty).
+# Each one is reconstructed from the code that writes it and/or from committed output files.
+# `evidence` says which:
+#   code      - read from the writer code only; no committed instance exists
+#   observed  - field names confirmed in committed output files
+# Types use JSON-Schema-ish names. Paths are relative to hackathon/lca-lineage/.
+
+levels:
+  pipeline_run: [ol_run_event, repair_step_report, validation_report, export_manifest]
+  dataset:      [migration_stage_report, source_metadata_record, mapping_rule_file]
+  data_point:   [mapping_rule_file, excluded_exchange_record, retained_inventory_record,
+                 xml_repair_comment, ecospold2_embedded_lineage, exchange_source_metadata,
+                 documentation_status_edge]
+
+schemas:
+
+  ol_run_event:
+    level: pipeline_run
+    description: >
+      The only explicit lineage standard in the folder. Two hand-written OpenLineage RunEvents
+      (START, COMPLETE) for a job "bafu.parse", posted with curl to a local Marquez instance.
+      No code in the folder emits these events.
+    defined_in: docs/how_to_openlineage.md
+    evidence: observed (example payloads in the doc)
+    declares: https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/RunEvent
+    fields:
+      eventTime: string (ISO 8601)            # "2026-09-22T14:21:21Z"
+      eventType: enum [START, COMPLETE]
+      producer: uri                           # https://github.com/sentier-dev/sentier-importers
+      schemaURL: uri
+      run.runId: string                       # "run-1" (spec requires format uuid)
+      job.namespace: string                   # "sentier-importers"
+      job.name: string                        # "bafu.parse"
+      job.facets.documentation: DocumentationJobFacet 1-0-0 {description}
+      inputs[]: {namespace: "file:///home/laurenz/dds/sources/bafu-2026",
+                 name: "BAFU-2026 v1_ecoSpold v1.zip",
+                 facets.dataSource: DatasourceDatasetFacet 1-0-0 {name: BAFU, uri: https://www.bafu.admin.ch}}
+      outputs[]: {namespace: "sentier-importers", name: "parsed",
+                  facets.dataSource: DatasourceDatasetFacet 1-0-0 {name: BAFU, uri: https://www.bafu.admin.ch}}
+
+  repair_step_report:
+    level: pipeline_run
+    description: >
+      One JSON report per EcoSpold 1 repair step. scripts/ecospold importer/repair_all.py runs
+      8 steps in sequence (namespace, dates, metadata x3 rules, administrative order,
+      exchange numbers, schema), each reading the previous step's output directory.
+    defined_in: scripts/ecospold importer/repair_{namespace,dates,metadata,administrative_order,exchange_numbers,schema}.py
+    written_to: reports/generated/ecospold1-<step>-repair.json  (gitignored; not committed)
+    evidence: code
+    fields:
+      started_at: string (ISO 8601, UTC)
+      input: string (absolute directory path)
+      output: string (absolute directory path)
+      repair: string           # step id, e.g. add_missing_default_namespace; repair_metadata.py uses `rule` instead
+      namespace: string        # repair_namespace.py only
+      files[]:
+        file: string           # filename, e.g. process_<uuid>.xml
+        input_sha256: string
+        output_sha256: string
+        namespace_added: boolean   # repair_namespace.py only
+        changes[]: object          # step-specific; see change_record variants below
+      errors[]: {file: string, type: string (exception class), message: string}
+    # No finished_at, status, code version, or link to the previous step's report.
+    change_record_variants:
+      dates: {element_before, element_after, value}
+      metadata: {element, number, attribute, original_value, reason: [unsupported_attribute, max_length], limit, action: move_to_xml_comment}
+      administrative_order: {dataset_number, order_before[], order_after[]}  # items {element, number, block_sha256}
+      exchange_numbers: {element, dataset_index, dataset_number, exchange_index, attribute, number,
+                         original_value, replacement_value, reason: duplicate_number_within_dataset,
+                         action: reassign_number_preserving_inventory_row}
+      schema: {repair_id: "schema-<n>", action: [attribute, remove_element, add_element, reorder],
+               path (XPath), attribute, original_value, replacement_value, parent_path, index,
+               original_xml, original_tail, new_order, reason, "...evidence kwargs"}
+
+  validation_report:
+    level: pipeline_run
+    defined_in: scripts/ecospold importer/validate_collection.py
+    written_to: reports/generated/ecospold1-final-validation.json  (not committed)
+    evidence: code
+    fields:
+      started_at: string
+      finished_at: string
+      status: enum [passed, failed]
+      input: string
+      raw: string
+      schema: string                  # path of EcoSpold 1 XSD
+      inventory_comparison: string    # prose description of what is compared
+      counts: object
+      files[]: {file, sha256, raw_sha256, schema_valid: boolean, inventory_unchanged: boolean}
+      errors[]: {file, type, message} | {type: file_set_mismatch, output, raw, manifest}
+
+  export_manifest:
+    level: pipeline_run
+    description: Run record of the map-and-export job (import_export_ecospold2.py).
+    defined_in: scripts/ecospold importer/import_export_ecospold2.py
+    instance: data/processed/ecospold2-biosphere310/manifest.json
+    evidence: observed
+    fields:
+      status: enum [running, passed]
+      started_at: string
+      finished_at: string
+      project: string                 # Brightway project
+      database: string                # output database name
+      biosphere: string               # ecoinvent-3.10-biosphere
+      storage / source / output: string (absolute local paths, e.g. /home/tfardet/...)
+      versions: {bw2data, bw2io, pyecospold, lxml}
+      exclusion_policy: string (prose)
+      export_context_uuid: uuid       # UUIDv5 namespace for all generated identifiers
+      schema: string                  # path to EcoSpold02.xsd
+      schema_files: {<xsd filename>: sha256}
+      scripts: {<script filename>: sha256}
+      mappings[]: {file, sha256}
+      source_files[]: {file, sha256}  # 11,947 input XML files
+      files[]: {file, sha256}         # 11,949 output files (datasets + MasterData)
+      audit_files: {<filename>: sha256}
+      biosphere_catalog_sha256: string
+      before_exclusions: {datasets, exchanges, technosphere, production, biosphere, unlinked_biosphere}
+      excluded: integer
+      retained: {datasets, exchanges, technosphere, production, biosphere}
+      preserved_uncertainty: {negative_lognormals, lognormal_scales_above_default_importer_cutoff}
+      shortened_activity_names[]: {original, xml_label}
+      shortened_biosphere_names[]: {uuid, original, xml_label}
+      roundtrip: {datasets, exchanges, unlinked, amounts, uncertainty_relative_tolerance, strategies}
+      database_written: boolean
+      database_readback: string
+      existing_database_verified: boolean
+    # No git commit, no run id, no parent run, no link to the repair-step reports.
+
+  migration_stage_report:
+    level: dataset
+    description: Linking statistics after each of the 24 biosphere migration stages.
+    instance: data/processed/ecospold2-biosphere310/audit/migrations/after-<stage>.json
+    evidence: observed
+    fields:
+      biosphere_database: string
+      migration_file: string
+      migration_sha256: string
+      rules: integer
+      before: {total, linked, unlinked, unlinked_signatures}
+      after: {total, linked, unlinked, unlinked_signatures}
+      unlinked[]: {name, categories[], unit, occurrences, examples[] (filenames), reason}
+
+  source_metadata_record:
+    level: dataset
+    instance: data/processed/ecospold2-biosphere310/audit/source-metadata.jsonl (one line per source file)
+    evidence: observed
+    fields:
+      file: string
+      sha256: string
+      metadata_xml: string   # verbatim EcoSpold 1 <metaInformation>, including repair comments
+
+  mapping_rule_file:
+    level: [dataset, data_point]
+    description: >
+      Standard bw2io migration format, extended with provenance keys on the target side.
+      26 approved files (1,449 rules) plus 4 candidate snapshots.
+    instance: schemas/mappings/*.json (copied to data/processed/ecospold2-biosphere310/audit/mapping-files/)
+    evidence: observed
+    fields:
+      fields: string[]       # match keys, from {type, name, categories, unit, CAS number, location}
+                             # plus temporary match keys _migration_source_file,
+                             # _migration_source_amount, _migration_pair_member
+      data[]: [source_values (array aligned with `fields`), target (object)]
+    target_keys:             # counts over the 1,449 approved rules
+      name: 1188
+      unit: 280
+      multiplier: 260
+      categories: 109
+      location: 17
+      "bafu original biosphere": {count: 489, keys: [name, categories, unit, region]}
+      "bafu energy conversion": {count: 29, keys: ["net calorific value, MJ/kg", "source flow UUID"]}
+      "bafu elemental conversion": {count: 9, keys: [source formula, target element, atomic weights]}
+      "bafu conversion assumption": {count: 9, keys: [basis, source quantity unit, multiplier, documentation]}
+      "bafu unit assumption": {count: 4, keys: [factor, source reference conditions, basis]}
+    # Rules carry no id, author, approver, or date; the rationale is in docs/*.md, linked
+    # explicitly only by the 9 `bafu conversion assumption` rules.
+
+  excluded_exchange_record:
+    level: data_point
+    instance: data/processed/ecospold2-biosphere310/audit/excluded-exchanges.jsonl
+    evidence: observed
+    fields:
+      dataset: {code, database, filename, location, name, "reference product", unit}
+      exchange: object                 # full Brightway exchange dict
+      reason: string
+      source_exchange_index: integer   # zero-based row in the source XML
+      source_exchange_xml: string      # verbatim EcoSpold 1 <exchange>
+      source_sha256: string            # checksum of the source file
+
+  retained_inventory_record:
+    level: data_point
+    description: Full retained Brightway records, with original labels and `bafu *` assumption keys.
+    instance: >
+      audit/retained-inventory.jsonl(.gz). The README says it is committed, but neither the
+      .gz nor compression-manifest.json is in the tree at this commit.
+    evidence: code (import_export_ecospold2.py / ecospold2_export.py: audit_and_exclude)
+
+  xml_repair_comment:
+    level: data_point
+    description: >
+      Each change is also written into the repaired XML, as a comment placed before the changed
+      element: "<!-- BAFU schema repair: {json change record} -->". This is the in-band,
+      element-level lineage of the repair steps; it survives into source-metadata.jsonl.
+    defined_in: scripts/ecospold importer/repair_metadata.py (COMMENT_PREFIX), repair_exchange_numbers.py, repair_schema.py
+    evidence: observed (in source-metadata.jsonl metadata_xml)
+
+  ecospold2_embedded_lineage:
+    level: [dataset, data_point]
+    instance: data/processed/ecospold2-biosphere310/datasets/*.spold, MasterData/Context.xml
+    evidence: observed
+    fields:
+      "activityDescription/generalComment": text ends "BAFU mapped export: ... see audit/. ... Source: process_<uuid>.xml"
+      "flowData/*Exchange/comment": "Full flow name: ...\n<original comment>\nBAFU mapping audit: {json of all exchange keys starting with 'bafu '}"
+                                    # minimally {"bafu source exchange index": n}
+      "MasterData/Context.xml validContext": {id: uuid5, name: Brightcon2026-hackathon_lineage-group, comment: issue URL}
+      identifiers: deterministic UUIDv5 under export_context_uuid
+
+  exchange_source_metadata:
+    level: data_point
+    description: Pedigree scores and literature source parsed from free-text exchange comments.
+    defined_in: scripts/ecospold importer/metadata_extractors.py (extract_exchange_metadata)
+    evidence: code
+    fields:
+      pedigreeMatrix: {reliability, completeness, temporalCorrelation, geographicalCorrelation,
+                       furtherTechnologicalCorrelation, sampleSize, basicUncertainty}
+      source: {sourceType: int, title, firstAuthor, additionalAuthors, year}
+    # Written to EcoSpold 2 as exchange @sourceId/@sourceFirstAuthor/@sourceYear and MasterData/Sources.xml.
+
+  documentation_status_edge:
+    level: data_point
+    description: >
+      Output of the GSA / recursive contribution scan, flagging influential exchanges whose
+      provenance is undocumented. Run against ecoinvent 3.10 consequential, not BAFU.
+    defined_in: scripts/sensitive_and_poorly_documented_exchanges/script/Metadata_Phylogeny.py
+    evidence: code
+    fields:
+      type: enum [technosphere, biosphere]
+      depth: integer
+      path: array of [database, code]   # supply-chain path from the functional unit
+      consumer_key, consumer_id
+      producer_key, producer_id | flow_key, flow_id
+      exchange_amount, cumulative_amount, score_contribution, fraction_of_total: number
+      meets_cutoff: boolean
+      exchange_metadata: object
+      is_documented: boolean | null
+      documentation_detail: {is_documented, matched_fields: {<field>: value}, has_comment, comment}
+    heuristic: >
+      documented = any of (source, sources, reference, references, literature_source,
+      literatureReferences, citation, authors) is non-empty on the exchange or the linked node,
+      or the comment is >= 45 characters.

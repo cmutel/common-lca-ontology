@@ -1,0 +1,22 @@
+path,min,max,type,enum,note,doc
+Activity,,,class < skos:ConceptScheme,,,Activity is the act of making or doing something which is defined both spatially and temporally. This is one of the identifying dimensions of a datapoint. This class defines multiple properties on the type and direction of flows. ‘Process’ is a commonly used synonym in other LCA databases.
+Activity.hasActivityType,,n,ActivityType,,subPropertyOf dcterms:type,Specifies the label of an Activity.
+Activity.hasDeterminingFlow,,1,Flow,,functional,Specifies a specific flow object produced or consumed by an activity for which a change in demand or supply will affect the activity level (such as its production volume or extent).
+Activity.hasLocation,,1,schema:location,,functional; domain is a union: Activity | Agent,Specifies the location of an Activity or Agent
+Activity.hasTemporalExtent,,1,time:ProperInterval,,functional,Specifies the temporal extent for an activity.
+ActivityType,,,class < skos:ConceptScheme,,,"The type of an activity, e.g, stock accumulation, steel production, etc. This class includes the labels of activities. Includes both human activities and environmental mechanisms."
+Agent,,,class < skos:ConceptScheme,,,"An entity (person or thing) that performs an activity, usually it has a specific location."
+Agent.hasLocation,,1,schema:location,,functional; domain is a union: Activity | Agent,Specifies the location of an Activity or Agent
+Agent.performs,,n,Activity,,,Specifies the Agent who performs an activity.
+BalanceableProperty,,,"class < om2:Measure, skos:ConceptScheme",,,A quantity for which the sum for all input flows must equal the sum for all output flows. A quantity that follows a conservation law. Balanceable properties are particularly relevant for validating the completeness and consistency of an Activity description or a database of such activities.
+BalanceableProperty.hasPropertyType,,1,BalanceablePropertyType,,functional,Specifies the dimension (Quantity) of a Measure that is classified as a BalanceableProperty.
+BalanceableProperty.isProportionalTo,,1,ReferenceUnit,,functional,Specifies the reference unit that the amount of a BalanceableProperty of a Flow is proportional to.
+BalanceablePropertyType,,,"class < om2:Quantity, skos:ConceptScheme",,,"Contains the labels of BalanceableProperty such as dry mass, wet mass, elemental mass, person-time, monetary value."
+Flow,,,"class < om2:Measure, skos:ConceptScheme",,,An input or output of an entity to or from an instance of an Activity or a directional exchange of an entity between two instances of Activity. This class contains the quantity of the entity (Flow Object) that is consumed as input or produced as output of an Activity.
+Flow.hasBalanceableProperty,,1,BalanceableProperty,,functional,"Specifies the Measure of a Flow when this Measure is a BalanceableProperty, i.e. when it follows a conservation law."
+Flow.hasObjectType,,1,FlowObject,,functional; subPropertyOf dcterms:type,Specifies the Flow object consumed or produced.
+Flow.isInputOf,,1,Activity,,functional,Specifies the Activity that a Flow is an input to.
+Flow.isOutputOf,,1,Activity,,functional,Specifies the Activity that a Flow is an output of.
+FlowObject,,,class < skos:ConceptScheme,,,This class includes the labels of entities that are produced or consumed by an activity or added to or removed from a stock accumulation.
+ReferenceUnit,,,"class < om2:Measure, skos:ConceptScheme",,,"The measure to which the numeric value representing the measure of a Flow is expressed 'in proportion to'. In LCA, the term ‘Functional Unit’ is defined as a common ReferenceUnit for all activities in an LCA study."
+ReferenceUnit.hasReferenceFlowObject,,1,FlowObject,,functional,Specifies a FlowObject that functions as the ReferenceUnit for a BalanceableProperty measure.

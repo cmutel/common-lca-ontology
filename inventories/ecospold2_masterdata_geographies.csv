@@ -1,0 +1,25 @@
+path,min,max,type,enum,note,doc
+validGeographies,1,1,TValidGeographies,,,
+validGeographies/<any>,0,n,any,,,
+validGeographies/@contextId,0,1,TUuid,,,Reference to the context of the master data file.
+validGeographies/@majorRelease,1,1,integer,,,"This version number can be used to make sure that the necessary master data entries are present for an activity. They are referenced by the valid... elements of the fileAttributes element in activity datasets. The release version number is used as follows: with a major update (e.g. every second year) the major release number is increased by one (1.00, 2.00, etc.)."
+validGeographies/@majorRevision,0,1,integer,,,This version number can be used to make sure that the necessary master data entries are present for an activity. They are referenced by the valid... elements of the fileAttributes element in activity datasets. The revision version number is used to discern different versions during the working period until the dataset is entered into the database). The revision is generated automatically with each change made in the dataset or related file.
+validGeographies/@minorRelease,1,1,integer,,,This version number can be used to make sure that the necessary master data entries are present for an activity. They are referenced by the valid... elements of the fileAttributes element in activity datasets. The release version number is used as follows: minor updates (corrected errors) within the period of two major updates increase the minor release version.
+validGeographies/@minorRevision,0,1,integer,,,This version number can be used to make sure that the necessary master data entries are present for an activity. They are referenced by the valid... elements of the fileAttributes element in activity datasets. The revision Version number is used to discern different versions during the working period until the dataset is entered into the database). The revision is generated automatically with each change made in the dataset or related file.
+validGeographies/@originalSource,0,1,anyURI,,,Reference to the geography of the original document. Can be used to verify the data and/or to check for updates in the future.
+validGeographies/contextName,0,n,TString80,,,The name of the context referenced by field 3880.
+validGeographies/geography,1,n,TValidGeography,,,A valid geography contains several region and/or country codes and may contain a KML definition of the geography. This element provides hierarchical grouping only and contains no information on its own. See details in complex data type TValidGeography.
+validGeographies/geography/<any>,0,n,any,,,
+validGeographies/geography/@ISOThreeLetterCode,0,1,string,,,"ISO 3166-1 alpha-3 Country Codes. These codes allow the identification of regions within countries, e.g. the Canary Islands. Included in ecospold to facilitate interaction with external data sources."
+validGeographies/geography/@ISOTwoLetterCode,0,1,string,,,"ISO 3166-1 alpha-2 Country Codes. Ecospold currently uses the ISO 2 letter country codes, although their country definitions, and hence their country codes are not up to date. This is especially a problem in the area of former Yugoslavia, where the code cs, formerly used for Czechoslovakia, is now used for Serbia and Montenegro."
+validGeographies/geography/@id,1,1,TUuid,,,Universally Unique Identifier. This is referenced by field 400 in an activity dataset.
+validGeographies/geography/@latitude,0,1,TFloatNumber,,,"Latitude, in decimal form."
+validGeographies/geography/@longitude,0,1,TFloatNumber,,,"Longitude, in decimal form."
+validGeographies/geography/@uNCode,0,1,integer,,,"UN / ISO 3166-1 numeric Country Code. A numeric code used by the United Nations statistical office. These codes are also standardized as ISO 3166-1 numeric. They also includes some economic groupings that are useful to ecospold, e.g. transition countries. Included in ecospold to facilitate interaction with external data sources, and to allow easy reproduction of Ecospold 1.0 regions. Numeric codes offer a good alternative for languages with non-Roman alphabets."
+validGeographies/geography/@uNRegionCode,0,1,integer,,,"United Nations regional code. A numeric code used to represent continent-scale regions, e.g. Americas."
+validGeographies/geography/@uNSubregionCode,0,1,integer,,,"United Nation sub-regional code. A numeric code used to represent regions within continents, e.g. Micronesia."
+validGeographies/geography/comment,0,1,TTextAndImage,,,Description of geographical geography.
+validGeographies/geography/kml,0,1,TKml,,,"A geographical geography, described using the KML standard, as used in Google Earth and numerous other geographic information interaction systems. KML is an open standard, approved and maintained by the Open Geospatial Consortium. KML files always use the WGS 84 spatial reference system, with coordinates of latitude, longitude pairs."
+validGeographies/geography/kml/<any>,0,n,any,,,
+validGeographies/geography/name,1,n,TString255,,,Name of geographical geography.
+validGeographies/geography/shortname,1,n,TString40,,,Shortname describing the geography that may be used in EcoSpold documents.

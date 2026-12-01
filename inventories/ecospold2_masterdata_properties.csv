@@ -1,0 +1,20 @@
+path,min,max,type,enum,note,doc
+validProperties,1,1,TValidProperties,,,
+validProperties/<any>,0,n,any,,,
+validProperties/@contextId,0,1,TUuid,,,Reference to the context of the master data file.
+validProperties/@majorRelease,1,1,integer,,,"This version number can be used to make sure that the necessary master data entries are present for an activity. They are referenced by the valid... elements of the fileAttributes element in activity datasets. The release version number is used as follows: with a major update (e.g. every second year) the major release number is increased by one (1.00, 2.00, etc.)."
+validProperties/@majorRevision,0,1,integer,,,This version number can be used to make sure that the necessary master data entries are present for an activity. They are referenced by the valid... elements of the fileAttributes element in activity datasets. The revision version number is used to discern different versions during the working period until the dataset is entered into the database). The revision is generated automatically with each change made in the dataset or related file.
+validProperties/@minorRelease,1,1,integer,,,This version number can be used to make sure that the necessary master data entries are present for an activity. They are referenced by the valid... elements of the fileAttributes element in activity datasets. The release version number is used as follows: minor updates (corrected errors) within the period of two major updates increase the minor release version.
+validProperties/@minorRevision,0,1,integer,,,This version number can be used to make sure that the necessary master data entries are present for an activity. They are referenced by the valid... elements of the fileAttributes element in activity datasets. The revision Version number is used to discern different versions during the working period until the dataset is entered into the database). The revision is generated automatically with each change made in the dataset or related file.
+validProperties/@originalSource,0,1,anyURI,,,Reference to the location of the original document. Can be used to verify the data and/or to check for updates in the future.
+validProperties/contextName,0,n,TString80,,,The name of the context referenced by field 3880.
+validProperties/property,1,n,TValidProperty,,,Contains multiple entries of valid properties. This element provides hierarchical grouping only and contains no information on its own. For details see complex type TValidProperty below.
+validProperties/property/<any>,0,n,any,,,
+validProperties/property/@defaultVariableName,0,1,TVariableName,,,The default variable name is a suggestion that should be used when a new property is added to a dataset based on this master data entry.
+validProperties/property/@id,1,1,TUuid,,,"The unique identifier for the property. It is referenced by field 190, 1150 and 1400 in activity datasets."
+validProperties/property/@unitContextId,0,1,TUuid,,,Reference to the context of the unit.
+validProperties/property/@unitId,0,1,TUuid,,,Reference to the unit of the amount.
+validProperties/property/comment,0,n,TString32000,,,A comment can be made about each individual property.
+validProperties/property/name,1,n,TString80,,,Descriptive name of the property.
+validProperties/property/unitName,0,n,TString40,,,Unit name of the amount.
+validProperties/requiredContext,0,n,TRequiredContextReference,,,Reference to context required to load this document with all its master data references intact.

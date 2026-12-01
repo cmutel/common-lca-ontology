@@ -1,0 +1,16 @@
+path,min,max,type,enum,note,doc
+validSystemModels,1,1,TValidSystemModels,,,
+validSystemModels/<any>,0,n,any,,,
+validSystemModels/@contextId,0,1,TUuid,,,Reference to the context of the master data file.
+validSystemModels/@majorRelease,1,1,integer,,,"This version number can be used to make sure that the necessary master data entries are present for an activity. They are referenced by the valid... elements of the fileAttributes element in activity datasets. The release version number is used as follows: with a major update (e.g. every second year) the major release number is increased by one (1.00, 2.00, etc.)."
+validSystemModels/@majorRevision,0,1,integer,,,This version number can be used to make sure that the necessary master data entries are present for an activity. They are referenced by the valid... elements of the fileAttributes element in activity datasets. The revision version number is used to discern different versions during the working period until the dataset is entered into the database). The revision is generated automatically with each change made in the dataset or related file.
+validSystemModels/@minorRelease,1,1,integer,,,This version number can be used to make sure that the necessary master data entries are present for an activity. They are referenced by the valid... elements of the fileAttributes element in activity datasets. The release version number is used as follows: minor updates (corrected errors) within the period of two major updates increase the minor release version.
+validSystemModels/@minorRevision,0,1,integer,,,This version number can be used to make sure that the necessary master data entries are present for an activity. They are referenced by the valid... elements of the fileAttributes element in activity datasets. The revision Version number is used to discern different versions during the working period until the dataset is entered into the database). The revision is generated automatically with each change made in the dataset or related file.
+validSystemModels/@originalSource,0,1,anyURI,,,Reference to the location of the original document. Can be used to verify the data and/or to check for updates in the future.
+validSystemModels/contextName,0,n,TString80,,,The name of the context referenced by field 3880.
+validSystemModels/systemModel,1,n,TValidSystemModel,,,Contains a list of valid system models. This element provides hierarchical grouping only and contains no information on its own. See details in complex data type TValidSystemModel below.
+validSystemModels/systemModel/<any>,0,n,any,,,
+validSystemModels/systemModel/@id,1,1,TUuid,,,The unique identifier for the system model. It is referenced by field 3000 in activity datasets.
+validSystemModels/systemModel/comment,0,n,TString32000,,,Description of the system model.
+validSystemModels/systemModel/name,1,n,TString120,,,Name of the system model.
+validSystemModels/systemModel/shortname,1,n,TString20,,,Short name of the system model.

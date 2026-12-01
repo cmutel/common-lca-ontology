@@ -1,0 +1,340 @@
+path,min,max,type,enum,note,doc
+Actor,,,class < RootEntity,,,An actor is a person or organisation.
+Actor.address,,1,string,,,
+Actor.city,,1,string,,,
+Actor.country,,1,string,,,
+Actor.email,,1,string,,,
+Actor.telefax,,1,string,,,
+Actor.telephone,,1,string,,,
+Actor.website,,1,string,,,
+Actor.zipCode,,1,string,,,
+AllocationFactor,,,class < Entity,,,A single allocation factor in a process.
+AllocationFactor.allocationType,,1,AllocationType,,,The type of allocation.
+AllocationFactor.exchange,,1,ExchangeRef,,,"A product input, waste output, or elementary flow exchange which is allocated by this factor. This is only valid for causal allocation where allocation factors can be assigned to single exchanges."
+AllocationFactor.formula,,1,string,,,An optional formula from which the value of the allocation factor is calculated.
+AllocationFactor.product,,1,Ref[Flow],,,The output product (or waste input) to which this allocation factor is related. The must be an exchange with this product output (or waste input) in this process.
+AllocationFactor.value,,1,double,,,The value of the allocation factor.
+AllocationType,,,enum,PHYSICAL_ALLOCATION|ECONOMIC_ALLOCATION|CAUSAL_ALLOCATION|USE_DEFAULT_ALLOCATION|NO_ALLOCATION,,"An enumeration type for allocation methods. This type is used to define the type of an `AllocationFactor`, the default allocation method of a multi-functional `Process`, or the allocation method in a `CalculationSetup`."
+AnalysisGroup,,,class < Entity,,,"In a product system, processes (or sub-systems and results) can be grouped and for these groups, aggregated results can be then calculated. This can be used, for example, to organize the results of different life cycle stages (like EPD modules) in a product system."
+AnalysisGroup.name,,1,string,,,The name of the analysis group.
+AnalysisGroup.color,,1,string,,,An optional color of the analysis group as RGB hex color code (`#RRGGBB`).
+AnalysisGroup.processes,,n,List[Ref],,,"The processes, sub-systems, or results that belong to the group."
+AspectValue,,,class < Entity,,,"This is basically just a key-value pair, used to describe documentation aspects."
+AspectValue.aspect,,1,string,,,
+AspectValue.value,,1,string,,,
+ComplianceDeclaration,,,class < Entity,,,
+ComplianceDeclaration.system,,1,Ref[Source],,,
+ComplianceDeclaration.comment,,1,string,,,
+ComplianceDeclaration.aspects,,n,List[AspectValue],,,
+Currency,,,class < RootEntity,,,
+Currency.code,,1,string,,,
+Currency.conversionFactor,,1,double,,,
+Currency.refCurrency,,1,Ref[Currency],,,The reference currency to which the conversion factor is related.
+DQIndicator,,,class < Entity,,,An indicator of a data quality system (`DQSystem`).
+DQIndicator.name,,1,string,,,
+DQIndicator.position,,1,int,,,
+DQIndicator.scores,,n,List[DQScore],,,
+DQScore,,,class < Entity,,,An score value of an indicator (`DQIndicator`) in a data quality system (`DQSystem`).
+DQScore.description,,1,string,,,
+DQScore.label,,1,string,,,
+DQScore.position,,1,int,,,
+DQScore.uncertainty,0,1,double,,optional,
+DQSystem,,,class < RootEntity,,,"A data quality system (DQS) in openLCA describes a pedigree matrix of `m` data quality indicators (DQIs) and `n` data quality scores (DQ scores). Such a system can then be used to assess the data quality of processes and exchanges by tagging them with an instance of the system `D` where `D` is a `m * n` matrix with an entry `d_ij` containing the value of the data quality score `j` for indicator `i`. As each indicator in `D` can only have a single score value, `D` can be stored in a vector `d` where `d_i` contains the data quality score for indicator `i`. The possible values of the data quality scores are defined as a linear order `1 ... n`. In openLCA, the data quality entry `d` of a process or exchange is stored as a string like `(3;2;4;n.a.;2)` which means the data quality score for the first indicator is `3`, for the second `2` etc. A specific value is `n.a.` which stands for _not applicable_. In calculations, these data quality entries can be aggregated in different ways. For example, the data quality entry of a flow `f` with a contribution of `0.5 kg` and a data quality entry of `(3;2;4;n.a.;2)` in a process `p` and a contribution of `1.5 kg` and a data quality entry of `(2;3;1;n.a.;5)` in a process `q` could be aggregated to `(2;3;2;n.a.;4)` by applying an weighted average and rounding. Finally, custom labels like `A, B, C, ...` or `Very good, Good, Fair, ...` for the DQ scores can be assigned by the user. These labels are then displayed instead of `1, 2, 3 ...` in the user interface or result exports. However, internally the numeric values are used in the data model and calculations."
+DQSystem.hasUncertainties,,1,boolean,,,
+DQSystem.source,,1,Ref[Source],,,
+DQSystem.indicators,,n,List[DQIndicator],,,
+Direction,,,enum,INPUT|OUTPUT,,
+Entity,,,class,,,The most generic type of the openLCA data model.
+Entity.@type,,1,string,,,The type of the entity. This field is only required when different types can occur in a given context (e.g. in a process link when a product input of a process can be linked to the output of process or a sub-system).
+Epd,,,class < RootEntity,,,"The results and some meta-data of an environmental product declarartion, EPD."
+Epd.manufacturer,,1,Ref[Actor],,,
+Epd.modules,,n,List[EpdModule],,,The results of this EPD structured in modules.
+Epd.pcr,,1,Ref[Source],,,
+Epd.product,,1,EpdProduct,,,The declared product of the EPD.
+Epd.programOperator,,1,Ref[Actor],,,
+Epd.urn,,1,string,,,"An universal resource name (URN) that identifies where the EPD comes from, e.g. `openEPD:ec3yznau`."
+Epd.verifier,,1,Ref[Actor],,,
+Epd.epdType,,1,EpdType,,,
+Epd.validFrom,,1,date,,,
+Epd.validUntil,,1,date,,,
+Epd.location,,1,Ref[Location],,,
+Epd.originalEpd,,1,Ref[Source],,,
+Epd.manufacturing,,1,string,,,
+Epd.productUsage,,1,string,,,
+Epd.useAdvice,,1,string,,,
+Epd.registrationId,,1,string,,,
+Epd.dataGenerator,,1,Ref[Actor],,,
+EpdModule,,,class < Entity,,,The results of an EPD are typically structured in modules.
+EpdModule.multiplier,,1,double,,,Scales the linked result to the required amount for this module.
+EpdModule.name,,1,string,,,"The name or identifier of the module, like `A1`."
+EpdModule.result,,1,Ref[Result],,,"A reference to the module's result. Note that results are stand-alone entities and that the same result could be referenced from different modules. Also, results can be directly linked in product systems."
+EpdProduct,,,class < Entity,,,The declared product of an EPD.
+EpdProduct.amount,,1,double,,,The amount of the declared product.
+EpdProduct.flow,,1,Ref[Flow],,,The reference to the product flow.
+EpdProduct.flowProperty,,1,Ref[FlowProperty],,,The reference to the flow property (quantity) in which the amount of the declared product is given for the respective EPD. A missing flow property reference means that the amount is given in the reference flow property of the respective product flow.
+EpdProduct.unit,,1,Ref[Unit],,,The reference to the unit in which the amount of the declared product is given for the respective EPD. A missing unit reference means that the amount is given in the reference unit of the respective product flow.
+EpdType,,,enum,GENERIC_DATASET|REPRESENTATIVE_DATASET|AVERAGE_DATASET|SPECIFIC_DATASET|TEMPLATE_DATASET,,
+Exchange,,,class < Entity,,,An Exchange is an input or output of a `Flow` in a `Process`. The amount of an exchange is given in a specific unit of a quantity (`FlowProperty`) of the flow. The allowed units and flow properties that can be used for a flow in an exchange are defined by the flow property information in that flow (see also the `FlowPropertyFactor` type).
+Exchange.amount,,1,double,,,
+Exchange.amountFormula,,1,string,,,
+Exchange.baseUncertainty,0,1,double,,optional,
+Exchange.costFormula,,1,string,,,A formula for calculating the costs of this exchange.
+Exchange.costValue,0,1,double,,optional,The costs of this exchange.
+Exchange.currency,,1,Ref[Currency],,,The currency in which the costs of this exchange are given.
+Exchange.defaultProvider,,1,Ref[Process],,,A default provider is a `Process` that is linked as the provider of a product input or the waste treatment provider of a waste output. It is just an optional default setting which can be also ignored when building product systems in openLCA. The user is always free to link processes in product systems ignoring these defaults (but the flows and flow directions have to match of course).
+Exchange.description,,1,string,,,A general comment about the input or output.
+Exchange.dqEntry,,1,string,,,A data quality entry like `(1;3;2;5;1)`. The entry is a vector of data quality values that need to match the data quality scheme for flow inputs and outputs that is assigned to the `Process`. In such a scheme the data quality indicators have fixed positions and the respective values in the `dqEntry` vector map to these positions.
+Exchange.flow,,1,Ref[Flow],,,The reference to the flow of the exchange.
+Exchange.flowProperty,,1,Ref[FlowProperty],,,The quantity in which the amount is given.
+Exchange.internalId,,1,int,,,The process internal ID of the exchange. This is used to identify exchanges unambiguously within a process (e.g. when linking exchanges in a product system where multiple exchanges with the same flow are allowed). The value should be >= 1.
+Exchange.isAvoidedProduct,,1,boolean,,,"Indicates whether this exchange is an avoided product (or waste flow). Note that there is a difference in the data model and the openLCA user interface: in the user interface avoided products (waste flows) are shown as outputs (inputs) but in the data model avoided products (waste flows) have `isInput` set to `true` (`false`). The reason for this is, that it is (maybe) more understandable in the user interface that the production (treatment) of some other product (waste) is avoided this way. However, openLCA links product inputs and waste outputs to providers. Avoided flows are linked in the same way but with a negative sign so that the respective upstream (downstream) chain is subtracted effectively from the result. This is why in the data model we have the `isInput` property set according to this linking logic."
+Exchange.isInput,,1,boolean,,,
+Exchange.isQuantitativeReference,,1,boolean,,,Indicates whether the exchange is the quantitative reference of the process.
+Exchange.location,,1,Ref[Location],,,
+Exchange.uncertainty,,1,Uncertainty,,,
+Exchange.unit,,1,Ref[Unit],,,
+ExchangeRef,,,class < Entity,,,An instance of this class describes a reference to an exchange in a process. When we reference such an exchange we only need the information to indentify that exchange unambiguously in a process.
+ExchangeRef.internalId,,1,int,,,The internal ID of the exchange.
+Flow,,,class < RootEntity,,,"Everything that can be an input or output of a process (e.g. a substance, a product, a waste, a service etc.)"
+Flow.cas,,1,string,,,A CAS number of the flow.
+Flow.flowProperties,,n,List[FlowPropertyFactor],,,The flow properties (quantities) in which amounts of the flow can be expressed together with conversion factors between these flow flow properties.
+Flow.flowType,,1,FlowType,,,The type of the flow. Note that this type is more a descriptor of how the flow is handled in calculations.
+Flow.formula,,1,string,,,A chemical formula of the flow.
+Flow.isInfrastructureFlow,,1,boolean,,,Indicates whether this flow describes an infrastructure product. This field is part of the openLCA schema because of backward compatibility with EcoSpold 1. It does not really have a meaning in openLCA and should not be used anymore.
+Flow.location,,1,Ref[Location],,,"The location of the flow. Normally the location of a flow is defined by the process location where the flow is an input or output. However, some data formats define a location as a property of a flow."
+Flow.synonyms,,1,string,,,A list of synonyms but packed into a single field. Best is to use semicolons as separator as commas are sometimes used in names of chemicals.
+FlowMap,,,class < RootEntity,,,A crosswalk of flows from a source flow list to a target flow list.
+FlowMap.mappings,,n,List[FlowMapEntry],,,A list of flow mappings from flows in a source flow list to flows in a target flow list.
+FlowMap.source,,1,Ref,,,"The reference (id, name, description) of the source flow list."
+FlowMap.target,,1,Ref,,,"The reference (id, name, description) of the target flow list."
+FlowMapEntry,,,class < Entity,,,A mapping from a source flow to a target flow.
+FlowMapEntry.conversionFactor,,1,double,,,The conversion factor to convert the amount of 1 unit of the source flow into the corresponding quantity of the target flow.
+FlowMapEntry.from,,1,FlowMapRef,,,Describes the source flow of the mapping.
+FlowMapEntry.to,,1,FlowMapRef,,,Describes the target of the mapping.
+FlowMapRef,,,class < Entity,,,"Describes a source or target flow in a `FlowMappingEntry` of a `FlowMap`. Such a flow reference can also optionally specify the unit and flow property (quantity) for which the mapping is valid. If the unit or quantity is not given, the mapping is based on the respective reference unit and reference flow property of the flow."
+FlowMapRef.flow,,1,Ref[Flow],,,The reference to the flow data set.
+FlowMapRef.flowProperty,,1,Ref[FlowProperty],,,An optional reference to a flow property of the flow for which the mapping is valid.
+FlowMapRef.unit,,1,Ref[Unit],,,An optional reference to a unit of the flow for which the mapping is valid
+FlowMapRef.provider,,1,Ref[Process],,,In case of a product or waste flow a flow mapping can contain a provider which is the process that produces the product or a waste treatment process that consumes the waste flow. This is useful when we want to apply mappings of product and waste flows on databases and link them in the corresponding processes and product systems.
+FlowProperty,,,class < RootEntity,,,A flow property is a quantity that can be used to express amounts of a flow.
+FlowProperty.flowPropertyType,,1,FlowPropertyType,,,The type of the flow property
+FlowProperty.unitGroup,,1,Ref[UnitGroup],,,The units of measure that can be used to express quantities of the flow property.
+FlowPropertyFactor,,,class < Entity,,,"A `FlowPropertyFactor` is a conversion factor between flow properties (quantities; `FlowProperty`) of a flow (`Flow`). As an example the amount of the flow 'water' in a process could be expressed in 'kg' mass or 'm3' volume. In this case the flow water would have two flow property factors: one for the flow property 'mass' and one for 'volume'. Each of these flow properties has a reference to a unit group (`UnitGroup`) which again has a reference unit. In the example the flow property 'mass' could reference the unit group 'units of mass' with 'kg' as reference unit and volume could reference the unit group 'units of volume' with 'm3' as reference unit. The flow property factor is now the conversion factor between these two reference units where the factor of the reference flow property of the flow is 1. If the reference flow property of 'water' in the example would be 'mass' the respective flow property factor would be 1 and the factor for 'volume' would be 0.001 (as 1 kg water is 0.001 m3). The amount of water in a process can now be also given in liter, tons, grams etc. For this, the unit conversion factor of the respective unit group can be used to convert into the reference unit (which then can be used to convert to the reference unit of another flow property). Another thing to note is that different flow properties can refer to the same unit group (e.g. MJ upper calorific value and MJ lower calorific value.)"
+FlowPropertyFactor.conversionFactor,,1,double,,,The value of the conversion factor.
+FlowPropertyFactor.isRefFlowProperty,,1,boolean,,,Indicates whether the flow property of the factor is the reference flow property of the flow. The reference flow property must have a conversion factor of 1.0 and there should be only one reference flow property.
+FlowPropertyFactor.flowProperty,,1,Ref[FlowProperty],,,The flow property (quantity) of the factor.
+FlowPropertyType,,,enum,ECONOMIC_QUANTITY|PHYSICAL_QUANTITY,,An enumeration of flow property types.
+FlowResult,,,class < Entity,,,A calculation result of a flow.
+FlowResult.amount,,1,double,,,
+FlowResult.description,,1,string,,,
+FlowResult.flow,,1,Ref[Flow],,,The flow reference.
+FlowResult.flowProperty,,1,Ref[FlowProperty],,,"The flow property in which the amount of the result is given. If missing, the amount is expected to be given in the reference flow property of the flow."
+FlowResult.isInput,,1,boolean,,,Indicates whether the flow is an input or not.
+FlowResult.isRefFlow,,1,boolean,,,`true` if this is the quantitative reference flow of the result.
+FlowResult.location,,1,Ref[Location],,,The location of this flow result in case of a regionalized result.
+FlowResult.unit,,1,Ref[Unit],,,"The unit in which the amount of the result is given. If missing, the amount is expected to be given in the reference unit of the flow."
+FlowType,,,enum,ELEMENTARY_FLOW|PRODUCT_FLOW|WASTE_FLOW,,The basic flow types.
+ImpactCategory,,,class < RootEntity,,,
+ImpactCategory.code,,1,string,,,
+ImpactCategory.impactFactors,,n,List[ImpactFactor],,,The characterisation factors of the LCIA category.
+ImpactCategory.parameters,,n,List[Parameter],,,A set of parameters which can be used in formulas of the characterisation factors in this impact category.
+ImpactCategory.refUnit,,1,string,,,The name of the reference unit of the LCIA category (e.g. kg CO2-eq.).
+ImpactCategory.direction,,1,Direction,,,The impact direction of this impact category.
+ImpactCategory.source,,1,Ref[Source],,,
+ImpactFactor,,,class < Entity,,,A single characterisation factor of a LCIA category for a flow.
+ImpactFactor.flow,,1,Ref[Flow],,,The [Flow] of the impact assessment factor.
+ImpactFactor.flowProperty,,1,Ref[FlowProperty],,,The quantity of the flow to which the LCIA factor is related (e.g. Mass).
+ImpactFactor.location,,1,Ref[Location],,,"In case of a regionalized impact category, this field can contain the location for which this factor is valid."
+ImpactFactor.unit,,1,Ref[Unit],,,The flow unit to which the LCIA factor is related (e.g. kg).
+ImpactFactor.value,,1,double,,,The value of the impact assessment factor.
+ImpactFactor.formula,,1,string,,,A mathematical formula for calculating the value of the LCIA factor.
+ImpactFactor.uncertainty,,1,Uncertainty,,,The uncertainty distribution of the factors' value.
+ImpactMethod,,,class < RootEntity,,,An impact assessment method.
+ImpactMethod.code,,1,string,,,
+ImpactMethod.impactCategories,,n,List[Ref[ImpactCategory]],,,The impact categories of the method.
+ImpactMethod.nwSets,,n,List[NwSet],,,The normalization and weighting sets of the method.
+ImpactMethod.source,,1,Ref[Source],,,
+ImpactResult,,,class < Entity,,,A calculation result of an impact assessment category.
+ImpactResult.amount,,1,double,,,The value the result.
+ImpactResult.description,,1,string,,,
+ImpactResult.indicator,,1,Ref[ImpactCategory],,,The impact assessment category.
+LinkingConfig,,,class,,,A configuration for auto-completion of product systems.
+LinkingConfig.providerLinking,,1,ProviderLinking,,,Defines how default providers of linkable product inputs and waste outputs are handled.
+LinkingConfig.preferUnitProcesses,,1,boolean,,,"When there are multiple possible providers for linking product inputs or waste inputs, prefer unit processes when this property is set to `true`, and system processes otherwise."
+LinkingConfig.cutoff,0,1,double,,optional,Applies a cutoff in the linking process. The cutoff is applied like the scaling factor in a sequential calculation. This only makes sense in a large mono-unit technosphere (e.g. input-output databases).
+Location,,,class < RootEntity,,,"A location like a country, state, city, etc."
+Location.code,,1,string,,,The code of the location (e.g. an ISO 2-letter country code).
+Location.latitude,0,1,double,,optional,The average latitude of the location.
+Location.longitude,0,1,double,,optional,The average longitude of the location.
+Location.geometry,,1,GeoJSON,,,A GeoJSON object.
+ModelType,,,enum,ACTOR|CATEGORY|CURRENCY|DQ_SYSTEM|EPD|FLOW|FLOW_PROPERTY|IMPACT_CATEGORY|IMPACT_METHOD|LOCATION|PARAMETER|PROCESS|PRODUCT_SYSTEM|PROJECT|RESULT|SOCIAL_INDICATOR|SOURCE|UNIT_GROUP,,An enumeration of the root entity types.
+NwFactor,,,class < Entity,,,"A normalization and weighting factor of a `NwSet` related to an impact category. Depending on the purpose of the `NwSet` (normalization, weighting, or both) the normalization and weighting factor can be present or not."
+NwFactor.impactCategory,,1,Ref[ImpactCategory],,,
+NwFactor.normalisationFactor,0,1,double,,optional,
+NwFactor.weightingFactor,0,1,double,,optional,
+NwSet,,,class < RefEntity,,,A normalization and weighting set.
+NwSet.factors,,n,List[NwFactor],,,The list of normalization and weighting factors of this set.
+NwSet.weightedScoreUnit,,1,string,,,This is the optional unit of the (normalized and) weighted score when this normalization and weighting set was applied on a LCIA result.
+Parameter,,,class < RootEntity,,,"In openLCA, parameters can be defined in different scopes: global, process, or LCIA method. The parameter name can be used in formulas and, thus, need to conform to a specific syntax. Within a scope the parameter name should be unique (otherwise the evaluation is not deterministic). There are two types of parameters in openLCA: input parameters and dependent parameters. An input parameter can have an optional uncertainty distribution but not a formula. A dependent parameter can (should) have a formula (where also other parameters can be used) but no uncertainty distribution."
+Parameter.formula,,1,string,,,A mathematical expression to calculate the parameter value.
+Parameter.isInputParameter,,1,boolean,,,Indicates whether the parameter is an input parameter (true) or a dependent/calculated parameter (false). A parameter can have a formula if it is not an input parameter.
+Parameter.parameterScope,,1,ParameterScope,,,The scope where the parameter is valid.
+Parameter.uncertainty,,1,Uncertainty,,,An uncertainty distribution of the parameter value. This is only valid for input parameters.
+Parameter.value,,1,double,,,The parameter value.
+ParameterRedef,,,class < Entity,,,A redefinition of a parameter in a product system.
+ParameterRedef.context,,1,Ref,,,The context of the paramater (a process or LCIA method). If no context is provided it is assumed that this is a redefinition of a global parameter.
+ParameterRedef.description,,1,string,,,A description of this parameter redefinition.
+ParameterRedef.isProtected,,1,boolean,,,
+ParameterRedef.name,,1,string,,,The name of the redefined parameter. Note that parameter names are used in formulas so they need to follow specific syntax rules. A redefinition replaces a bound parameter in a specific context and thus has to exactly match the respective name.
+ParameterRedef.uncertainty,,1,Uncertainty,,,An uncertainty distribution for the redefined parameter value.
+ParameterRedef.value,,1,double,,,The value of the redefined parameter.
+ParameterRedefSet,,,class < Entity,,,An instance of this class is just a set of parameter redefinitions attached to a product system. It can have a name and a description. One of the parameter sets can be defined as the baseline of the product system. In the calculation the baseline set is then taken by default.
+ParameterRedefSet.description,,1,string,,,A description of the parameter set.
+ParameterRedefSet.isBaseline,,1,boolean,,,Indicates if this set of parameter redefinitions is the baseline for a product system.
+ParameterRedefSet.name,,1,string,,,The name of the parameter set.
+ParameterRedefSet.parameters,,n,List[ParameterRedef],,,The parameter redefinitions of this redefinition set.
+ParameterScope,,,enum,PROCESS_SCOPE|IMPACT_SCOPE|GLOBAL_SCOPE,,"The possible scopes of parameters. Parameters can be defined globally, in processes, or impact categories. They can be redefined in calculation setups on the project and product system level, but the initial definition is always only global, in a process, or an LCIA category."
+Process,,,class < RootEntity,,,
+Process.allocationFactors,,n,List[AllocationFactor],,,
+Process.defaultAllocationMethod,,1,AllocationType,,,
+Process.exchanges,,n,List[Exchange],,,The inputs and outputs of the process.
+Process.lastInternalId,,1,int,,,"This field holds the last internal ID that was used in an exchange (which may have been deleted, so it can be larger than the largest internal ID of the exchanges of the process.) The internal ID of an exchange is used to identify exchanges within a process (for updates, data exchanges (see process links), etc.). When you add an exchange to a process, you should increment this field in the process and set the resulting value as the internal ID of that exchange. The sequence of internal IDs should start with `1`."
+Process.location,,1,Ref[Location],,,The location of the process.
+Process.parameters,,n,List[Parameter],,,
+Process.processDocumentation,,1,ProcessDocumentation,,,
+Process.processType,,1,ProcessType,,,
+Process.dqSystem,,1,Ref[DQSystem],,,A reference to a data quality system (`DQSystem`) with which the overall quality of the process can be assessed.
+Process.exchangeDqSystem,,1,Ref[DQSystem],,,A reference to a data quality system (`DQSystem`) with which the quality of individual inputs and outputs (`Exchange`) of the process can be assessed.
+Process.socialDqSystem,,1,Ref[DQSystem],,,A reference to a data quality system (`DQSystem`) with which the quality of individual social aspects of the process can be assessed.
+Process.dqEntry,,1,string,,,A data quality entry like `(1;3;2;5;1)`. The entry is a vector of data quality values that need to match the overall data quality system of the process (the system that is stored in the `dqSystem` property). In such a system the data quality indicators have fixed positions and the respective values in the `dqEntry` vector map to these positions.
+Process.isInfrastructureProcess,,1,boolean,,,Indicates whether this process describes an infrastructure process. This field is part of the openLCA schema because of backward compatibility with EcoSpold 1. It does not really have a meaning in openLCA and should not be used anymore.
+Process.socialAspects,,n,List[SocialAspect],,,A set of social aspects related to this process.
+ProcessDocumentation,,,class < Entity,,,
+ProcessDocumentation.completenessDescription,,1,string,,,
+ProcessDocumentation.creationDate,,1,dateTime,,,
+ProcessDocumentation.dataCollectionDescription,,1,string,,,
+ProcessDocumentation.dataDocumentor,,1,Ref[Actor],,,
+ProcessDocumentation.dataGenerator,,1,Ref[Actor],,,
+ProcessDocumentation.dataSelectionDescription,,1,string,,,
+ProcessDocumentation.dataSetOwner,,1,Ref[Actor],,,
+ProcessDocumentation.dataTreatmentDescription,,1,string,,,
+ProcessDocumentation.geographyDescription,,1,string,,,
+ProcessDocumentation.intendedApplication,,1,string,,,
+ProcessDocumentation.inventoryMethodDescription,,1,string,,,
+ProcessDocumentation.isCopyrightProtected,,1,boolean,,,
+ProcessDocumentation.modelingConstantsDescription,,1,string,,,
+ProcessDocumentation.projectDescription,,1,string,,,
+ProcessDocumentation.publication,,1,Ref[Source],,,
+ProcessDocumentation.restrictionsDescription,,1,string,,,
+ProcessDocumentation.samplingDescription,,1,string,,,
+ProcessDocumentation.sources,,n,List[Ref[Source]],,,
+ProcessDocumentation.technologyDescription,,1,string,,,
+ProcessDocumentation.timeDescription,,1,string,,,
+ProcessDocumentation.validFrom,,1,date,,,
+ProcessDocumentation.validUntil,,1,date,,,
+ProcessDocumentation.useAdvice,,1,string,,,
+ProcessDocumentation.flowCompleteness,,n,List[AspectValue],,,
+ProcessDocumentation.complianceDeclarations,,n,List[ComplianceDeclaration],,,
+ProcessDocumentation.reviews,,n,List[Review],,,
+ProcessLink,,,class < Entity,,,A process link is a connection between two processes in a product system.
+ProcessLink.exchange,,1,ExchangeRef,,,"The exchange of the linked process (this is useful if the linked process has multiple exchanges with the same flow that are linked to different provides, e.g. in an electricity mix)."
+ProcessLink.flow,,1,Ref[Flow],,,The descriptor of the flow that is exchanged between the two processes.
+ProcessLink.process,,1,Ref[Process],,,The descriptor of the process that is linked to the provider.
+ProcessLink.provider,,1,Ref,,,"A reference to a process, product system, or result that provides the product or a waste (treatment) flow."
+ProcessType,,,enum,LCI_RESULT|UNIT_PROCESS,,
+ProductSystem,,,class < RootEntity,,,A product system describes the supply chain of a product (the functional unit) ...
+ProductSystem.parameterSets,,n,List[ParameterRedefSet],,,A list of possible sets of parameter redefinitions for this product system.
+ProductSystem.processLinks,,n,List[ProcessLink],,,The process links of the product system.
+ProductSystem.processes,,n,List[Ref],,,The descriptors of all processes and sub-systems that are contained in the product system.
+ProductSystem.refExchange,,1,ExchangeRef,,,The exchange of the reference processes (typically the product output) that provides the flow of the functional unit of the product system.
+ProductSystem.refProcess,,1,Ref[Process],,,The descriptor of the process that provides the flow of the functional unit of the product system.
+ProductSystem.targetAmount,,1,double,,,The flow amount of the functional unit of the product system.
+ProductSystem.targetFlowProperty,,1,Ref[FlowProperty],,,The flow property in which the flow amount of the functional unit is given.
+ProductSystem.targetUnit,,1,Ref[Unit],,,The unit in which the flow amount of the functional unit is given.
+ProductSystem.analysisGroups,,n,List[AnalysisGroup],,,An optional list of analysis groups.
+Project,,,class < RootEntity,,,
+Project.impactMethod,,1,Ref[ImpactMethod],,,
+Project.isWithCosts,,1,boolean,,,
+Project.isWithRegionalization,,1,boolean,,,
+Project.nwSet,,1,NwSet,,,
+Project.variants,,n,List[ProjectVariant],,,
+ProjectVariant,,,class < Entity,,,
+ProjectVariant.allocationMethod,,1,AllocationType,,,
+ProjectVariant.amount,,1,double,,,
+ProjectVariant.description,,1,string,,,
+ProjectVariant.isDisabled,,1,boolean,,,
+ProjectVariant.name,,1,string,,,
+ProjectVariant.parameterRedefs,,n,List[ParameterRedef],,,
+ProjectVariant.productSystem,,1,Ref[ProductSystem],,,
+ProjectVariant.unit,,1,Ref[Unit],,,
+ProviderLinking,,,enum,IGNORE_DEFAULTS|PREFER_DEFAULTS|ONLY_DEFAULTS,,Indicates how default providers of product inputs or waste outputs in processes should be considered in the linking of a product system.
+Ref,,,class < RefEntity,,,"A `Ref` is a reference to some entity. When serializing an entity (e.g. a `Process`) that references another standalone entity (e.g. a `Flow` in an `Exchange`) we do not want to write the complete referenced entity into the serialized JSON object but just a reference. However, the reference contains some meta-data like name, category path etc. that are useful to display."
+Ref.category,,1,string,,,"The category path of the referenced entity, e.g. `Elementary flows/Emissions to air/unspecified`."
+Ref.refUnit,,1,string,,,"This field is valid for references to entities which can have a (reference) unit, like flows, impact categories, or flow properties."
+Ref.location,,1,string,,,This field is only valid for references of processes or flows and contains the location name or code of that respective process or flow.
+Ref.flowType,,1,FlowType,,,"In case of a reference to a flow, this field can contain the type of flow that is referenced."
+Ref.processType,,1,ProcessType,,,"In case of a reference to a process, this fiel can contain the type of process that is referenced."
+Ref.library,,1,string,,,"An identifier of a data library. This field should be only used in service APIs (like IPC, REST, gRPC, etc.) and of course only, if the referenced dataset is part of a library. For data references in data packages, the location of the referenced dataset defines if it is part of a library."
+RefEntity,,,class < Entity,,,"A `RefEntity` is an entity that can be identified by a reference ID (or UUID). In most cases this is a stand-alone entity (`RootEntity`) but there are also entities (e.g. `Unit`, `NwSet`) that need a unique ID, e.g. for reference data lists or mapping files."
+RefEntity.@id,,1,string,,,The reference ID (or UUID) of this entity.
+RefEntity.name,,1,string,,,The name of the entity.
+RefEntity.description,,1,string,,,The description of the entity.
+Result,,,class < RootEntity,,,A calculation result of a product system.
+Result.flowResults,,n,List[FlowResult],,,An array of `FlowResult` objects.
+Result.impactMethod,,1,Ref[ImpactMethod],,,A reference to the `ImpactMethod` that was used to calculate the result.
+Result.impactResults,,n,List[ImpactResult],,,An array of `ImpactResult` objects.1
+Result.productSystem,,1,Ref[ProductSystem],,,A reference to the `ProductSystem` from which this result was calculated.
+Review,,,class < Entity,,,
+Review.reviewType,,1,string,,,
+Review.scopes,,n,List[ReviewScope],,,
+Review.details,,1,string,,,
+Review.report,,1,Ref[Source],,,
+Review.assessment,,n,List[AspectValue],,,
+Review.reviewers,,n,List[Ref[Actor]],,,
+ReviewScope,,,class < Entity,,,
+ReviewScope.name,,1,string,,,
+ReviewScope.methods,,n,List[string],,,
+RiskLevel,,,enum,NO_OPPORTUNITY|HIGH_OPPORTUNITY|MEDIUM_OPPORTUNITY|LOW_OPPORTUNITY|NO_RISK|VERY_LOW_RISK|LOW_RISK|MEDIUM_RISK|HIGH_RISK|VERY_HIGH_RISK|NO_DATA|NOT_APPLICABLE,,
+RootEntity,,,class < RefEntity,,,A `RootEntity` is a stand-alone data set (like a `Flow` or `Process`).
+RootEntity.category,,1,string,,,"A full path of the category. Forward slashes are used to separate the segments of this path, e.g. `Elementary flows/emissions/air/unspecified`."
+RootEntity.lastChange,,1,dateTime,,,The timestamp when the entity was changed the last time.
+RootEntity.tags,,n,List[string],,,A list of optional tags. A tag is just a string which should not contain commas (and other special characters).
+RootEntity.version,,1,string,,,A version number in MAJOR.MINOR.PATCH format where the MINOR and PATCH fields are optional and the fields may have leading zeros (so 01.00.00 is the same as 1.0.0 or 1).
+RootEntity.library,,1,string,,,"An identifier of a data library. This field should be only used in service APIs (like IPC, REST, gRPC, etc.) and of course only, if the respective dataset is part of a library. For datasets in data packages, the location of the package defines if the datasets are part of a library. It has then practical reasons to not tag all datasets with the library, e.g. renaming a library would require to change all datasets otherwise."
+RootEntity.otherProperties,0,1,JsonObject,,optional,Additional custom properties as arbitrary JSON object content. These properties are intended for extensions.
+SocialAspect,,,class < Entity,,,An instance of this class describes a social aspect related to a social indicator in a process.
+SocialAspect.activityValue,,1,double,,,The value of the activity variable of the related indicator.
+SocialAspect.comment,,1,string,,,
+SocialAspect.quality,,1,string,,,"A data quality entry, e.g. `(3,1,2,4,1)`."
+SocialAspect.rawAmount,,1,string,,,The raw amount of the indicator's unit of measurement (not required to be numeric currently)
+SocialAspect.riskLevel,,1,RiskLevel,,,
+SocialAspect.socialIndicator,,1,Ref[SocialIndicator],,,
+SocialAspect.source,,1,Ref[Source],,,
+SocialIndicator,,,class < RootEntity,,,
+SocialIndicator.activityQuantity,,1,Ref[FlowProperty],,,The quantity of the activity variable.
+SocialIndicator.activityUnit,,1,Ref[Unit],,,The unit of the activity variable.
+SocialIndicator.activityVariable,,1,string,,,The name of the activity variable of the indicator.
+SocialIndicator.evaluationScheme,,1,string,,,Documentation of the evaluation scheme of the indicator.
+SocialIndicator.unitOfMeasurement,,1,string,,,The unit in which the indicator is measured.
+Source,,,class < RootEntity,,,A source is a literature reference.
+Source.externalFile,,1,string,,,A direct link (relative or absolute URL) to the source file.
+Source.textReference,,1,string,,,The full text reference of the source.
+Source.url,,1,string,,,A URL that points to the source.
+Source.year,0,1,integer,,optional,The publication year of the source.
+Uncertainty,,,class < Entity,,,Defines the parameter values of an uncertainty distribution. Depending on the uncertainty distribution type different parameters could be used.
+Uncertainty.distributionType,,1,UncertaintyType,,,The uncertainty distribution type
+Uncertainty.geomMean,0,1,double,,optional,The geometric mean value (used for log-normal distributions).
+Uncertainty.geomSd,0,1,double,,optional,The geometric standard deviation (used for log-normal distributions).
+Uncertainty.maximum,0,1,double,,optional,The maximum value (used for uniform and triangle distributions).
+Uncertainty.mean,0,1,double,,optional,The arithmetic mean (used for normal distributions).
+Uncertainty.minimum,0,1,double,,optional,The minimum value (used for uniform and triangle distributions).
+Uncertainty.mode,0,1,double,,optional,The most likely value (used for triangle distributions).
+Uncertainty.sd,0,1,double,,optional,The arithmetic standard deviation (used for normal distributions).
+UncertaintyType,,,enum,LOG_NORMAL_DISTRIBUTION|NORMAL_DISTRIBUTION|TRIANGLE_DISTRIBUTION|UNIFORM_DISTRIBUTION,,"Enumeration of uncertainty distribution types that can be used in exchanges, parameters, LCIA factors, etc."
+Unit,,,class < RefEntity,,,An unit of measure
+Unit.conversionFactor,,1,double,,,The conversion factor to the reference unit of the unit group to which this unit belongs.
+Unit.isRefUnit,,1,boolean,,,Indicates whether the unit is the reference unit of the unit group to which this unit belongs. If it is the reference unit the conversion factor must be 1.0. There should be always only one reference unit in a unit group. The reference unit is used to convert amounts given in one unit to amounts given in another unit of the respective unit group.
+Unit.synonyms,,n,List[string],,,A list of synonyms for the unit.
+UnitGroup,,,class < RootEntity,,,A group of units that can be converted into each other.
+UnitGroup.defaultFlowProperty,,1,Ref[FlowProperty],,,Some LCA data formats do not have the concept of flow properties or quantities. This field provides a default link to a flow property for units that are contained in this group.
+UnitGroup.units,,n,List[Unit],,,The units of the unit group.

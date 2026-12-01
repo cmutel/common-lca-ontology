@@ -1,0 +1,14 @@
+path,min,max,type,enum,note,doc
+validTags,1,1,TValidTags,,,
+validTags/<any>,0,n,any,,,
+validTags/@contextId,0,1,TUuid,,,Reference to the context of the master data file.
+validTags/@majorRelease,1,1,integer,,,"This version number can be used to make sure that the necessary master data entries are present for an activity. They are referenced by the valid... elements of the fileAttributes element in activity datasets. The release version number is used as follows: with a major update (e.g. every second year) the major release number is increased by one (1.00, 2.00, etc.)."
+validTags/@majorRevision,0,1,integer,,,This version number can be used to make sure that the necessary master data entries are present for an activity. They are referenced by the valid... elements of the fileAttributes element in activity datasets. The revision version number is used to discern different versions during the working period until the dataset is entered into the database). The revision is generated automatically with each change made in the dataset or related file.
+validTags/@minorRelease,1,1,integer,,,This version number can be used to make sure that the necessary master data entries are present for an activity. They are referenced by the valid... elements of the fileAttributes element in activity datasets. The release version number is used as follows: minor updates (corrected errors) within the period of two major updates increase the minor release version.
+validTags/@minorRevision,0,1,integer,,,This version number can be used to make sure that the necessary master data entries are present for an activity. They are referenced by the valid... elements of the fileAttributes element in activity datasets. The revision Version number is used to discern different versions during the working period until the dataset is entered into the database). The revision is generated automatically with each change made in the dataset or related file.
+validTags/@originalSource,0,1,anyURI,,,Reference to the location of the original document. Can be used to verify the data and/or to check for updates in the future.
+validTags/contextName,0,n,TString80,,,The name of the context referenced by field 3880.
+validTags/tag,1,n,TValidTag,,,Contains multiple entries of valid tags. This element provides hierarchical grouping only and contains no information on its own. For details see complex type TValidTag below.
+validTags/tag/<any>,0,n,any,,,
+validTags/tag/@name,1,1,TBaseString40,,,Name of a tag. Referenced by fields 175 and 1450 in activity dataset.
+validTags/tag/comment,0,n,TString32000,,,A description of the tag

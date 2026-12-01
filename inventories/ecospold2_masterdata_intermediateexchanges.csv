@@ -1,0 +1,25 @@
+path,min,max,type,enum,note,doc
+validIntermediateExchanges,1,1,TValidIntermediateExchanges,,,
+validIntermediateExchanges/<any>,0,n,any,,,
+validIntermediateExchanges/@contextId,0,1,TUuid,,,Reference to the context of the master data file.
+validIntermediateExchanges/@majorRelease,1,1,integer,,,"This version number can be used to make sure that the necessary master data entries are present for an activity. They are referenced by the valid... elements of the fileAttributes element in activity datasets. The release version number is used as follows: with a major update (e.g. every second year) the major release number is increased by one (1.00, 2.00, etc.)."
+validIntermediateExchanges/@majorRevision,0,1,integer,,,This version number can be used to make sure that the necessary master data entries are present for an activity. They are referenced by the valid... elements of the fileAttributes element in activity datasets. The revision version number is used to discern different versions during the working period until the dataset is entered into the database). The revision is generated automatically with each change made in the dataset or related file.
+validIntermediateExchanges/@minorRelease,1,1,integer,,,This version number can be used to make sure that the necessary master data entries are present for an activity. They are referenced by the valid... elements of the fileAttributes element in activity datasets. The release version number is used as follows: minor updates (corrected errors) within the period of two major updates increase the minor release version.
+validIntermediateExchanges/@minorRevision,0,1,integer,,,This version number can be used to make sure that the necessary master data entries are present for an activity. They are referenced by the valid... elements of the fileAttributes element in activity datasets. The revision Version number is used to discern different versions during the working period until the dataset is entered into the database). The revision is generated automatically with each change made in the dataset or related file.
+validIntermediateExchanges/@originalSource,0,1,anyURI,,,Reference to the location of the original document. Can be used to verify the data and/or to check for updates in the future.
+validIntermediateExchanges/contextName,0,n,TString80,,,The name of the context referenced by field 3880.
+validIntermediateExchanges/intermediateExchange,1,n,TValidIntermediateExchange,,,A list of valid intermediate exchanges. This element provides hierarchical grouping only and contains no information on its own. For details see complex type TValidIntermediateExchange below.
+validIntermediateExchanges/intermediateExchange/<any>,0,n,any,,,
+validIntermediateExchanges/intermediateExchange/@casNumber,0,1,TCasNumber,,,"Indicates the number according to the Chemical Abstract Service (CAS). The Format of the CAS-number: 000000-00-0, where the first string of digits needs not to be complete (i.e. less than six digits are admitted)."
+validIntermediateExchanges/intermediateExchange/@defaultVariableName,0,1,TVariableName,,,The default variable name is a suggestion that should be used when a new exchange is added to a dataset based on this master data entry.
+validIntermediateExchanges/intermediateExchange/@id,1,1,TUuid,,,Universally unique identifier for each exchange. This is referenced by field 1515 in activity datasets.
+validIntermediateExchanges/intermediateExchange/@unitContextId,0,1,TUuid,,,Reference to the context of the unit.
+validIntermediateExchanges/intermediateExchange/@unitId,1,1,TUuid,,,Reference to the unit of the amount.
+validIntermediateExchanges/intermediateExchange/classification,0,n,TClassification,,,Contains classification system/value pairs to specify the optional classification of the exchange.
+validIntermediateExchanges/intermediateExchange/comment,0,n,TString32000,,,A general comment can be made about each individual exchange.
+validIntermediateExchanges/intermediateExchange/name,1,n,TString120,,,Name of the intermediate exchange.
+validIntermediateExchanges/intermediateExchange/productInformation,0,1,TTextAndImage,,,"Further information about the product. Contrary to the data in the comment field, this information will not be transferred into actual exchanges using a valid intermediate exchange."
+validIntermediateExchanges/intermediateExchange/property,0,n,TProperty,,,Structure to define flow properties of exchanges.
+validIntermediateExchanges/intermediateExchange/synonym,0,n,TSynonym,,,"List of synonyms for the name. Contrary to normal multi language strings, synonyms may contain more than one element with the same xml:lang attribute value."
+validIntermediateExchanges/intermediateExchange/unitName,1,n,TString40,,,Name of the Unit of the intermediate exchange.
+validIntermediateExchanges/requiredContext,0,n,TRequiredContextReference,,,Reference to context required to load this document with all its master data references intact.

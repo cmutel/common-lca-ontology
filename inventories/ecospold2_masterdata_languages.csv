@@ -1,0 +1,14 @@
+path,min,max,type,enum,note,doc
+validLanguages,1,1,TValidLanguages,,,
+validLanguages/<any>,0,n,any,,,
+validLanguages/@contextId,0,1,TUuid,,,Reference to the context of the master data file.
+validLanguages/@majorRelease,1,1,integer,,,"This version number can be used to make sure that the necessary master data entries are present for an activity. They are referenced by the valid... elements of the fileAttributes element in activity datasets. The release version number is used as follows: with a major update (e.g. every second year) the major release number is increased by one (1.00, 2.00, etc.)."
+validLanguages/@majorRevision,0,1,integer,,,This version number can be used to make sure that the necessary master data entries are present for an activity. They are referenced by the valid... elements of the fileAttributes element in activity datasets. The revision version number is used to discern different versions during the working period until the dataset is entered into the database). The revision is generated automatically with each change made in the dataset or related file.
+validLanguages/@minorRelease,1,1,integer,,,This version number can be used to make sure that the necessary master data entries are present for an activity. They are referenced by the valid... elements of the fileAttributes element in activity datasets. The release version number is used as follows: minor updates (corrected errors) within the period of two major updates increase the minor release version.
+validLanguages/@minorRevision,0,1,integer,,,This version number can be used to make sure that the necessary master data entries are present for an activity. They are referenced by the valid... elements of the fileAttributes element in activity datasets. The revision Version number is used to discern different versions during the working period until the dataset is entered into the database). The revision is generated automatically with each change made in the dataset or related file.
+validLanguages/@originalSource,0,1,anyURI,,,Reference to the location of the original document. Can be used to verify the data and/or to check for updates in the future.
+validLanguages/contextName,0,n,TString80,,,The name of the context referenced by field 3880.
+validLanguages/language,1,n,TValidLanguage,,,A list of valid ISO 639-1 languages.
+validLanguages/language/<any>,0,n,any,,,
+validLanguages/language/@code,1,1,string,,,2 letter ISO 639-1 language code (lower case letters).
+validLanguages/language/comment,0,n,TString32000,,,A description of the language.

@@ -1,0 +1,15 @@
+path,min,max,type,enum,note,doc
+validUnits,1,1,TValidUnits,,,
+validUnits/<any>,0,n,any,,,
+validUnits/@contextId,0,1,TUuid,,,Reference to the context of the master data file.
+validUnits/@majorRelease,1,1,integer,,,"This version number can be used to make sure that the necessary master data entries are present for an activity. They are referenced by the valid... elements of the fileAttributes element in activity datasets. The release version number is used as follows: with a major update (e.g. every second year) the major release number is increased by one (1.00, 2.00, etc.)."
+validUnits/@majorRevision,0,1,integer,,,This version number can be used to make sure that the necessary master data entries are present for an activity. They are referenced by the valid... elements of the fileAttributes element in activity datasets. The revision version number is used to discern different versions during the working period until the dataset is entered into the database). The revision is generated automatically with each change made in the dataset or related file.
+validUnits/@minorRelease,1,1,integer,,,This version number can be used to make sure that the necessary master data entries are present for an activity. They are referenced by the valid... elements of the fileAttributes element in activity datasets. The release version number is used as follows: minor updates (corrected errors) within the period of two major updates increase the minor release version.
+validUnits/@minorRevision,0,1,integer,,,This version number can be used to make sure that the necessary master data entries are present for an activity. They are referenced by the valid... elements of the fileAttributes element in activity datasets. The revision Version number is used to discern different versions during the working period until the dataset is entered into the database). The revision is generated automatically with each change made in the dataset or related file.
+validUnits/@originalSource,0,1,anyURI,,,Reference to the location of the original document. Can be used to verify the data and/or to check for updates in the future.
+validUnits/contextName,0,n,TString80,,,The name of the context referenced by field 3880.
+validUnits/unit,1,n,TValidUnit,,,Contains multiple entries of valid units. This element provides hierarchical grouping only and contains no information on its own. For details see complex type TValidUnit below.
+validUnits/unit/<any>,0,n,any,,,
+validUnits/unit/@id,1,1,TUuid,,,Unique identifier of the unit.
+validUnits/unit/comment,0,n,TString32000,,,A description of the unit.
+validUnits/unit/name,1,n,TString40,,,The unique name of the unit.
