@@ -7,8 +7,10 @@ field names the RDF term it corresponds to, so it can be serialised as an
 ontology (OWL/SHACL or LinkML) without redesign. Existing vocabularies are
 reused wherever one fits; new terms use the placeholder prefix `lca:`.
 
-Status: **schema-derived only**. Nothing here is based on usage statistics
-yet; fields that are "paper-only" in practice are not yet marked as such.
+Status: **schema-derived**. Usage evidence for the ILCD lineage (process and
+flow data sets) is in `results/ilcd_usage/` (`common_targets.csv` gives a usage
+verdict for each target reached from eILCD), but it has not yet been used to
+change this draft.
 Draft 0.2 incorporates the gaps and schema issues found while mapping all
 five formats (`mappings/rules/<format>_gaps.md`). It has since been
 narrowed: assembled text instead of ecoSpold 2's templated text, and
@@ -1459,8 +1461,10 @@ one determining flow per activity) are in `mappings/rules/bonsai_gaps.md`.
 9. **LCIA reference year** is free text in ILCD (it may say "time
    independent"); `TimeExtent.reference_year` is an integer, so such values
    go to `TimeExtent.description`.
-10. **Usage lens.** Once usage statistics exist, each field should be marked
-    core / format-specific / paper-only.
+10. **Usage lens.** Each field should be marked core / format-specific /
+    paper-only. For ILCD process and flow data sets, see
+    `results/ilcd_usage/conclusions.md`; the other lineages have no usage
+    data yet.
 11. **`PropertyValue` is not always a `bont:BalanceableProperty`.** It is
     declared as a subclass, but it also holds non-conserved quantities
     (density). Proposal: drop the `sub_class_of` and make "balanceable iff

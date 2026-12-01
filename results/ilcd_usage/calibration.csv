@@ -1,0 +1,25 @@
+comparison,metric,n_positive,n_negative,auc_pooled,auc_within_field,within_field_pairs
+"specific (A) vs. boilerplate, generic, placeholder (D, E, F)",novel_bytes,661,218,0.5569,0.6437,5115
+"specific (A) vs. boilerplate, generic, placeholder (D, E, F)",novel_bytes_provider_only,661,218,0.5808,0.6636,5115
+"specific (A) vs. boilerplate, generic, placeholder (D, E, F)",novel_ratio,661,218,0.6764,0.4914,5115
+"specific (A) vs. boilerplate, generic, placeholder (D, E, F)",novel_token_share,617,200,0.7001,0.7475,4359
+"specific (A) vs. boilerplate, generic, placeholder (D, E, F)",other_field_token_share,617,200,0.429,0.3156,4359
+"specific (A) vs. boilerplate, generic, placeholder (D, E, F)",provider_frequency,661,218,0.3509,0.4326,5115
+specific (A) vs. all other classes,novel_bytes,661,493,0.5278,0.5954,10068
+specific (A) vs. all other classes,novel_bytes_provider_only,661,493,0.5304,0.6054,10068
+specific (A) vs. all other classes,novel_ratio,661,493,0.6026,0.491,10068
+specific (A) vs. all other classes,novel_token_share,617,470,0.6641,0.6258,9200
+specific (A) vs. all other classes,other_field_token_share,617,470,0.4082,0.4657,9200
+specific (A) vs. all other classes,provider_frequency,661,493,0.396,0.427,10068
+"specific or misplaced (A, B) vs. redundant (C)",novel_bytes,774,162,0.4892,0.4693,2591
+"specific or misplaced (A, B) vs. redundant (C)",novel_bytes_provider_only,774,162,0.4858,0.4554,2591
+"specific or misplaced (A, B) vs. redundant (C)",novel_ratio,774,162,0.5464,0.4992,2591
+"specific or misplaced (A, B) vs. redundant (C)",novel_token_share,730,157,0.7584,0.7232,2475
+"specific or misplaced (A, B) vs. redundant (C)",other_field_token_share,730,157,0.2644,0.2828,2475
+"specific or misplaced (A, B) vs. redundant (C)",provider_frequency,774,162,0.5104,0.6438,2591
+"redundant (C) vs. specific or misplaced (A, B)",novel_bytes,162,774,0.5108,0.5307,2591
+"redundant (C) vs. specific or misplaced (A, B)",novel_bytes_provider_only,162,774,0.5142,0.5446,2591
+"redundant (C) vs. specific or misplaced (A, B)",novel_ratio,162,774,0.4536,0.5008,2591
+"redundant (C) vs. specific or misplaced (A, B)",novel_token_share,157,730,0.2416,0.2768,2475
+"redundant (C) vs. specific or misplaced (A, B)",other_field_token_share,157,730,0.7356,0.7172,2475
+"redundant (C) vs. specific or misplaced (A, B)",provider_frequency,162,774,0.4896,0.3562,2591

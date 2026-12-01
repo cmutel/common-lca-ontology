@@ -34,7 +34,9 @@ and version of each item.
 ├── scripts/                   # Analysis code (e.g. compare_tidas_eilcd.py)
 ├── results/                   # One subdirectory per analysis: generated output
 │   │                          #   (CSV, JSON) plus a hand-written conclusions.md
-│   └── tidas_vs_eilcd/        # TIDAS vs. eILCD schema comparison
+│   ├── tidas_vs_eilcd/        # TIDAS vs. eILCD schema comparison
+│   └── ilcd_usage/            # Usage lens for ILCD processes and flows: field survey,
+│                              #   information metrics, join to the common schema
 ├── literature/                # Papers and reference documents
 │   ├── Documentation ECS2 to ILCD.pdf
 │   └── Ghose et al. 2021 (J. Ind. Ecol.): core ontology for LCSA on the Semantic Web
@@ -61,7 +63,9 @@ Our own work:
 ├── mappings/      # Crosswalks to the common schema: rules/ (hand-written rules,
 │                  #   conventions, gap notes) and <format>_to_common.csv (generated)
 ├── ontology/      # Draft common schema and its design rationale (common_schema.md)
-└── data/          # (planned) real-world datasets for usage analysis (licensed data git-ignored)
+└── data/          # (planned) real-world datasets for usage analysis (licensed data git-ignored);
+                   #   the ILCD corpus and its extracted values are kept outside the repo,
+                   #   see results/ilcd_usage/README.md
 ```
 
 ## Conventions

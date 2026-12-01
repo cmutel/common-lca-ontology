@@ -1,0 +1,17 @@
+field,python_name,type,in_schema,required_by_schema,decision,information_goes_to,used,share_used,data_sets,providers,distinct,share_placeholder,class_specific,class_misplaced,class_redundant,class_provider_boilerplate,class_generic,class_placeholder,classified_values,common_value_1,common_count_1,common_value_2,common_count_2,common_value_3,common_count_3,common_value_4,common_count_4,common_value_5,common_count_5
+exchanges.exchange.referenceToFlowDataSet,exchanges.exchange.reference_to_flow_data_set,Global reference,True,False,data,,25009535,1.0,10259,12,,0.0,,,,,,,,,,,,,,,,,
+exchanges.exchange.location,exchanges.exchange.location,String,True,False,data,,19272187,0.7706,4130,9,173,0.0071,,,,,,,,GLO,2050575,DE,165565,ES,158417,FR,146704,IT,146171
+exchanges.exchange.exchangeDirection,exchanges.exchange.exchange_direction,String from enumerated set,True,False,data,,25009538,1.0,10259,12,,0.0,,,,,,,,,,,,,,,,,
+exchanges.exchange.referenceToVariable,exchanges.exchange.reference_to_variable,String,True,False,data,,3830,0.0002,352,3,,0.0,,,,,,,,,,,,,,,,,
+exchanges.exchange.meanAmount,exchanges.exchange.mean_amount,Number,True,False,data,,25009405,1.0,10256,12,,0.0,,,,,,,,,,,,,,,,,
+exchanges.exchange.resultingAmount,exchanges.exchange.resulting_amount,Number,True,False,data,,25009405,1.0,10256,12,,0.0,,,,,,,,,,,,,,,,,
+exchanges.exchange.minimumAmount,exchanges.exchange.minimum_amount,Number,True,False,data,,3728629,0.1491,3052,2,,0.0,,,,,,,,,,,,,,,,,
+exchanges.exchange.maximumAmount,exchanges.exchange.maximum_amount,Number,True,False,data,,3728630,0.1491,3053,2,,0.0,,,,,,,,,,,,,,,,,
+exchanges.exchange.uncertaintyDistributionType,exchanges.exchange.uncertainty_distribution_type,String from enumerated set,True,False,data,,3728981,0.1491,3099,2,4,0.9998,,,,,,,,undefined,3728385,uniform,326,log-normal,219,normal,51,,
+exchanges.exchange.relativeStandardDeviation95In,exchanges.exchange.relative_standard_deviation_95_percent,Number,True,False,data,,8884245,0.3552,829,7,,0.0,,,,,,,,,,,,,,,,,
+exchanges.exchange.dataSourceType,exchanges.exchange.data_source_type,String from enumerated set,True,False,avoid,,8884245,0.3552,829,7,1,0.0,,,,,,,,Mixed primary / secondary,8884245,,,,,,,,
+exchanges.exchange.dataDerivationTypeStatus,exchanges.exchange.data_derivation_type_status,String from enumerated set,True,False,sometimes,,8925306,0.3569,4685,8,16,0.0,,,,,,,,Calculated,7767762,Unknown derivation,1145828,Measured,9529,Missing unimportant,1412,Estimated,490
+exchanges.exchange.generalComment,exchanges.exchange.general_comment,Multilingual string,True,False,sometimes,,43547,0.0017,5730,6,14005,0.0537,0.7418,0.0,0.1536,0.0,0.0,0.1046,64,nan,2327,"Excluding CO2, CH4 and N2O emissions from peat oxidation",1561,"CO2, CH4 and N2O emissions from peat oxidation",1531,the Technical of end-of-pipe management technology for pollution Waste wateris/，Its Technical efficiency of end-of-pipe management0,449,the Technical of end-of-pipe management technology for pollution Exhaust gasis/，Its Technical efficiency of end-of-pipe management0,426
+exchanges.exchange.other,exchanges.exchange.other,String,True,False,extension,,1144813,0.0458,385,4,,0.0,,,,,,,,,,,,,,,,,
+exchanges.exchange.referenceToFlowDataSet.shortDescription,exchanges.exchange.reference_to_flow_data_set.short_description,Not in schema,False,,extension,,3,0.0,3,1,,0.0,,,,,,,,,,,,,,,,,
+exchanges.exchange.referenceToFlowDataSet@type,exchanges.exchange.reference_to_flow_data_set.type,Not in schema,False,,extension,,3,0.0,3,1,,0.0,,,,,,,,,,,,,,,,,

@@ -1,0 +1,49 @@
+target,metric,fields,value
+specific (A),novel_bytes_provider_median,36,0.3641
+specific (A),novel_ratio_mean,35,0.8668
+specific (A),novel_token_share_mean,36,0.7982
+specific (A),provider_explained_share,36,-0.5708
+specific (A),template_explained_share,35,0.3967
+specific (A),share_exact_repeat5,37,-0.6814
+specific (A),share_near_duplicate5,37,-0.7205
+specific (A),g3_provider,35,0.749
+specific (A),effective_values_per_provider_median,37,0.6433
+"specific or misplaced (A, B)",novel_bytes_provider_median,36,0.4335
+"specific or misplaced (A, B)",novel_ratio_mean,35,0.8685
+"specific or misplaced (A, B)",novel_token_share_mean,36,0.8012
+"specific or misplaced (A, B)",provider_explained_share,36,-0.6249
+"specific or misplaced (A, B)",template_explained_share,35,0.4021
+"specific or misplaced (A, B)",share_exact_repeat5,37,-0.7446
+"specific or misplaced (A, B)",share_near_duplicate5,37,-0.7873
+"specific or misplaced (A, B)",g3_provider,35,0.7968
+"specific or misplaced (A, B)",effective_values_per_provider_median,37,0.5752
+"boilerplate or generic (D, E)",novel_bytes_provider_median,36,-0.3483
+"boilerplate or generic (D, E)",novel_ratio_mean,35,-0.8504
+"boilerplate or generic (D, E)",novel_token_share_mean,36,-0.7392
+"boilerplate or generic (D, E)",provider_explained_share,36,0.6704
+"boilerplate or generic (D, E)",template_explained_share,35,-0.4915
+"boilerplate or generic (D, E)",share_exact_repeat5,37,0.7119
+"boilerplate or generic (D, E)",share_near_duplicate5,37,0.7148
+"boilerplate or generic (D, E)",g3_provider,35,-0.8402
+"boilerplate or generic (D, E)",effective_values_per_provider_median,37,-0.7223
+specific (A),mean share in tier 'constant per provider',11,0.01102
+"specific or misplaced (A, B)",mean share in tier 'constant per provider',11,0.01512
+"boilerplate or generic (D, E)",mean share in tier 'constant per provider',11,0.9847
+specific (A),mean share in tier 'mixed text',10,0.3337
+"specific or misplaced (A, B)",mean share in tier 'mixed text',10,0.3997
+"boilerplate or generic (D, E)",mean share in tier 'mixed text',10,0.3286
+specific (A),mean share in tier 'not assessed',1,0.8285
+"specific or misplaced (A, B)",mean share in tier 'not assessed',1,0.8285
+"boilerplate or generic (D, E)",mean share in tier 'not assessed',1,0
+specific (A),mean share in tier 'specific text',8,0.6231
+"specific or misplaced (A, B)",mean share in tier 'specific text',8,0.7997
+"boilerplate or generic (D, E)",mean share in tier 'specific text',8,0.1315
+specific (A),mean share in tier 'templated text',2,0.04905
+"specific or misplaced (A, B)",mean share in tier 'templated text',2,0.06119
+"boilerplate or generic (D, E)",mean share in tier 'templated text',2,0.8022
+specific (A),mean share in tier 'too few uses',2,1
+"specific or misplaced (A, B)",mean share in tier 'too few uses',2,1
+"boilerplate or generic (D, E)",mean share in tier 'too few uses',2,0
+specific (A),mean share in tier 'varies within provider',6,0.4309
+"specific or misplaced (A, B)",mean share in tier 'varies within provider',6,0.5676
+"boilerplate or generic (D, E)",mean share in tier 'varies within provider',6,0.1656
