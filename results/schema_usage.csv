@@ -35,6 +35,7 @@ ActivityGroup.name,x,x,,,x,,3
 ActivityInstance,,,,,,,0
 ActivityInstance.activity,x,x,,,x,,3
 ActivityInstance.groups,x,x,,,,,2
+ActivityInstance.id,,,,,,,0
 ActivityInstance.internal_id,x,x,,,,,2
 ActivityInstance.multiplication_factor,x,x,,,,,2
 ActivityInstance.parameters,x,x,,,,,2
@@ -137,7 +138,7 @@ Concept.definition,,,,x,,,1
 Concept.id,x,x,,x,,,3
 Concept.label,x,x,x,x,,,4
 Concept.level,x,x,,,,,2
-Concept.notation,,,,x,,,1
+Concept.notation,x,x,,x,,,3
 Concept.scheme,x,,,,,,1
 ConceptScheme,,,,x,,,1
 ConceptScheme.applies_to,,,,x,,,1
@@ -161,6 +162,7 @@ Currency.code,,,,,x,,1
 Currency.factor_to_reference,,,,,x,,1
 Currency.reference_currency,,,,,x,,1
 DQIndicator,,,,,x,,1
+DQIndicator.id,,,,,,,0
 DQIndicator.name,,,,,x,,1
 DQIndicator.position,,,,,x,,1
 DQIndicator.scores,,,,,x,,1
@@ -184,6 +186,7 @@ DatasetRecord.default_language,,,x,x,,,2
 DatasetRecord.format,x,x,,,,,2
 DatasetRecord.generated_at,,,,x,,,1
 DatasetRecord.generator_software,,,x,x,,,2
+DatasetRecord.id,,,,,,,0
 DatasetRecord.issued,,,,,,,0
 DatasetRecord.languages,,,x,,,,1
 DatasetRecord.last_revision,x,x,,,,,2
@@ -236,6 +239,7 @@ Flow.data_quality,,,,,x,,1
 Flow.data_source_type,x,x,,,,,2
 Flow.direction,x,x,x,x,x,x,5
 Flow.flow_object,x,x,,x,x,x,4
+Flow.id,,,,,,,0
 Flow.internal_id,x,x,x,x,x,,5
 Flow.is_avoided,,,,,x,,1
 Flow.is_functional,x,x,x,x,x,,5
