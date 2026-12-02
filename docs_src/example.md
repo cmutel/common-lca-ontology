@@ -135,15 +135,18 @@ had not:
    classes (`Flow`, `DatasetRecord`, `ActivityInstance`, `DQIndicator`)
    had no `id` at all. This is fixed: the `id`s are identifiers, the four
    classes have minted `id`s, and section 2 describes how they are
-   minted. Identifiers are therefore the one kind of required field.
+   minted. Identifiers are one of the two kinds of required field; the
+   other is `Distribution.type` (item 3).
 2. **Concept IRIs are not defined.** Section 16 names the concept schemes
    ("flow roles", "flow types", ...) but no IRIs for their concepts. The
    example mints its own (`ex:flow-roles/to-environment`). A published
    vocabulary is needed before two converters can agree on them.
-3. **A distribution does not say which kind it is.** The uncertainty of
-   each flow is a `LogNormal`, but in the data it is only recognisable by
-   its field names (`geometric_mean`, `geometric_sd`). A type field, or a
-   LinkML `designates_type` slot, would make this explicit.
+3. **A distribution did not say which kind it is.** The uncertainty of
+   each flow is a `LogNormal`, but in the data it was only recognisable by
+   its field names (`geometric_mean`, `geometric_sd`). This is fixed:
+   `Distribution` is abstract and has a required type designator, so each
+   distribution now says `type: lca:LogNormalDistribution` and is
+   validated against that class only (section 6).
 4. **The providers of the inputs are not named.** "Natural gas, low
    pressure, at consumer" (CH) can be linked to the activity that supplies
    it only by name, location and unit (section 18, question 14).

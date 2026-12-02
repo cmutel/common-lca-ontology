@@ -325,8 +325,8 @@ flows-product,flowDataSet/flowProperties/flowProperty/referenceToFlowPropertyDat
 flows-elementary,flowDataSet/flowProperties/flowProperty/referenceToFlowPropertyDataSet/common:subReference,,PropertyValue.quantity,related,never used,,,,,,,,,
 flows-product,flowDataSet/flowProperties/flowProperty/relativeStandardDeviation95In,flowProperties.flowProperty.relativeStandardDeviation95In,LogNormal.geometric_sd;Normal.relative_sd95_percent,close,used,0.064,0.06395,2,avoid,,varies within provider,True,0,0.3409
 flows-elementary,flowDataSet/flowProperties/flowProperty/relativeStandardDeviation95In,flowProperties.flowProperty.relativeStandardDeviation95In,LogNormal.geometric_sd;Normal.relative_sd95_percent,close,used,0.0,3.956e-05,5,avoid,,too few uses,True,1,
-flows-product,flowDataSet/flowProperties/flowProperty/uncertaintyDistributionType,,Measure.uncertainty,close,never used,,,,,,,,,
-flows-elementary,flowDataSet/flowProperties/flowProperty/uncertaintyDistributionType,,Measure.uncertainty,close,never used,,,,,,,,,
+flows-product,flowDataSet/flowProperties/flowProperty/uncertaintyDistributionType,,Distribution.type;Measure.uncertainty,close,never used,,,,,,,,,
+flows-elementary,flowDataSet/flowProperties/flowProperty/uncertaintyDistributionType,,Distribution.type;Measure.uncertainty,close,never used,,,,,,,,,
 flows-product,flowDataSet/modellingAndValidation,,,structural,container,,,,,,,,,
 flows-elementary,flowDataSet/modellingAndValidation,,,structural,container,,,,,,,,,
 flows-product,flowDataSet/modellingAndValidation/LCIMethod,,,structural,container,,,,,,,,,
@@ -401,7 +401,7 @@ processes,processDataSet/LCIAResults/LCIAResult/referenceToLCIAMethodDataSet/com
 processes,processDataSet/LCIAResults/LCIAResult/referenceToLCIAMethodDataSet/common:shortDescription/@xml:lang,,LangString.lang,exact,not surveyed (LCIA results),,,,,,,,,
 processes,processDataSet/LCIAResults/LCIAResult/referenceToLCIAMethodDataSet/common:subReference,,ImpactResult.category,related,not surveyed (LCIA results),,,,,,,,,
 processes,processDataSet/LCIAResults/LCIAResult/relativeStandardDeviation95In,,LogNormal.geometric_sd;Normal.relative_sd95_percent,close,not surveyed (LCIA results),,,,,,,,,
-processes,processDataSet/LCIAResults/LCIAResult/uncertaintyDistributionType,,Measure.uncertainty,close,not surveyed (LCIA results),,,,,,,,,
+processes,processDataSet/LCIAResults/LCIAResult/uncertaintyDistributionType,,Distribution.type;Measure.uncertainty,close,not surveyed (LCIA results),,,,,,,,,
 processes,processDataSet/LCIAResults/common:other,,Resource.extensions,related,not surveyed (LCIA results),,,,,,,,,
 processes,processDataSet/LCIAResults/common:other/<any>,,Resource.extensions,related,not surveyed (LCIA results),,,,,,,,,
 processes,processDataSet/administrativeInformation,,,structural,container,,,,,,,,,
@@ -609,7 +609,7 @@ exchanges,processDataSet/exchanges/exchange/referencesToDataSource/referenceToDa
 exchanges,processDataSet/exchanges/exchange/referencesToDataSource/referenceToDataSource/common:subReference,,Flow.sources,related,never used,,,,,,,,,
 exchanges,processDataSet/exchanges/exchange/relativeStandardDeviation95In,exchanges.exchange.relativeStandardDeviation95In,LogNormal.geometric_sd;Normal.relative_sd95_percent,close,used,0.3552,,7,data,,,,,
 exchanges,processDataSet/exchanges/exchange/resultingAmount,exchanges.exchange.resultingAmount,Flow.amount,exact,used,1.0,,12,data,,,,,
-exchanges,processDataSet/exchanges/exchange/uncertaintyDistributionType,exchanges.exchange.uncertaintyDistributionType,Measure.uncertainty,close,used,0.1491,0.1491,2,data,,varies within provider,True,,
+exchanges,processDataSet/exchanges/exchange/uncertaintyDistributionType,exchanges.exchange.uncertaintyDistributionType,Distribution.type;Measure.uncertainty,close,used,0.1491,0.1491,2,data,,varies within provider,True,,
 processes,processDataSet/modellingAndValidation,,,structural,container,,,,,,,,,
 processes,processDataSet/modellingAndValidation/LCIMethodAndAllocation,,Catalog.modelling,close,container,,,,,,,,,
 processes,processDataSet/modellingAndValidation/LCIMethodAndAllocation/LCIMethodApproaches,modellingAndValidation.LCIMethodAndAllocation.LCIMethodApproaches,ModellingApproach.approaches,close,used,0.5964,0.5964,11,database,,constant per provider,False,0.01747,0.03632
@@ -887,7 +887,7 @@ processes,processDataSet/processInformation/mathematicalRelations/variableParame
 processes,processDataSet/processInformation/mathematicalRelations/variableParameter/meanValue,processInformation.mathematicalRelations.variableParameter.meanValue,Parameter.value,exact,used,0.0343,0.03431,3,auto,,varies within provider,True,0.8452,0.9375
 processes,processDataSet/processInformation/mathematicalRelations/variableParameter/minimumValue,,Triangular.minimum;Uniform.minimum;Measure.min_value,close,never used,,,,,,,,,
 processes,processDataSet/processInformation/mathematicalRelations/variableParameter/relativeStandardDeviation95In,,LogNormal.geometric_sd;Normal.relative_sd95_percent,close,never used,,,,,,,,,
-processes,processDataSet/processInformation/mathematicalRelations/variableParameter/uncertaintyDistributionType,,Measure.uncertainty,close,never used,,,,,,,,,
+processes,processDataSet/processInformation/mathematicalRelations/variableParameter/uncertaintyDistributionType,,Distribution.type;Measure.uncertainty,close,never used,,,,,,,,,
 processes,processDataSet/processInformation/quantitativeReference,,Activity.quantitative_reference,exact,container,,,,,,,,,
 processes,processDataSet/processInformation/quantitativeReference/@type,processInformation.quantitativeReference@type,QuantitativeReference.kind,close,used,0.707,0.707,11,avoid,,constant per provider,False,0.0004826,0
 processes,processDataSet/processInformation/quantitativeReference/common:other,,Resource.extensions,related,container,,,,,,,,,

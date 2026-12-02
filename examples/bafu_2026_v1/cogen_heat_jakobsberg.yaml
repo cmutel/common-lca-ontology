@@ -71,6 +71,7 @@ activity:
       value: 2.351e-05
       unit: ex:unit/kg
       uncertainty:
+        type: lca:LogNormalDistribution
         geometric_mean: 2.351e-05
         geometric_sd: 1.414214
     comment:
@@ -86,6 +87,7 @@ activity:
       value: 9.7959e-07
       unit: ex:unit/kg
       uncertainty:
+        type: lca:LogNormalDistribution
         geometric_mean: 9.7959e-07
         geometric_sd: 1.732051
     comment:
@@ -101,6 +103,7 @@ activity:
       value: 1.4694e-05
       unit: ex:unit/kg
       uncertainty:
+        type: lca:LogNormalDistribution
         geometric_mean: 1.4694e-05
         geometric_sd: 1.414214
     comment:
@@ -116,6 +119,7 @@ activity:
       value: 0.40653
       unit: ex:unit/MJ
       uncertainty:
+        type: lca:LogNormalDistribution
         geometric_mean: 0.40653
         geometric_sd: 1.048809
     comment:
@@ -131,6 +135,7 @@ activity:
       value: 1.0204e-08
       unit: ex:unit/p
       uncertainty:
+        type: lca:LogNormalDistribution
         geometric_mean: 1.0204e-08
         geometric_sd: 1.0
   - id: a1d97f81-0932-3069-84cc-8ce236ae83f3#7
@@ -144,6 +149,7 @@ activity:
       value: 3.4286e-12
       unit: ex:unit/kg
       uncertainty:
+        type: lca:LogNormalDistribution
         geometric_mean: 3.4286e-12
         geometric_sd: 3.162278
     comment:
@@ -159,6 +165,7 @@ activity:
       value: 0.4898
       unit: ex:unit/MJ
       uncertainty:
+        type: lca:LogNormalDistribution
         geometric_mean: 0.4898
         geometric_sd: 1.0
   - id: a1d97f81-0932-3069-84cc-8ce236ae83f3#9
@@ -172,6 +179,7 @@ activity:
       value: 0.027429
       unit: ex:unit/kg
       uncertainty:
+        type: lca:LogNormalDistribution
         geometric_mean: 0.027429
         geometric_sd: 1.048809
     comment:
@@ -187,6 +195,7 @@ activity:
       value: 1.1265e-05
       unit: ex:unit/kg
       uncertainty:
+        type: lca:LogNormalDistribution
         geometric_mean: 1.1265e-05
         geometric_sd: 1.732051
     comment:
@@ -202,6 +211,7 @@ activity:
       value: 2.449e-09
       unit: ex:unit/p
       uncertainty:
+        type: lca:LogNormalDistribution
         geometric_mean: 2.449e-09
         geometric_sd: 1.0
   - id: a1d97f81-0932-3069-84cc-8ce236ae83f3#12
@@ -215,6 +225,7 @@ activity:
       value: 2.6939e-07
       unit: ex:unit/kg
       uncertainty:
+        type: lca:LogNormalDistribution
         geometric_mean: 2.6939e-07
         geometric_sd: 1.048809
     comment:
@@ -230,6 +241,7 @@ activity:
       value: 7.3469e-06
       unit: ex:unit/kg
       uncertainty:
+        type: lca:LogNormalDistribution
         geometric_mean: 7.3469e-06
         geometric_sd: 1.414214
     comment:
@@ -245,6 +257,7 @@ activity:
       value: 1.4694e-05
       unit: ex:unit/kg
       uncertainty:
+        type: lca:LogNormalDistribution
         geometric_mean: 1.4694e-05
         geometric_sd: 1.095445
     comment:
@@ -260,6 +273,7 @@ activity:
       value: 7.3469e-08
       unit: ex:unit/kg
       uncertainty:
+        type: lca:LogNormalDistribution
         geometric_mean: 7.3469e-08
         geometric_sd: 1.414214
     comment:
@@ -275,6 +289,7 @@ activity:
       value: 1.2245e-06
       unit: ex:unit/kg
       uncertainty:
+        type: lca:LogNormalDistribution
         geometric_mean: 1.2245e-06
         geometric_sd: 1.732051
     comment:

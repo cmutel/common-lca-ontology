@@ -203,6 +203,7 @@ Direction,,,,,x,,1
 Distribution,,,,,x,,1
 Distribution.comment,,,,x,,,1
 Distribution.quality,,,,x,,,1
+Distribution.type,x,x,x,,x,,4
 DocumentationNote,,,,,,,0
 DocumentationNote.text,x,x,x,x,x,,5
 DocumentationNote.topic,,,,,,,0

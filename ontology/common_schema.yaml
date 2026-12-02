@@ -9,7 +9,9 @@
 #   attributes             fields are class-local: one name can mean different
 #                          things in different classes
 #   multivalued: true      0..n; otherwise 0..1. No field is required except
-#                          identifier: true (the id of classes that can be referenced).
+#                          identifier: true (the id of classes that can be referenced)
+#                          and Distribution.type (designates_type: names the subclass).
+#   exact_mappings / close_mappings   equivalent terms in external ontologies (STATO)
 #   inlined: false         a reference (IRI) to a resource, written Ref[T] in the docs;
 #                          its target class has an id with identifier: true
 #   inlined: true          the object is part of its parent
@@ -39,7 +41,7 @@ prefixes:
   vcard: http://www.w3.org/2006/vcard/ns#
   bibo: http://purl.org/ontology/bibo/
   dqv: http://www.w3.org/ns/dqv#
-  un: http://www.uncertml.org/
+  STATO: http://purl.obolibrary.org/obo/STATO_
   odrl: http://www.w3.org/ns/odrl/2/
   rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
   rdfs: http://www.w3.org/2000/01/rdf-schema#
@@ -928,8 +930,18 @@ classes:
         slot_uri: lca:formulaLanguage
         range: string
   Distribution:
-    class_uri: un:Distribution
+    description: Uncertainty of a value. Abstract; every instance names its subclass in type.
+    class_uri: lca:Distribution
+    abstract: true
+    close_mappings:
+    - STATO:0000225
     attributes:
+      type:
+        description: The subclass, as its class IRI (e.g. lca:LogNormalDistribution); the formats' distribution type codes map here
+        slot_uri: rdf:type
+        designates_type: true
+        range: uriorcurie
+        required: true
       comment:
         slot_uri: rdfs:comment
         multivalued: true
@@ -944,8 +956,10 @@ classes:
         inlined: true
         inlined_as_list: true
   LogNormal:
-    class_uri: un:LogNormalDistribution
+    class_uri: lca:LogNormalDistribution
     is_a: Distribution
+    exact_mappings:
+    - STATO:0000438
     attributes:
       geometric_mean:
         description: = median; ecoSpold meanValue, olca geomMean
@@ -953,7 +967,7 @@ classes:
         range: float
       mu:
         description: Mean of ln(x)
-        slot_uri: un:logScale
+        slot_uri: lca:meanOfLn
         range: float
       variance:
         description: Variance of ln(x) before pedigree widening
@@ -965,18 +979,20 @@ classes:
         range: float
       geometric_sd:
         description: exp(sigma); ILCD stores its square as relativeStandardDeviation95In
-        slot_uri: un:shape
+        slot_uri: lca:geometricStandardDeviation
         range: float
   Normal:
-    class_uri: un:NormalDistribution
+    class_uri: lca:NormalDistribution
     is_a: Distribution
+    exact_mappings:
+    - STATO:0000227
     attributes:
       mean:
-        slot_uri: un:mean
+        slot_uri: lca:mean
         range: float
       variance:
         description: Basic variance
-        slot_uri: un:variance
+        slot_uri: lca:variance
         range: float
       variance_with_pedigree:
         slot_uri: lca:varianceWithPedigree
@@ -989,64 +1005,72 @@ classes:
         slot_uri: lca:relativeSD95Percent
         range: float
   Triangular:
-    class_uri: un:TriangularDistribution
+    class_uri: lca:TriangularDistribution
     is_a: Distribution
     attributes:
       minimum:
-        slot_uri: un:lower
-        range: float
-      mode:
-        slot_uri: un:mode
-        range: float
-      maximum:
-        slot_uri: un:upper
-        range: float
-  Uniform:
-    class_uri: un:UniformDistribution
-    is_a: Distribution
-    attributes:
-      minimum:
-        slot_uri: un:lower
-        range: float
-      maximum:
-        slot_uri: un:upper
-        range: float
-  Beta:
-    class_uri: un:BetaDistribution
-    is_a: Distribution
-    attributes:
-      minimum:
-        slot_uri: un:lower
+        slot_uri: lca:lowerBound
         range: float
       mode:
         slot_uri: lca:mostFrequentValue
         range: float
       maximum:
-        slot_uri: un:upper
+        slot_uri: lca:upperBound
         range: float
-  Gamma:
-    class_uri: un:GammaDistribution
+  Uniform:
+    class_uri: lca:UniformDistribution
     is_a: Distribution
     attributes:
+      minimum:
+        slot_uri: lca:lowerBound
+        range: float
+      maximum:
+        slot_uri: lca:upperBound
+        range: float
+  Beta:
+    description: Beta distribution on [minimum, maximum] given by its mode (ecoSpold 2), not by the shape parameters alpha and beta.
+    class_uri: lca:BetaDistribution
+    is_a: Distribution
+    close_mappings:
+    - STATO:0000177
+    attributes:
+      minimum:
+        slot_uri: lca:lowerBound
+        range: float
+      mode:
+        slot_uri: lca:mostFrequentValue
+        range: float
+      maximum:
+        slot_uri: lca:upperBound
+        range: float
+  Gamma:
+    description: Gamma distribution, shifted by minimum (ecoSpold 2).
+    class_uri: lca:GammaDistribution
+    is_a: Distribution
+    close_mappings:
+    - STATO:0000268
+    attributes:
       shape:
-        slot_uri: un:shape
+        slot_uri: lca:shape
         range: float
       scale:
-        slot_uri: un:scale
+        slot_uri: lca:scale
         range: float
       minimum:
         description: Shift (ecoSpold 2 minValue)
         slot_uri: lca:location
         range: float
   Binomial:
-    class_uri: un:BinomialDistribution
+    class_uri: lca:BinomialDistribution
     is_a: Distribution
+    exact_mappings:
+    - STATO:0000276
     attributes:
       trials:
-        slot_uri: un:numberOfTrials
+        slot_uri: lca:numberOfTrials
         range: integer
       probability:
-        slot_uri: un:probabilityOfSuccess
+        slot_uri: lca:probabilityOfSuccess
         range: float
   Undefined:
     description: Range and 95% spread without a stated distribution (ecoSpold 'undefined').
@@ -1054,10 +1078,10 @@ classes:
     is_a: Distribution
     attributes:
       minimum:
-        slot_uri: un:lower
+        slot_uri: lca:lowerBound
         range: float
       maximum:
-        slot_uri: un:upper
+        slot_uri: lca:upperBound
         range: float
       sd95:
         slot_uri: lca:standardDeviation95
