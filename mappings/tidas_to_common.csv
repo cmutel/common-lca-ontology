@@ -1201,7 +1201,7 @@ processes,processDataSet/exchanges/exchange/@dataSetInternalID,Flow.internal_id,
 processes,processDataSet/exchanges/exchange/allocations,Activity.allocation,related,,container of this exchange's allocation factors; the schema collects AllocationFactors per activity (Allocation.factors),via eilcd
 processes,processDataSet/exchanges/exchange/allocations/allocation,AllocationFactor,exact,,Allocation.factors; AllocationFactor.applies_to = the enclosing exchange,via eilcd
 processes,processDataSet/exchanges/exchange/allocations/allocation/@allocatedFraction,AllocationFactor.fraction,close,,"percent -> fraction (divide by 100); recommended (attributional) allocation, to be ignored in consequential modelling",via eilcd
-processes,processDataSet/exchanges/exchange/allocations/allocation/@internalReferenceToCoProduct,AllocationFactor.co_product,close,,data-set-internal exchange ID of the co-product -> Ref[Flow],via eilcd
+processes,processDataSet/exchanges/exchange/allocations/allocation/@internalReferenceToCoProduct,AllocationFactor.co_product;Flow.is_functional,close,,data-set-internal exchange ID of the co-product -> Ref[Flow]; the referenced exchange gets Flow.is_functional = true,via eilcd
 processes,processDataSet/exchanges/exchange/common:other,Resource.extensions,related,,format extension point,via eilcd
 processes,processDataSet/exchanges/exchange/common:other/<any>,Resource.extensions,related,,format extension point,via eilcd
 processes,processDataSet/exchanges/exchange/dataDerivationTypeStatus,Flow.data_derivation,close,,code -> concept in scheme 'data derivation',via eilcd
@@ -1507,7 +1507,7 @@ processes,processDataSet/processInformation/quantitativeReference/common:other/<
 processes,processDataSet/processInformation/quantitativeReference/functionalUnitOrOther,QuantitativeReference.functional_unit,exact,,,via eilcd
 processes,processDataSet/processInformation/quantitativeReference/functionalUnitOrOther/#text,QuantitativeReference.functional_unit,exact,,,via eilcd
 processes,processDataSet/processInformation/quantitativeReference/functionalUnitOrOther/@xml:lang,LangString.lang,exact,,,via eilcd
-processes,processDataSet/processInformation/quantitativeReference/referenceToReferenceFlow,QuantitativeReference.flows,close,,data-set-internal exchange ID (exchange/@dataSetInternalID) -> Ref[Flow]; also sets Flow.is_reference on that exchange,via eilcd
+processes,processDataSet/processInformation/quantitativeReference/referenceToReferenceFlow,QuantitativeReference.flows;Flow.is_functional,close,,data-set-internal exchange ID (exchange/@dataSetInternalID) -> Ref[Flow]; also sets Flow.is_reference and Flow.is_functional on that exchange,via eilcd
 processes,processDataSet/processInformation/technology,Activity.technology,exact,,,via eilcd
 processes,processDataSet/processInformation/technology/common:other,Resource.extensions,related,,format extension point,via eilcd
 processes,processDataSet/processInformation/technology/common:other/<any>,Resource.extensions,related,,format extension point,via eilcd

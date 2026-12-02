@@ -238,6 +238,7 @@ Flow.direction,x,x,x,x,x,x,5
 Flow.flow_object,x,x,,x,x,x,4
 Flow.internal_id,x,x,x,x,x,,5
 Flow.is_avoided,,,,,x,,1
+Flow.is_functional,x,x,x,x,x,,5
 Flow.is_reference,,,x,x,x,,3
 Flow.location,x,x,,,x,,3
 Flow.mean_amount,x,x,,,,,2

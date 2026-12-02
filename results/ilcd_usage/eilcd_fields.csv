@@ -567,7 +567,7 @@ exchanges,processDataSet/exchanges/exchange/@dataSetInternalID,,Flow.internal_id
 exchanges,processDataSet/exchanges/exchange/allocations,,Activity.allocation,related,container,,,,,,,,,
 exchanges,processDataSet/exchanges/exchange/allocations/allocation,,AllocationFactor,exact,container,,,,,,,,,
 exchanges,processDataSet/exchanges/exchange/allocations/allocation/@allocatedFraction,,AllocationFactor.fraction,close,never used,,,,,,,,,
-exchanges,processDataSet/exchanges/exchange/allocations/allocation/@internalReferenceToCoProduct,,AllocationFactor.co_product,close,never used,,,,,,,,,
+exchanges,processDataSet/exchanges/exchange/allocations/allocation/@internalReferenceToCoProduct,,AllocationFactor.co_product;Flow.is_functional,close,never used,,,,,,,,,
 exchanges,processDataSet/exchanges/exchange/common:other,exchanges.exchange.other,Resource.extensions,related,used,0.0458,,4,extension,,,,,
 exchanges,processDataSet/exchanges/exchange/common:other/<any>,,Resource.extensions,related,never used,,,,,,,,,
 exchanges,processDataSet/exchanges/exchange/dataDerivationTypeStatus,exchanges.exchange.dataDerivationTypeStatus,Flow.data_derivation,close,used,0.3569,0.3569,8,sometimes,,constant per provider,False,,
@@ -895,7 +895,7 @@ processes,processDataSet/processInformation/quantitativeReference/common:other/<
 processes,processDataSet/processInformation/quantitativeReference/functionalUnitOrOther,processInformation.quantitativeReference.functionalUnitOrOther,QuantitativeReference.functional_unit,exact,used,0.1742,0.1742,3,sometimes,0.1789,mixed text,False,0.126,0.9849
 processes,processDataSet/processInformation/quantitativeReference/functionalUnitOrOther/#text,processInformation.quantitativeReference.functionalUnitOrOther,QuantitativeReference.functional_unit,exact,used,0.1742,0.1742,3,sometimes,0.1789,mixed text,False,0.126,0.9849
 processes,processDataSet/processInformation/quantitativeReference/functionalUnitOrOther/@xml:lang,,LangString.lang,exact,structural (language tag),,,,,,,,,
-processes,processDataSet/processInformation/quantitativeReference/referenceToReferenceFlow,processInformation.quantitativeReference.referenceToReferenceFlow,QuantitativeReference.flows,close,used,0.9957,0.9957,12,manual,,varies within provider,False,1,0.3317
+processes,processDataSet/processInformation/quantitativeReference/referenceToReferenceFlow,processInformation.quantitativeReference.referenceToReferenceFlow,QuantitativeReference.flows;Flow.is_functional,close,used,0.9957,0.9957,12,manual,,varies within provider,False,1,0.3317
 processes,processDataSet/processInformation/technology,,Activity.technology,exact,container,,,,,,,,,
 processes,processDataSet/processInformation/technology/common:other,,Resource.extensions,related,container,,,,,,,,,
 processes,processDataSet/processInformation/technology/common:other/<any>,,Resource.extensions,related,never used,,,,,,,,,

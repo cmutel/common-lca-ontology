@@ -139,8 +139,8 @@ dataset,pattern,target,relation,reason,note
 ,Exchange\.flowProperty,Measure.quantity,exact,,
 ,Exchange\.internalId,Flow.internal_id,close,,int → string
 ,Exchange\.isAvoidedProduct,Flow.is_avoided,exact,,note: avoided products are stored with isInput=true (see isInput)
-,Exchange\.isInput,Flow.direction,close,,"true → INPUT, false → OUTPUT; for avoided products/wastes the direction follows olca's linking logic (avoided product = input), not the UI display"
-,Exchange\.isQuantitativeReference,Flow.is_reference;QuantitativeReference.flows,close,,true → Flow.is_reference and add the flow to Activity.quantitative_reference.flows
+,Exchange\.isInput,Flow.direction;Flow.is_functional,close,,"true → INPUT, false → OUTPUT; for avoided products/wastes the direction follows olca's linking logic (avoided product = input), not the UI display. Flow.is_functional is derived: true for product outputs and waste inputs that are not avoided (the flows a provider offers, see Exchange.defaultProvider), using the flow's FlowType"
+,Exchange\.isQuantitativeReference,Flow.is_reference;QuantitativeReference.flows;Flow.is_functional,close,,true → Flow.is_reference and Flow.is_functional; add the flow to Activity.quantitative_reference.flows
 ,Exchange\.location,Flow.location,exact,,
 ,Exchange\.uncertainty,Measure.uncertainty,exact,,
 ,Exchange\.unit,Measure.unit,exact,,

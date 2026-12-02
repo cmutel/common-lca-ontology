@@ -59,6 +59,7 @@ Flow.data_source_type,"used, constant per provider",1,1,0.3552,0.3552,7,constant
 Flow.direction,"used, quantitative data (not assessed)",1,1,1.0,,12,,processDataSet/exchanges/exchange/exchangeDirection,exchanges,close,data,,exchanges: data
 Flow.flow_object,"used, quantitative data (not assessed)",5,4,1.0,,12,,processDataSet/exchanges/exchange/referenceToFlowDataSet,exchanges,exact,data,,exchanges: data
 Flow.internal_id,never used,1,0,,,,,,,,,,
+Flow.is_functional,"used, varies by data set",2,1,0.9957,0.9957,12,varies within provider,processDataSet/processInformation/quantitativeReference/referenceToReferenceFlow,processes,close,manual,False,processes: varies within provider
 Flow.location,"used, varies by data set",1,1,0.7706,0.3397,9,varies within provider,processDataSet/exchanges/exchange/location,exchanges,close,data,False,exchanges: varies within provider
 Flow.mean_amount,"used, quantitative data (not assessed)",1,1,1.0,,12,,processDataSet/exchanges/exchange/meanAmount,exchanges,exact,data,,exchanges: data
 Flow.sources,never used,5,0,,,,,,,,,,
