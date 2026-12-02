@@ -1,10 +1,14 @@
+# /// script
+# requires-python = ">=3.11"
+# dependencies = ["pyyaml"]
+# ///
 """Map every schema field of every format to the common schema, and check the result.
 
-The common schema is the Python code inside ontology/common_schema.md; it is
-extracted and executed so that mapping targets can be validated against it.
+Mapping targets are validated against the common schema, the LinkML file
+ontology/common_schema.yaml.
 
 Inputs
-    ontology/common_schema.md          the schema (```python blocks)
+    ontology/common_schema.yaml        the schema (LinkML)
     mappings/rules/<format>.csv        ordered mapping rules, one file per format
     inventories/*.csv                  ecoSpold 1, ecoSpold 2, olca-schema, BONSAI fields
     results/tidas_vs_eilcd/fields_*.csv  eILCD and TIDAS fields
@@ -40,15 +44,15 @@ Usage: python scripts/apply_mappings.py [format ...]   (exit 1 on any problem)
 """
 
 import csv
-import dataclasses
 import re
 import sys
-import types
 from collections import Counter, defaultdict
 from pathlib import Path
 
+import yaml
+
 ROOT = Path(__file__).resolve().parents[1]
-SCHEMA_MD = ROOT / "ontology" / "common_schema.md"
+SCHEMA = ROOT / "ontology" / "common_schema.yaml"
 RULES = ROOT / "mappings" / "rules"
 OUT = ROOT / "mappings"
 RESULTS = ROOT / "results"
@@ -74,29 +78,38 @@ REFERENCE = ["bonsai"]
 
 
 def load_schema():
-    """Execute the schema's python blocks; return {class name: set(field names)}."""
-    text = SCHEMA_MD.read_text()
-    code = "\n\n".join(re.findall(r"```python\n(.*?)```", text, flags=re.S))
-    module = types.ModuleType("common_schema")
-    sys.modules["common_schema"] = module  # dataclasses resolve annotations through it
-    ns = module.__dict__
-    exec(compile(code, str(SCHEMA_MD), "exec"), ns)
+    """Read the LinkML schema.
+
+    Returns ({class or enum name: field names, inherited ones included},
+    (own fields per class, parent per class)); the second is for declaring_class.
+    """
+    schema = yaml.safe_load(SCHEMA.read_text())
+    defs = {n: c or {} for n, c in schema["classes"].items() if (c or {}).get("class_uri") != "linkml:Any"}
+    own = {n: set(c.get("attributes") or {}) for n, c in defs.items()}
+    parent = {n: c.get("is_a") for n, c in defs.items()}
     classes = {}
-    for name, obj in ns.items():
-        if isinstance(obj, type) and dataclasses.is_dataclass(obj):
-            classes[name] = {f.name for f in dataclasses.fields(obj)}
-    classes["Direction"] = set()
-    return classes, ns
+    for name in defs:
+        fields, c = set(), name
+        while c:
+            fields |= own[c]
+            c = parent[c]
+        classes[name] = fields
+    for name in schema.get("enums") or {}:
+        classes[name] = set()
+    return classes, (own, parent)
 
 
-def declaring_class(target, ns):
+def declaring_class(target, tree):
     """'Activity.id' -> 'Resource.id': the class that declares the field."""
+    own, parent = tree
     cls, _, fld = target.partition(".")
-    if not fld or cls not in ns:
+    if not fld or cls not in own:
         return target
-    for base in ns[cls].__mro__:
-        if fld in base.__dict__.get("__annotations__", {}):
-            return f"{base.__name__}.{fld}"
+    c = cls
+    while c:
+        if fld in own[c]:
+            return f"{c}.{fld}"
+        c = parent[c]
     return target
 
 
@@ -243,7 +256,7 @@ def map_format(fmt, classes, derived):
 
 
 def main(selected):
-    classes, ns = load_schema()
+    classes, tree = load_schema()
     derived = {}
     all_rows = {}
     problems = []
@@ -282,11 +295,11 @@ def main(selected):
             if r["relation"] in NO_TARGET or not r["relation"]:
                 continue
             for t in filter(None, (x.strip() for x in r["target"].split(";"))):
-                usage[declaring_class(t, ns)].add(fmt)
+                usage[declaring_class(t, tree)].add(fmt)
     with open(RESULTS / "schema_usage.csv", "w", newline="") as fh:
         w = csv.writer(fh)
         w.writerow(["target", *FORMATS, *REFERENCE, "n_formats"])
-        declared = {declaring_class(f"{c}.{f}", ns) for c, fs in classes.items() for f in fs}
+        declared = {declaring_class(f"{c}.{f}", tree) for c, fs in classes.items() for f in fs}
         targets = sorted(declared | set(classes) | set(usage))
         for t in targets:
             fmts = usage.get(t, set())

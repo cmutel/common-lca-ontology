@@ -2,7 +2,7 @@
 
 One CSV per format (`eilcd.csv`, `tidas.csv`, `ecospold1.csv`, `ecospold2.csv`,
 `olca.csv`, and `bonsai.csv` for the BONSAI reference ontology) maps every field in that format's schema inventory to the common
-schema in `ontology/common_schema.md`. `scripts/apply_mappings.py` applies the
+schema in `ontology/common_schema.yaml`. `scripts/apply_mappings.py` applies the
 rules, writes `mappings/<format>_to_common.csv` (one row per field) and fails
 on any unmatched field, unknown target or unused rule.
 

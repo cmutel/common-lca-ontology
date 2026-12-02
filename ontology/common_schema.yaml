@@ -1,0 +1,2725 @@
+# Common LCA data schema (LinkML).
+#
+# This file is the schema. ontology/common_schema.md explains it: the design
+# rationale, conventions (section 2), and the evidence behind each class.
+# Each "```classes" block there lists the classes that section defines.
+#
+# Conventions (details in common_schema.md section 2):
+#   class_uri / slot_uri   the RDF term each class and field corresponds to
+#   attributes             fields are class-local: one name can mean different
+#                          things in different classes
+#   multivalued: true      0..n; otherwise 0..1. No field is required.
+#   inlined: false         a reference (IRI) to a resource, written Ref[T] in the docs
+#   inlined: true          the object is part of its parent
+#   annotations.rdfs_subClassOf   RDF superclasses outside this schema
+#
+# Checked by scripts/apply_mappings.py (mapping targets) and
+# scripts/build_docs.py (documentation site, OWL).
+id: https://w3id.org/lca-common
+name: lca_common
+title: Common LCA data schema
+version: '0.4'
+description: A format-neutral data schema for the content of eILCD, TIDAS, ecoSpold 1, ecoSpold 2 and olca-schema datasets. The design rationale is in ontology/common_schema.md.
+license: MIT
+prefixes:
+  lca: https://w3id.org/lca-common#
+  linkml: https://w3id.org/linkml/
+  bont: http://ontology.bonsai.uno/core#
+  prov: http://www.w3.org/ns/prov#
+  dcterms: http://purl.org/dc/terms/
+  dcat: http://www.w3.org/ns/dcat#
+  schema: https://schema.org/
+  skos: http://www.w3.org/2004/02/skos/core#
+  om: http://www.ontology-of-units-of-measure.org/resource/om-2/
+  qudt: http://qudt.org/schema/qudt/
+  time: http://www.w3.org/2006/time#
+  geo: http://www.opengis.net/ont/geosparql#
+  vcard: http://www.w3.org/2006/vcard/ns#
+  bibo: http://purl.org/ontology/bibo/
+  dqv: http://www.w3.org/ns/dqv#
+  un: http://www.uncertml.org/
+  odrl: http://www.w3.org/ns/odrl/2/
+  rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
+  rdfs: http://www.w3.org/2000/01/rdf-schema#
+  owl: http://www.w3.org/2002/07/owl#
+  xsd: http://www.w3.org/2001/XMLSchema#
+default_prefix: lca
+default_range: string
+imports:
+- linkml:types
+
+classes:
+
+  # ---- §3. Foundations: identity, text, classification, datasets
+  LangString:
+    description: Text in one language. All formats' multi-language strings become lists of these.
+    class_uri: rdf:langString
+    attributes:
+      text:
+        slot_uri: rdf:value
+        range: string
+      lang:
+        description: BCP 47 tag; the RDF literal's language tag
+        slot_uri: lca:language
+        range: string
+  DocumentationNote:
+    description: Free text on one documentation topic that only one format lineage has a field for (section 2).
+    class_uri: lca:DocumentationNote
+    attributes:
+      topic:
+        description: Concept in scheme 'documentation topics' (section 16)
+        slot_uri: dcterms:subject
+        range: Concept
+        inlined: false
+      text:
+        slot_uri: rdf:value
+        multivalued: true
+        range: LangString
+        inlined: true
+        inlined_as_list: true
+  Identifier:
+    description: An identifier in a named scheme (UUID, CAS, ecoinvent ID, EPD URN...).
+    class_uri: dcterms:Identifier
+    attributes:
+      value:
+        slot_uri: rdf:value
+        range: string
+      scheme:
+        description: e.g. 'ILCD UUID', 'ecoinvent activityNameId', 'CAS'
+        slot_uri: dcterms:source
+        range: string
+  ConceptScheme:
+    description: A classification system or controlled vocabulary.
+    class_uri: skos:ConceptScheme
+    attributes:
+      id:
+        slot_uri: dcterms:identifier
+        range: string
+      label:
+        slot_uri: skos:prefLabel
+        multivalued: true
+        range: LangString
+        inlined: true
+        inlined_as_list: true
+      definition:
+        slot_uri: skos:definition
+        multivalued: true
+        range: LangString
+        inlined: true
+        inlined_as_list: true
+      source:
+        description: Document or file defining the scheme
+        slot_uri: dcterms:source
+        range: Source
+        inlined: false
+      version:
+        slot_uri: owl:versionInfo
+        range: string
+      applies_to:
+        description: Classes the scheme may classify, e.g. Activity, FlowObject (ecoSpold 2 classification @type)
+        slot_uri: lca:appliesToClass
+        multivalued: true
+        range: string
+  Concept:
+    description: A class in a classification, a category, a compartment or a vocabulary value.
+    class_uri: skos:Concept
+    attributes:
+      id:
+        description: Code or ID within the scheme (ISIC code, classId)
+        slot_uri: dcterms:identifier
+        range: string
+      label:
+        slot_uri: skos:prefLabel
+        multivalued: true
+        range: LangString
+        inlined: true
+        inlined_as_list: true
+      alt_label:
+        slot_uri: skos:altLabel
+        multivalued: true
+        range: LangString
+        inlined: true
+        inlined_as_list: true
+      definition:
+        slot_uri: skos:definition
+        multivalued: true
+        range: LangString
+        inlined: true
+        inlined_as_list: true
+      scheme:
+        slot_uri: skos:inScheme
+        range: ConceptScheme
+        inlined: false
+      broader:
+        description: Parent class / compartment
+        slot_uri: skos:broader
+        range: Concept
+        inlined: false
+      level:
+        description: Depth in the scheme; 0 = top
+        slot_uri: lca:hierarchyLevel
+        range: integer
+      notation:
+        slot_uri: skos:notation
+        range: string
+  Classification:
+    description: A resource's position in one classification scheme.
+    class_uri: lca:Classification
+    attributes:
+      scheme:
+        slot_uri: skos:inScheme
+        range: ConceptScheme
+        inlined: false
+      path:
+        description: Top level first; last = most specific
+        slot_uri: lca:classPath
+        multivalued: true
+        range: Concept
+        inlined: false
+  Resource:
+    description: Anything with identity. Base of all top-level classes.
+    class_uri: rdfs:Resource
+    attributes:
+      id:
+        description: Primary identifier (UUID; minted for ecoSpold 1, see section 2)
+        slot_uri: dcterms:identifier
+        range: string
+      other_ids:
+        slot_uri: adms:identifier
+        multivalued: true
+        range: Identifier
+        inlined: true
+        inlined_as_list: true
+      name:
+        slot_uri: rdfs:label
+        multivalued: true
+        range: LangString
+        inlined: true
+        inlined_as_list: true
+      synonyms:
+        slot_uri: skos:altLabel
+        multivalued: true
+        range: LangString
+        inlined: true
+        inlined_as_list: true
+      description:
+        description: General comment
+        slot_uri: dcterms:description
+        multivalued: true
+        range: LangString
+        inlined: true
+        inlined_as_list: true
+      notes:
+        description: Single-lineage documentation texts, by topic
+        slot_uri: lca:documentationNote
+        multivalued: true
+        range: DocumentationNote
+        inlined: true
+        inlined_as_list: true
+      classifications:
+        slot_uri: lca:classification
+        multivalued: true
+        range: Classification
+        inlined: true
+        inlined_as_list: true
+      tags:
+        slot_uri: schema:keywords
+        multivalued: true
+        range: string
+      external_docs:
+        description: Pictures, flow charts, further documentation
+        slot_uri: rdfs:seeAlso
+        multivalued: true
+        range: Source
+        inlined: false
+      record:
+        description: The dataset that documents this resource
+        slot_uri: lca:describedBy
+        range: DatasetRecord
+        inlined: true
+      extensions:
+        description: Content of format extension points (ILCD common:other, olca otherProperties)
+        slot_uri: lca:extension
+        range: Any
+  DatasetRecord:
+    description: 'A dataset as a document: who made it, when, which version, under which terms.'
+    class_uri: dcat:Dataset
+    annotations:
+      rdfs_subClassOf: prov:Entity
+    attributes:
+      version:
+        description: Normalised version string; source formats differ (see mappings)
+        slot_uri: dcat:version
+        range: string
+      version_parts:
+        description: ecoSpold 2 major/minor release/revision
+        slot_uri: lca:versionPart
+        multivalued: true
+        range: integer
+      created:
+        slot_uri: dcterms:created
+        range: datetime
+      issued:
+        description: 'Release date: when the dataset or catalog was published'
+        slot_uri: dcterms:issued
+        range: date
+      modified:
+        description: Last edit / time stamp of data entry
+        slot_uri: dcterms:modified
+        range: datetime
+      generated_at:
+        description: When the file itself was written (ecoSpold 2 fileTimestamp)
+        slot_uri: prov:generatedAtTime
+        range: datetime
+      last_revision:
+        slot_uri: lca:dateOfLastRevision
+        range: date
+      format:
+        description: Data format(s) of the record
+        slot_uri: dcterms:conformsTo
+        multivalued: true
+        range: Source
+        inlined: false
+      schema_version:
+        slot_uri: lca:schemaVersion
+        range: string
+      generator_software:
+        description: Software that wrote the file; approximate term
+        slot_uri: prov:wasGeneratedBy
+        range: string
+      default_language:
+        slot_uri: dcterms:language
+        range: string
+      languages:
+        slot_uri: dcterms:language
+        multivalued: true
+        range: string
+      converted_from:
+        description: Original dataset this was converted from
+        slot_uri: prov:wasDerivedFrom
+        multivalued: true
+        range: Source
+        inlined: false
+      preceding_versions:
+        slot_uri: dcat:previousVersion
+        multivalued: true
+        range: DatasetRecord
+        inlined: false
+      permanent_uri:
+        description: Landing page; for a catalog or catalog series its home page (e.g. a Zenodo record)
+        slot_uri: dcat:landingPage
+        range: string
+      attributions:
+        description: Data entry, generation, ownership, commissioning...
+        slot_uri: prov:qualifiedAttribution
+        multivalued: true
+        range: Attribution
+        inlined: true
+        inlined_as_list: true
+      catalog:
+        description: The collection the dataset is published in; it holds the database-level documentation (ecoSpold 2 context, olca library, ILCD data stock)
+        slot_uri: dcterms:isPartOf
+        range: Catalog
+        inlined: false
+      use_advice:
+        description: Advice or restrictions for users of this dataset
+        slot_uri: lca:useAdvice
+        multivalued: true
+        range: LangString
+        inlined: true
+        inlined_as_list: true
+      published_in:
+        description: Where the data was published
+        slot_uri: dcterms:isReferencedBy
+        multivalued: true
+        range: SourceUse
+        inlined: true
+        inlined_as_list: true
+      publication_scope:
+        description: 'ecoSpold ''data published in'': unpublished / partly / entirely'
+        slot_uri: lca:publicationScope
+        range: Concept
+        inlined: false
+      unchanged_republication:
+        slot_uri: lca:unchangedRepublicationOf
+        range: Source
+        inlined: false
+      reviews:
+        slot_uri: lca:review
+        multivalued: true
+        range: Review
+        inlined: true
+        inlined_as_list: true
+      compliance:
+        slot_uri: lca:complianceDeclaration
+        multivalued: true
+        range: ComplianceDeclaration
+        inlined: true
+        inlined_as_list: true
+      metadata_only:
+        description: 'ILCD: the dataset deliberately has no inventory'
+        slot_uri: lca:isMetadataOnly
+        range: boolean
+      data_sources:
+        description: Sources of the data of any kind of dataset (activities also have Representativeness.data_sources)
+        slot_uri: dcterms:source
+        multivalued: true
+        range: SourceUse
+        inlined: true
+        inlined_as_list: true
+  Catalog:
+    description: A collection of datasets published together (a database, database release, data stock or library), or a namespace of master data (ecoSpold 2 context, master-data file, code list file). Holds the documentation that applies to all its datasets.
+    class_uri: dcat:Catalog
+    is_a: Resource
+    attributes:
+      datasets:
+        description: Inverse of DatasetRecord.catalog
+        slot_uri: dcat:dataset
+        multivalued: true
+        range: DatasetRecord
+        inlined: false
+      part_of:
+        description: Parent catalog of a sub-catalog (section 3)
+        slot_uri: dcterms:isPartOf
+        range: Catalog
+        inlined: false
+      in_series:
+        description: The product line this catalog is a release of
+        slot_uri: dcat:inSeries
+        range: CatalogSeries
+        inlined: false
+      previous_release:
+        description: The preceding release in the same series
+        slot_uri: dcat:prev
+        range: Catalog
+        inlined: false
+      variant:
+        description: Which variant of its release this catalog is (scheme 'catalog variants', section 16)
+        slot_uri: lca:variant
+        range: Concept
+        inlined: false
+      publisher:
+        description: Other roles are attributions on the record
+        slot_uri: dcterms:publisher
+        range: Agent
+        inlined: false
+      time:
+        description: Nominal period of the release; datasets keep their own Activity.time
+        slot_uri: dcterms:temporal
+        range: TimeExtent
+        inlined: true
+      required:
+        description: Other catalogs whose master data this one uses (ecoSpold 2 required contexts)
+        slot_uri: dcterms:requires
+        multivalued: true
+        range: Catalog
+        inlined: false
+      file_location:
+        slot_uri: dcat:downloadURL
+        range: string
+      modelling:
+        slot_uri: lca:modelling
+        range: ModellingApproach
+        inlined: true
+      completeness:
+        slot_uri: lca:completeness
+        range: Completeness
+        inlined: true
+      purpose:
+        slot_uri: lca:purpose
+        range: Purpose
+        inlined: true
+      publication:
+        description: Licence, copyright and access
+        slot_uri: lca:publication
+        range: Publication
+        inlined: true
+      workflow_status:
+        description: Workflow and publication status (scheme 'workflow statuses')
+        slot_uri: adms:status
+        range: Concept
+        inlined: false
+      valid_until:
+        description: ILCD 'data set valid until'
+        slot_uri: lca:validUntil
+        range: date
+  CatalogSeries:
+    description: A product line published in successive releases (e.g. ecoinvent, EXIOBASE hybrid). Each release is a Catalog.
+    class_uri: dcat:DatasetSeries
+    is_a: Resource
+    attributes:
+      publisher:
+        slot_uri: dcterms:publisher
+        range: Agent
+        inlined: false
+      releases:
+        description: Inverse of Catalog.in_series
+        slot_uri: dcat:seriesMember
+        multivalued: true
+        range: Catalog
+        inlined: false
+      variant_scheme:
+        description: What its releases' variants differ in, e.g. system model or IO construct
+        slot_uri: lca:variantScheme
+        range: ConceptScheme
+        inlined: false
+
+  # ---- §4. Agents, sources and attribution
+  Agent:
+    description: Person, organisation, group or company.
+    class_uri: prov:Agent
+    is_a: Resource
+    annotations:
+      rdfs_subClassOf: schema:Person, schema:Organization
+    attributes:
+      kind:
+        description: person / organisation / group (vocabulary)
+        slot_uri: rdf:type
+        range: Concept
+        inlined: false
+      short_name:
+        description: Also ecoSpold company codes
+        slot_uri: schema:alternateName
+        multivalued: true
+        range: LangString
+        inlined: true
+        inlined_as_list: true
+      member_of:
+        description: Belongs-to organisation
+        slot_uri: schema:memberOf
+        multivalued: true
+        range: Agent
+        inlined: false
+      contact:
+        slot_uri: schema:contactPoint
+        range: ContactPoint
+        inlined: true
+      location:
+        description: Country / region of the agent
+        slot_uri: schema:location
+        range: Location
+        inlined: false
+      logo:
+        slot_uri: schema:logo
+        range: Source
+        inlined: false
+  ContactPoint:
+    class_uri: vcard:Kind
+    attributes:
+      address:
+        slot_uri: vcard:hasAddress
+        multivalued: true
+        range: LangString
+        inlined: true
+        inlined_as_list: true
+      city:
+        slot_uri: vcard:locality
+        range: string
+      postal_code:
+        slot_uri: vcard:postal-code
+        range: string
+      country:
+        slot_uri: vcard:country-name
+        range: string
+      email:
+        slot_uri: vcard:hasEmail
+        range: string
+      telephone:
+        slot_uri: vcard:hasTelephone
+        range: string
+      telefax:
+        description: vcard:hasTelephone with type Fax
+        slot_uri: lca:telefax
+        range: string
+      website:
+        slot_uri: vcard:hasURL
+        range: string
+      central_contact_point:
+        slot_uri: lca:centralContactPoint
+        multivalued: true
+        range: LangString
+        inlined: true
+        inlined_as_list: true
+  Attribution:
+    description: An agent's role towards a dataset or resource.
+    class_uri: prov:Attribution
+    attributes:
+      agent:
+        slot_uri: prov:agent
+        range: Agent
+        inlined: false
+      role:
+        description: data entry, data generator, owner, commissioner, exclusive access, publisher, reviewer, documentor, verifier, manufacturer, programme operator...
+        slot_uri: dcat:hadRole
+        range: Concept
+        inlined: false
+      is_active:
+        description: 'ecoSpold 2: the agent is the active author of this dataset'
+        slot_uri: lca:isActiveAuthor
+        range: boolean
+  Source:
+    description: A literature source, report, database, web page, image or file.
+    class_uri: dcterms:BibliographicResource
+    is_a: Resource
+    annotations:
+      rdfs_subClassOf: prov:Entity, schema:CreativeWork
+    attributes:
+      citation:
+        slot_uri: dcterms:bibliographicCitation
+        multivalued: true
+        range: LangString
+        inlined: true
+        inlined_as_list: true
+      source_type:
+        description: article, book, report, database, image, measurement... (vocabulary)
+        slot_uri: dcterms:type
+        range: Concept
+        inlined: false
+      first_author:
+        description: As plain text when no Agent exists
+        slot_uri: bibo:authorList
+        range: string
+      additional_authors:
+        slot_uri: dcterms:contributor
+        range: string
+      editors:
+        slot_uri: bibo:editor
+        range: string
+      title:
+        slot_uri: dcterms:title
+        multivalued: true
+        range: LangString
+        inlined: true
+        inlined_as_list: true
+      container_title:
+        description: Journal or anthology title
+        slot_uri: dcterms:isPartOf
+        range: string
+      volume:
+        slot_uri: bibo:volume
+        range: string
+      issue:
+        slot_uri: bibo:issue
+        range: string
+      pages:
+        slot_uri: bibo:pages
+        range: string
+      publisher:
+        slot_uri: dcterms:publisher
+        range: string
+      place_of_publication:
+        slot_uri: lca:placeOfPublication
+        range: string
+      year:
+        slot_uri: dcterms:issued
+        range: integer
+      url:
+        description: Also ILCD referenceToDigitalFile
+        slot_uri: schema:url
+        multivalued: true
+        range: string
+      file:
+        description: File name of an attached document
+        slot_uri: lca:externalFile
+        range: string
+      publication_type:
+        slot_uri: bibo:status
+        range: Concept
+        inlined: false
+      logo:
+        slot_uri: schema:logo
+        range: Source
+        inlined: false
+      belongs_to:
+        description: Organisation or network the source, database or compliance system belongs to
+        slot_uri: schema:sourceOrganization
+        multivalued: true
+        range: Agent
+        inlined: false
+  SourceUse:
+    description: A source cited for a specific statement, with page numbers.
+    class_uri: lca:SourceUse
+    attributes:
+      source:
+        slot_uri: prov:entity
+        range: Source
+        inlined: false
+      pages:
+        slot_uri: bibo:pages
+        range: string
+      first_author:
+        description: ecoSpold 2 denormalised copy
+        slot_uri: lca:citedFirstAuthor
+        range: string
+      year:
+        description: ecoSpold 2 denormalised copy
+        slot_uri: lca:citedYear
+        range: integer
+  Publication:
+    description: Licence, copyright and access terms that apply to the datasets of a catalog.
+    class_uri: lca:Publication
+    attributes:
+      copyright:
+        slot_uri: lca:isCopyrightProtected
+        range: boolean
+      license_type:
+        slot_uri: dcterms:license
+        range: Concept
+        inlined: false
+      access_restrictions:
+        slot_uri: dcterms:accessRights
+        multivalued: true
+        range: LangString
+        inlined: true
+        inlined_as_list: true
+      access_level:
+        description: ecoSpold 'accessRestrictedTo' code
+        slot_uri: odrl:constraint
+        range: Concept
+        inlined: false
+      registration_authority:
+        description: Registration numbers themselves are Resource.other_ids
+        slot_uri: lca:registrationAuthority
+        range: Agent
+        inlined: false
+  Purpose:
+    description: 'Why the data in a catalog was made: project, intended applications, use approval.'
+    class_uri: lca:Purpose
+    attributes:
+      project:
+        slot_uri: lca:project
+        multivalued: true
+        range: LangString
+        inlined: true
+        inlined_as_list: true
+      intended_applications:
+        slot_uri: lca:intendedApplication
+        multivalued: true
+        range: LangString
+        inlined: true
+        inlined_as_list: true
+      use_approval:
+        description: ILCD data set use approval
+        slot_uri: lca:useApproval
+        multivalued: true
+        range: Source
+        inlined: false
+
+  # ---- §5. Space and time
+  Location:
+    class_uri: schema:Place
+    is_a: Resource
+    annotations:
+      rdfs_subClassOf: geo:Feature
+    attributes:
+      code:
+        description: ISO 3166, ILCD location code, ecoinvent geography shortname
+        slot_uri: schema:identifier
+        range: string
+      code_scheme:
+        description: ILCDLocations, ecoinvent geographies, TIDAS locations...
+        slot_uri: skos:inScheme
+        range: ConceptScheme
+        inlined: false
+      latitude:
+        slot_uri: schema:latitude
+        range: float
+      longitude:
+        slot_uri: schema:longitude
+        range: float
+      geometry:
+        description: GeoJSON (olca); ecoinvent master data give KML → geo:asKML (GeoSPARQL 1.1)
+        slot_uri: geo:asGeoJSON
+        range: string
+      contained_in:
+        slot_uri: geo:sfWithin
+        multivalued: true
+        range: Location
+        inlined: false
+  Geography:
+    description: Where an activity takes place, with sub-locations and explanation.
+    class_uri: lca:Geography
+    attributes:
+      location:
+        slot_uri: bont:hasLocation
+        range: Location
+        inlined: false
+      sub_locations:
+        slot_uri: lca:subLocation
+        multivalued: true
+        range: Location
+        inlined: false
+      latitude_longitude:
+        description: ILCD free-text coordinates
+        slot_uri: lca:latitudeAndLongitude
+        range: string
+      description:
+        description: Restrictions, market boundaries, representativeness
+        slot_uri: lca:geographyDescription
+        multivalued: true
+        range: LangString
+        inlined: true
+        inlined_as_list: true
+  TimeExtent:
+    description: bont:hasTemporalExtent range
+    class_uri: time:ProperInterval
+    attributes:
+      start:
+        description: Year, year-month or full date in the source
+        slot_uri: time:hasBeginning
+        range: date
+      end:
+        slot_uri: time:hasEnd
+        range: date
+      reference_year:
+        slot_uri: lca:referenceYear
+        range: integer
+      valid_for_entire_period:
+        slot_uri: lca:validForEntirePeriod
+        range: boolean
+      duration:
+        description: 'LCIA methods: time horizon'
+        slot_uri: time:hasDuration
+        multivalued: true
+        range: LangString
+        inlined: true
+        inlined_as_list: true
+      data_collection_period:
+        slot_uri: lca:dataCollectionPeriod
+        multivalued: true
+        range: LangString
+        inlined: true
+        inlined_as_list: true
+      description:
+        slot_uri: dcterms:description
+        multivalued: true
+        range: LangString
+        inlined: true
+        inlined_as_list: true
+
+  # ---- §6. Quantities, units and uncertainty
+  QuantityKind:
+    description: ILCD/olca flow property; ecoSpold 2 property; bont:BalanceablePropertyType when balanceable.
+    class_uri: om:Quantity
+    is_a: Resource
+    annotations:
+      rdfs_subClassOf: qudt:QuantityKind
+    attributes:
+      unit_group:
+        slot_uri: lca:unitGroup
+        range: UnitGroup
+        inlined: false
+      default_unit:
+        description: ecoSpold 2 property unit; olca default via unit group
+        slot_uri: om:hasUnit
+        range: Unit
+        inlined: false
+      kind:
+        description: 'olca FlowPropertyType: physical / economic'
+        slot_uri: lca:quantityKindType
+        range: Concept
+        inlined: false
+      is_balanceable:
+        description: True if the quantity obeys a conservation law
+        slot_uri: bont:BalanceablePropertyType
+        range: boolean
+      default_variable_name:
+        description: ecoSpold 2 master data
+        slot_uri: lca:defaultVariableName
+        range: string
+  UnitGroup:
+    description: A set of commensurable units with one reference unit (approximate superclass).
+    class_uri: lca:UnitGroup
+    is_a: Resource
+    annotations:
+      rdfs_subClassOf: om:UnitSystem
+    attributes:
+      units:
+        slot_uri: lca:hasUnit
+        multivalued: true
+        range: Unit
+        inlined: true
+        inlined_as_list: true
+      reference_unit:
+        slot_uri: lca:referenceUnit
+        range: Unit
+        inlined: false
+      default_quantity:
+        slot_uri: lca:defaultQuantityKind
+        range: QuantityKind
+        inlined: false
+  Unit:
+    class_uri: om:Unit
+    is_a: Resource
+    annotations:
+      rdfs_subClassOf: qudt:Unit
+    attributes:
+      symbol:
+        slot_uri: om:symbol
+        range: string
+      factor_to_reference:
+        description: Multiply by this to get the unit group's reference unit
+        slot_uri: qudt:conversionMultiplier
+        range: float
+      is_reference:
+        slot_uri: lca:isReferenceUnit
+        range: boolean
+  Measure:
+    description: A number with a unit, optional formula and uncertainty.
+    class_uri: om:Measure
+    attributes:
+      value:
+        description: Mean / deterministic amount as stated by the source
+        slot_uri: om:hasNumericalValue
+        range: float
+      unit:
+        slot_uri: om:hasUnit
+        range: Unit
+        inlined: false
+      quantity:
+        description: om:hasQuantity inverse; needed where units are ambiguous
+        slot_uri: lca:quantityKind
+        range: QuantityKind
+        inlined: false
+      formula:
+        slot_uri: lca:formula
+        range: Formula
+        inlined: true
+      variable_name:
+        description: Name under which this value can be used in formulas
+        slot_uri: lca:variableName
+        range: string
+      uncertainty:
+        slot_uri: lca:uncertainty
+        range: Distribution
+        inlined: true
+      is_calculated:
+        slot_uri: lca:isCalculated
+        range: boolean
+      min_value:
+        description: Range statement when no distribution is given
+        slot_uri: lca:minimumValue
+        range: float
+      max_value:
+        slot_uri: lca:maximumValue
+        range: float
+      comment:
+        slot_uri: rdfs:comment
+        multivalued: true
+        range: LangString
+        inlined: true
+        inlined_as_list: true
+      source:
+        slot_uri: dcterms:source
+        multivalued: true
+        range: SourceUse
+        inlined: true
+        inlined_as_list: true
+  Formula:
+    description: An expression over parameters. Formula syntax differs per format and is kept as text.
+    class_uri: lca:Formula
+    attributes:
+      expression:
+        slot_uri: rdf:value
+        range: string
+      language:
+        description: '''ilcd'', ''ecospold2'', ''olca'' — not interchangeable'
+        slot_uri: lca:formulaLanguage
+        range: string
+  Distribution:
+    class_uri: un:Distribution
+    attributes:
+      comment:
+        slot_uri: rdfs:comment
+        multivalued: true
+        range: LangString
+        inlined: true
+        inlined_as_list: true
+      quality:
+        description: Scores that informed the spread (pedigree matrix)
+        slot_uri: dqv:hasQualityMeasurement
+        multivalued: true
+        range: QualityScore
+        inlined: true
+        inlined_as_list: true
+  LogNormal:
+    class_uri: un:LogNormalDistribution
+    is_a: Distribution
+    attributes:
+      geometric_mean:
+        description: = median; ecoSpold meanValue, olca geomMean
+        slot_uri: lca:geometricMean
+        range: float
+      mu:
+        description: Mean of ln(x)
+        slot_uri: un:logScale
+        range: float
+      variance:
+        description: Variance of ln(x) before pedigree widening
+        slot_uri: lca:basicVarianceOfLn
+        range: float
+      variance_with_pedigree:
+        description: Variance of ln(x) used for sampling
+        slot_uri: lca:varianceOfLn
+        range: float
+      geometric_sd:
+        description: exp(sigma); ILCD stores its square as relativeStandardDeviation95In
+        slot_uri: un:shape
+        range: float
+  Normal:
+    class_uri: un:NormalDistribution
+    is_a: Distribution
+    attributes:
+      mean:
+        slot_uri: un:mean
+        range: float
+      variance:
+        description: Basic variance
+        slot_uri: un:variance
+        range: float
+      variance_with_pedigree:
+        slot_uri: lca:varianceWithPedigree
+        range: float
+      sd:
+        slot_uri: lca:standardDeviation
+        range: float
+      relative_sd95_percent:
+        description: 'ILCD representation: 2·sd/mean·100'
+        slot_uri: lca:relativeSD95Percent
+        range: float
+  Triangular:
+    class_uri: un:TriangularDistribution
+    is_a: Distribution
+    attributes:
+      minimum:
+        slot_uri: un:lower
+        range: float
+      mode:
+        slot_uri: un:mode
+        range: float
+      maximum:
+        slot_uri: un:upper
+        range: float
+  Uniform:
+    class_uri: un:UniformDistribution
+    is_a: Distribution
+    attributes:
+      minimum:
+        slot_uri: un:lower
+        range: float
+      maximum:
+        slot_uri: un:upper
+        range: float
+  Beta:
+    class_uri: un:BetaDistribution
+    is_a: Distribution
+    attributes:
+      minimum:
+        slot_uri: un:lower
+        range: float
+      mode:
+        slot_uri: lca:mostFrequentValue
+        range: float
+      maximum:
+        slot_uri: un:upper
+        range: float
+  Gamma:
+    class_uri: un:GammaDistribution
+    is_a: Distribution
+    attributes:
+      shape:
+        slot_uri: un:shape
+        range: float
+      scale:
+        slot_uri: un:scale
+        range: float
+      minimum:
+        description: Shift (ecoSpold 2 minValue)
+        slot_uri: lca:location
+        range: float
+  Binomial:
+    class_uri: un:BinomialDistribution
+    is_a: Distribution
+    attributes:
+      trials:
+        slot_uri: un:numberOfTrials
+        range: integer
+      probability:
+        slot_uri: un:probabilityOfSuccess
+        range: float
+  Undefined:
+    description: Range and 95% spread without a stated distribution (ecoSpold 'undefined').
+    class_uri: lca:UndefinedDistribution
+    is_a: Distribution
+    attributes:
+      minimum:
+        slot_uri: un:lower
+        range: float
+      maximum:
+        slot_uri: un:upper
+        range: float
+      sd95:
+        slot_uri: lca:standardDeviation95
+        range: float
+
+  # ---- §7. Flow objects: what flows
+  FlowObject:
+    class_uri: bont:FlowObject
+    is_a: Resource
+    attributes:
+      flow_type:
+        description: product, waste, elementary, other (scheme 'flow types')
+        slot_uri: lca:flowType
+        range: Concept
+        inlined: false
+      compartment:
+        description: 'Elementary flows: compartment path, e.g. air > urban air close to ground'
+        slot_uri: lca:environmentalContext
+        multivalued: true
+        range: Concept
+        inlined: false
+      cas_number:
+        description: Also an Identifier with scheme 'CAS'
+        slot_uri: lca:casNumber
+        range: string
+      formula:
+        description: Sum formula (not a calculation formula)
+        slot_uri: lca:chemicalFormula
+        range: string
+      location:
+        description: Regionalised flows; ILCD location of supply
+        slot_uri: lca:locationOfSupply
+        range: Location
+        inlined: false
+      reference_quantity:
+        description: The quantity all amounts of this flow are given in
+        slot_uri: lca:referenceQuantity
+        range: QuantityKind
+        inlined: false
+      reference_unit:
+        description: 'ecoSpold: unit of the flow'
+        slot_uri: lca:referenceUnit
+        range: Unit
+        inlined: false
+      properties:
+        description: Conversion factors to other quantity kinds (density, heating value, dry mass)
+        slot_uri: bont:hasBalanceableProperty
+        multivalued: true
+        range: PropertyValue
+        inlined: true
+        inlined_as_list: true
+      is_infrastructure:
+        slot_uri: lca:isInfrastructure
+        range: boolean
+      technical_specification:
+        description: Also ILCD technical purpose of product
+        slot_uri: lca:technicalSpecification
+        multivalued: true
+        range: LangString
+        inlined: true
+        inlined_as_list: true
+      name_parts:
+        description: ILCD four-part flow name
+        slot_uri: lca:structuredName
+        range: StructuredName
+        inlined: true
+      default_variable_name:
+        description: ecoSpold 2 master data
+        slot_uri: lca:defaultVariableName
+        range: string
+  PropertyValue:
+    description: Amount of a quantity kind per reference unit of a flow object or flow (bont:isProportionalTo the reference).
+    class_uri: lca:PropertyValue
+    annotations:
+      rdfs_subClassOf: bont:BalanceableProperty
+    attributes:
+      quantity:
+        slot_uri: bont:hasPropertyType
+        range: QuantityKind
+        inlined: false
+      amount:
+        description: Per reference unit of the flow; ILCD meanValue, olca conversionFactor, ecoSpold 2 property amount
+        slot_uri: om:hasValue
+        range: Measure
+        inlined: true
+      is_reference:
+        description: olca isRefFlowProperty; ILCD referenceToReferenceFlowProperty
+        slot_uri: lca:isReferenceProperty
+        range: boolean
+      is_defining:
+        description: 'ecoSpold 2: the value is part of the flow''s definition (fixed relation to the amount)'
+        slot_uri: lca:isDefiningValue
+        range: boolean
+
+  # ---- §8. Activities: what happens
+  ActivityType:
+    class_uri: bont:ActivityType
+    is_a: Resource
+    annotations:
+      rdfs_subClassOf: skos:Concept
+  Activity:
+    class_uri: bont:Activity
+    is_a: Resource
+    annotations:
+      rdfs_subClassOf: prov:Activity
+    attributes:
+      activity_type:
+        slot_uri: bont:hasActivityType
+        range: ActivityType
+        inlined: false
+      name_parts:
+        description: ILCD four-part name
+        slot_uri: lca:structuredName
+        range: StructuredName
+        inlined: true
+      activity_kind:
+        description: unit process, LCI result, partly terminated system... (scheme 'activity kinds')
+        slot_uri: lca:activityKind
+        range: Concept
+        inlined: false
+      special_type:
+        description: 'ecoSpold 2: ordinary, market, market group, production mix, import, supply mix...'
+        slot_uri: lca:specialActivityType
+        range: Concept
+        inlined: false
+      geography:
+        slot_uri: lca:geography
+        range: Geography
+        inlined: true
+      time:
+        slot_uri: bont:hasTemporalExtent
+        range: TimeExtent
+        inlined: true
+      technology:
+        slot_uri: lca:technology
+        range: Technology
+        inlined: true
+      quantitative_reference:
+        slot_uri: lca:quantitativeReference
+        range: QuantitativeReference
+        inlined: true
+      flows:
+        description: Inverse of bont:isInputOf / bont:isOutputOf
+        slot_uri: lca:hasFlow
+        multivalued: true
+        range: Flow
+        inlined: true
+        inlined_as_list: true
+      parameters:
+        slot_uri: lca:parameter
+        multivalued: true
+        range: Parameter
+        inlined: true
+        inlined_as_list: true
+      allocation:
+        slot_uri: lca:allocation
+        range: Allocation
+        inlined: true
+      representativeness:
+        slot_uri: lca:representativeness
+        range: Representativeness
+        inlined: true
+      data_quality:
+        description: Activity-level DQ scores (olca dqEntry)
+        slot_uri: dqv:hasQualityMeasurement
+        multivalued: true
+        range: QualityScore
+        inlined: true
+        inlined_as_list: true
+      dq_system:
+        description: DQ system for Activity.data_quality
+        slot_uri: lca:activityDQSystem
+        range: DQSystem
+        inlined: false
+      flow_dq_system:
+        description: DQ system for Flow.data_quality
+        slot_uri: lca:flowDQSystem
+        range: DQSystem
+        inlined: false
+      social_dq_system:
+        description: DQ system for SocialAspect.quality
+        slot_uri: lca:socialDQSystem
+        range: DQSystem
+        inlined: false
+      impact_results:
+        description: LCIA results reported with the activity
+        slot_uri: lca:impactResult
+        multivalued: true
+        range: ImpactResult
+        inlined: true
+        inlined_as_list: true
+      social_aspects:
+        slot_uri: lca:socialAspect
+        multivalued: true
+        range: SocialAspect
+        inlined: true
+        inlined_as_list: true
+      parent:
+        description: ecoSpold 2 parent activity (inheritance)
+        slot_uri: prov:wasDerivedFrom
+        range: Activity
+        inlined: false
+      inheritance_depth:
+        slot_uri: lca:inheritanceDepth
+        range: integer
+      child_kind:
+        description: 'ecoSpold 2: geography, temporal or macro-economic scenario child (encoded in inheritanceDepth)'
+        slot_uri: lca:childKind
+        range: Concept
+        inlined: false
+      macroeconomic_scenario:
+        description: ecoSpold 2 scenario (master data)
+        slot_uri: lca:macroeconomicScenario
+        range: Concept
+        inlined: false
+      complementing:
+        description: ILCD complementing processes
+        slot_uri: lca:complementedBy
+        multivalued: true
+        range: Activity
+        inlined: false
+      included_activities:
+        description: ILCD referenceToIncludedProcesses
+        slot_uri: lca:includesActivity
+        multivalued: true
+        range: Activity
+        inlined: false
+      is_infrastructure:
+        slot_uri: lca:isInfrastructure
+        range: boolean
+      performed_by:
+        description: Inverse of bont:performs; no format records this
+        slot_uri: bont:performs
+        multivalued: true
+        range: Agent
+        inlined: false
+      icon:
+        description: ecoSpold 2 datasetIcon
+        slot_uri: schema:image
+        range: string
+  StructuredName:
+    description: ILCD four-part name of processes, flows and life cycle models. Other formats have one string (Resource.name).
+    class_uri: lca:StructuredName
+    attributes:
+      base_name:
+        slot_uri: lca:baseName
+        multivalued: true
+        range: LangString
+        inlined: true
+        inlined_as_list: true
+      treatment_standards_routes:
+        slot_uri: lca:treatmentStandardsRoutes
+        multivalued: true
+        range: LangString
+        inlined: true
+        inlined_as_list: true
+      mix_and_location_types:
+        slot_uri: lca:mixAndLocationTypes
+        multivalued: true
+        range: LangString
+        inlined: true
+        inlined_as_list: true
+      functional_unit_flow_properties:
+        description: ILCD functionalUnitFlowProperties (processes, models) / flowProperties (flows)
+        slot_uri: lca:quantitativeProperties
+        multivalued: true
+        range: LangString
+        inlined: true
+        inlined_as_list: true
+  Technology:
+    class_uri: lca:Technology
+    attributes:
+      description:
+        description: Technology and included processes
+        slot_uri: dcterms:description
+        multivalued: true
+        range: LangString
+        inlined: true
+        inlined_as_list: true
+      level:
+        description: 'ecoSpold 2: new, modern, current, old, outdated'
+        slot_uri: lca:technologyLevel
+        range: Concept
+        inlined: false
+      flow_diagrams:
+        slot_uri: lca:flowDiagram
+        multivalued: true
+        range: Source
+        inlined: false
+  QuantitativeReference:
+    description: What the activity's flows are proportional to.
+    class_uri: bont:ReferenceUnit
+    attributes:
+      kind:
+        description: reference flow(s), functional unit, production period, other parameter
+        slot_uri: lca:referenceKind
+        range: Concept
+        inlined: false
+      flows:
+        description: ILCD allows several; ecoSpold 2 = outputGroup 0 exchanges
+        slot_uri: bont:hasDeterminingFlow
+        multivalued: true
+        range: Flow
+        inlined: false
+      functional_unit:
+        description: Text when kind is not a flow
+        slot_uri: lca:functionalUnit
+        multivalued: true
+        range: LangString
+        inlined: true
+        inlined_as_list: true
+      amount:
+        description: ecoSpold 1 referenceFunction amount + unit
+        slot_uri: lca:referenceAmount
+        range: Measure
+        inlined: true
+
+  # ---- §9. Flows: how much of what goes in or out
+  Flow:
+    class_uri: bont:Flow
+    annotations:
+      rdfs_subClassOf: om:Measure
+    attributes:
+      internal_id:
+        description: Dataset-internal exchange ID (ILCD dataSetInternalID, ecoSpold id / number, olca internalId)
+        slot_uri: dcterms:identifier
+        range: string
+      flow_object:
+        slot_uri: bont:hasObjectType
+        range: FlowObject
+        inlined: false
+      direction:
+        description: Serialised as the choice of bont:isInputOf / bont:isOutputOf
+        slot_uri: lca:direction
+        range: Direction
+      amount:
+        description: Resulting amount per quantitative reference (bont:isProportionalTo)
+        slot_uri: om:hasValue
+        range: Measure
+        inlined: true
+      mean_amount:
+        description: 'ILCD: amount before multiplication by the referenced variable'
+        slot_uri: lca:meanAmount
+        range: float
+      role:
+        description: ecoSpold input/output group; reference product, by-product, avoided product...
+        slot_uri: lca:flowRole
+        range: Concept
+        inlined: false
+      is_reference:
+        slot_uri: lca:isReferenceFlow
+        range: boolean
+      is_avoided:
+        description: olca avoided product / waste
+        slot_uri: lca:isAvoided
+        range: boolean
+      provider:
+        description: Supplying activity (ecoSpold 2 activityLinkId, olca defaultProvider)
+        slot_uri: lca:provider
+        range: Activity
+        inlined: false
+      location:
+        description: Location of the flow if different from the activity's
+        slot_uri: bont:hasLocation
+        range: Location
+        inlined: false
+      properties:
+        description: Exchange-specific property values (ecoSpold 2)
+        slot_uri: bont:hasBalanceableProperty
+        multivalued: true
+        range: PropertyValue
+        inlined: true
+        inlined_as_list: true
+      production_volume:
+        description: Annual production volume (ecoSpold 2, reference products and by-products); the unit is per year
+        slot_uri: lca:productionVolume
+        range: Measure
+        inlined: true
+      cost:
+        description: olca cost value / formula / currency
+        slot_uri: lca:cost
+        range: Measure
+        inlined: true
+      data_derivation:
+        description: measured, calculated, estimated, unknown
+        slot_uri: lca:dataDerivationStatus
+        range: Concept
+        inlined: false
+      data_source_type:
+        description: 'ILCD: primary, secondary, mixed'
+        slot_uri: lca:dataSourceType
+        range: Concept
+        inlined: false
+      sources:
+        slot_uri: dcterms:source
+        multivalued: true
+        range: SourceUse
+        inlined: true
+        inlined_as_list: true
+      data_quality:
+        description: olca dqEntry per exchange
+        slot_uri: dqv:hasQualityMeasurement
+        multivalued: true
+        range: QualityScore
+        inlined: true
+        inlined_as_list: true
+      comment:
+        slot_uri: rdfs:comment
+        multivalued: true
+        range: LangString
+        inlined: true
+        inlined_as_list: true
+      transfer_coefficients:
+        slot_uri: lca:transferCoefficient
+        multivalued: true
+        range: TransferCoefficient
+        inlined: true
+        inlined_as_list: true
+      classifications:
+        description: ecoSpold 2 exchange-level classification
+        slot_uri: lca:classification
+        multivalued: true
+        range: Classification
+        inlined: true
+        inlined_as_list: true
+      tags:
+        slot_uri: schema:keywords
+        multivalued: true
+        range: string
+  TransferCoefficient:
+    description: 'ecoSpold 2: the flow carrying the coefficient = coefficient × amount of from_flow.'
+    class_uri: lca:TransferCoefficient
+    attributes:
+      from_flow:
+        description: 'ecoSpold 2 @exchangeId: the exchange whose amount is multiplied'
+        slot_uri: lca:fromFlow
+        range: Flow
+        inlined: false
+      to_flow:
+        description: The exchange that carries the coefficient (implicit in ecoSpold 2)
+        slot_uri: lca:toFlow
+        range: Flow
+        inlined: false
+      amount:
+        slot_uri: om:hasValue
+        range: Measure
+        inlined: true
+
+  # ---- §10. Parameters, allocation and modelling choices
+  Parameter:
+    description: A named value or formula usable in other formulas. Its name (Resource.name) is the formula identifier.
+    class_uri: lca:Parameter
+    is_a: Resource
+    attributes:
+      value:
+        slot_uri: om:hasValue
+        range: Measure
+        inlined: true
+      definition:
+        description: Shared definition this parameter instantiates (ecoSpold 2 master data)
+        slot_uri: lca:instanceOfParameter
+        range: Parameter
+        inlined: false
+      default_variable_name:
+        slot_uri: lca:defaultVariableName
+        range: string
+      scope:
+        description: global, activity, impact category, product system
+        slot_uri: lca:parameterScope
+        range: Concept
+        inlined: false
+      is_input:
+        description: 'olca: input (free) vs dependent (calculated) parameter'
+        slot_uri: lca:isInputParameter
+        range: boolean
+  Allocation:
+    description: How a multi-output activity's flows are shared among its co-products.
+    class_uri: lca:Allocation
+    attributes:
+      default_method:
+        description: physical, economic, causal, none... (scheme 'allocation methods')
+        slot_uri: lca:allocationMethod
+        range: Concept
+        inlined: false
+      allocation_property:
+        description: ecoSpold 2 masterAllocationProperty
+        slot_uri: lca:allocationProperty
+        range: QuantityKind
+        inlined: false
+      factors:
+        slot_uri: lca:allocationFactor
+        multivalued: true
+        range: AllocationFactor
+        inlined: true
+        inlined_as_list: true
+  AllocationFactor:
+    class_uri: lca:AllocationFactor
+    attributes:
+      co_product:
+        description: The co-product exchange
+        slot_uri: lca:coProduct
+        range: Flow
+        inlined: false
+      product:
+        description: When the format names the flow object instead of the exchange (olca)
+        slot_uri: lca:coProductObject
+        range: FlowObject
+        inlined: false
+      applies_to:
+        description: Empty = all non-product flows
+        slot_uri: lca:appliesTo
+        multivalued: true
+        range: Flow
+        inlined: false
+      fraction:
+        description: 0..1; ILCD and ecoSpold 1 store percent
+        slot_uri: lca:allocatedFraction
+        range: Measure
+        inlined: true
+      method:
+        slot_uri: lca:allocationMethod
+        range: Concept
+        inlined: false
+      property:
+        description: ecoSpold 2 specificAllocationProperty
+        slot_uri: lca:allocationProperty
+        range: QuantityKind
+        inlined: false
+      explanation:
+        slot_uri: rdfs:comment
+        multivalued: true
+        range: LangString
+        inlined: true
+        inlined_as_list: true
+  ModellingApproach:
+    description: LCI method principle, system model and deviations.
+    class_uri: lca:ModellingApproach
+    attributes:
+      principle:
+        description: attributional, consequential, ...
+        slot_uri: lca:lciMethodPrinciple
+        range: Concept
+        inlined: false
+      approaches:
+        description: allocation by mass, substitution...
+        slot_uri: lca:lciMethodApproach
+        multivalued: true
+        range: Concept
+        inlined: false
+      system_model:
+        description: ecoSpold 2 system model (cut-off, APOS, consequential)
+        slot_uri: lca:systemModel
+        range: Concept
+        inlined: false
+      modelling_constants:
+        slot_uri: lca:modellingConstants
+        multivalued: true
+        range: LangString
+        inlined: true
+        inlined_as_list: true
+      energy_values:
+        description: net / gross calorific value
+        slot_uri: lca:energyValues
+        range: Concept
+        inlined: false
+      method_details:
+        slot_uri: lca:methodDetails
+        multivalued: true
+        range: Source
+        inlined: false
+
+  # ---- §11. Representativeness, completeness and data quality
+  Representativeness:
+    description: Data sources, treatment, sampling and coverage.
+    class_uri: lca:Representativeness
+    attributes:
+      percent_coverage:
+        slot_uri: lca:percentageSupplyOrProductionCovered
+        range: float
+      annual_production_volume:
+        slot_uri: lca:annualSupplyOrProductionVolume
+        multivalued: true
+        range: LangString
+        inlined: true
+        inlined_as_list: true
+      sampling:
+        slot_uri: lca:samplingProcedure
+        multivalued: true
+        range: LangString
+        inlined: true
+        inlined_as_list: true
+      uncertainty_adjustments:
+        slot_uri: lca:uncertaintyAdjustments
+        multivalued: true
+        range: LangString
+        inlined: true
+        inlined_as_list: true
+      data_selection:
+        slot_uri: lca:dataSelectionAndCombination
+        multivalued: true
+        range: LangString
+        inlined: true
+        inlined_as_list: true
+      data_treatment:
+        slot_uri: lca:dataTreatment
+        multivalued: true
+        range: LangString
+        inlined: true
+        inlined_as_list: true
+      data_handling_principles:
+        slot_uri: lca:dataHandlingPrinciples
+        multivalued: true
+        range: Source
+        inlined: false
+      data_sources:
+        description: Data sources used for the whole dataset
+        slot_uri: prov:wasDerivedFrom
+        multivalued: true
+        range: SourceUse
+        inlined: true
+        inlined_as_list: true
+  Completeness:
+    class_uri: lca:Completeness
+    attributes:
+      product_model:
+        slot_uri: lca:completenessProductModel
+        range: Concept
+        inlined: false
+      per_topic:
+        description: ILCD completenessElementaryFlows, olca flowCompleteness
+        slot_uri: lca:completenessStatement
+        multivalued: true
+        range: CompletenessStatement
+        inlined: true
+        inlined_as_list: true
+      supported_impact_methods:
+        description: ILCD LCIA method data sets = single indicators
+        slot_uri: lca:supportsImpactCategory
+        multivalued: true
+        range: ImpactCategory
+        inlined: false
+      infrastructure_included:
+        description: 'ecoSpold 1: capital goods within the system boundary'
+        slot_uri: lca:infrastructureIncluded
+        range: boolean
+  CompletenessStatement:
+    class_uri: lca:CompletenessStatement
+    attributes:
+      topic:
+        description: climate change, acidification, ... or inventory item
+        slot_uri: lca:completenessTopic
+        range: Concept
+        inlined: false
+      value:
+        description: all relevant flows quantified, ...
+        slot_uri: lca:completenessValue
+        range: Concept
+        inlined: false
+  QualityScore:
+    description: One score on one indicator.
+    class_uri: dqv:QualityMeasurement
+    attributes:
+      indicator:
+        slot_uri: dqv:isMeasurementOf
+        range: DQIndicator
+        inlined: false
+      value:
+        description: Score position, label or number
+        slot_uri: dqv:value
+        range: string
+  DQSystem:
+    description: A data quality system (pedigree matrix, ILCD DQIs, olca DQ system).
+    class_uri: lca:DQSystem
+    is_a: Resource
+    annotations:
+      rdfs_subClassOf: dqv:Category
+    attributes:
+      indicators:
+        slot_uri: lca:indicator
+        multivalued: true
+        range: DQIndicator
+        inlined: true
+        inlined_as_list: true
+      has_uncertainties:
+        slot_uri: lca:hasUncertainties
+        range: boolean
+      source:
+        slot_uri: dcterms:source
+        range: Source
+        inlined: false
+  DQIndicator:
+    class_uri: dqv:Metric
+    attributes:
+      name:
+        slot_uri: rdfs:label
+        multivalued: true
+        range: LangString
+        inlined: true
+        inlined_as_list: true
+      position:
+        slot_uri: lca:position
+        range: integer
+      scores:
+        slot_uri: lca:score
+        multivalued: true
+        range: DQScoreDefinition
+        inlined: true
+        inlined_as_list: true
+  DQScoreDefinition:
+    class_uri: lca:DQScoreDefinition
+    attributes:
+      position:
+        slot_uri: lca:position
+        range: integer
+      label:
+        slot_uri: rdfs:label
+        range: string
+      description:
+        slot_uri: dcterms:description
+        multivalued: true
+        range: LangString
+        inlined: true
+        inlined_as_list: true
+      uncertainty:
+        description: Variance / factor added by this score
+        slot_uri: lca:uncertaintyFactor
+        range: float
+
+  # ---- §12. Review, validation and compliance
+  Review:
+    class_uri: lca:Review
+    annotations:
+      rdfs_subClassOf: schema:Review
+    attributes:
+      review_type:
+        description: dependent/independent internal/external, panel...
+        slot_uri: lca:reviewType
+        range: Concept
+        inlined: false
+      scopes:
+        slot_uri: lca:reviewScope
+        multivalued: true
+        range: ReviewScope
+        inlined: true
+        inlined_as_list: true
+      reviewers:
+        slot_uri: schema:author
+        multivalued: true
+        range: Agent
+        inlined: false
+      date:
+        slot_uri: schema:datePublished
+        range: date
+      reviewed_version:
+        description: ecoSpold 2 reviewed major/minor release/revision
+        slot_uri: lca:reviewedVersion
+        range: string
+      details:
+        slot_uri: schema:reviewBody
+        multivalued: true
+        range: LangString
+        inlined: true
+        inlined_as_list: true
+      other_details:
+        slot_uri: lca:otherReviewDetails
+        multivalued: true
+        range: LangString
+        inlined: true
+        inlined_as_list: true
+      report:
+        slot_uri: lca:reviewReport
+        range: Source
+        inlined: false
+      quality:
+        description: ILCD review data quality indicators
+        slot_uri: dqv:hasQualityMeasurement
+        multivalued: true
+        range: QualityScore
+        inlined: true
+        inlined_as_list: true
+      assessment:
+        description: 'olca: free key/value assessment'
+        slot_uri: lca:assessment
+        range: Any
+  ReviewScope:
+    class_uri: lca:ReviewScope
+    attributes:
+      scope:
+        description: raw data, unit process, LCIA results, documentation...
+        slot_uri: lca:scope
+        range: Concept
+        inlined: false
+      methods:
+        description: validation of data sources, cross-check, ...
+        slot_uri: lca:reviewMethod
+        multivalued: true
+        range: Concept
+        inlined: false
+  ComplianceDeclaration:
+    class_uri: lca:ComplianceDeclaration
+    attributes:
+      system:
+        description: Compliance system (EF, ILCD entry level, PCR...)
+        slot_uri: dcterms:conformsTo
+        range: Source
+        inlined: false
+      aspects:
+        slot_uri: lca:complianceAspect
+        multivalued: true
+        range: ComplianceAspect
+        inlined: true
+        inlined_as_list: true
+      comment:
+        slot_uri: rdfs:comment
+        multivalued: true
+        range: LangString
+        inlined: true
+        inlined_as_list: true
+  ComplianceAspect:
+    class_uri: lca:ComplianceAspect
+    attributes:
+      aspect:
+        description: overall, nomenclature, methodological, review, documentation, quality
+        slot_uri: lca:aspect
+        range: Concept
+        inlined: false
+      value:
+        description: fully compliant, not compliant, not defined
+        slot_uri: lca:complianceValue
+        range: Concept
+        inlined: false
+
+  # ---- §13. Life cycle impact assessment
+  ImpactMethod:
+    description: A set of impact categories (olca ImpactMethod; ILCD 'LCIA methodology').
+    class_uri: lca:ImpactMethod
+    is_a: Resource
+    attributes:
+      categories:
+        slot_uri: lca:impactCategory
+        multivalued: true
+        range: ImpactCategory
+        inlined: false
+      nw_sets:
+        slot_uri: lca:normalisationWeightingSet
+        multivalued: true
+        range: NwSet
+        inlined: true
+        inlined_as_list: true
+      code:
+        slot_uri: skos:notation
+        range: string
+      source:
+        slot_uri: dcterms:source
+        range: Source
+        inlined: false
+  ImpactCategory:
+    description: One indicator with characterisation factors (ILCD LCIA method data set, ecoSpold 1 impact dataset, olca ImpactCategory). ecoSpold 2's impact *category* level is ImpactCategory.category.
+    class_uri: lca:ImpactCategory
+    is_a: Resource
+    attributes:
+      category:
+        description: ILCD impactCategory, e.g. climate change
+        slot_uri: lca:impactCategoryConcept
+        multivalued: true
+        range: Concept
+        inlined: false
+      indicator:
+        slot_uri: lca:impactIndicator
+        multivalued: true
+        range: LangString
+        inlined: true
+        inlined_as_list: true
+      area_of_protection:
+        slot_uri: lca:areaOfProtection
+        multivalued: true
+        range: Concept
+        inlined: false
+      methodologies:
+        slot_uri: lca:methodology
+        multivalued: true
+        range: Concept
+        inlined: false
+      code:
+        slot_uri: skos:notation
+        range: string
+      source:
+        slot_uri: dcterms:source
+        range: Source
+        inlined: false
+      reference_quantity:
+        slot_uri: lca:referenceQuantity
+        range: QuantityKind
+        inlined: false
+      reference_unit:
+        description: olca refUnit is a string
+        slot_uri: lca:referenceUnitLabel
+        range: string
+      reference_amount:
+        description: 'ecoSpold 1: amount the factors refer to (always 1 in ecoinvent)'
+        slot_uri: lca:referenceAmount
+        range: Measure
+        inlined: true
+      direction:
+        description: 'olca: input or output oriented'
+        slot_uri: lca:impactDirection
+        range: Direction
+      factors:
+        slot_uri: lca:characterisationFactor
+        multivalued: true
+        range: CharacterisationFactor
+        inlined: true
+        inlined_as_list: true
+      parameters:
+        slot_uri: lca:parameter
+        multivalued: true
+        range: Parameter
+        inlined: true
+        inlined_as_list: true
+      impact_model:
+        slot_uri: lca:impactModel
+        range: ImpactModel
+        inlined: true
+      geography:
+        description: Region the indicator was developed for / is valid for; geographical representativeness
+        slot_uri: lca:geography
+        range: Geography
+        inlined: true
+      impact_geography:
+        description: 'ILCD: where the impacts occur'
+        slot_uri: lca:impactGeography
+        range: Geography
+        inlined: true
+      intervention_geography:
+        description: 'ILCD: where the interventions occur'
+        slot_uri: lca:interventionGeography
+        range: Geography
+        inlined: true
+      time:
+        slot_uri: bont:hasTemporalExtent
+        range: TimeExtent
+        inlined: true
+      normalisation:
+        slot_uri: lca:normalisationAndWeighting
+        range: NormalisationWeighting
+        inlined: true
+      inventory_items:
+        description: 'ILCD: number of elementary flows with factors'
+        slot_uri: lca:inventoryItemsCovered
+        range: integer
+      impact_coverage:
+        description: ILCD completenessImpactCoverage, percent
+        slot_uri: lca:impactCoverage
+        range: float
+      recommendations:
+        slot_uri: lca:recommendation
+        multivalued: true
+        range: Recommendation
+        inlined: true
+        inlined_as_list: true
+  ImpactModel:
+    class_uri: lca:ImpactModel
+    attributes:
+      name:
+        slot_uri: rdfs:label
+        range: string
+      description:
+        slot_uri: dcterms:description
+        multivalued: true
+        range: LangString
+        inlined: true
+        inlined_as_list: true
+      sources:
+        slot_uri: dcterms:source
+        multivalued: true
+        range: Source
+        inlined: false
+      included_methods:
+        slot_uri: lca:includesMethod
+        multivalued: true
+        range: ImpactCategory
+        inlined: false
+      flow_chart:
+        slot_uri: lca:flowDiagram
+        multivalued: true
+        range: Source
+        inlined: false
+  Recommendation:
+    description: ILCD recommendation level for an LCIA method.
+    class_uri: lca:Recommendation
+    attributes:
+      by:
+        slot_uri: prov:agent
+        multivalued: true
+        range: Agent
+        inlined: false
+      level:
+        slot_uri: lca:recommendationLevel
+        range: Concept
+        inlined: false
+      meaning:
+        slot_uri: rdfs:comment
+        multivalued: true
+        range: LangString
+        inlined: true
+        inlined_as_list: true
+  CharacterisationFactor:
+    class_uri: lca:CharacterisationFactor
+    attributes:
+      flow_object:
+        slot_uri: bont:hasObjectType
+        range: FlowObject
+        inlined: false
+      direction:
+        slot_uri: lca:direction
+        range: Direction
+      value:
+        description: Per reference unit of the flow (or of flow property / unit given)
+        slot_uri: om:hasValue
+        range: Measure
+        inlined: true
+      location:
+        slot_uri: bont:hasLocation
+        range: Location
+        inlined: false
+      data_derivation:
+        slot_uri: lca:dataDerivationStatus
+        range: Concept
+        inlined: false
+      deviating_recommendation:
+        description: Recommendation level of this factor if it differs from the indicator's
+        slot_uri: lca:deviatingRecommendation
+        range: Concept
+        inlined: false
+      sources:
+        slot_uri: dcterms:source
+        multivalued: true
+        range: SourceUse
+        inlined: true
+        inlined_as_list: true
+      comment:
+        slot_uri: rdfs:comment
+        multivalued: true
+        range: LangString
+        inlined: true
+        inlined_as_list: true
+  NormalisationWeighting:
+    class_uri: lca:NormalisationWeighting
+    attributes:
+      principles:
+        slot_uri: lca:lciaMethodPrinciple
+        multivalued: true
+        range: Concept
+        inlined: false
+      kind:
+        description: characterisation, normalisation, weighting...
+        slot_uri: lca:lciaDatasetType
+        range: Concept
+        inlined: false
+      normalisation:
+        slot_uri: lca:includesNormalisation
+        range: boolean
+      weighting:
+        slot_uri: lca:includesWeighting
+        range: boolean
+      included_normalisation_sets:
+        slot_uri: lca:includedNormalisationSet
+        multivalued: true
+        range: Resource
+        inlined: false
+      included_weighting_sets:
+        slot_uri: lca:includedWeightingSet
+        multivalued: true
+        range: Resource
+        inlined: false
+      usable_normalisation_sets:
+        slot_uri: lca:usableNormalisationSet
+        multivalued: true
+        range: Resource
+        inlined: false
+      usable_weighting_sets:
+        slot_uri: lca:usableWeightingSet
+        multivalued: true
+        range: Resource
+        inlined: false
+  NwSet:
+    description: olca normalisation and weighting set.
+    class_uri: lca:NwSet
+    is_a: Resource
+    attributes:
+      factors:
+        slot_uri: lca:nwFactor
+        multivalued: true
+        range: NwFactor
+        inlined: true
+        inlined_as_list: true
+      weighted_score_unit:
+        slot_uri: lca:weightedScoreUnit
+        range: string
+  NwFactor:
+    class_uri: lca:NwFactor
+    attributes:
+      category:
+        slot_uri: lca:impactCategory
+        range: ImpactCategory
+        inlined: false
+      normalisation:
+        slot_uri: lca:normalisationFactor
+        range: float
+      weighting:
+        slot_uri: lca:weightingFactor
+        range: float
+  ImpactResult:
+    description: An LCIA result for an activity or a product system.
+    class_uri: lca:ImpactResult
+    attributes:
+      category:
+        slot_uri: lca:impactCategory
+        range: ImpactCategory
+        inlined: false
+      method:
+        description: ecoSpold 2 impactMethod
+        slot_uri: lca:impactMethod
+        range: ImpactMethod
+        inlined: false
+      amount:
+        slot_uri: om:hasValue
+        range: Measure
+        inlined: true
+      comment:
+        slot_uri: rdfs:comment
+        multivalued: true
+        range: LangString
+        inlined: true
+        inlined_as_list: true
+
+  # ---- §14. Product systems, models and results
+  LifeCycleModel:
+    description: ILCD life cycle model, olca product system.
+    class_uri: lca:LifeCycleModel
+    is_a: Resource
+    attributes:
+      name_parts:
+        slot_uri: lca:structuredName
+        range: StructuredName
+        inlined: true
+      reference_activity:
+        slot_uri: lca:referenceActivity
+        range: Activity
+        inlined: false
+      reference_instance:
+        description: 'ILCD: the reference process instance (a process can occur several times)'
+        slot_uri: lca:referenceInstance
+        range: ActivityInstance
+        inlined: false
+      reference_flow:
+        slot_uri: lca:referenceFlow
+        range: Flow
+        inlined: false
+      target_amount:
+        slot_uri: lca:targetAmount
+        range: Measure
+        inlined: true
+      instances:
+        slot_uri: lca:activityInstance
+        multivalued: true
+        range: ActivityInstance
+        inlined: true
+        inlined_as_list: true
+      links:
+        slot_uri: lca:link
+        multivalued: true
+        range: ActivityLink
+        inlined: true
+        inlined_as_list: true
+      parameter_sets:
+        slot_uri: lca:parameterSet
+        multivalued: true
+        range: ParameterSet
+        inlined: true
+        inlined_as_list: true
+      groups:
+        slot_uri: lca:group
+        multivalued: true
+        range: ActivityGroup
+        inlined: true
+        inlined_as_list: true
+      resulting_activities:
+        description: 'ILCD: aggregated processes generated from the model'
+        slot_uri: lca:resultingActivity
+        multivalued: true
+        range: Activity
+        inlined: false
+      diagram:
+        slot_uri: lca:flowDiagram
+        multivalued: true
+        range: Source
+        inlined: false
+  ActivityInstance:
+    class_uri: lca:ActivityInstance
+    attributes:
+      internal_id:
+        slot_uri: dcterms:identifier
+        range: string
+      activity:
+        description: 'olca: a node may be a sub-system or a result'
+        slot_uri: lca:instanceOf
+        any_of:
+        - range: Activity
+        - range: LifeCycleModel
+        - range: CalculationResult
+        inlined: false
+      scaling_factor:
+        slot_uri: lca:scalingFactor
+        range: float
+      multiplication_factor:
+        slot_uri: lca:multiplicationFactor
+        range: float
+      parameters:
+        slot_uri: lca:parameterRedefinition
+        multivalued: true
+        range: ParameterRedefinition
+        inlined: true
+        inlined_as_list: true
+      groups:
+        slot_uri: lca:memberOf
+        multivalued: true
+        range: ActivityGroup
+        inlined: false
+  ActivityLink:
+    description: Links a provider's output flow to a consumer's input flow.
+    class_uri: lca:ActivityLink
+    attributes:
+      provider:
+        slot_uri: lca:provider
+        range: ActivityInstance
+        inlined: false
+      consumer:
+        slot_uri: lca:consumer
+        range: ActivityInstance
+        inlined: false
+      flow_object:
+        slot_uri: bont:hasObjectType
+        range: FlowObject
+        inlined: false
+      consumer_flow:
+        slot_uri: lca:consumerFlow
+        range: Flow
+        inlined: false
+      provider_flow:
+        slot_uri: lca:providerFlow
+        range: Flow
+        inlined: false
+      location:
+        slot_uri: bont:hasLocation
+        range: Location
+        inlined: false
+      dominant:
+        description: 'ILCD: the flow data set of this side represents the link (display hint)'
+        slot_uri: lca:isDominant
+        range: boolean
+  ActivityGroup:
+    description: Named group of activity instances (ILCD groups; olca analysis groups).
+    class_uri: lca:ActivityGroup
+    attributes:
+      id:
+        slot_uri: dcterms:identifier
+        range: string
+      name:
+        slot_uri: rdfs:label
+        multivalued: true
+        range: LangString
+        inlined: true
+        inlined_as_list: true
+      color:
+        slot_uri: schema:color
+        range: string
+      members:
+        description: olca lists members on the group; ILCD on the instance (ActivityInstance.groups)
+        slot_uri: lca:member
+        multivalued: true
+        range: ActivityInstance
+        inlined: false
+  ParameterSet:
+    description: A named set of parameter values (olca parameter redefinition set, scenario).
+    class_uri: lca:ParameterSet
+    attributes:
+      name:
+        slot_uri: rdfs:label
+        range: string
+      description:
+        slot_uri: dcterms:description
+        multivalued: true
+        range: LangString
+        inlined: true
+        inlined_as_list: true
+      is_baseline:
+        slot_uri: lca:isBaseline
+        range: boolean
+      parameters:
+        slot_uri: lca:parameterRedefinition
+        multivalued: true
+        range: ParameterRedefinition
+        inlined: true
+        inlined_as_list: true
+  ParameterRedefinition:
+    class_uri: lca:ParameterRedefinition
+    attributes:
+      name:
+        slot_uri: lca:parameterName
+        range: string
+      context:
+        description: Activity or impact category the parameter belongs to; none = global
+        slot_uri: lca:parameterContext
+        range: Resource
+        inlined: false
+      value:
+        slot_uri: om:hasValue
+        range: Measure
+        inlined: true
+      is_protected:
+        slot_uri: lca:isProtected
+        range: boolean
+      description:
+        slot_uri: dcterms:description
+        multivalued: true
+        range: LangString
+        inlined: true
+        inlined_as_list: true
+  CalculationResult:
+    description: Inventory and impact results of a model (olca Result).
+    class_uri: lca:CalculationResult
+    is_a: Resource
+    annotations:
+      rdfs_subClassOf: prov:Entity
+    attributes:
+      model:
+        slot_uri: prov:wasDerivedFrom
+        range: LifeCycleModel
+        inlined: false
+      method:
+        slot_uri: lca:impactMethod
+        range: ImpactMethod
+        inlined: false
+      inventory:
+        slot_uri: lca:inventoryResult
+        multivalued: true
+        range: Flow
+        inlined: true
+        inlined_as_list: true
+      impacts:
+        slot_uri: lca:impactResult
+        multivalued: true
+        range: ImpactResult
+        inlined: true
+        inlined_as_list: true
+  Project:
+    description: 'olca project: variants of models compared under one method.'
+    class_uri: lca:Project
+    is_a: Resource
+    attributes:
+      method:
+        slot_uri: lca:impactMethod
+        range: ImpactMethod
+        inlined: false
+      nw_set:
+        slot_uri: lca:normalisationWeightingSet
+        range: NwSet
+        inlined: false
+      with_costs:
+        slot_uri: lca:withCosts
+        range: boolean
+      with_regionalization:
+        slot_uri: lca:withRegionalization
+        range: boolean
+      variants:
+        slot_uri: lca:variant
+        multivalued: true
+        range: ProjectVariant
+        inlined: true
+        inlined_as_list: true
+  ProjectVariant:
+    class_uri: lca:ProjectVariant
+    attributes:
+      name:
+        slot_uri: rdfs:label
+        range: string
+      model:
+        slot_uri: lca:model
+        range: LifeCycleModel
+        inlined: false
+      amount:
+        slot_uri: lca:targetAmount
+        range: Measure
+        inlined: true
+      allocation_method:
+        slot_uri: lca:allocationMethod
+        range: Concept
+        inlined: false
+      parameters:
+        slot_uri: lca:parameterRedefinition
+        multivalued: true
+        range: ParameterRedefinition
+        inlined: true
+        inlined_as_list: true
+      is_disabled:
+        slot_uri: lca:isDisabled
+        range: boolean
+      description:
+        slot_uri: dcterms:description
+        multivalued: true
+        range: LangString
+        inlined: true
+        inlined_as_list: true
+  LinkingConfig:
+    description: 'olca: how providers are chosen when a model is built.'
+    class_uri: lca:LinkingConfig
+    attributes:
+      provider_linking:
+        slot_uri: lca:providerLinking
+        range: Concept
+        inlined: false
+      prefer_unit_processes:
+        slot_uri: lca:preferUnitProcesses
+        range: boolean
+      cutoff:
+        slot_uri: lca:cutoff
+        range: float
+
+  # ---- §15. Extensions: costs, social data, EPDs, mappings
+  Currency:
+    class_uri: lca:Currency
+    is_a: Resource
+    annotations:
+      rdfs_subClassOf: om:Unit
+    attributes:
+      code:
+        description: ISO 4217
+        slot_uri: schema:currency
+        range: string
+      factor_to_reference:
+        slot_uri: qudt:conversionMultiplier
+        range: float
+      reference_currency:
+        slot_uri: lca:referenceCurrency
+        range: Currency
+        inlined: false
+  SocialIndicator:
+    description: 'olca social indicator: what is measured, per what activity variable.'
+    class_uri: lca:SocialIndicator
+    is_a: Resource
+    annotations:
+      rdfs_subClassOf: QuantityKind
+    attributes:
+      activity_variable:
+        slot_uri: lca:activityVariable
+        range: string
+      activity_quantity:
+        slot_uri: lca:activityQuantity
+        range: QuantityKind
+        inlined: false
+      activity_unit:
+        slot_uri: lca:activityUnit
+        range: Unit
+        inlined: false
+      unit_of_measurement:
+        slot_uri: lca:unitOfMeasurement
+        range: string
+      evaluation_scheme:
+        slot_uri: lca:evaluationScheme
+        multivalued: true
+        range: LangString
+        inlined: true
+        inlined_as_list: true
+  SocialAspect:
+    class_uri: lca:SocialAspect
+    attributes:
+      indicator:
+        slot_uri: lca:socialIndicator
+        range: SocialIndicator
+        inlined: false
+      activity_value:
+        slot_uri: lca:activityValue
+        range: float
+      raw_amount:
+        slot_uri: lca:rawAmount
+        range: string
+      risk_level:
+        slot_uri: lca:riskLevel
+        range: Concept
+        inlined: false
+      quality:
+        slot_uri: dqv:hasQualityMeasurement
+        multivalued: true
+        range: QualityScore
+        inlined: true
+        inlined_as_list: true
+      source:
+        slot_uri: dcterms:source
+        range: Source
+        inlined: false
+      comment:
+        slot_uri: rdfs:comment
+        multivalued: true
+        range: LangString
+        inlined: true
+        inlined_as_list: true
+  EPD:
+    description: Environmental product declaration (olca Epd).
+    class_uri: lca:EPD
+    is_a: Resource
+    annotations:
+      rdfs_subClassOf: Source
+    attributes:
+      product:
+        slot_uri: lca:declaredProduct
+        range: EPDProduct
+        inlined: true
+      modules:
+        slot_uri: lca:module
+        multivalued: true
+        range: EPDModule
+        inlined: true
+        inlined_as_list: true
+      epd_type:
+        slot_uri: lca:epdType
+        range: Concept
+        inlined: false
+      pcr:
+        slot_uri: lca:pcr
+        range: Source
+        inlined: false
+      urn:
+        slot_uri: lca:urn
+        range: string
+      registration_id:
+        slot_uri: lca:registrationNumber
+        range: string
+      valid:
+        slot_uri: dcterms:valid
+        range: TimeExtent
+        inlined: true
+      location:
+        slot_uri: bont:hasLocation
+        range: Location
+        inlined: false
+      original:
+        slot_uri: prov:wasDerivedFrom
+        range: Source
+        inlined: false
+      manufacturing:
+        slot_uri: lca:manufacturingDescription
+        multivalued: true
+        range: LangString
+        inlined: true
+        inlined_as_list: true
+      product_usage:
+        slot_uri: lca:productUsage
+        multivalued: true
+        range: LangString
+        inlined: true
+        inlined_as_list: true
+      use_advice:
+        slot_uri: lca:useAdvice
+        multivalued: true
+        range: LangString
+        inlined: true
+        inlined_as_list: true
+  EPDProduct:
+    class_uri: lca:EPDProduct
+    attributes:
+      flow_object:
+        slot_uri: bont:hasObjectType
+        range: FlowObject
+        inlined: false
+      amount:
+        slot_uri: om:hasValue
+        range: Measure
+        inlined: true
+  EPDModule:
+    class_uri: lca:EPDModule
+    attributes:
+      name:
+        description: EN 15804 module, e.g. A1-A3
+        slot_uri: rdfs:label
+        range: string
+      result:
+        slot_uri: lca:result
+        range: CalculationResult
+        inlined: false
+      multiplier:
+        slot_uri: lca:multiplier
+        range: float
+  FlowMapping:
+    description: A correspondence between flow objects in two lists (olca FlowMap); SKOS mapping relations.
+    class_uri: lca:FlowMapping
+    is_a: Resource
+    attributes:
+      source_list:
+        slot_uri: lca:sourceList
+        range: ConceptScheme
+        inlined: false
+      target_list:
+        slot_uri: lca:targetList
+        range: ConceptScheme
+        inlined: false
+      entries:
+        slot_uri: lca:entry
+        multivalued: true
+        range: FlowMappingEntry
+        inlined: true
+        inlined_as_list: true
+  FlowMappingEntry:
+    class_uri: lca:FlowMappingEntry
+    attributes:
+      source_flow:
+        slot_uri: lca:from
+        range: FlowObject
+        inlined: false
+      target_flow:
+        slot_uri: lca:to
+        range: FlowObject
+        inlined: false
+      relation:
+        description: skos:exactMatch, skos:closeMatch, skos:broadMatch...
+        slot_uri: lca:mappingRelation
+        range: string
+      conversion_factor:
+        slot_uri: lca:conversionFactor
+        range: float
+      source_quantity:
+        slot_uri: lca:fromQuantity
+        range: QuantityKind
+        inlined: false
+      target_quantity:
+        slot_uri: lca:toQuantity
+        range: QuantityKind
+        inlined: false
+      source_unit:
+        slot_uri: lca:fromUnit
+        range: Unit
+        inlined: false
+      target_unit:
+        slot_uri: lca:toUnit
+        range: Unit
+        inlined: false
+      source_provider:
+        slot_uri: lca:fromProvider
+        range: Activity
+        inlined: false
+      target_provider:
+        slot_uri: lca:toProvider
+        range: Activity
+        inlined: false
+  Any:
+    class_uri: linkml:Any
+    description: Any value (format extension content).
+
+enums:
+  Direction:
+    description: Whether a flow goes into or out of an activity.
+    permissible_values:
+      INPUT:
+        meaning: bont:isInputOf
+      OUTPUT:
+        meaning: bont:isOutputOf

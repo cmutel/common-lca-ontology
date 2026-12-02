@@ -25,7 +25,7 @@ Combining the two lets us separate the **core concepts** that every format has a
 
 This is work in progress.
 
-- **Common schema:** draft 0.4 in [`ontology/common_schema.md`](ontology/common_schema.md), built on the BONSAI core ontology and on W3C vocabularies (DCAT, PROV-O, SKOS). Section 17 summarises how much of each format it covers; section 19 lists the changes between drafts.
+- **Common schema:** draft 0.4, a LinkML schema in [`ontology/common_schema.yaml`](ontology/common_schema.yaml) with its rationale in [`ontology/common_schema.md`](ontology/common_schema.md), built on the BONSAI core ontology and on W3C vocabularies (DCAT, PROV-O, SKOS). Section 17 summarises how much of each format it covers; section 19 lists the changes between drafts.
 - **Crosswalks:** every field of every format is mapped to the common schema, or recorded as structural, unmapped or dropped with a reason. The hand-written rules are in `mappings/rules/`; `mappings/<format>_to_common.csv` is generated from them.
 - **Schema lens:** field inventories for all six schemas (`inventories/`), and a TIDAS vs. eILCD comparison (`results/tidas_vs_eilcd/`).
 - **Usage lens:** done for ILCD process and flow data sets only (10,259 processes and 134,700 flows from 10 providers; [`results/ilcd_usage/`](results/ilcd_usage/)). Draft 0.3 is the first revision of the schema that uses it. ecoSpold and olca data have not been surveyed yet.
@@ -41,13 +41,12 @@ The scripts are Python. Run them with `uv run scripts/<name>.py`: those with thi
 |---|---|---|
 | `compare_tidas_eilcd.py` | TIDAS and ILCD schemas | `results/tidas_vs_eilcd/` |
 | `extract_inventories.py` | ecoSpold 1/2, olca-schema, BONSAI schemas | `inventories/` |
-| `apply_mappings.py` | inventories, `mappings/rules/` | `mappings/<format>_to_common.csv`, `results/mapping_coverage.csv`, `results/schema_usage.csv` |
+| `apply_mappings.py` | `ontology/common_schema.yaml`, inventories, `mappings/rules/` | `mappings/<format>_to_common.csv`, `results/mapping_coverage.csv`, `results/schema_usage.csv` |
 | `mapping_stats.py` | generated mappings | the tables in section 17 of the schema (printed, pasted by hand) |
 | `ilcd_information_content.py` | extracted ILCD values (kept outside the repository) | `results/ilcd_usage/information_content.csv`, calibration files |
 | `ilcd_usage_join.py` | ILCD usage results, eILCD mapping | `results/ilcd_usage/eilcd_fields.csv`, `common_targets.csv` |
 | `validate_openlineage_events.py` | example events, OpenLineage schemas (downloaded) | validation report on screen |
-| `schema_to_linkml.py` | `ontology/common_schema.md` | `build/linkml/common_schema.yaml` (LinkML) |
-| `build_docs.py` | the schema, generated mappings, `results/schema_usage.csv`, ILCD usage results | `build/linkml/` (LinkML, OWL), `build/docs/`, `build/mkdocs.yml` |
+| `build_docs.py` | `ontology/common_schema.yaml` and `.md`, generated mappings, `results/schema_usage.csv`, ILCD usage results | `build/linkml/common_schema.owl.ttl`, `build/docs/`, `build/mkdocs.yml` |
 
 `apply_mappings.py`, `mapping_stats.py` and `ilcd_usage_join.py` need only the files in this repository.
 
@@ -59,7 +58,7 @@ crosswalks from every format (schema-derived) and ILCD usage (usage-derived).
 build it locally:
 
 ```
-uv run scripts/build_docs.py                    # LinkML, OWL and Markdown in build/
+uv run scripts/build_docs.py                    # OWL and Markdown in build/
 uvx zensical build -f build/mkdocs.yml          # site in build/site/
 uvx zensical serve -f build/mkdocs.yml          # or preview at http://localhost:8000
 ```
@@ -111,7 +110,7 @@ Our own work:
 │                  #   (scripts/extract_inventories.py); _vendor/ holds the ecoSpold 1 XSDs
 ├── mappings/      # Crosswalks to the common schema: rules/ (hand-written rules,
 │                  #   conventions, gap notes) and <format>_to_common.csv (generated)
-├── ontology/      # Draft common schema and its design rationale (common_schema.md)
+├── ontology/      # Draft common schema (common_schema.yaml, LinkML) and its rationale (common_schema.md)
 └── data/          # (planned) real-world datasets for usage analysis (licensed data git-ignored);
                    #   the ILCD corpus and its extracted values are kept outside the repo,
                    #   see results/ilcd_usage/README.md

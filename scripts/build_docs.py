@@ -1,19 +1,20 @@
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["linkml", "pyyaml"]
+# dependencies = ["linkml"]
 # ///
-"""Generate the Markdown sources of the documentation site (MkDocs Material).
-
-First regenerates the LinkML schema (scripts/schema_to_linkml.py) and its OWL
-serialisation (LinkML gen-owl) in build/linkml/.
+"""Generate the Markdown sources of the documentation site, and the OWL.
 
 Inputs
-    ontology/common_schema.md             the schema (dataclasses) and its prose: intro, sections 1-19
+    ontology/common_schema.yaml           the schema (LinkML)
+    ontology/common_schema.md             its rationale: intro and sections 1-19; each
+                                          ```classes block lists the classes a section defines
     mappings/<format>_to_common.csv       crosswalks (schema-derived)
     results/schema_usage.csv              which formats map to each class and field
     results/ilcd_usage/common_targets.csv ILCD usage verdict per target (usage-derived)
 
-Output: build/docs/
+Output
+    build/linkml/common_schema.owl.ttl    OWL serialisation (LinkML gen-owl)
+    build/docs/
     index.md                  intro of common_schema.md
     sections/<nn>.md          one page per section; class definitions become tables
     classes/<Class>.md        one page per class: fields, crosswalk, ILCD usage
@@ -34,15 +35,12 @@ import subprocess
 from collections import defaultdict
 from pathlib import Path
 
-import yaml
 from linkml.generators.owlgen import OwlSchemaGenerator
 from linkml_runtime.utils.schemaview import SchemaView
 
-import schema_to_linkml
-
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA_MD = ROOT / "ontology" / "common_schema.md"
-LINKML = ROOT / "build" / "linkml" / "common_schema.yaml"
+LINKML = ROOT / "ontology" / "common_schema.yaml"
 OWL = ROOT / "build" / "linkml" / "common_schema.owl.ttl"
 DOCS = ROOT / "build" / "docs"
 REPO_URL = "https://github.com/cmutel/common-lca-ontology/blob/main/"
@@ -81,10 +79,11 @@ def tracked_files():
 class Model:
     """The LinkML schema plus lookups the pages need."""
 
-    def __init__(self):
+    def __init__(self, section_of):
         self.sv = SchemaView(str(LINKML))
-        self.classes = {n: c for n, c in self.sv.all_classes().items() if n != "Any"}
-        self.section = {n: c.annotations["section"].value for n, c in self.classes.items()}
+        self.classes = {n: c for n, c in self.sv.all_classes().items() if c.class_uri != "linkml:Any"}
+        self.enums = dict(self.sv.all_enums())
+        self.section = section_of
         self.children = defaultdict(list)
         self.referenced_by = defaultdict(list)
         for name, cls in self.classes.items():
@@ -217,20 +216,40 @@ def formats_cell(fmts):
 def class_table(names, model, prefix):
     lines = ["| Class | RDF class | Definition |", "|---|---|---|"]
     for n in names:
+        if n in model.enums:
+            e = model.enums[n]
+            values = ", ".join(f"`{k}` (`{v.meaning}`)" for k, v in e.permissible_values.items())
+            lines.append(f"| `{n}` (enumeration) | | {esc(e.description)} Values: {values} |")
+            continue
         c = model.classes[n]
         lines.append(f"| {class_link(n, prefix)} | `{c.class_uri}` | {esc(c.description)} |")
     return "\n".join(lines)
 
 
-def section_page(heading, body, model, files):
-    def replace_block(m):
-        code = m.group(1)
-        names = [n for n in re.findall(r"^class (\w+)\b", code, flags=re.M) if n in model.classes]
-        if not names:
-            return m.group(0)
-        return class_table(names, model, "../classes/")
+CLASSES_BLOCK = re.compile(r"^```classes\n(.*?)^```", flags=re.S | re.M)
 
-    body = re.sub(r"```python\n(.*?)```", replace_block, body, flags=re.S)
+
+def sections_of_classes(text, model_names):
+    """{class or enum: section heading} from the ```classes blocks; exits on inconsistencies."""
+    section_of, problems, current = {}, [], None
+    for m in re.finditer(r"^## (\d+\.[^\n]*)$|" + CLASSES_BLOCK.pattern, text, flags=re.S | re.M):
+        if m.group(1):
+            current = m.group(1).strip()
+            continue
+        for name in m.group(2).split():
+            if name not in model_names:
+                problems.append(f"{name}: listed in section {current!r} but not in {LINKML.name}")
+            elif name in section_of:
+                problems.append(f"{name}: listed in two sections")
+            section_of[name] = current
+    problems += [f"{n}: in {LINKML.name} but in no ```classes block" for n in model_names if n not in section_of]
+    if problems:
+        raise SystemExit("\n".join(problems))
+    return section_of
+
+
+def section_page(heading, body, model, files):
+    body = CLASSES_BLOCK.sub(lambda m: class_table(m.group(1).split(), model, "../classes/"), body)
     body = autolink(body, model, files, "../classes/")
     return f"# {heading}\n{body}"
 
@@ -319,7 +338,7 @@ def class_page(name, model, xwalk, fmts, usage, files, line_of):
         facts.append(("Used by", ", ".join(f"[`{c}.{f}`]({c}.md#{f})" for c, f in refs)))
     facts.append(("Formats mapping to the class (schema-derived)", formats_cell(fmts.get(name, []))))
     if name in line_of:
-        facts.append(("Source", f"[`ontology/common_schema.md`, line {line_of[name]}]({REPO_URL}ontology/common_schema.md#L{line_of[name]})"))
+        facts.append(("Source", f"[`ontology/common_schema.yaml`, line {line_of[name]}]({REPO_URL}ontology/common_schema.yaml#L{line_of[name]})"))
     p.append("| Property | Value |\n|---|---|\n" + "\n".join(f"| {k} | {v} |" for k, v in facts) + "\n")
 
     diagram = mermaid(name, model)
@@ -379,10 +398,8 @@ def classes_index(model):
 # ------------------------------------------------------------------ main
 
 
-def build_linkml():
-    LINKML.parent.mkdir(parents=True, exist_ok=True)
-    with open(LINKML, "w") as fh:
-        yaml.safe_dump(schema_to_linkml.convert(), fh, sort_keys=False, allow_unicode=True, width=100)
+def build_owl():
+    OWL.parent.mkdir(parents=True, exist_ok=True)
     owl = OwlSchemaGenerator(
         str(LINKML),
         metaclasses=False,
@@ -395,14 +412,17 @@ def build_linkml():
 
 
 def main():
-    build_linkml()
-    model = Model()
+    text = SCHEMA_MD.read_text()
+    sv = SchemaView(str(LINKML))
+    names = [n for n, c in sv.all_classes().items() if c.class_uri != "linkml:Any"] + list(sv.all_enums())
+    model = Model(sections_of_classes(text, names))
+    build_owl()
     files = tracked_files()
     xwalk = load_crosswalk(model)
     fmts = load_formats()
     usage = load_usage()
-    text = SCHEMA_MD.read_text()
-    line_of = {m.group(1): text[: m.start()].count("\n") + 1 for m in re.finditer(r"^class (\w+)\b", text, flags=re.M)}
+    yaml_lines = LINKML.read_text().splitlines()
+    line_of = {m.group(1): i + 1 for i, line in enumerate(yaml_lines) if (m := re.match(r"^  (\w+):$", line))}
 
     if DOCS.exists():
         shutil.rmtree(DOCS)

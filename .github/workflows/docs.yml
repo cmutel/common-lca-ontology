@@ -21,6 +21,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
+      - name: Check mapping targets against the schema; generated mappings are up to date
+        run: |
+          uv run scripts/apply_mappings.py
+          git diff --exit-code mappings results
       - name: Generate LinkML, OWL and Markdown pages
         run: uv run scripts/build_docs.py
       - name: Build site
