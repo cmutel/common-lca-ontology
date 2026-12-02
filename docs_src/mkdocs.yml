@@ -1,0 +1,46 @@
+# Base configuration of the documentation site. scripts/build_docs.py writes
+# build/mkdocs.yml, which inherits from this file and adds the navigation.
+site_name: Common LCA Ontology
+site_description: A common schema for LCA data formats, with crosswalks and usage evidence
+repo_url: https://github.com/cmutel/common-lca-ontology
+edit_uri: ""
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.indexes
+    - search.highlight
+    - content.code.copy
+    - toc.follow
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: teal
+      toggle: {icon: material/weather-night, name: Dark mode}
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: teal
+      toggle: {icon: material/weather-sunny, name: Light mode}
+extra_css:
+  - assets/extra.css
+markdown_extensions:
+  - tables
+  - attr_list
+  - md_in_html
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - toc:
+      permalink: true
+plugins:
+  - search
+not_in_nav: |
+  classes/*.md
+validation:
+  links:
+    anchors: warn

@@ -1,0 +1,4 @@
+/* Crosswalk tables: small type, long paths may wrap anywhere */
+.md-typeset .admonition table:not([class]) { font-size: 0.68rem; }
+.md-typeset .admonition table:not([class]) code { word-break: break-all; }
+.md-grid { max-width: 1440px; }
