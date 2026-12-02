@@ -21,6 +21,34 @@ We look at each format in two ways:
 
 Combining the two lets us separate the **core concepts** that every format has and every data provider uses from **format-specific** and **paper-only** features. That separation is the basis for a proposed common ontology and for crosswalks between the formats.
 
+## Where things stand
+
+This is work in progress.
+
+- **Common schema:** draft 0.3 in [`ontology/common_schema.md`](ontology/common_schema.md), built on the BONSAI core ontology and on W3C vocabularies (DCAT, PROV-O, SKOS). Section 17 summarises how much of each format it covers; section 19 lists the changes between drafts.
+- **Crosswalks:** every field of every format is mapped to the common schema, or recorded as structural, unmapped or dropped with a reason. The hand-written rules are in `mappings/rules/`; `mappings/<format>_to_common.csv` is generated from them.
+- **Schema lens:** field inventories for all six schemas (`inventories/`), and a TIDAS vs. eILCD comparison (`results/tidas_vs_eilcd/`).
+- **Usage lens:** done for ILCD process and flow data sets only (10,259 processes and 134,700 flows from 10 providers; [`results/ilcd_usage/`](results/ilcd_usage/)). Draft 0.3 is the first revision of the schema that uses it. ecoSpold and olca data have not been surveyed yet.
+- **Side study:** lineage records from the Brightcon 2026 hackathon, compared with OpenLineage (`results/lca_lineage_openlineage/`).
+
+Every result folder has a `conclusions.md` or `assessment.md` with the findings and their provenance.
+
+## Reproducing the results
+
+The scripts are Python. Run them with `uv run scripts/<name>.py`: those with third-party dependencies declare them inline (PEP 723), and the rest need only the standard library. Most of them read the third-party schemas in `software/`, which are not in this repository; `AGENTS.md` lists where to get each one and which version.
+
+| Script | Reads | Writes |
+|---|---|---|
+| `compare_tidas_eilcd.py` | TIDAS and ILCD schemas | `results/tidas_vs_eilcd/` |
+| `extract_inventories.py` | ecoSpold 1/2, olca-schema, BONSAI schemas | `inventories/` |
+| `apply_mappings.py` | inventories, `mappings/rules/` | `mappings/<format>_to_common.csv`, `results/mapping_coverage.csv`, `results/schema_usage.csv` |
+| `mapping_stats.py` | generated mappings | the tables in section 17 of the schema (printed, pasted by hand) |
+| `ilcd_information_content.py` | extracted ILCD values (kept outside the repository) | `results/ilcd_usage/information_content.csv`, calibration files |
+| `ilcd_usage_join.py` | ILCD usage results, eILCD mapping | `results/ilcd_usage/eilcd_fields.csv`, `common_targets.csv` |
+| `validate_openlineage_events.py` | example events, OpenLineage schemas (downloaded) | validation report on screen |
+
+`apply_mappings.py`, `mapping_stats.py` and `ilcd_usage_join.py` need only the files in this repository.
+
 ## Directory layout
 
 `literature/` and `software/` hold third-party material. They are kept
@@ -31,10 +59,12 @@ and version of each item.
 .
 ├── AGENTS.md                  # Instructions for AI agents working in this repo
 ├── README.md                  # This file
+├── LICENSE                    # MIT, for our own work (see below)
 ├── scripts/                   # Analysis code (e.g. compare_tidas_eilcd.py)
 ├── results/                   # One subdirectory per analysis: generated output
 │   │                          #   (CSV, JSON) plus a hand-written conclusions.md
 │   ├── tidas_vs_eilcd/        # TIDAS vs. eILCD schema comparison
+│   ├── lca_lineage_openlineage/  # Brightcon 2026 lineage records vs. OpenLineage
 │   └── ilcd_usage/            # Usage lens for ILCD processes and flows: field survey,
 │                              #   information metrics, join to the common schema
 ├── literature/                # Papers and reference documents
@@ -73,3 +103,15 @@ Our own work:
 - Schema elements are referenced by path (XPath or JSON property path) together with the schema version.
 - Every usage statistic states the datasets it was computed from.
 - Third-party material in `software/` and `literature/` is never modified. Licensed data (e.g. ecoinvent) is not committed; only aggregate, license-compatible results are.
+
+## License
+
+Our own work in this repository (scripts, inventories, mappings, the common
+schema and the results) is released under the [MIT License](LICENSE).
+
+The third-party material is not covered by it. The ecoSpold 1 XSDs in
+`inventories/_vendor/` keep their upstream license (source in their
+`PROVENANCE.md`). `software/` and `literature/` are not distributed with this
+repository. The field inventories and mappings describe third-party schemas
+and quote their element names, and the ILCD usage results are aggregate
+statistics computed from published data sets. No data set contents are included.
