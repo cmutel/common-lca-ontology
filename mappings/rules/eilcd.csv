@@ -59,7 +59,7 @@ dataset,pattern,target,relation,reason,note
 ,processDataSet/processInformation/dataSetInformation/complementingProcesses/referenceToComplementingProcess/common:subReference,Activity.complementing,related,,points into part of the referenced dataset
 ,processDataSet/processInformation/quantitativeReference(/#text)?,Activity.quantitative_reference,exact,,
 ,processDataSet/processInformation/quantitativeReference/@type(/#text)?,QuantitativeReference.kind,close,,code -> concept in scheme 'reference kinds' (not yet listed in schema section 16)
-,processDataSet/processInformation/quantitativeReference/referenceToReferenceFlow(/#text)?,QuantitativeReference.flows,close,,data-set-internal exchange ID (exchange/@dataSetInternalID) -> Ref[Flow]; also sets Flow.is_reference on that exchange
+,processDataSet/processInformation/quantitativeReference/referenceToReferenceFlow(/#text)?,QuantitativeReference.flows;Flow.is_functional,close,,data-set-internal exchange ID (exchange/@dataSetInternalID) -> Ref[Flow]; also sets Flow.is_reference and Flow.is_functional on that exchange
 ,processDataSet/processInformation/quantitativeReference/functionalUnitOrOther(/#text)?,QuantitativeReference.functional_unit,exact,,
 ,processDataSet/processInformation/time(/#text)?,Activity.time,exact,,
 ,processDataSet/processInformation/time/common:referenceYear(/#text)?,TimeExtent.reference_year,exact,,
@@ -121,7 +121,7 @@ dataset,pattern,target,relation,reason,note
 ,processDataSet/exchanges/exchange/generalComment(/#text)?,Flow.comment,exact,,
 ,processDataSet/exchanges/exchange/allocations(/#text)?,Activity.allocation,related,,container of this exchange's allocation factors; the schema collects AllocationFactors per activity (Allocation.factors)
 ,processDataSet/exchanges/exchange/allocations/allocation(/#text)?,AllocationFactor,exact,,Allocation.factors; AllocationFactor.applies_to = the enclosing exchange
-,processDataSet/exchanges/exchange/allocations/allocation/@internalReferenceToCoProduct(/#text)?,AllocationFactor.co_product,close,,data-set-internal exchange ID of the co-product -> Ref[Flow]
+,processDataSet/exchanges/exchange/allocations/allocation/@internalReferenceToCoProduct(/#text)?,AllocationFactor.co_product;Flow.is_functional,close,,data-set-internal exchange ID of the co-product -> Ref[Flow]; the referenced exchange gets Flow.is_functional = true
 ,processDataSet/exchanges/exchange/allocations/allocation/@allocatedFraction(/#text)?,AllocationFactor.fraction,close,,"percent -> fraction (divide by 100); recommended (attributional) allocation, to be ignored in consequential modelling"
 ,processDataSet/LCIAResults(/#text)?,,structural,,
 ,processDataSet/LCIAResults/LCIAResult(/#text)?,ImpactResult,exact,,Activity.impact_results

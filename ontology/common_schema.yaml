@@ -18,7 +18,7 @@
 id: https://w3id.org/lca-common
 name: lca_common
 title: Common LCA data schema
-version: '0.4'
+version: '0.5'
 description: A format-neutral data schema for the content of eILCD, TIDAS, ecoSpold 1, ecoSpold 2 and olca-schema datasets. The design rationale is in ontology/common_schema.md.
 license: MIT
 prefixes:
@@ -1408,6 +1408,10 @@ classes:
         inlined: false
       is_reference:
         slot_uri: lca:isReferenceFlow
+        range: boolean
+      is_functional:
+        description: 'One of the activity''s functions: a product supplied or a waste treated; not the same as the quantitative reference (section 9). bw_interface_schemas functional'
+        slot_uri: lca:isFunctional
         range: boolean
       is_avoided:
         description: olca avoided product / waste

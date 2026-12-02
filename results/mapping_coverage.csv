@@ -4,9 +4,9 @@ bonsai,core,exact,8
 bonsai,core,narrower,1
 bonsai,core,related,2
 ecospold1,dataset,broader,3
-ecospold1,dataset,close,47
+ecospold1,dataset,close,48
 ecospold1,dataset,dropped,1
-ecospold1,dataset,exact,67
+ecospold1,dataset,exact,66
 ecospold1,dataset,narrower,1
 ecospold1,dataset,related,15
 ecospold1,dataset,structural,8
