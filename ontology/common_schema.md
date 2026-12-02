@@ -162,8 +162,9 @@ PROV-O qualified attribution for the latter.
   `slot_uri`. Where a reused term is only approximately right, the
   `description` says so. `lca:` terms are new.
 - **Cardinality.** A field holds one value (0..1) unless it is
-  `multivalued` (0..n). No field is required at this stage; requiredness
-  is a profile decision (ILCD, TIDAS and EF profiles all differ, see
+  `multivalued` (0..n). No field is required at this stage, except the
+  `id` of classes that can be referenced (see **Identity**): a reference
+  needs something to point to. Other requiredness is a profile decision (ILCD, TIDAS and EF profiles all differ, see
   `results/tidas_vs_eilcd/conclusions.md`).
 - **Identity.** `Resource.id` is the UUID in ILCD, TIDAS, ecoSpold 2 and
   olca-schema. ecoSpold 1 has no UUIDs: one is minted from the identifying
@@ -171,7 +172,14 @@ PROV-O qualified attribution for the latter.
   `other_ids`. Objects that live inside a dataset (flows/exchanges, activity
   instances, groups, parameters, DQ indicators, embedded persons and sources
   in ecoSpold 1) get IRIs minted as `<dataset IRI>#<internal id>`, so that
-  `Ref[...]` to them is well defined.
+  `Ref[...]` to them is well defined. The formats use one UUID for a
+  dataset and for what it describes; the `DatasetRecord` gets
+  `<resource IRI>#record`. A `Concept` needs an IRI that is unique across
+  schemes: a format's UUID where it has one (ecoSpold 2), otherwise one
+  minted from the scheme and the code, with the code kept in `notation`
+  (ILCD `classId`, `catId`). In the LinkML file, every class that is the
+  target of a `Ref[...]` has an `id` marked `identifier: true`, so a
+  reference is written as that IRI.
 - **References** (`Ref[T]`: a field with range `T` and `inlined: false`;
   `inlined: true` means the object is part of its parent) point to
   another resource by IRI. They replace
@@ -221,7 +229,7 @@ PROV-O qualified attribution for the latter.
 
 ### Profiles
 
-The schema requires nothing (see **Cardinality** above). A *profile*
+The schema requires nothing but identifiers (see **Cardinality** above). A *profile*
 says which fields and patterns a use of the data requires. The ILCD,
 TIDAS and EF profiles describe what a dataset must document; they differ,
 see `results/tidas_vs_eilcd/conclusions.md`. Profiles will be written as
@@ -643,8 +651,8 @@ are schema-derived; they say nothing about usage.
 
 | Format | Fields | Content fields | exact | close | related / narrower / broader | unmapped | dropped | Extension points |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| eILCD (ILCD 1.1) | 1931 | 675 | 472 | 173 | 14 | 0 | 16 | 436 |
-| TIDAS 0.2.3 | 1738 | 661 | 474 | 159 | 12 | 0 | 16 | 252 |
+| eILCD (ILCD 1.1) | 1931 | 675 | 463 | 182 | 14 | 0 | 16 | 436 |
+| TIDAS 0.2.3 | 1738 | 661 | 465 | 168 | 12 | 0 | 16 | 252 |
 | ecoSpold 1 | 328 | 268 | 133 | 103 | 27 | 0 | 5 | 18 |
 | ecoSpold 2 v1.0.13 (activity + master data) | 1116 | 823 | 499 | 217 | 101 | 0 | 6 | 89 |
 | olca-schema | 339 | 321 | 243 | 76 | 2 | 0 | 0 | 1 |
@@ -669,7 +677,7 @@ give the reason (`mappings/rules/README.md`):
 
 No field is `unmapped`, so no gap is open.
 
-**How much is shared.** The schema declares 495 fields. Their use by the
+**How much is shared.** The schema declares 499 fields. Their use by the
 three independent lineages, ILCD (eILCD, TIDAS), ecoSpold (1, 2) and
 olca-schema, is (`results/schema_usage.csv`):
 
@@ -677,12 +685,12 @@ olca-schema, is (`results/schema_usage.csv`):
 |---|---:|
 | all three lineages | 60 |
 | ILCD + olca | 47 |
-| ILCD + ecoSpold | 27 |
+| ILCD + ecoSpold | 28 |
 | ecoSpold + olca | 25 |
 | ILCD only | 95 |
-| ecoSpold only | 84 |
+| ecoSpold only | 83 |
 | olca only | 131 |
-| none (BONSAI concepts, helper fields, implied values) | 26 |
+| none (BONSAI concepts, helper fields, implied values) | 30 |
 
 Two of the 60 are `Resource.notes` and `DocumentationNote.text`. Every
 lineage writes documentation notes, but each topic comes from one lineage
@@ -707,7 +715,8 @@ one lineage has are documentation notes, not fields, so they do not
 inflate the single-lineage counts. Database-level documentation is on
 `Catalog`, which makes `Catalog` a class of all three lineages. The 9
 application-derived catalog fields (section 3) are filled by no format and
-are counted in the "none" row. `Flow.is_functional` is filled by all three
+are counted in the "none" row, as are the 4 minted `id`s of dataset-internal
+objects and records (section 2). `Flow.is_functional` is filled by all three
 lineages, though none has a field for it (section 9).
 
 By class (a class counts for a lineage when the lineage maps to the class

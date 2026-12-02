@@ -8,8 +8,10 @@
 #   class_uri / slot_uri   the RDF term each class and field corresponds to
 #   attributes             fields are class-local: one name can mean different
 #                          things in different classes
-#   multivalued: true      0..n; otherwise 0..1. No field is required.
-#   inlined: false         a reference (IRI) to a resource, written Ref[T] in the docs
+#   multivalued: true      0..n; otherwise 0..1. No field is required except
+#                          identifier: true (the id of classes that can be referenced).
+#   inlined: false         a reference (IRI) to a resource, written Ref[T] in the docs;
+#                          its target class has an id with identifier: true
 #   inlined: true          the object is part of its parent
 #   annotations.rdfs_subClassOf   RDF superclasses outside this schema
 #
@@ -92,6 +94,8 @@ classes:
     class_uri: skos:ConceptScheme
     attributes:
       id:
+        description: IRI of the scheme
+        identifier: true
         slot_uri: dcterms:identifier
         range: string
       label:
@@ -124,7 +128,8 @@ classes:
     class_uri: skos:Concept
     attributes:
       id:
-        description: Code or ID within the scheme (ISIC code, classId)
+        description: IRI of the concept, unique across schemes. A format's UUID where it has one (ecoSpold 2); otherwise minted from the scheme and the code, which is kept in notation (ILCD classId, catId; section 2)
+        identifier: true
         slot_uri: dcterms:identifier
         range: string
       label:
@@ -181,6 +186,7 @@ classes:
     attributes:
       id:
         description: Primary identifier (UUID; minted for ecoSpold 1, see section 2)
+        identifier: true
         slot_uri: dcterms:identifier
         range: string
       other_ids:
@@ -246,6 +252,11 @@ classes:
     annotations:
       rdfs_subClassOf: prov:Entity
     attributes:
+      id:
+        description: IRI of the dataset as a document. The formats use one UUID for the dataset and for what it describes; the record's IRI is minted from it, <resource IRI>#record (section 2)
+        identifier: true
+        slot_uri: dcterms:identifier
+        range: string
       version:
         description: Normalised version string; source formats differ (see mappings)
         slot_uri: dcat:version
@@ -1379,6 +1390,11 @@ classes:
     annotations:
       rdfs_subClassOf: om:Measure
     attributes:
+      id:
+        description: Minted IRI, <dataset IRI>#<internal id> (section 2); target of references from elsewhere in the dataset
+        identifier: true
+        slot_uri: dcterms:identifier
+        range: string
       internal_id:
         description: Dataset-internal exchange ID (ILCD dataSetInternalID, ecoSpold id / number, olca internalId)
         slot_uri: dcterms:identifier
@@ -1753,6 +1769,11 @@ classes:
   DQIndicator:
     class_uri: dqv:Metric
     attributes:
+      id:
+        description: Minted IRI, <dataset IRI>#<internal id> (section 2); target of references from elsewhere in the dataset
+        identifier: true
+        slot_uri: dcterms:identifier
+        range: string
       name:
         slot_uri: rdfs:label
         multivalued: true
@@ -2261,6 +2282,11 @@ classes:
   ActivityInstance:
     class_uri: lca:ActivityInstance
     attributes:
+      id:
+        description: Minted IRI, <dataset IRI>#<internal id> (section 2); target of references from elsewhere in the dataset
+        identifier: true
+        slot_uri: dcterms:identifier
+        range: string
       internal_id:
         slot_uri: dcterms:identifier
         range: string
