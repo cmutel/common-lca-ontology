@@ -2,3 +2,7 @@
 .md-typeset .admonition table:not([class]) { font-size: 0.68rem; }
 .md-typeset .admonition table:not([class]) code { word-break: break-all; }
 .md-grid { max-width: 1440px; }
+/* Schema at a glance: compact tables, identifiers on one line */
+.schema-overview table:not([class]) { font-size: 0.68rem; }
+.schema-overview table:not([class]) td:is(:nth-child(1), :nth-child(3), :nth-child(4)) { white-space: nowrap; }
+.schema-overview h3 { margin-top: 2em; border-top: 1px solid var(--md-default-fg-color--lightest); padding-top: 0.6em; }
