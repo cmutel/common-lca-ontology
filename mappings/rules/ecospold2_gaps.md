@@ -37,10 +37,10 @@ exceptions are the unmapped field noted below and the integer
 | Path | Codes | Schema field (scheme) |
 |---|---|---|
 | `activityDescription/activity/@type` | 1 = unit process; 2 = system terminated (aggregated LCI result) | `Activity.activity_kind` ("activity kinds"): 1 → unit process, 2 → LCI result |
-| `activityDescription/activity/@specialActivityType` | 0 = ordinary transforming activity (default); 1 = market activity; 2 = IO activity; 3 = residual activity; 4 = production mix; 5 = import activity; 6 = supply mix; 7 = export activity; 8 = re-export activity; 9 = correction activity; 10 = market group | `Activity.special_type` ("special activity types") |
+| `activityDescription/activity/@specialActivityType` | 0 = ordinary transforming activity (default); 1 = market activity; 2 = IO activity; 3 = residual activity; 4 = production mix; 5 = import activity; 6 = supply mix; 7 = export activity; 8 = re-export activity; 9 = correction activity; 10 = market group | `Classification` of `Activity` ("special activity types") |
 | `activityDescription/activity/@energyValues` | 0 = undefined (default); 1 = net (lower) heating value; 2 = gross (higher) heating value | `ModellingApproach.energy_values` ("energy values") |
 | `activityDescription/activity/@inheritanceDepth` | integer, the maximum number of parent datasets; in the ecoinvent context 0 = not a child, 1 = geography child, 2 = temporal child, 3 = macro-economic scenario child | `Activity.inheritance_depth` (integer, no scheme; see schema issues) |
-| `activityDescription/technology/@technologyLevel` | 0 = undefined (market activities); 1 = new; 2 = modern; 3 = current (default); 4 = old; 5 = outdated | `Technology.level` ("technology levels") |
+| `activityDescription/technology/@technologyLevel` | 0 = undefined (market activities); 1 = new; 2 = modern; 3 = current (default); 4 = old; 5 = outdated | `Classification` of `Activity` ("technology levels") |
 | `flowData/intermediateExchange/inputGroup` | 1 = materials/fuels; 2 = electricity/heat; 3 = services; 5 = from technosphere (unspecified) | `Flow.role` ("flow roles"); any input group → `Flow.direction = INPUT` |
 | `flowData/intermediateExchange/outputGroup` | 0 = reference product; 2 = by-product; 3 = material for treatment; 5 = stock additions | `Flow.role` ("flow roles"); any output group → `Flow.direction = OUTPUT`; 0 → also `Flow.is_reference = true` and `QuantitativeReference.flows` |
 | `flowData/elementaryExchange/inputGroup` | 4 = from environment | `Flow.role` ("flow roles"), `Flow.direction = INPUT` |
@@ -64,7 +64,7 @@ ID from the activity dataset. Each maps to a `ConceptScheme`, with one
 - classification systems and values → `Classification`
 - tags → `Resource.tags`
 - system models → `ModellingApproach.system_model`
-- macro-economic scenarios → `Activity.macroeconomic_scenario`
+- macro-economic scenarios → `Classification` of `Activity` (scheme 'macro-economic scenarios')
 - languages
 
 Activity names map to `ActivityType`.

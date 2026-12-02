@@ -109,7 +109,8 @@ Three conclusions shape the schema below:
    as described by one dataset*. It carries that dataset's flows and
    amounts, so two datasets of the same real-world activity become two
    `Activity` nodes. Examples are successive ecoinvent versions, the
-   ecoinvent system models, a national database next to an EPD, and a
+   ecoinvent system models, a national database next to an industry
+   database, and a
    format conversion. A model with one node per real-world activity, with
    each dataset's flows attached as a separate claim, would be cleaner in
    theory. Current LCA data can't support it, though: no format gives
@@ -415,7 +416,9 @@ Undefined
 
 `FlowObject` is BONSAI's entity that flows, and the ILCD / ecoSpold 2
 master data / olca "flow". Its product / waste / elementary type and its
-environmental compartment are concepts, not subclasses.
+environmental compartment are concepts, not subclasses. Whether a product
+is infrastructure (a capital good) is a classification in the scheme
+"infrastructure" (section 16), as for activities.
 
 ```classes
 FlowObject
@@ -426,7 +429,21 @@ PropertyValue
 
 `ActivityType` is the kind of activity (ecoSpold 2 activity name, BONSAI
 activity type). `Activity` is one described occurrence in a place and time:
-the ILCD process, ecoSpold activity dataset and olca process.
+the ILCD process, ecoSpold activity dataset and olca process. Whether an
+activity produces infrastructure (ecoSpold 1 `infrastructureProcess`,
+olca `isInfrastructureProcess`) is a classification in the scheme
+"infrastructure" (section 16), not a field: it is a value from a known
+set that many resources share (section 2, **Where new content goes**).
+ILCD and ecoSpold 2 have no such flag; ecoSpold 1 categories also put
+infrastructure in the category path (for example
+`natural gas\cogeneration\power unit\infrastructure`).
+
+Three ecoSpold 2 codes are classifications for the same reason: the
+special activity type (ordinary, market, production mix...), the
+technology level (new, modern, current...) and the macro-economic
+scenario (master data). Each one is a scheme in section 16. The kind of
+activity (unit process, LCI result...) stays a field, `activity_kind`:
+all three lineages have it, and it says how the data can be linked.
 
 ```classes
 ActivityType
@@ -538,20 +555,21 @@ ProjectVariant
 LinkingConfig
 ```
 
-## 15. Extensions: costs, social data, EPDs, mappings
+## 15. Extensions: costs, social data, mappings
 
 These exist in only one format (olca-schema) but belong to LCSA, which is
 BONSAI's scope. Costs are modelled as measures on flows (section 9), so
 only currencies are added here. Analysis groups are `ActivityGroup`s
 (section 14).
 
+Environmental product declarations (olca `Epd`, `EpdModule`,
+`EpdProduct`) are not covered: the olca fields are `dropped` as
+out of scope (section 17).
+
 ```classes
 Currency
 SocialIndicator
 SocialAspect
-EPD
-EPDProduct
-EPDModule
 FlowMapping
 FlowMappingEntry
 ```
@@ -570,7 +588,9 @@ plus its own review scope and method lists.
 | flow types | `FlowObject.flow_type` | elementary, product, waste, other [ILCD]; ELEMENTARY/PRODUCT/WASTE [olca]; elementary [ecoSpold 1 type 3]; ecoSpold 2 has intermediate vs elementary only and no product/waste field |
 | flow roles | `Flow.role` | inputs: materials/fuels, electricity/heat, services, from environment, from technosphere (unspecified) [ecoSpold 1 and 2]; outputs: reference product, include avoided product system [ecoSpold 1], (allocated) by-product, waste to treatment [ecoSpold 1] / material for treatment [ecoSpold 2], to environment, stock additions [ecoSpold 2]; avoided product [olca `isAvoidedProduct`] |
 | activity kinds | `Activity.activity_kind` | unit process, single operation; unit process, black box; LCI result; partly terminated system; avoided product system [ILCD]; system non-terminated, unit process, system terminated, multioutput process [ecoSpold 1]; unit process, system terminated [ecoSpold 2]; UNIT_PROCESS, LCI_RESULT [olca] |
-| special activity types | `Activity.special_type` | ordinary transforming, market, IO, residual, production mix, import, supply mix, export, re-export, correction, market group [ecoSpold 2] |
+| special activity types | `Classification` of `Activity` | ordinary transforming, market, IO, residual, production mix, import, supply mix, export, re-export, correction, market group [ecoSpold 2] |
+| infrastructure | `Classification` of `Activity` and `FlowObject` | infrastructure, not infrastructure [ecoSpold 1 `infrastructureProcess`; olca `isInfrastructureProcess`, `isInfrastructureFlow`]. Both values are written, because in ecoSpold 1 the flag is part of a product's identity (section 18, question 1) |
+| macro-economic scenarios | `Classification` of `Activity` | ecoSpold 2 master data (`validMacroEconomicScenarios`) |
 | child kinds | `Activity.child_kind` | geography, temporal, macro-economic scenario [ecoSpold 2, via `inheritanceDepth`] |
 | reference kinds | `QuantitativeReference.kind` | reference flow(s), functional unit, other parameter, production period [ILCD] |
 | LCI method principles | `ModellingApproach.principle` | attributional, consequential, consequential with attributional components, not applicable, other [ILCD] |
@@ -578,7 +598,7 @@ plus its own review scope and method lists.
 | system models | `ModellingApproach.system_model` | ecoSpold 2 master data |
 | allocation methods | `Allocation.default_method`, `AllocationFactor.method` | physical, economic, causal, use default, none [olca]; undefined, physical causality, economic causality, other [ecoSpold 1] |
 | energy values | `ModellingApproach.energy_values` | undefined, net (lower) calorific value, gross (higher) calorific value [ecoSpold 1 and 2] |
-| technology levels | `Technology.level` | undefined, new, modern, current, old, outdated [ecoSpold 2] |
+| technology levels | `Classification` of `Activity` | undefined, new, modern, current, old, outdated [ecoSpold 2] |
 | data derivation | `Flow.data_derivation`, `CharacterisationFactor.data_derivation` | measured, calculated, estimated, unknown derivation, missing important, missing unimportant [ILCD] |
 | data source types | `Flow.data_source_type` | primary, > 90 % primary, mixed primary / secondary, secondary [ILCD] |
 | uncertainty types | class of `Measure.uncertainty` | lognormal, normal, triangular, uniform, beta, gamma, binomial, undefined (not a scheme: selects the `Distribution` subclass) |
@@ -595,17 +615,14 @@ plus its own review scope and method lists.
 | publication scopes | `DatasetRecord.publication_scope` | not published, partly (unit processes or subsystems) published, entirely published [ecoSpold 1 and 2] |
 | catalog variants | `Catalog.variant`, `CatalogSeries.variant_scheme` | system models (cutoff, APOS, consequential) [ecoinvent releases]; IO constructs (product-by-product, ...) [EXIOBASE releases]. Not from a format: application-derived; overlaps `ModellingApproach.system_model` |
 | workflow statuses | `Catalog.workflow_status` | 8 ILCD values (working draft ... data set finalised; entirely published) |
-| source types | `Source.source_type` | undefined, article, chapter in anthology, separate publication, measurement on site, oral communication, personal written communication, questionnaire [ecoSpold 1 and 2] |
-| publication types | `Source.publication_type` | 10 ILCD values (article in periodical, chapter in anthology, monograph, direct measurement, ...) |
-| attribution roles | `Attribution.role` | data entry, data generator, owner, commissioner, exclusive access, reviewer, documentor, publisher, verifier, manufacturer, programme operator |
+| source types | `Source.source_type` | undefined, article in periodical, chapter in anthology, monograph, direct measurement, oral communication, personal written communication, questionnaire, software or database, other unpublished and grey literature [ILCD `publicationType`]. The 8 ecoSpold 1 and 2 `sourceType` codes are the first 8 of these (ecoSpold: article, chapters in anthology, separate publication, measurement on site, ...) |
+| attribution roles | `Attribution.role` | data entry, data generator, owner, commissioner, exclusive access, reviewer, documentor, publisher |
 | LCIA impact categories | `ImpactCategory.category` | 16 ILCD categories; ecoSpold 2 impact category master data |
 | areas of protection | `ImpactCategory.area_of_protection` | natural resources, natural environment, human health, man-made environment, other [ILCD] |
 | LCIA method principles | `NormalisationWeighting.principles` | distance-to-target, critical surface-time, effective volumes, AoP-damage model, carrying capacity, resource dissipation, other [ILCD] |
 | LCIA dataset types | `NormalisationWeighting.kind` | inventory, mid-point, damage, area of protection damage, combined single-point indicator, LCIA methodology documentation [ILCD] |
 | recommendation levels | `Recommendation.level`, `CharacterisationFactor.deviating_recommendation` | level I, II, III, interim, not recommended [ILCD] |
 | parameter scopes | `Parameter.scope` | global, process, impact category [olca] |
-| quantity kind types | `QuantityKind.kind` | physical, economic [olca] |
-| EPD types | `EPD.epd_type` | generic, representative, average, specific, template [olca] |
 | provider linking | `LinkingConfig.provider_linking` | ignore defaults, prefer defaults, only defaults [olca] |
 | risk levels | `SocialAspect.risk_level` | 12 olca values (no opportunity ... very high risk, no data, not applicable) |
 | documentation topics | `DocumentationNote.topic` | 17 topics, one per single-lineage prose field (below) |
@@ -662,11 +679,11 @@ are schema-derived; they say nothing about usage.
 
 | Format | Fields | Content fields | exact | close | related / narrower / broader | unmapped | dropped | Extension points |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| eILCD (ILCD 1.1) | 1931 | 675 | 463 | 182 | 14 | 0 | 16 | 436 |
-| TIDAS 0.2.3 | 1738 | 661 | 465 | 168 | 12 | 0 | 16 | 252 |
-| ecoSpold 1 | 328 | 268 | 133 | 103 | 27 | 0 | 5 | 18 |
-| ecoSpold 2 v1.0.13 (activity + master data) | 1116 | 823 | 499 | 217 | 101 | 0 | 6 | 89 |
-| olca-schema | 339 | 321 | 243 | 76 | 2 | 0 | 0 | 1 |
+| eILCD (ILCD 1.1) | 1931 | 675 | 462 | 183 | 14 | 0 | 16 | 436 |
+| TIDAS 0.2.3 | 1738 | 661 | 464 | 169 | 12 | 0 | 16 | 252 |
+| ecoSpold 1 | 328 | 268 | 128 | 106 | 27 | 0 | 7 | 18 |
+| ecoSpold 2 v1.0.13 (activity + master data) | 1116 | 823 | 495 | 220 | 101 | 0 | 7 | 89 |
+| olca-schema | 339 | 321 | 219 | 70 | 2 | 0 | 30 | 1 |
 
 *Fields* counts every inventory path. The ecoSpold 2 child dataset (808
 paths) is mapped by analogy and not counted. *Content fields* leaves out
@@ -680,6 +697,15 @@ give the reason (`mappings/rules/README.md`):
 - ecoSpold 1 `@energyValues` on elementary and impact datasets (declared
   unused, question 8);
 - ecoSpold 2 text variable names (an authoring mechanism, section 2);
+- the ecoSpold 1 and 2 flag "data valid for the entire period"
+  (`out-of-scope`): the schema assumes it is always true, and a dataset
+  that says otherwise explains it in the time-period text
+  (`TimeExtent.description`). This is a schema decision, not a usage
+  finding: ILCD has no such field, and no ecoSpold data have been
+  surveyed;
+- olca environmental product declarations (`Epd`, `EpdModule`,
+  `EpdProduct`, `EpdType`, 29 fields) and the olca flow property type
+  (physical / economic), as `out-of-scope`: decisions, not usage findings;
 - 9 ILCD process and flow fields that published data never fills with
   content (`observed-unused`, a usage-derived reason; `results/ilcd_usage/`):
   sub-dataset identifier, technology pictogram, exchange function type,
@@ -688,25 +714,25 @@ give the reason (`mappings/rules/README.md`):
 
 No field is `unmapped`, so no gap is open.
 
-**How much is shared.** The schema declares 499 fields. Their use by the
+**How much is shared.** The schema declares 474 fields. Their use by the
 three independent lineages, ILCD (eILCD, TIDAS), ecoSpold (1, 2) and
 olca-schema, is (`results/schema_usage.csv`):
 
 | Used by | Fields |
 |---|---:|
-| all three lineages | 60 |
+| all three lineages | 61 |
 | ILCD + olca | 47 |
-| ILCD + ecoSpold | 28 |
-| ecoSpold + olca | 25 |
-| ILCD only | 95 |
-| ecoSpold only | 83 |
-| olca only | 131 |
+| ILCD + ecoSpold | 29 |
+| ecoSpold + olca | 23 |
+| ILCD only | 93 |
+| ecoSpold only | 78 |
+| olca only | 113 |
 | none (BONSAI concepts, helper fields, implied values) | 30 |
 
-Two of the 60 are `Resource.notes` and `DocumentationNote.text`. Every
+Two of the 61 are `Resource.notes` and `DocumentationNote.text`. Every
 lineage writes documentation notes, but each topic comes from one lineage
 only (section 16), so they are a shared container, not shared content. The
-same holds for `Resource.extensions`. The other 58 fields all three
+same holds for `Resource.extensions`. The other 59 fields all three
 lineages share are the core of the schema, and they are close to the
 BONSAI core:
 
@@ -721,7 +747,7 @@ BONSAI core:
 
 Almost everything else is documentation, review and compliance (ILCD),
 master-data machinery and inheritance (ecoSpold 2), or modelling,
-results, costs, social and EPD data (olca). Free-text fields that only
+results, costs and social data (olca). Free-text fields that only
 one lineage has are documentation notes, not fields, so they do not
 inflate the single-lineage counts. Database-level documentation is on
 `Catalog`, which makes `Catalog` a class of all three lineages. The 9
@@ -733,15 +759,15 @@ lineages, though none has a field for it (section 9).
 By class (a class counts for a lineage when the lineage maps to the class
 or to any field it declares):
 
-- **All three lineages:** `Activity`, `Agent`, `AllocationFactor`, `Attribution`, `Catalog`, `CharacterisationFactor`, `Classification`, `Completeness`, `ContactPoint`, `DatasetRecord`, `DocumentationNote`, `Flow`, `FlowObject`, `Formula`, `Geography`, `ImpactCategory`, `ImpactResult`, `Location`, `LogNormal`, `Measure`, `ModellingApproach`, `Normal`, `Parameter`, `PropertyValue`, `Publication`, `QualityScore`, `QuantitativeReference`, `QuantityKind`, `Representativeness`, `Resource`, `Review`, `Source`, `SourceUse`, `Technology`, `TimeExtent`, `Triangular`, `Uniform`, `Unit`.
+- **All three lineages:** `Activity`, `Agent`, `AllocationFactor`, `Attribution`, `Catalog`, `CharacterisationFactor`, `Classification`, `Completeness`, `ContactPoint`, `DatasetRecord`, `DocumentationNote`, `Flow`, `FlowObject`, `Formula`, `Geography`, `Identifier`, `ImpactCategory`, `ImpactResult`, `Location`, `LogNormal`, `Measure`, `ModellingApproach`, `Normal`, `Parameter`, `PropertyValue`, `Publication`, `QualityScore`, `QuantitativeReference`, `QuantityKind`, `Representativeness`, `Resource`, `Review`, `Source`, `SourceUse`, `Technology`, `TimeExtent`, `Triangular`, `Uniform`, `Unit`.
 - **Two lineages:**
     - I + O: `ActivityGroup`, `ActivityInstance`, `ActivityLink`, `CompletenessStatement`, `ComplianceAspect`, `ComplianceDeclaration`, `LifeCycleModel`, `ParameterRedefinition`, `Purpose`, `ReviewScope`, `UnitGroup`;
     - E + O: `Allocation`, `Distribution`;
     - I + E: `Concept`, `ConceptScheme`, `LangString`.
 - **One lineage:**
-    - ILCD: `Identifier`, `ImpactModel`, `NormalisationWeighting`, `Recommendation`, `StructuredName`;
+    - ILCD: `ImpactModel`, `NormalisationWeighting`, `Recommendation`, `StructuredName`;
     - ecoSpold: `ActivityType`, `Beta`, `Binomial`, `Gamma`, `TransferCoefficient`, `Undefined`;
-    - olca: `CalculationResult`, `Currency`, `DQIndicator`, `DQScoreDefinition`, `DQSystem`, `Direction`, `EPD`, `EPDModule`, `EPDProduct`, `FlowMapping`, `FlowMappingEntry`, `ImpactMethod`, `LinkingConfig`, `NwFactor`, `NwSet`, `ParameterSet`, `Project`, `ProjectVariant`, `SocialAspect`, `SocialIndicator`.
+    - olca: `CalculationResult`, `Currency`, `DQIndicator`, `DQScoreDefinition`, `DQSystem`, `Direction`, `FlowMapping`, `FlowMappingEntry`, `ImpactMethod`, `LinkingConfig`, `NwFactor`, `NwSet`, `ParameterSet`, `Project`, `ProjectVariant`, `SocialAspect`, `SocialIndicator`.
 - **No lineage:** `CatalogSeries` (application-derived).
 
 Similarity inside a lineage is inherited, not independent evidence (see
@@ -750,7 +776,7 @@ rules for its renamed elements (`mappings/rules/tidas.csv`).
 
 **BONSAI** (core v0.2, a reference ontology, not counted above): all 21
 inventory rows map (8 `exact`, 10 `close`, 1 `narrower`, 2 `related`).
-They reach 15 schema fields. 8 of these are in the 58-field core
+They reach 15 schema fields. 8 of these are in the 59-field core
 (`Activity.geography`, `Activity.time`, `Geography.location`,
 `Flow.flow_object`, `Flow.direction`, `PropertyValue.quantity`,
 `PropertyValue.amount`, `QuantitativeReference.flows`), and 2 are filled by
@@ -767,7 +793,8 @@ one determining flow per activity) are in `mappings/rules/bonsai_gaps.md`.
 1. **Flow object identity in ecoSpold 1.** The ecoSpold 1 XSD answers
    this, differently per kind: elementary flows are identified by name +
    unit + category + subCategory; products (via their process) by name +
-   unit + location + infrastructureProcess. The minted UUID should follow
+   unit + location + infrastructureProcess (in this schema, the
+   classification in scheme "infrastructure"). The minted UUID should follow
    that rule. An exchange's `@location` then also identifies the supplying
    process, a provider key the schema can only hold as a `Ref[Activity]`
    after resolution.

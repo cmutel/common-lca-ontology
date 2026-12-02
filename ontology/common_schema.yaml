@@ -80,7 +80,7 @@ classes:
         inlined: true
         inlined_as_list: true
   Identifier:
-    description: An identifier in a named scheme (UUID, CAS, ecoinvent ID, EPD URN...).
+    description: An identifier in a named scheme (UUID, CAS, ecoinvent ID...).
     class_uri: dcterms:Identifier
     attributes:
       value:
@@ -562,7 +562,7 @@ classes:
         range: Agent
         inlined: false
       role:
-        description: data entry, data generator, owner, commissioner, exclusive access, publisher, reviewer, documentor, verifier, manufacturer, programme operator...
+        description: data entry, data generator, owner, commissioner, exclusive access, publisher, reviewer, documentor...
         slot_uri: dcat:hadRole
         range: Concept
         inlined: false
@@ -584,7 +584,7 @@ classes:
         inlined: true
         inlined_as_list: true
       source_type:
-        description: article, book, report, database, image, measurement... (vocabulary)
+        description: Kind of source, scheme 'source types' (ecoSpold sourceType, ILCD publicationType)
         slot_uri: dcterms:type
         range: Concept
         inlined: false
@@ -635,10 +635,6 @@ classes:
         description: File name of an attached document
         slot_uri: lca:externalFile
         range: string
-      publication_type:
-        slot_uri: bibo:status
-        range: Concept
-        inlined: false
       logo:
         slot_uri: schema:logo
         range: Source
@@ -787,9 +783,6 @@ classes:
       reference_year:
         slot_uri: lca:referenceYear
         range: integer
-      valid_for_entire_period:
-        slot_uri: lca:validForEntirePeriod
-        range: boolean
       duration:
         description: 'LCIA methods: time horizon'
         slot_uri: time:hasDuration
@@ -826,11 +819,6 @@ classes:
         description: ecoSpold 2 property unit; olca default via unit group
         slot_uri: om:hasUnit
         range: Unit
-        inlined: false
-      kind:
-        description: 'olca FlowPropertyType: physical / economic'
-        slot_uri: lca:quantityKindType
-        range: Concept
         inlined: false
       is_balanceable:
         description: True if the quantity obeys a conservation law
@@ -1121,9 +1109,6 @@ classes:
         range: PropertyValue
         inlined: true
         inlined_as_list: true
-      is_infrastructure:
-        slot_uri: lca:isInfrastructure
-        range: boolean
       technical_specification:
         description: Also ILCD technical purpose of product
         slot_uri: lca:technicalSpecification
@@ -1188,11 +1173,6 @@ classes:
       activity_kind:
         description: unit process, LCI result, partly terminated system... (scheme 'activity kinds')
         slot_uri: lca:activityKind
-        range: Concept
-        inlined: false
-      special_type:
-        description: 'ecoSpold 2: ordinary, market, market group, production mix, import, supply mix...'
-        slot_uri: lca:specialActivityType
         range: Concept
         inlined: false
       geography:
@@ -1280,11 +1260,6 @@ classes:
         slot_uri: lca:childKind
         range: Concept
         inlined: false
-      macroeconomic_scenario:
-        description: ecoSpold 2 scenario (master data)
-        slot_uri: lca:macroeconomicScenario
-        range: Concept
-        inlined: false
       complementing:
         description: ILCD complementing processes
         slot_uri: lca:complementedBy
@@ -1297,9 +1272,6 @@ classes:
         multivalued: true
         range: Activity
         inlined: false
-      is_infrastructure:
-        slot_uri: lca:isInfrastructure
-        range: boolean
       performed_by:
         description: Inverse of bont:performs; no format records this
         slot_uri: bont:performs
@@ -1349,11 +1321,6 @@ classes:
         range: LangString
         inlined: true
         inlined_as_list: true
-      level:
-        description: 'ecoSpold 2: new, modern, current, old, outdated'
-        slot_uri: lca:technologyLevel
-        range: Concept
-        inlined: false
       flow_diagrams:
         slot_uri: lca:flowDiagram
         multivalued: true
@@ -1398,10 +1365,13 @@ classes:
         identifier: true
         slot_uri: dcterms:identifier
         range: string
-      internal_id:
-        description: Dataset-internal exchange ID (ILCD dataSetInternalID, ecoSpold id / number, olca internalId)
-        slot_uri: dcterms:identifier
-        range: string
+      other_ids:
+        description: The format's dataset-internal exchange ID, as an Identifier with the format's scheme (ILCD dataSetInternalID, ecoSpold 1 number, ecoSpold 2 id, olca internalId)
+        slot_uri: adms:identifier
+        multivalued: true
+        range: Identifier
+        inlined: true
+        inlined_as_list: true
       flow_object:
         slot_uri: bont:hasObjectType
         range: FlowObject
@@ -2518,7 +2488,7 @@ classes:
         slot_uri: lca:cutoff
         range: float
 
-  # ---- §15. Extensions: costs, social data, EPDs, mappings
+  # ---- §15. Extensions: costs, social data, mappings
   Currency:
     class_uri: lca:Currency
     is_a: Resource
@@ -2596,92 +2566,6 @@ classes:
         range: LangString
         inlined: true
         inlined_as_list: true
-  EPD:
-    description: Environmental product declaration (olca Epd).
-    class_uri: lca:EPD
-    is_a: Resource
-    annotations:
-      rdfs_subClassOf: Source
-    attributes:
-      product:
-        slot_uri: lca:declaredProduct
-        range: EPDProduct
-        inlined: true
-      modules:
-        slot_uri: lca:module
-        multivalued: true
-        range: EPDModule
-        inlined: true
-        inlined_as_list: true
-      epd_type:
-        slot_uri: lca:epdType
-        range: Concept
-        inlined: false
-      pcr:
-        slot_uri: lca:pcr
-        range: Source
-        inlined: false
-      urn:
-        slot_uri: lca:urn
-        range: string
-      registration_id:
-        slot_uri: lca:registrationNumber
-        range: string
-      valid:
-        slot_uri: dcterms:valid
-        range: TimeExtent
-        inlined: true
-      location:
-        slot_uri: bont:hasLocation
-        range: Location
-        inlined: false
-      original:
-        slot_uri: prov:wasDerivedFrom
-        range: Source
-        inlined: false
-      manufacturing:
-        slot_uri: lca:manufacturingDescription
-        multivalued: true
-        range: LangString
-        inlined: true
-        inlined_as_list: true
-      product_usage:
-        slot_uri: lca:productUsage
-        multivalued: true
-        range: LangString
-        inlined: true
-        inlined_as_list: true
-      use_advice:
-        slot_uri: lca:useAdvice
-        multivalued: true
-        range: LangString
-        inlined: true
-        inlined_as_list: true
-  EPDProduct:
-    class_uri: lca:EPDProduct
-    attributes:
-      flow_object:
-        slot_uri: bont:hasObjectType
-        range: FlowObject
-        inlined: false
-      amount:
-        slot_uri: om:hasValue
-        range: Measure
-        inlined: true
-  EPDModule:
-    class_uri: lca:EPDModule
-    attributes:
-      name:
-        description: EN 15804 module, e.g. A1-A3
-        slot_uri: rdfs:label
-        range: string
-      result:
-        slot_uri: lca:result
-        range: CalculationResult
-        inlined: false
-      multiplier:
-        slot_uri: lca:multiplier
-        range: float
   FlowMapping:
     description: A correspondence between flow objects in two lists (olca FlowMap); SKOS mapping relations.
     class_uri: lca:FlowMapping

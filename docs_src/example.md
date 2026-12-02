@@ -88,7 +88,7 @@ calculable unit process with its provenance, from one of the simplest
 formats, needs about 80 fields. Most of the schema's other classes are
 untouched here: impact assessment, product system models, parameters,
 allocation factors, data quality systems, compliance declarations,
-costs, social data and EPDs. Some of these are needed by other formats
+costs and social data. Some of these are needed by other formats
 and databases. Others may be candidates for removal, and the usage lens
 (section 17) is the way to decide which.
 
@@ -104,6 +104,9 @@ the parts of the source that the conversion does not carry over:
 - **Flags with their default value**: `energyValues="0"`,
   `impactAssessmentResult="false"`, `datasetRelatesToProduct="true"`,
   `internalVersion="0.0"`.
+- **`dataValidForEntirePeriod="true"`.** The schema has no field for it:
+  data are assumed valid for their whole time period (section 17,
+  dropped fields).
 - **Empty or placeholder text**: the time period text `undefined`, and
   representativeness `extrapolations="none"`, `productionVolume="na"`,
   `uncertaintyAdjustments="none"`.

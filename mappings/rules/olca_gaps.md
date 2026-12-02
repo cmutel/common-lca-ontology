@@ -32,8 +32,8 @@ and `ModelType` (structural).
 |---|---|---|
 | `AllocationType` | PHYSICAL_ALLOCATION, ECONOMIC_ALLOCATION, CAUSAL_ALLOCATION, USE_DEFAULT_ALLOCATION, NO_ALLOCATION | `Allocation.default_method`, `AllocationFactor.method`, `ProjectVariant.allocation_method` / 'allocation methods' |
 | `Direction` | INPUT, OUTPUT | `Direction` via `ImpactCategory.direction` |
-| `EpdType` | GENERIC_DATASET, REPRESENTATIVE_DATASET, AVERAGE_DATASET, SPECIFIC_DATASET, TEMPLATE_DATASET | `EPD.epd_type` / 'EPD types' (scheme not yet listed in schema section 16) |
-| `FlowPropertyType` | ECONOMIC_QUANTITY, PHYSICAL_QUANTITY | `QuantityKind.kind` / 'flow property types' (not in section 16) |
+| `EpdType` | GENERIC_DATASET, REPRESENTATIVE_DATASET, AVERAGE_DATASET, SPECIFIC_DATASET, TEMPLATE_DATASET | dropped (out of scope) |
+| `FlowPropertyType` | ECONOMIC_QUANTITY, PHYSICAL_QUANTITY | dropped (out of scope) |
 | `FlowType` | ELEMENTARY_FLOW, PRODUCT_FLOW, WASTE_FLOW | `FlowObject.flow_type` / 'flow types' |
 | `ModelType` | ACTOR, CATEGORY, CURRENCY, DQ_SYSTEM, EPD, FLOW, FLOW_PROPERTY, IMPACT_CATEGORY, IMPACT_METHOD, LOCATION, PARAMETER, PROCESS, PRODUCT_SYSTEM, PROJECT, RESULT, SOCIAL_INDICATOR, SOURCE, UNIT_GROUP | structural: names the root entity types (= schema classes); no property uses it |
 | `ParameterScope` | PROCESS_SCOPE, IMPACT_SCOPE, GLOBAL_SCOPE | `Parameter.scope` / 'parameter scopes' |
@@ -51,10 +51,10 @@ by label.
 
 ## Schema issues
 
-1. **Section 16 is missing olca schemes**: 'EPD types', 'flow property
-   types', 'provider linking', 'risk levels' are used by schema fields
-   (`EPD.epd_type`, `QuantityKind.kind`, `LinkingConfig.provider_linking`,
-   `SocialAspect.risk_level`) but not listed.
+1. **Section 16 was missing olca schemes**: 'provider linking' and 'risk
+   levels' (`LinkingConfig.provider_linking`, `SocialAspect.risk_level`)
+   are now listed. 'EPD types' and 'flow property types' are gone: EPDs
+   and `FlowPropertyType` are `dropped` (out of scope).
 2. **`AllocationFactor.co_product` is `Ref[Flow]` (an exchange)**, while olca
    `AllocationFactor.product` references the flow object (`Ref[Flow]` in
    olca = `FlowObject`). The mapping must resolve the exchange inside the

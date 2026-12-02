@@ -23,7 +23,8 @@ it maps to. Following the rule-file conventions, each code becomes a SKOS concep
 that schema section 16 does not yet list: reference kinds, data source types, flow function types,
 completeness topics, completeness values, ILCD data quality indicators and quality values, review
 scopes and methods (the LCI and LCIA lists differ), recommendation levels, impact categories, areas of
-protection, LCIA method principles, LCIA data set types, publication types and workflow statuses.
+protection, LCIA method principles, LCIA data set types and workflow statuses. Publication types are
+the scheme 'source types', shared with ecoSpold.
 Two enumerated fields map to text fields rather than concepts (see schema issues S5):
 `workflowAndPublicationStatus` and `deviatingRecommendation`. `exchangeDirection` maps to the `Direction`
 enum, not a concept. `uncertaintyDistributionType` selects the `Distribution` subclass.
@@ -343,7 +344,7 @@ Paths:
 
 Values: `Undefined`; `Article in periodical`; `Chapter in anthology`; `Monograph`; `Direct measurement`; `Oral communication`; `Personal written communication`; `Questionnaire`; `Software or database`; `Other unpublished and grey literature`
 
-Maps to: `Source.publication_type`
+Maps to: `Source.source_type` (scheme 'source types', shared with ecoSpold `sourceType`)
 
 Paths:
 
