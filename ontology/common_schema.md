@@ -191,9 +191,20 @@ PROV-O qualified attribution for the latter.
   `xml:lang` (becomes the language tag of an `rdf:langString`), ordering
   indices, `<any>` / `common:other` extension points, and olca `@type`. The
   mapping files list these fields with relation `structural`.
-- **Text is resolved, plain text.** Every free-text field is a list of
-  `LangString`s, one per language. Text that a format assembles from parts
-  (ecoSpold 2 `TTextAndImage`) is assembled on import:
+- **Languages.** Every free-text field is a list of `LangString`s, one
+  per language. A text without `lang` is in the dataset's
+  `DatasetRecord.default_language`. The default covers everything
+  converted with the dataset, including flow objects, agents and sources
+  that become resources of their own, as ecoSpold 1 `languageCode` covers
+  the whole file and JSON-LD `@language` the whole document. A text in
+  another language carries `lang`. A resource that is used outside the
+  dataset it came from (a flow object shared by many datasets) must carry
+  explicit tags, because the default does not travel with it. In RDF each
+  `LangString` is meant to become a language-tagged literal; LinkML's
+  generic RDF output does not do this yet (it writes a blank node), so a
+  serialiser has to apply the tags and the default.
+- **Text is resolved, plain text.** Text that a format assembles from
+  parts (ecoSpold 2 `TTextAndImage`) is assembled on import:
     - text parts are joined in `@index` order;
     - `{{variable}}` placeholders are replaced by the variable's value (the
       child dataset's, else the parent's);

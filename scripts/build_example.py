@@ -44,6 +44,10 @@ OUTPUT_ROLES = {"0": ("flow-roles", "reference product"), "2": ("flow-roles", "b
 ACTIVITY_KINDS = {"1": ("activity-kinds", "unit process")}
 UNIT_NAMES = {"MJ": "megajoule", "kg": "kilogram", "p": "piece (item)", "m3": "cubic metre"}
 LOCATION_NAMES = {"CH": "Switzerland", "RER": "Europe"}
+# The ecoSpold files have no German name (localName repeats the English one). This one is
+# from the table of English and German dataset names in the LCI report that ships with the
+# release: Heck T. (2007) Waerme-Kraft-Kopplung, ecoinvent report No. 6, part XIV, p. 20.
+GERMAN_NAME = "Nutzwärme, ab BHKW 160kWel Jakobsberg, Allokation Exergie"
 
 
 def slug(*parts):
@@ -182,7 +186,7 @@ def convert(path):
     activity = {
         "id": uuid,
         "other_ids": [{"value": ds.get("number"), "scheme": "ecoSpold 1 dataset number"}],
-        "name": text(ref.get("name")),
+        "name": text(ref.get("name")) + [{"text": GERMAN_NAME, "lang": "de"}],
         "description": text(comment),
         "classifications": [{"scheme": f"{EX}scheme/ecospold1-categories", "path": concepts.category(ref.get("category"), ref.get("subCategory"))}],
         "activity_kind": concepts.ref(*ACTIVITY_KINDS[info.get("type")]),
@@ -202,6 +206,7 @@ def convert(path):
             "version": info.get("version"),
             "modified": re.sub(r"\.\d+", "", info.get("timestamp")),  # drop milliseconds, keep the offset
             "default_language": info.get("languageCode"),
+            "languages": [info.get("languageCode"), "de"],
             "catalog": f"{EX}catalog/bafu-2026-v1",
             "attributions": [
                 {"agent": agents[ai.find("dataGeneratorAndPublication").get("person")]["id"], "role": concepts.ref("attribution-roles", "data generator")},

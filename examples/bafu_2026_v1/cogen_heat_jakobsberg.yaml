@@ -9,6 +9,8 @@ activity:
     scheme: ecoSpold 1 dataset number
   name:
   - text: Heat, at cogen 160kWe Jakobsberg, allocation exergy
+  - text: Nutzwärme, ab BHKW 160kWel Jakobsberg, Allokation Exergie
+    lang: de
   description:
   - text: The multioutput-process 'natural gas, burned in cogen 160kWe Jakobsberg, allocation exergy'
       delivers the coproducts 'electricity, at cogen 160kWe Jakobsberg, allocation exergy' and 'heat,
@@ -249,6 +251,9 @@ activity:
     version: '2023'
     modified: '2003-07-03T00:00:00+02:00'
     default_language: en
+    languages:
+    - en
+    - de
     catalog: ex:catalog/bafu-2026-v1
     attributions:
     - agent: ex:agent/thomas-heck

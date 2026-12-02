@@ -68,7 +68,14 @@ plus a deliberate selection of fields.
    dataset type, categories) become concepts in named schemes. A category
    and its subcategory become a two-level hierarchy; the subcategory text
    is kept whole, including backslashes (`natural gas\cogeneration`).
-8. **Fields left out.** These are listed on the example page of the
+8. **German name added.** The ecoSpold file has no German name: its
+   `localName` repeats the English one, although `localLanguageCode` is
+   `de`. The German name "Nutzwärme, ab BHKW 160kWel Jakobsberg,
+   Allokation Exergie" is taken from the table of English and German
+   dataset names in the LCI report of the release (Heck T. 2007,
+   *Wärme-Kraft-Kopplung*, ecoinvent report No. 6, part XIV, p. 20) and
+   added as a second, German-tagged name.
+9. **Fields left out.** These are listed on the example page of the
    documentation site, under "What the conversion leaves out". Examples:
    local (German-language) names and categories, which are identical to
    the English ones in this file, the source's full citation text, and the

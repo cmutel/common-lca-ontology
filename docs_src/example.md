@@ -50,6 +50,12 @@ flowchart LR
   A & F & O -.->|kind, role, category| K[Concept]
 ```
 
+Texts are in English unless they say otherwise: the record's
+`default_language` is `en`, so only the German name of the activity
+carries a `lang` tag (section 2, **Languages**). The German name is not
+in the ecoSpold file; it comes from the release's LCI report (see the
+list of changes).
+
 The activity, without its flows:
 
 <!-- example:activity -->
@@ -93,7 +99,8 @@ the parts of the source that the conversion does not carry over:
 
 - **Duplicated local text.** `localName`, `localCategory` and
   `localSubCategory` are identical to the English values in this file,
-  although `localLanguageCode` says German.
+  although `localLanguageCode` says German. The activity's German name
+  is taken from the LCI report instead.
 - **Flags with their default value**: `energyValues="0"`,
   `impactAssessmentResult="false"`, `datasetRelatesToProduct="true"`,
   `internalVersion="0.0"`.
