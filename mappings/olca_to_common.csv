@@ -322,7 +322,7 @@ all,Source.textReference,Source.citation,exact,,full text reference,olca.csv:36
 all,Source.url,Source.url,exact,,,olca.csv:37
 all,Source.year,Source.year,exact,,,olca.csv:38
 all,Uncertainty,Distribution,close,,one class for all types → Distribution subclass chosen by distributionType,olca.csv:147
-all,Uncertainty.distributionType,Measure.uncertainty,close,,"LOG_NORMAL → LogNormal, NORMAL → Normal, TRIANGLE → Triangular, UNIFORM → Uniform (class of the distribution)",olca.csv:148
+all,Uncertainty.distributionType,Distribution.type,close,,"enum -> class IRI of the Distribution subclass: LOG_NORMAL → lca:LogNormalDistribution, NORMAL → lca:NormalDistribution, TRIANGLE → lca:TriangularDistribution, UNIFORM → lca:UniformDistribution",olca.csv:148
 all,Uncertainty.geomMean,LogNormal.geometric_mean,exact,,,olca.csv:149
 all,Uncertainty.geomSd,LogNormal.geometric_sd,exact,,"geometric standard deviation exp(sigma), not squared (unlike ILCD)",olca.csv:150
 all,Uncertainty.maximum,Triangular.maximum;Uniform.maximum,exact,,,olca.csv:151
@@ -330,7 +330,7 @@ all,Uncertainty.mean,Normal.mean,exact,,arithmetic mean,olca.csv:152
 all,Uncertainty.minimum,Triangular.minimum;Uniform.minimum,exact,,,olca.csv:153
 all,Uncertainty.mode,Triangular.mode,exact,,,olca.csv:154
 all,Uncertainty.sd,Normal.sd,exact,,arithmetic standard deviation,olca.csv:155
-all,UncertaintyType,Measure.uncertainty,close,,enum → class of the distribution (scheme 'uncertainty types'),olca.csv:156
+all,UncertaintyType,Distribution.type,close,,enum → class IRI of the distribution (Distribution.type),olca.csv:156
 all,Unit,Unit,exact,,"olca Unit is a RefEntity (id, name, description), not a root entity",olca.csv:47
 all,Unit.conversionFactor,Unit.factor_to_reference,exact,,conversion factor to the reference unit of the unit group,olca.csv:48
 all,Unit.isRefUnit,Unit.is_reference;UnitGroup.reference_unit,close,,true → also set UnitGroup.reference_unit to this unit,olca.csv:49

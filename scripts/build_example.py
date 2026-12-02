@@ -172,7 +172,7 @@ def convert(path):
         mean = float(ex.get("meanValue"))
         amount = {"value": mean, "unit": f"{EX}unit/{unit}"}
         if ex.get("uncertaintyType") == "1":  # lognormal; standardDeviation95 = GSD^2
-            amount["uncertainty"] = {"geometric_mean": mean, "geometric_sd": round(math.sqrt(float(ex.get("standardDeviation95"))), 6)}
+            amount["uncertainty"] = {"type": "lca:LogNormalDistribution", "geometric_mean": mean, "geometric_sd": round(math.sqrt(float(ex.get("standardDeviation95"))), 6)}
         flow = {
             "id": f"{uuid}#{i}",
             "other_ids": [{"value": ex.get("number"), "scheme": "ecoSpold 1 exchange number"}],

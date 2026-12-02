@@ -56,7 +56,8 @@ plus a deliberate selection of fields.
 3. **Uncertainty.** `standardDeviation95` (the square of the geometric
    standard deviation, GSD²) becomes the geometric standard deviation
    `geometric_sd` = √(standardDeviation95), rounded to 6 digits. The mean
-   value is kept as the geometric mean.
+   value is kept as the geometric mean. `uncertaintyType` 1 becomes
+   `type: lca:LogNormalDistribution`.
 4. **Dates.** The months of the time period (`2000-01`, `2000-12`) become
    the first and last day of those months. The dataset timestamp loses its
    milliseconds.

@@ -145,7 +145,7 @@ dataset,pattern,target,relation,reason,note
 ,Exchange\.uncertainty,Measure.uncertainty,exact,,
 ,Exchange\.unit,Measure.unit,exact,,
 ,Uncertainty,Distribution,close,,one class for all types → Distribution subclass chosen by distributionType
-,Uncertainty\.distributionType,Measure.uncertainty,close,,"LOG_NORMAL → LogNormal, NORMAL → Normal, TRIANGLE → Triangular, UNIFORM → Uniform (class of the distribution)"
+,Uncertainty\.distributionType,Distribution.type,close,,"enum -> class IRI of the Distribution subclass: LOG_NORMAL → lca:LogNormalDistribution, NORMAL → lca:NormalDistribution, TRIANGLE → lca:TriangularDistribution, UNIFORM → lca:UniformDistribution"
 ,Uncertainty\.geomMean,LogNormal.geometric_mean,exact,,
 ,Uncertainty\.geomSd,LogNormal.geometric_sd,exact,,"geometric standard deviation exp(sigma), not squared (unlike ILCD)"
 ,Uncertainty\.maximum,Triangular.maximum;Uniform.maximum,exact,,
@@ -153,7 +153,7 @@ dataset,pattern,target,relation,reason,note
 ,Uncertainty\.minimum,Triangular.minimum;Uniform.minimum,exact,,
 ,Uncertainty\.mode,Triangular.mode,exact,,
 ,Uncertainty\.sd,Normal.sd,exact,,arithmetic standard deviation
-,UncertaintyType,Measure.uncertainty,close,,enum → class of the distribution (scheme 'uncertainty types')
+,UncertaintyType,Distribution.type,close,,enum → class IRI of the distribution (Distribution.type)
 ,AllocationFactor,AllocationFactor,exact,,
 ,AllocationFactor\.allocationType,AllocationFactor.method,close,,enum → concept in scheme 'allocation methods'
 ,AllocationFactor\.exchange,AllocationFactor.applies_to,close,,one ExchangeRef (causal allocation only) → one-element list; missing = all non-product flows

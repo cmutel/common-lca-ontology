@@ -216,7 +216,7 @@ def split_sections(text):
 
 
 def cardinality(slot):
-    return "0..n" if slot.multivalued else "0..1"
+    return ("1" if slot.required else "0") + (("..n" if slot.multivalued else "..1"))
 
 
 def type_cell(model, slot, prefix="", suffix=".md"):
@@ -349,6 +349,11 @@ def class_page(name, model, xwalk, fmts, usage, files, line_of):
     ]
     if cls.is_a:
         facts.append(("Subclass of", " → ".join(class_link(a, "") for a in model.ancestors(name))))
+    for label, terms in (("Equivalent to (exact match)", cls.exact_mappings), ("Close match", cls.close_mappings)):
+        if terms:
+            facts.append((label, ", ".join(f"[`{t}`]({model.expand(t)})" for t in terms)))
+    if cls.abstract:
+        facts.append(("Abstract", "yes: every instance is one of the subclasses"))
     if "rdfs_subClassOf" in cls.annotations:
         facts.append(("Also subclass of (RDF)", ", ".join(f"`{x.strip()}`" for x in cls.annotations["rdfs_subClassOf"].value.split(","))))
     if model.children[name]:
@@ -448,7 +453,8 @@ def overview_page(model, fmts, sections, files):
         "grouped by the sections of the rationale. Class names link within this page; "
         "*full page →* after a class opens its page with crosswalks and ILCD usage.\n",
         "Notation: `Ref[T]` is a reference (IRI) to a resource of type `T`; other class-valued fields "
-        "are part of their parent. Cardinality is `0..1` or `0..n`; no field is required except the `id` of classes that can be referenced. "
+        "are part of their parent. Cardinality is `0..1` or `0..n`; no field is required except the `id` of classes that can be referenced "
+        "and `Distribution.type` (`1..1`), which names the distribution's subclass. "
         "In diagrams, a filled diamond is containment, an arrow a reference, a hollow triangle inheritance; "
         "diagrams show the links between classes of one section and leave out text fields (`LangString`) and controlled values (`Concept`). "
         "*Formats* counts the exchange formats with a field that maps here (schema-derived).\n",
@@ -555,8 +561,10 @@ def fields_used(doc, model):
         if not isinstance(obj, dict):
             return
         candidates = [cls] + sorted(n for n in model.classes if cls in model.ancestors(n))
-        # a subclass instance in a superclass slot (LogNormal for Distribution): pick the class that has all keys
-        cls = next(c for c in candidates if all(model.declaring(c, k) for k in obj))
+        # a subclass instance in a superclass slot (LogNormal for Distribution): the type designator
+        # names it; without one, pick the class that has all keys
+        named = [c for c in candidates if model.classes[c].class_uri == obj.get("type")]
+        cls = named[0] if named else next(c for c in candidates if all(model.declaring(c, k) for k in obj))
         for key, value in obj.items():
             owner = model.declaring(cls, key)
             used.add((owner, key))

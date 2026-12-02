@@ -150,7 +150,7 @@ PROV-O qualified attribution for the latter.
   | `vcard` | `http://www.w3.org/2006/vcard/ns#` | contact details |
   | `bibo` | `http://purl.org/ontology/bibo/` | bibliographic details |
   | `dqv` | `http://www.w3.org/ns/dqv#` | data quality measurements |
-  | `un` | `http://www.uncertml.org/` | probability distributions (UncertML 2.0) |
+  | `STATO` | `http://purl.obolibrary.org/obo/STATO_` | probability distributions, as mappings only (STATO, release 2026-04-20) |
   | `odrl` | `http://www.w3.org/ns/odrl/2/` | access restrictions |
   | `lca` | placeholder, e.g. `https://w3id.org/lca-common#` | new terms defined here |
 
@@ -161,11 +161,14 @@ PROV-O qualified attribution for the latter.
   `bont:BalanceableProperty`) are in the annotation `rdfs_subClassOf`.
 - **Every class and field names one RDF term** in `class_uri` or
   `slot_uri`. Where a reused term is only approximately right, the
-  `description` says so. `lca:` terms are new.
+  `description` says so. `lca:` terms are new. Equivalent terms in other
+  ontologies that the schema does not use directly are recorded as
+  `exact_mappings` or `close_mappings` (so far only for distributions).
 - **Cardinality.** A field holds one value (0..1) unless it is
   `multivalued` (0..n). No field is required at this stage, except the
   `id` of classes that can be referenced (see **Identity**): a reference
-  needs something to point to. Other requiredness is a profile decision (ILCD, TIDAS and EF profiles all differ, see
+  needs something to point to; and `Distribution.type`, which says which
+  kind of distribution an instance is (section 6). Other requiredness is a profile decision (ILCD, TIDAS and EF profiles all differ, see
   `results/tidas_vs_eilcd/conclusions.md`).
 - **Identity.** `Resource.id` is the UUID in ILCD, TIDAS, ecoSpold 2 and
   olca-schema. ecoSpold 1 has no UUIDs: one is minted from the identifying
@@ -386,16 +389,51 @@ Measure
 Formula
 ```
 
-Uncertainty is modelled as typed probability distributions (UncertML
-names), each with its natural parameters. The formats' representations
-differ, and the mappings record each conversion:
+Uncertainty is modelled as typed probability distributions, each with its
+natural parameters. `Distribution` is abstract: every instance states its
+subclass in the required field `type`, as the class IRI
+(`type: lca:LogNormalDistribution`). `type` is a LinkML type designator
+(`designates_type`), so a validator checks the fields against exactly that
+class, and in RDF it is `rdf:type`. The formats' distribution type codes
+(ILCD `uncertaintyDistributionType`, ecoSpold 1 `@uncertaintyType`,
+olca `distributionType`) map to it; in ecoSpold 2 the element name
+(`lognormal`, `beta`, ...) gives the class.
+
+The distribution classes are `lca:` terms, mapped to the
+[Statistics Ontology (STATO)](https://obofoundry.org/ontology/stato), the
+maintained OBO ontology of probability distributions:
+
+| Class | STATO (release 2026-04-20) |
+|---|---|
+| `LogNormal` | exact: `STATO:0000438` log normal distribution |
+| `Normal` | exact: `STATO:0000227` normal distribution |
+| `Binomial` | exact: `STATO:0000276` binomial distribution |
+| `Gamma` | close: `STATO:0000268` Gamma distribution, which has no shift (ecoSpold 2 `minValue`) |
+| `Beta` | close: `STATO:0000177` beta distribution is on [0, 1] with shape parameters α and β; ecoSpold 2's is on [min, max] and given by its mode |
+| `Triangular`, `Uniform` | none: STATO has no such class (to be requested) |
+| `Undefined` | none: not a probability distribution |
+| `Distribution` | close: `STATO:0000225` probability distribution (`Undefined` is not one) |
+
+Earlier drafts used UncertML names (`http://www.uncertml.org/`). They were
+dropped: UncertML is an XML schema, not an RDF vocabulary, so those IRIs
+were never defined by it; it has no triangular distribution and a
+different beta; and its domain no longer serves UncertML. The alternative
+ProbOnto, which has one IRI per parameterisation (e.g. log-normal by μ and
+σ² as in ecoSpold 2, or by median and GSD as in olca), was not used
+because it has not been updated since version 2.5 (2017) and its IRIs do
+not resolve.
+
+The formats' representations differ, and the mappings record each
+conversion:
 
 | | lognormal spread | normal spread | central value |
 |---|---|---|---|
 | eILCD / TIDAS | `relativeStandardDeviation95In` = GSD² | same field, documented as 2·SD but typed as percent | `meanAmount` / `resultingAmount` |
 | ecoSpold 1 | `standardDeviation95` = GSD² | `standardDeviation95` = 2·SD | `meanValue` (the geometric mean for lognormal) |
 | ecoSpold 2 | `variance` and `varianceWithPedigreeUncertainty` of ln(x) | variance | `amount`; `meanValue` / `mu` inside the distribution |
-| olca-schema | `geomSd` = GSD | `sd` | `geomMean` / `mean` | Data quality scores that were used to widen
+| olca-schema | `geomSd` = GSD | `sd` | `geomMean` / `mean` |
+
+Data quality scores that were used to widen
 a distribution (ecoSpold pedigree) are *not* part of the distribution: they
 are `QualityScore`s (section 11), and the distribution keeps both the basic
 and the widened spread.
@@ -601,7 +639,7 @@ plus its own review scope and method lists.
 | technology levels | `Classification` of `Activity` | undefined, new, modern, current, old, outdated [ecoSpold 2] |
 | data derivation | `Flow.data_derivation`, `CharacterisationFactor.data_derivation` | measured, calculated, estimated, unknown derivation, missing important, missing unimportant [ILCD] |
 | data source types | `Flow.data_source_type` | primary, > 90 % primary, mixed primary / secondary, secondary [ILCD] |
-| uncertainty types | class of `Measure.uncertainty` | lognormal, normal, triangular, uniform, beta, gamma, binomial, undefined (not a scheme: selects the `Distribution` subclass) |
+| uncertainty types | `Distribution.type` | lognormal, normal, triangular, uniform, beta, gamma, binomial, undefined (not a scheme: the value is the class IRI of the `Distribution` subclass, section 6) |
 | completeness topics | `CompletenessStatement.topic` | 18 ILCD impact topics; olca `AspectValue.aspect` (free text) |
 | completeness values | `CompletenessStatement.value`, `Completeness.product_model` | all relevant flows quantified, relevant flows missing, topic not relevant, no statement [ILCD] |
 | DQ systems | `QualityScore.indicator` → `DQIndicator` | format-defined systems are `DQSystem` instances, not schemes: ILCD data quality indicators (7 indicators × 7 quality values), ecoinvent pedigree matrix (5 indicators × 5 scores in ecoSpold 2; ecoSpold 1 pedigree strings in the exchange comment), olca DQ systems (user-defined) |
@@ -714,13 +752,13 @@ give the reason (`mappings/rules/README.md`):
 
 No field is `unmapped`, so no gap is open.
 
-**How much is shared.** The schema declares 474 fields. Their use by the
+**How much is shared.** The schema declares 475 fields. Their use by the
 three independent lineages, ILCD (eILCD, TIDAS), ecoSpold (1, 2) and
 olca-schema, is (`results/schema_usage.csv`):
 
 | Used by | Fields |
 |---|---:|
-| all three lineages | 61 |
+| all three lineages | 62 |
 | ILCD + olca | 47 |
 | ILCD + ecoSpold | 29 |
 | ecoSpold + olca | 23 |
@@ -729,10 +767,10 @@ olca-schema, is (`results/schema_usage.csv`):
 | olca only | 113 |
 | none (BONSAI concepts, helper fields, implied values) | 30 |
 
-Two of the 61 are `Resource.notes` and `DocumentationNote.text`. Every
+Two of the 62 are `Resource.notes` and `DocumentationNote.text`. Every
 lineage writes documentation notes, but each topic comes from one lineage
 only (section 16), so they are a shared container, not shared content. The
-same holds for `Resource.extensions`. The other 59 fields all three
+same holds for `Resource.extensions`. The other 60 fields all three
 lineages share are the core of the schema, and they are close to the
 BONSAI core:
 
@@ -741,7 +779,7 @@ BONSAI core:
 - the flow with its flow object, direction, amount, uncertainty and whether it is functional;
 - the flow object with its type, CAS number, formula, location and property values (quantity kind + amount);
 - the quantitative reference, allocation fractions, parameters, sources, reviewers and review details;
-- lognormal, triangular and uniform distributions;
+- the distribution type, and lognormal, triangular and uniform distributions;
 - dataset version and modification date; copyright (on the catalog);
 - characterisation factor locations and impact results.
 
@@ -759,10 +797,10 @@ lineages, though none has a field for it (section 9).
 By class (a class counts for a lineage when the lineage maps to the class
 or to any field it declares):
 
-- **All three lineages:** `Activity`, `Agent`, `AllocationFactor`, `Attribution`, `Catalog`, `CharacterisationFactor`, `Classification`, `Completeness`, `ContactPoint`, `DatasetRecord`, `DocumentationNote`, `Flow`, `FlowObject`, `Formula`, `Geography`, `Identifier`, `ImpactCategory`, `ImpactResult`, `Location`, `LogNormal`, `Measure`, `ModellingApproach`, `Normal`, `Parameter`, `PropertyValue`, `Publication`, `QualityScore`, `QuantitativeReference`, `QuantityKind`, `Representativeness`, `Resource`, `Review`, `Source`, `SourceUse`, `Technology`, `TimeExtent`, `Triangular`, `Uniform`, `Unit`.
+- **All three lineages:** `Activity`, `Agent`, `AllocationFactor`, `Attribution`, `Catalog`, `CharacterisationFactor`, `Classification`, `Completeness`, `ContactPoint`, `DatasetRecord`, `Distribution`, `DocumentationNote`, `Flow`, `FlowObject`, `Formula`, `Geography`, `Identifier`, `ImpactCategory`, `ImpactResult`, `Location`, `LogNormal`, `Measure`, `ModellingApproach`, `Normal`, `Parameter`, `PropertyValue`, `Publication`, `QualityScore`, `QuantitativeReference`, `QuantityKind`, `Representativeness`, `Resource`, `Review`, `Source`, `SourceUse`, `Technology`, `TimeExtent`, `Triangular`, `Uniform`, `Unit`.
 - **Two lineages:**
     - I + O: `ActivityGroup`, `ActivityInstance`, `ActivityLink`, `CompletenessStatement`, `ComplianceAspect`, `ComplianceDeclaration`, `LifeCycleModel`, `ParameterRedefinition`, `Purpose`, `ReviewScope`, `UnitGroup`;
-    - E + O: `Allocation`, `Distribution`;
+    - E + O: `Allocation`;
     - I + E: `Concept`, `ConceptScheme`, `LangString`.
 - **One lineage:**
     - ILCD: `ImpactModel`, `NormalisationWeighting`, `Recommendation`, `StructuredName`;
