@@ -25,7 +25,7 @@ Combining the two lets us separate the **core concepts** that every format has a
 
 This is work in progress.
 
-- **Common schema:** draft 0.3 in [`ontology/common_schema.md`](ontology/common_schema.md), built on the BONSAI core ontology and on W3C vocabularies (DCAT, PROV-O, SKOS). Section 17 summarises how much of each format it covers; section 19 lists the changes between drafts.
+- **Common schema:** draft 0.4 in [`ontology/common_schema.md`](ontology/common_schema.md), built on the BONSAI core ontology and on W3C vocabularies (DCAT, PROV-O, SKOS). Section 17 summarises how much of each format it covers; section 19 lists the changes between drafts.
 - **Crosswalks:** every field of every format is mapped to the common schema, or recorded as structural, unmapped or dropped with a reason. The hand-written rules are in `mappings/rules/`; `mappings/<format>_to_common.csv` is generated from them.
 - **Schema lens:** field inventories for all six schemas (`inventories/`), and a TIDAS vs. eILCD comparison (`results/tidas_vs_eilcd/`).
 - **Usage lens:** done for ILCD process and flow data sets only (10,259 processes and 134,700 flows from 10 providers; [`results/ilcd_usage/`](results/ilcd_usage/)). Draft 0.3 is the first revision of the schema that uses it. ecoSpold and olca data have not been surveyed yet.
