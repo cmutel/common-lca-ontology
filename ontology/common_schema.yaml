@@ -29,7 +29,8 @@ prefixes:
   prov: http://www.w3.org/ns/prov#
   dcterms: http://purl.org/dc/terms/
   dcat: http://www.w3.org/ns/dcat#
-  schema: https://schema.org/
+  schema: http://schema.org/
+  adms: http://www.w3.org/ns/adms#
   skos: http://www.w3.org/2004/02/skos/core#
   om: http://www.ontology-of-units-of-measure.org/resource/om-2/
   qudt: http://qudt.org/schema/qudt/
@@ -60,7 +61,7 @@ classes:
         slot_uri: rdf:value
         range: string
       lang:
-        description: BCP 47 tag; the RDF literal's language tag
+        description: BCP 47 tag; the RDF literal's language tag. If absent, the text is in the default_language of the dataset record it was converted with (section 2)
         slot_uri: lca:language
         range: string
   DocumentationNote:
@@ -298,9 +299,11 @@ classes:
         slot_uri: prov:wasGeneratedBy
         range: string
       default_language:
+        description: Language of every text in the dataset that has no lang tag, including the flow objects, agents and other resources converted with it (section 2)
         slot_uri: dcterms:language
         range: string
       languages:
+        description: All languages the dataset's texts are in
         slot_uri: dcterms:language
         multivalued: true
         range: string
