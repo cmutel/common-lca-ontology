@@ -11,11 +11,14 @@ Inputs
     mappings/<format>_to_common.csv       crosswalks (schema-derived)
     results/schema_usage.csv              which formats map to each class and field
     results/ilcd_usage/common_targets.csv ILCD usage verdict per target (usage-derived)
+    examples/bafu_2026_v1/*.yaml          the worked example (scripts/build_example.py), validated here
+    docs_src/example.md                   its prose; <!-- example:... --> markers are filled in
 
 Output
     build/linkml/common_schema.owl.ttl    OWL serialisation (LinkML gen-owl)
     build/docs/
     index.md                  intro of common_schema.md
+    example.md                one dataset in the common schema
     schema.md                 the whole schema on one page: hierarchy, a diagram
                               per section, every class with its fields
     sections/<nn>.md          one page per section; class definitions become tables
@@ -37,7 +40,9 @@ import subprocess
 from collections import defaultdict
 from pathlib import Path
 
+import yaml
 from linkml.generators.owlgen import OwlSchemaGenerator
+from linkml.validator import validate
 from linkml_runtime.utils.schemaview import SchemaView
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -46,6 +51,19 @@ LINKML = ROOT / "ontology" / "common_schema.yaml"
 OWL = ROOT / "build" / "linkml" / "common_schema.owl.ttl"
 DOCS = ROOT / "build" / "docs"
 REPO_URL = "https://github.com/cmutel/common-lca-ontology/blob/main/"
+EXAMPLE = ROOT / "examples" / "bafu_2026_v1" / "cogen_heat_jakobsberg.yaml"
+EXAMPLE_MD = ROOT / "docs_src" / "example.md"
+EXAMPLE_ROOTS = {  # top-level key of the example file -> class of its objects
+    "activity": "Activity",
+    "flow_objects": "FlowObject",
+    "units": "Unit",
+    "locations": "Location",
+    "agents": "Agent",
+    "sources": "Source",
+    "catalogs": "Catalog",
+    "concept_schemes": "ConceptScheme",
+    "concepts": "Concept",
+}
 
 FORMATS = {  # file stem -> label; bonsai is a reference ontology, not a format
     "eilcd": "eILCD",
@@ -430,7 +448,7 @@ def overview_page(model, fmts, sections, files):
         "grouped by the sections of the rationale. Class names link within this page; "
         "*full page →* after a class opens its page with crosswalks and ILCD usage.\n",
         "Notation: `Ref[T]` is a reference (IRI) to a resource of type `T`; other class-valued fields "
-        "are part of their parent. Cardinality is `0..1` or `0..n`; no field is required. "
+        "are part of their parent. Cardinality is `0..1` or `0..n`; no field is required except the `id` of classes that can be referenced. "
         "In diagrams, a filled diamond is containment, an arrow a reference, a hollow triangle inheritance; "
         "diagrams show the links between classes of one section and leave out text fields (`LangString`) and controlled values (`Concept`). "
         "*Formats* counts the exchange formats with a field that maps here (schema-derived).\n",
@@ -509,6 +527,119 @@ def classes_index(model):
     return "\n".join(lines) + "\n"
 
 
+# ------------------------------------------------------------------ example
+
+
+def example_objects(doc):
+    for key, cls in EXAMPLE_ROOTS.items():
+        items = doc.get(key, [])
+        for obj in items if isinstance(items, list) else [items]:
+            yield cls, obj
+
+
+def validate_example(doc):
+    """Validate every top-level object against its class; exit on errors."""
+    problems = []
+    for cls, obj in example_objects(doc):
+        for r in validate(obj, str(LINKML), cls).results:
+            problems.append(f"{cls} {obj.get('id', '')}: {r.message}")
+    if problems:
+        raise SystemExit("Example does not validate:\n" + "\n".join(problems))
+
+
+def fields_used(doc, model):
+    """{(declaring class, field)}: every field the example fills, walking inlined objects."""
+    used = set()
+
+    def walk(cls, obj):
+        if not isinstance(obj, dict):
+            return
+        candidates = [cls] + sorted(n for n in model.classes if cls in model.ancestors(n))
+        # a subclass instance in a superclass slot (LogNormal for Distribution): pick the class that has all keys
+        cls = next(c for c in candidates if all(model.declaring(c, k) for k in obj))
+        for key, value in obj.items():
+            owner = model.declaring(cls, key)
+            used.add((owner, key))
+            slot = model.classes[owner].attributes[key]
+            ranges = [r for r in model.ranges(slot) if r in model.classes]
+            if ranges and slot.inlined is not False:
+                for v in value if isinstance(value, list) else [value]:
+                    walk(ranges[0], v)
+
+    for cls, obj in example_objects(doc):
+        walk(cls, obj)
+    return used
+
+
+def example_flow_table(doc):
+    names = {f["id"]: f["name"][0]["text"] for f in doc["flow_objects"]}
+    types = {f["id"]: f["flow_type"].rsplit("/", 1)[1] for f in doc["flow_objects"]}
+    lines = ["| Direction | Flow object | Type | Amount | Unit | GSD | Role |", "|---|---|---|---:|---|---:|---|"]
+    for f in doc["activity"]["flows"]:
+        a = f["amount"]
+        gsd = a.get("uncertainty", {}).get("geometric_sd")
+        gsd = f"{gsd:.2f}" if gsd else "–"
+        ref = " **(reference)**" if f.get("is_reference") else ""
+        lines.append(
+            f"| {f['direction'].lower()} | {esc(names[f['flow_object']])}{ref} | {types[f['flow_object']]} "
+            f"| {a['value']:.4g} | {a['unit'].rsplit('/', 1)[1]} | {gsd} | {f['role'].rsplit('/', 1)[1].replace('-', ' ')} |"
+        )
+    return "\n".join(lines)
+
+
+def example_fields_table(used, model):
+    n_all = sum(len(c.attributes) for c in model.classes.values())
+    by_class = defaultdict(list)
+    for c, f in used:
+        by_class[c].append(f)
+    order = {n: i for i, n in enumerate(model.classes)}
+    lines = [
+        f"The example fills **{len(used)} of the {n_all} fields** of the schema, in "
+        f"{len(by_class)} of its {len(model.classes)} classes.\n",
+        "| Class | Fields filled | Fields of the class |",
+        "|---|---|---:|",
+    ]
+    for c in sorted(by_class, key=order.get):
+        fs = [f for f in model.classes[c].attributes if f in by_class[c]]
+        links = ", ".join(f"[`{f}`](classes/{c}.md#{f})" for f in fs)
+        lines.append(f"| {class_link(c, 'classes/')} | {links} | {len(model.classes[c].attributes)} |")
+    return "\n".join(lines)
+
+
+def example_page(model, files):
+    doc = yaml.safe_load(EXAMPLE.read_text())
+    validate_example(doc)
+    used = fields_used(doc, model)
+    rel = EXAMPLE.relative_to(ROOT)
+    yaml_block = "\n".join("    " + line for line in EXAMPLE.read_text().splitlines())
+    def snippet(obj):
+        return "```yaml\n" + yaml.safe_dump(obj, sort_keys=False, allow_unicode=True, width=100).rstrip() + "\n```"
+
+    act = doc["activity"]
+    header = {k: v for k, v in act.items() if k != "flows"}
+    header["flows"] = ["... (below)"]
+    fo_by_id = {f["id"]: f for f in doc["flow_objects"]}
+    kind = lambda f: fo_by_id[f["flow_object"]]["flow_type"].rsplit("/", 1)[1]
+    # the largest product input and the largest emission in kg: one of each kind of flow
+    product_in = max((f for f in act["flows"] if kind(f) == "product" and f["direction"] == "INPUT"), key=lambda f: f["amount"]["value"])
+    emission = max((f for f in act["flows"] if kind(f) == "elementary" and f["amount"]["unit"].endswith("/kg")), key=lambda f: f["amount"]["value"])
+    parts = {
+        "activity": snippet({"activity": header}),
+        "flow": snippet({"flows": [product_in, emission]}),
+        "flow_object": snippet({"flow_objects": [fo_by_id[product_in["flow_object"]], fo_by_id[emission["flow_object"]]]}),
+        "flows": example_flow_table(doc),
+        "fields": example_fields_table(used, model),
+        "yaml": f'??? example "The full example: [`{rel}`]({REPO_URL}{rel}) ({len(EXAMPLE.read_text().splitlines())} lines)"\n\n    ```yaml\n{yaml_block}\n    ```',
+    }
+    text = EXAMPLE_MD.read_text()
+    for key, value in parts.items():
+        marker = f"<!-- example:{key} -->"
+        if marker not in text:
+            raise SystemExit(f"{EXAMPLE_MD.name}: marker {marker} missing")
+        text = text.replace(marker, value)
+    return autolink(text, model, files, "classes/")
+
+
 # ------------------------------------------------------------------ main
 
 
@@ -554,6 +685,7 @@ def main():
     overview = "The whole schema on one page: [Schema at a glance](schema.md).\n\n"
     (DOCS / "index.md").write_text(autolink(intro, model, files, "classes/") + "\n## Contents\n\n" + overview + toc + "\n\n" + downloads)
     (DOCS / "schema.md").write_text(overview_page(model, fmts, sections, files))
+    (DOCS / "example.md").write_text(example_page(model, files))
 
     nav = []
     for heading, body in sections:
@@ -574,6 +706,7 @@ def main():
         "site_dir: site\n"
         "nav:\n"
         "  - Home: index.md\n"
+        "  - Example: example.md\n"
         "  - Schema at a glance: schema.md\n"
         "  - Schema:\n"
         f"{nav_yaml}\n"

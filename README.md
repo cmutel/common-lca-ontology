@@ -46,7 +46,8 @@ The scripts are Python. Run them with `uv run scripts/<name>.py`: those with thi
 | `ilcd_information_content.py` | extracted ILCD values (kept outside the repository) | `results/ilcd_usage/information_content.csv`, calibration files |
 | `ilcd_usage_join.py` | ILCD usage results, eILCD mapping | `results/ilcd_usage/eilcd_fields.csv`, `common_targets.csv` |
 | `validate_openlineage_events.py` | example events, OpenLineage schemas (downloaded) | validation report on screen |
-| `build_docs.py` | `ontology/common_schema.yaml` and `.md`, generated mappings, `results/schema_usage.csv`, ILCD usage results | `build/linkml/common_schema.owl.ttl`, `build/docs/`, `build/mkdocs.yml` |
+| `build_example.py` | one BAFU 2026 v1 ecoSpold 1 file (not in the repository) | `examples/bafu_2026_v1/cogen_heat_jakobsberg.yaml` |
+| `build_docs.py` | `ontology/common_schema.yaml` and `.md`, generated mappings, `results/schema_usage.csv`, ILCD usage results, the example (validated) | `build/linkml/common_schema.owl.ttl`, `build/docs/`, `build/mkdocs.yml` |
 
 `apply_mappings.py`, `mapping_stats.py` and `ilcd_usage_join.py` need only the files in this repository.
 
@@ -110,6 +111,7 @@ Our own work:
 ```
 ├── inventories/   # Per-format field inventories extracted from the schemas
 │                  #   (scripts/extract_inventories.py); _vendor/ holds the ecoSpold 1 XSDs
+├── examples/      # Worked example: one BAFU 2026 v1 dataset in the common schema (BAFU terms of use, not MIT)
 ├── mappings/      # Crosswalks to the common schema: rules/ (hand-written rules,
 │                  #   conventions, gap notes) and <format>_to_common.csv (generated)
 ├── ontology/      # Draft common schema (common_schema.yaml, LinkML) and its rationale (common_schema.md)
@@ -129,7 +131,9 @@ Our own work:
 Our own work in this repository (scripts, inventories, mappings, the common
 schema and the results) is released under the [MIT License](LICENSE).
 
-The third-party material is not covered by it. The ecoSpold 1 XSDs in
+The third-party material is not covered by it. The worked example in
+`examples/bafu_2026_v1/` is a converted BAFU dataset, shared under BAFU's
+terms of use (see its `README.md`). The ecoSpold 1 XSDs in
 `inventories/_vendor/` keep their upstream license (source in their
 `PROVENANCE.md`). `software/` and `literature/` are not distributed with this
 repository. The field inventories and mappings describe third-party schemas
