@@ -46,8 +46,27 @@ The scripts are Python. Run them with `uv run scripts/<name>.py`: those with thi
 | `ilcd_information_content.py` | extracted ILCD values (kept outside the repository) | `results/ilcd_usage/information_content.csv`, calibration files |
 | `ilcd_usage_join.py` | ILCD usage results, eILCD mapping | `results/ilcd_usage/eilcd_fields.csv`, `common_targets.csv` |
 | `validate_openlineage_events.py` | example events, OpenLineage schemas (downloaded) | validation report on screen |
+| `schema_to_linkml.py` | `ontology/common_schema.md` | `build/linkml/common_schema.yaml` (LinkML) |
+| `build_docs.py` | the schema, generated mappings, `results/schema_usage.csv`, ILCD usage results | `build/linkml/` (LinkML, OWL), `build/docs/`, `build/mkdocs.yml` |
 
 `apply_mappings.py`, `mapping_stats.py` and `ilcd_usage_join.py` need only the files in this repository.
+
+### Documentation site
+
+A browsable site with one page per schema section and per class: fields,
+crosswalks from every format (schema-derived) and ILCD usage (usage-derived).
+`.github/workflows/docs.yml` builds it and deploys it to GitHub Pages. To
+build it locally:
+
+```
+uv run scripts/build_docs.py                    # LinkML, OWL and Markdown in build/
+uvx zensical build -f build/mkdocs.yml          # site in build/site/
+uvx zensical serve -f build/mkdocs.yml          # or preview at http://localhost:8000
+```
+
+Site settings are in `docs_src/mkdocs.yml`. The site is built with
+[Zensical](https://zensical.org), the successor to Material for MkDocs, which
+reads the same configuration.
 
 ## Directory layout
 
