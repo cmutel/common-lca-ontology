@@ -66,7 +66,7 @@ activity,ecoSpold/activityDataset/activityDescription/activity/@energyValues,Mod
 activity,ecoSpold/activityDataset/activityDescription/activity/@inheritanceDepth,Activity.inheritance_depth;Activity.child_kind,close,,"integer; in the ecoinvent context the value also encodes the kind of child (0 not a child, 1 geography, 2 temporal, 3 macro-economic scenario child), which the schema keeps only as a number"
 activity,ecoSpold/activityDataset/activityDescription/activity/@masterAllocationPropertyId,Allocation.allocation_property,exact,,
 activity,ecoSpold/activityDataset/activityDescription/activity/@parentActivityId,Activity.parent,exact,,
-activity,ecoSpold/activityDataset/activityDescription/activity/@specialActivityType,Activity.special_type,close,,code → concept in scheme 'special activity types'
+activity,ecoSpold/activityDataset/activityDescription/activity/@specialActivityType,Classification.path,close,,"code → concept; Activity classification in scheme 'special activity types' (schema section 16)"
 activity,ecoSpold/activityDataset/activityDescription/activity/@type,Activity.activity_kind,close,,code → concept in scheme 'activity kinds': 1 unit process → unit process; 2 system terminated → LCI result
 activity,ecoSpold/activityDataset/activityDescription/activity/activityName(/#text)?,ActivityType.name;Activity.name,label,,redundant copy of the activity name master data entry referenced by @activityNameId (field 100 is 'redundant master data'); also the Activity's display name
 activity,ecoSpold/activityDataset/activityDescription/activity/allocationComment(/(text|imageUrl|variable)(/#text)?)?,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""allocation""; TTextAndImage → LangStrings: text parts joined per language in @index order, {{variables}} replaced by their values, images as Markdown image links (schema section 2)"
@@ -82,17 +82,17 @@ activity,ecoSpold/activityDataset/activityDescription/geography,Activity.geograp
 activity,ecoSpold/activityDataset/activityDescription/geography/@geographyId,Geography.location,exact,,
 activity,ecoSpold/activityDataset/activityDescription/geography/comment(/(text|imageUrl|variable)(/#text)?)?,Geography.description,close,,"TTextAndImage → LangStrings: text parts joined per language in @index order, {{variables}} replaced by their values, images as Markdown image links (schema section 2)"
 activity,ecoSpold/activityDataset/activityDescription/geography/shortname(/#text)?,Location.code,label,,
-activity,ecoSpold/activityDataset/activityDescription/macroEconomicScenario,Activity.macroeconomic_scenario,exact,,
-activity,ecoSpold/activityDataset/activityDescription/macroEconomicScenario/@macroEconomicScenarioId,Activity.macroeconomic_scenario,exact,,
+activity,ecoSpold/activityDataset/activityDescription/macroEconomicScenario,Classification,close,,"Activity classification in scheme 'macro-economic scenarios' (master data; schema section 16)"
+activity,ecoSpold/activityDataset/activityDescription/macroEconomicScenario/@macroEconomicScenarioId,Classification.path,exact,,
 activity,ecoSpold/activityDataset/activityDescription/macroEconomicScenario/name(/#text)?,Concept.label,label,,
 activity,ecoSpold/activityDataset/activityDescription/macroEconomicScenario/comment(/#text)?,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""macro-economic scenario""; how this dataset applies the scenario"
 activity,ecoSpold/activityDataset/activityDescription/technology,Activity.technology,exact,,
-activity,ecoSpold/activityDataset/activityDescription/technology/@technologyLevel,Technology.level,close,,code → concept in scheme 'technology levels'
+activity,ecoSpold/activityDataset/activityDescription/technology/@technologyLevel,Classification.path,close,,"code → concept; Activity classification in scheme 'technology levels' (schema section 16)"
 activity,ecoSpold/activityDataset/activityDescription/technology/comment(/(text|imageUrl|variable)(/#text)?)?,Technology.description,close,,"TTextAndImage → LangStrings: text parts joined per language in @index order, {{variables}} replaced by their values, images as Markdown image links (schema section 2)"
 activity,ecoSpold/activityDataset/activityDescription/timePeriod,Activity.time,exact,,
 activity,ecoSpold/activityDataset/activityDescription/timePeriod/@startDate,TimeExtent.start,exact,,
 activity,ecoSpold/activityDataset/activityDescription/timePeriod/@endDate,TimeExtent.end,exact,,
-activity,ecoSpold/activityDataset/activityDescription/timePeriod/@isDataValidForEntirePeriod,TimeExtent.valid_for_entire_period,exact,,
+activity,ecoSpold/activityDataset/activityDescription/timePeriod/@isDataValidForEntirePeriod,,dropped,out-of-scope,"the schema assumes the data are valid for the whole time period (schema decision, not a usage finding: ILCD has no such field and ecoSpold data have not been surveyed); a dataset that says otherwise explains it in the time-period text (TimeExtent.description)"
 activity,ecoSpold/activityDataset/activityDescription/timePeriod/comment(/(text|imageUrl|variable)(/#text)?)?,TimeExtent.description,close,,"TTextAndImage → LangStrings: text parts joined per language in @index order, {{variables}} replaced by their values, images as Markdown image links (schema section 2)"
 activity,ecoSpold/activityDataset/administrativeInformation,,structural,,record-level information; its parts map to Activity.record (DatasetRecord)
 activity,ecoSpold/activityDataset/administrativeInformation/dataEntryBy,Attribution,close,,Attribution in DatasetRecord.attributions with role = data entry (scheme 'attribution roles')
@@ -120,7 +120,7 @@ activity,ecoSpold/activityDataset/administrativeInformation/fileAttributes/@(maj
 activity,ecoSpold/activityDataset/flowData,,structural,,
 activity,ecoSpold/activityDataset/flowData/intermediateExchange,Flow,exact,,Activity.flows; FlowObject.flow_type product or waste is not stated in the format (see schema issues)
 activity,ecoSpold/activityDataset/flowData/elementaryExchange,Flow,exact,,Activity.flows; flow object of flow_type elementary
-activity,ecoSpold/activityDataset/flowData/(intermediateExchange|elementaryExchange)/@id,Flow.internal_id,exact,,
+activity,ecoSpold/activityDataset/flowData/(intermediateExchange|elementaryExchange)/@id,Flow.other_ids;Identifier.value,close,,Identifier with scheme 'ecoSpold 2 exchange id'
 activity,ecoSpold/activityDataset/flowData/intermediateExchange/@intermediateExchangeId,Flow.flow_object,exact,,
 activity,ecoSpold/activityDataset/flowData/elementaryExchange/@elementaryExchangeId,Flow.flow_object,exact,,
 activity,ecoSpold/activityDataset/flowData/(intermediateExchange|elementaryExchange)/@amount,Flow.amount,exact,,

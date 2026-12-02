@@ -1340,7 +1340,7 @@ processes,processDataSet/exchanges,,structural,,,eilcd.csv:99
 processes,processDataSet/exchanges/common:other,Resource.extensions,related,,format extension point,eilcd.csv:484
 processes,processDataSet/exchanges/common:other/<any>,Resource.extensions,related,,format extension point,eilcd.csv:484
 processes,processDataSet/exchanges/exchange,Flow,exact,,Activity.flows,eilcd.csv:100
-processes,processDataSet/exchanges/exchange/@dataSetInternalID,Flow.internal_id,exact,,,eilcd.csv:101
+processes,processDataSet/exchanges/exchange/@dataSetInternalID,Flow.other_ids;Identifier.value,close,,Identifier with scheme 'ILCD dataSetInternalID',eilcd.csv:101
 processes,processDataSet/exchanges/exchange/allocations,Activity.allocation,related,,container of this exchange's allocation factors; the schema collects AllocationFactors per activity (Allocation.factors),eilcd.csv:122
 processes,processDataSet/exchanges/exchange/allocations/allocation,AllocationFactor,exact,,Allocation.factors; AllocationFactor.applies_to = the enclosing exchange,eilcd.csv:123
 processes,processDataSet/exchanges/exchange/allocations/allocation/@allocatedFraction,AllocationFactor.fraction,close,,"percent -> fraction (divide by 100); recommended (attributional) allocation, to be ignored in consequential modelling",eilcd.csv:125
@@ -1792,7 +1792,7 @@ sources,sourceDataSet/sourceInformation/dataSetInformation/common:other/<any>,Re
 sources,sourceDataSet/sourceInformation/dataSetInformation/common:shortName,Resource.name,exact,,the source's short name (e.g. 'Author year') is the only name field of an ILCD source,eilcd.csv:18
 sources,sourceDataSet/sourceInformation/dataSetInformation/common:shortName/#text,Resource.name,exact,,the source's short name (e.g. 'Author year') is the only name field of an ILCD source,eilcd.csv:18
 sources,sourceDataSet/sourceInformation/dataSetInformation/common:shortName/@xml:lang,LangString.lang,exact,,,eilcd.csv:483
-sources,sourceDataSet/sourceInformation/dataSetInformation/publicationType,Source.publication_type,close,,code -> concept in scheme 'publication types',eilcd.csv:338
+sources,sourceDataSet/sourceInformation/dataSetInformation/publicationType,Source.source_type,close,,code -> concept in scheme 'source types' (schema section 16),eilcd.csv:338
 sources,sourceDataSet/sourceInformation/dataSetInformation/referenceToContact,Source.belongs_to,exact,,"organisations or networks the source, database, format or compliance system belongs to",eilcd.csv:341
 sources,sourceDataSet/sourceInformation/dataSetInformation/referenceToContact/@refObjectId,Source.belongs_to,exact,,"organisations or networks the source, database, format or compliance system belongs to",eilcd.csv:341
 sources,sourceDataSet/sourceInformation/dataSetInformation/referenceToContact/@type,,structural,,type of the referenced data set; fixed by the target field's type,eilcd.csv:481

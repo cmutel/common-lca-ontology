@@ -98,7 +98,7 @@ Shares of informative values matching a pattern (`has_*` columns):
 
 13 targets are reached only from eILCD paths that **no surveyed data set
 uses**: `AllocationFactor.co_product` and `.fraction` (exchange-level
-allocation), `Flow.function_type`, `Flow.internal_id`, `Flow.sources`
+allocation), `Flow.function_type`, `Flow.other_ids`, `Flow.sources`
 (per-exchange data sources), `Measure.comment`, `PropertyValue.data_derivation`,
 `FlowObject.technical_specification`, `Technology.pictogram`,
 `Geography.sub_locations`, `Location.latitude` / `.longitude`, `Concept.scheme`.

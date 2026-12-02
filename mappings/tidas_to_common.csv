@@ -1197,7 +1197,7 @@ processes,processDataSet/exchanges,,structural,,,via eilcd
 processes,processDataSet/exchanges/common:other,Resource.extensions,related,,format extension point,via eilcd
 processes,processDataSet/exchanges/common:other/<any>,Resource.extensions,related,,format extension point,via eilcd
 processes,processDataSet/exchanges/exchange,Flow,exact,,Activity.flows,via eilcd
-processes,processDataSet/exchanges/exchange/@dataSetInternalID,Flow.internal_id,exact,,,via eilcd
+processes,processDataSet/exchanges/exchange/@dataSetInternalID,Flow.other_ids;Identifier.value,close,,Identifier with scheme 'ILCD dataSetInternalID',via eilcd
 processes,processDataSet/exchanges/exchange/allocations,Activity.allocation,related,,container of this exchange's allocation factors; the schema collects AllocationFactors per activity (Allocation.factors),via eilcd
 processes,processDataSet/exchanges/exchange/allocations/allocation,AllocationFactor,exact,,Allocation.factors; AllocationFactor.applies_to = the enclosing exchange,via eilcd
 processes,processDataSet/exchanges/exchange/allocations/allocation/@allocatedFraction,AllocationFactor.fraction,close,,"percent -> fraction (divide by 100); recommended (attributional) allocation, to be ignored in consequential modelling",via eilcd
@@ -1613,7 +1613,7 @@ sources,sourceDataSet/sourceInformation/dataSetInformation/common:other/<any>,Re
 sources,sourceDataSet/sourceInformation/dataSetInformation/common:shortName,Resource.name,exact,,the source's short name (e.g. 'Author year') is the only name field of an ILCD source,via eilcd
 sources,sourceDataSet/sourceInformation/dataSetInformation/common:shortName/#text,Resource.name,exact,,the source's short name (e.g. 'Author year') is the only name field of an ILCD source,via eilcd
 sources,sourceDataSet/sourceInformation/dataSetInformation/common:shortName/@xml:lang,LangString.lang,exact,,,via eilcd
-sources,sourceDataSet/sourceInformation/dataSetInformation/publicationType,Source.publication_type,close,,code -> concept in scheme 'publication types',via eilcd
+sources,sourceDataSet/sourceInformation/dataSetInformation/publicationType,Source.source_type,close,,code -> concept in scheme 'source types' (schema section 16),via eilcd
 sources,sourceDataSet/sourceInformation/dataSetInformation/referenceToContact,Source.belongs_to,exact,,"organisations or networks the source, database, format or compliance system belongs to",via eilcd
 sources,sourceDataSet/sourceInformation/dataSetInformation/referenceToContact/@refObjectId,Source.belongs_to,exact,,"organisations or networks the source, database, format or compliance system belongs to",via eilcd
 sources,sourceDataSet/sourceInformation/dataSetInformation/referenceToContact/@type,,structural,,type of the referenced data set; fixed by the target field's type,via eilcd

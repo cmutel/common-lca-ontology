@@ -98,7 +98,7 @@ dataset,pattern,target,relation,reason,note
 ,processDataSet/processInformation/mathematicalRelations/variableParameter/comment(/#text)?,Resource.description,exact,,
 ,processDataSet/exchanges(/#text)?,,structural,,
 ,processDataSet/exchanges/exchange(/#text)?,Flow,exact,,Activity.flows
-,processDataSet/exchanges/exchange/@dataSetInternalID(/#text)?,Flow.internal_id,exact,,
+,processDataSet/exchanges/exchange/@dataSetInternalID(/#text)?,Flow.other_ids;Identifier.value,close,,Identifier with scheme 'ILCD dataSetInternalID'
 ,processDataSet/exchanges/exchange/referenceToFlowDataSet(/@refObjectId)?,Flow.flow_object,exact,,
 ,processDataSet/exchanges/exchange/referenceToFlowDataSet/@uri,Flow.flow_object,close,,IRI of the reference
 ,processDataSet/exchanges/exchange/referenceToFlowDataSet/@version,Flow.flow_object,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it
@@ -335,7 +335,7 @@ dataset,pattern,target,relation,reason,note
 ,contactDataSet/contactInformation/dataSetInformation/referenceToLogo/@version,Agent.logo,related,,version-pinned reference; the schema's Ref is an IRI and would need the version in it
 ,contactDataSet/contactInformation/dataSetInformation/referenceToLogo/common:subReference,Agent.logo,related,,points into part of the referenced dataset
 ,sourceDataSet/sourceInformation/dataSetInformation/sourceCitation(/#text)?,Source.citation,exact,,
-,sourceDataSet/sourceInformation/dataSetInformation/publicationType(/#text)?,Source.publication_type,close,,code -> concept in scheme 'publication types'
+,sourceDataSet/sourceInformation/dataSetInformation/publicationType(/#text)?,Source.source_type,close,,"code -> concept in scheme 'source types' (schema section 16)"
 ,sourceDataSet/sourceInformation/dataSetInformation/sourceDescriptionOrComment(/#text)?,Resource.description,exact,,
 ,sourceDataSet/sourceInformation/dataSetInformation/referenceToDigitalFile(/@uri)?(/#text)?,Source.url,exact,,URL or relative file path of the digital file (may also point to a file shipped with the data set -> Source.file)
 ,sourceDataSet/sourceInformation/dataSetInformation/referenceToContact(/@refObjectId)?,Source.belongs_to,exact,,"organisations or networks the source, database, format or compliance system belongs to"

@@ -63,8 +63,8 @@ holds NACE codes (revision unspecified).
    identifying attributes, and the number kept in `other_ids`.
 2. **No dataset-internal key for embedded resources.** Persons and sources
    are embedded in each dataset and referenced by local integers
-   (`person/@number`, `source/@number`). Only `Flow` has `internal_id`. These
-   keys were mapped to `other_ids` (close). A general `Resource.local_id`, or
+   (`person/@number`, `source/@number`). These keys, and the exchange
+   `@number`, were mapped to `other_ids` (close). A general `Resource.local_id`, or
    a note that local keys are resolved at conversion time, would be cleaner.
 3. **Open question 1 (flow object identity) is answered by the XSD, and the
    answer differs by kind.** `referenceFunction/@name` doc: elementary flows

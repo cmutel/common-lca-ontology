@@ -18,7 +18,7 @@ activity,ecoSpold/activityDataset/activityDescription/activity/@masterAllocation
 activity,ecoSpold/activityDataset/activityDescription/activity/@masterAllocationPropertyIdOverwrittenByChild,Activity.parent,related,,"inheritance: child overrides parent value (true = the parent's reference is removed, not kept)",ecospold2.csv:6
 activity,ecoSpold/activityDataset/activityDescription/activity/@parentActivityContextId,DatasetRecord.catalog,related,,the context (Catalog) of the master data ID,ecospold2.csv:7
 activity,ecoSpold/activityDataset/activityDescription/activity/@parentActivityId,Activity.parent,exact,,,ecospold2.csv:68
-activity,ecoSpold/activityDataset/activityDescription/activity/@specialActivityType,Activity.special_type,close,,code → concept in scheme 'special activity types',ecospold2.csv:69
+activity,ecoSpold/activityDataset/activityDescription/activity/@specialActivityType,Classification.path,close,,code → concept; Activity classification in scheme 'special activity types' (schema section 16),ecospold2.csv:69
 activity,ecoSpold/activityDataset/activityDescription/activity/@type,Activity.activity_kind,close,,code → concept in scheme 'activity kinds': 1 unit process → unit process; 2 system terminated → LCI result,ecospold2.csv:70
 activity,ecoSpold/activityDataset/activityDescription/activity/activityName,ActivityType.name;Activity.name,label,,redundant copy of the activity name master data entry referenced by @activityNameId (field 100 is 'redundant master data'); also the Activity's display name,ecospold2.csv:71
 activity,ecoSpold/activityDataset/activityDescription/activity/activityName/#text,ActivityType.name;Activity.name,label,,redundant copy of the activity name master data entry referenced by @activityNameId (field 100 is 'redundant master data'); also the Activity's display name,ecospold2.csv:71
@@ -89,10 +89,10 @@ activity,ecoSpold/activityDataset/activityDescription/geography/comment/variable
 activity,ecoSpold/activityDataset/activityDescription/geography/shortname,Location.code,label,,,ecospold2.csv:84
 activity,ecoSpold/activityDataset/activityDescription/geography/shortname/#text,Location.code,label,,,ecospold2.csv:84
 activity,ecoSpold/activityDataset/activityDescription/geography/shortname/@xml:lang,LangString.lang,exact,,,ecospold2.csv:5
-activity,ecoSpold/activityDataset/activityDescription/macroEconomicScenario,Activity.macroeconomic_scenario,exact,,,ecospold2.csv:85
+activity,ecoSpold/activityDataset/activityDescription/macroEconomicScenario,Classification,close,,Activity classification in scheme 'macro-economic scenarios' (master data; schema section 16),ecospold2.csv:85
 activity,ecoSpold/activityDataset/activityDescription/macroEconomicScenario/<any>,Resource.extensions,related,,format extension point (xsd:any),ecospold2.csv:4
 activity,ecoSpold/activityDataset/activityDescription/macroEconomicScenario/@macroEconomicScenarioContextId,DatasetRecord.catalog,related,,the context (Catalog) of the master data ID,ecospold2.csv:7
-activity,ecoSpold/activityDataset/activityDescription/macroEconomicScenario/@macroEconomicScenarioId,Activity.macroeconomic_scenario,exact,,,ecospold2.csv:86
+activity,ecoSpold/activityDataset/activityDescription/macroEconomicScenario/@macroEconomicScenarioId,Classification.path,exact,,,ecospold2.csv:86
 activity,ecoSpold/activityDataset/activityDescription/macroEconomicScenario/comment,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""macro-economic scenario""; how this dataset applies the scenario",ecospold2.csv:88
 activity,ecoSpold/activityDataset/activityDescription/macroEconomicScenario/comment/#text,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""macro-economic scenario""; how this dataset applies the scenario",ecospold2.csv:88
 activity,ecoSpold/activityDataset/activityDescription/macroEconomicScenario/comment/@xml:lang,LangString.lang,exact,,,ecospold2.csv:5
@@ -101,7 +101,7 @@ activity,ecoSpold/activityDataset/activityDescription/macroEconomicScenario/name
 activity,ecoSpold/activityDataset/activityDescription/macroEconomicScenario/name/@xml:lang,LangString.lang,exact,,,ecospold2.csv:5
 activity,ecoSpold/activityDataset/activityDescription/technology,Activity.technology,exact,,,ecospold2.csv:89
 activity,ecoSpold/activityDataset/activityDescription/technology/<any>,Resource.extensions,related,,format extension point (xsd:any),ecospold2.csv:4
-activity,ecoSpold/activityDataset/activityDescription/technology/@technologyLevel,Technology.level,close,,code → concept in scheme 'technology levels',ecospold2.csv:90
+activity,ecoSpold/activityDataset/activityDescription/technology/@technologyLevel,Classification.path,close,,code → concept; Activity classification in scheme 'technology levels' (schema section 16),ecospold2.csv:90
 activity,ecoSpold/activityDataset/activityDescription/technology/comment,Technology.description,close,,"TTextAndImage → LangStrings: text parts joined per language in @index order, {{variables}} replaced by their values, images as Markdown image links (schema section 2)",ecospold2.csv:91
 activity,ecoSpold/activityDataset/activityDescription/technology/comment/<any>,Resource.extensions,related,,format extension point (xsd:any),ecospold2.csv:4
 activity,ecoSpold/activityDataset/activityDescription/technology/comment/imageUrl,Technology.description,close,,"TTextAndImage → LangStrings: text parts joined per language in @index order, {{variables}} replaced by their values, images as Markdown image links (schema section 2)",ecospold2.csv:91
@@ -118,7 +118,7 @@ activity,ecoSpold/activityDataset/activityDescription/technology/comment/variabl
 activity,ecoSpold/activityDataset/activityDescription/timePeriod,Activity.time,exact,,,ecospold2.csv:92
 activity,ecoSpold/activityDataset/activityDescription/timePeriod/<any>,Resource.extensions,related,,format extension point (xsd:any),ecospold2.csv:4
 activity,ecoSpold/activityDataset/activityDescription/timePeriod/@endDate,TimeExtent.end,exact,,,ecospold2.csv:94
-activity,ecoSpold/activityDataset/activityDescription/timePeriod/@isDataValidForEntirePeriod,TimeExtent.valid_for_entire_period,exact,,,ecospold2.csv:95
+activity,ecoSpold/activityDataset/activityDescription/timePeriod/@isDataValidForEntirePeriod,,dropped,out-of-scope,"the schema assumes the data are valid for the whole time period (schema decision, not a usage finding: ILCD has no such field and ecoSpold data have not been surveyed); a dataset that says otherwise explains it in the time-period text (TimeExtent.description)",ecospold2.csv:95
 activity,ecoSpold/activityDataset/activityDescription/timePeriod/@startDate,TimeExtent.start,exact,,,ecospold2.csv:93
 activity,ecoSpold/activityDataset/activityDescription/timePeriod/comment,TimeExtent.description,close,,"TTextAndImage → LangStrings: text parts joined per language in @index order, {{variables}} replaced by their values, images as Markdown image links (schema section 2)",ecospold2.csv:96
 activity,ecoSpold/activityDataset/activityDescription/timePeriod/comment/<any>,Resource.extensions,related,,format extension point (xsd:any),ecospold2.csv:4
@@ -197,7 +197,7 @@ activity,ecoSpold/activityDataset/flowData/elementaryExchange/@casNumber,FlowObj
 activity,ecoSpold/activityDataset/flowData/elementaryExchange/@elementaryExchangeContextId,DatasetRecord.catalog,related,,the context (Catalog) of the master data ID,ecospold2.csv:7
 activity,ecoSpold/activityDataset/flowData/elementaryExchange/@elementaryExchangeId,Flow.flow_object,exact,,,ecospold2.csv:125
 activity,ecoSpold/activityDataset/flowData/elementaryExchange/@formula,FlowObject.formula,label,,,ecospold2.csv:129
-activity,ecoSpold/activityDataset/flowData/elementaryExchange/@id,Flow.internal_id,exact,,,ecospold2.csv:123
+activity,ecoSpold/activityDataset/flowData/elementaryExchange/@id,Flow.other_ids;Identifier.value,close,,Identifier with scheme 'ecoSpold 2 exchange id',ecospold2.csv:123
 activity,ecoSpold/activityDataset/flowData/elementaryExchange/@isCalculatedAmount,Measure.is_calculated,exact,,,ecospold2.csv:51
 activity,ecoSpold/activityDataset/flowData/elementaryExchange/@mathematicalRelation,Formula.expression,exact,,Formula of the enclosing Measure; Formula.language = 'ecospold2',ecospold2.csv:52
 activity,ecoSpold/activityDataset/flowData/elementaryExchange/@pageNumbers,SourceUse.pages,exact,,,ecospold2.csv:57
@@ -435,7 +435,7 @@ activity,ecoSpold/activityDataset/flowData/intermediateExchange/@activityLinkId,
 activity,ecoSpold/activityDataset/flowData/intermediateExchange/@activityLinkIdOverwrittenByChild,Activity.parent,related,,"inheritance: child overrides parent value (true = the parent's reference is removed, not kept)",ecospold2.csv:6
 activity,ecoSpold/activityDataset/flowData/intermediateExchange/@amount,Flow.amount,exact,,,ecospold2.csv:126
 activity,ecoSpold/activityDataset/flowData/intermediateExchange/@casNumber,FlowObject.cas_number,label,,,ecospold2.csv:128
-activity,ecoSpold/activityDataset/flowData/intermediateExchange/@id,Flow.internal_id,exact,,,ecospold2.csv:123
+activity,ecoSpold/activityDataset/flowData/intermediateExchange/@id,Flow.other_ids;Identifier.value,close,,Identifier with scheme 'ecoSpold 2 exchange id',ecospold2.csv:123
 activity,ecoSpold/activityDataset/flowData/intermediateExchange/@intermediateExchangeContextId,DatasetRecord.catalog,related,,the context (Catalog) of the master data ID,ecospold2.csv:7
 activity,ecoSpold/activityDataset/flowData/intermediateExchange/@intermediateExchangeId,Flow.flow_object,exact,,,ecospold2.csv:124
 activity,ecoSpold/activityDataset/flowData/intermediateExchange/@isCalculatedAmount,Measure.is_calculated,exact,,,ecospold2.csv:51
@@ -826,7 +826,7 @@ childactivity,ecoSpold/childActivityDataset/activityDescription/activity/@master
 childactivity,ecoSpold/childActivityDataset/activityDescription/activity/@masterAllocationPropertyIdOverwrittenByChild,Activity.parent,related,,"inheritance: child overrides parent value (true = the parent's reference is removed, not kept)",via activityDataset
 childactivity,ecoSpold/childActivityDataset/activityDescription/activity/@parentActivityContextId,DatasetRecord.catalog,related,,the context (Catalog) of the master data ID,via activityDataset
 childactivity,ecoSpold/childActivityDataset/activityDescription/activity/@parentActivityId,Activity.parent,exact,,,via activityDataset
-childactivity,ecoSpold/childActivityDataset/activityDescription/activity/@specialActivityType,Activity.special_type,close,,code → concept in scheme 'special activity types',via activityDataset
+childactivity,ecoSpold/childActivityDataset/activityDescription/activity/@specialActivityType,Classification.path,close,,code → concept; Activity classification in scheme 'special activity types' (schema section 16),via activityDataset
 childactivity,ecoSpold/childActivityDataset/activityDescription/activity/@type,Activity.activity_kind,close,,code → concept in scheme 'activity kinds': 1 unit process → unit process; 2 system terminated → LCI result,via activityDataset
 childactivity,ecoSpold/childActivityDataset/activityDescription/activity/activityName,ActivityType.name;Activity.name,label,,redundant copy of the activity name master data entry referenced by @activityNameId (field 100 is 'redundant master data'); also the Activity's display name,via activityDataset
 childactivity,ecoSpold/childActivityDataset/activityDescription/activity/activityName/#text,ActivityType.name;Activity.name,label,,redundant copy of the activity name master data entry referenced by @activityNameId (field 100 is 'redundant master data'); also the Activity's display name,via activityDataset
@@ -897,10 +897,10 @@ childactivity,ecoSpold/childActivityDataset/activityDescription/geography/commen
 childactivity,ecoSpold/childActivityDataset/activityDescription/geography/shortname,Location.code,label,,,via activityDataset
 childactivity,ecoSpold/childActivityDataset/activityDescription/geography/shortname/#text,Location.code,label,,,via activityDataset
 childactivity,ecoSpold/childActivityDataset/activityDescription/geography/shortname/@xml:lang,LangString.lang,exact,,,via activityDataset
-childactivity,ecoSpold/childActivityDataset/activityDescription/macroEconomicScenario,Activity.macroeconomic_scenario,exact,,,via activityDataset
+childactivity,ecoSpold/childActivityDataset/activityDescription/macroEconomicScenario,Classification,close,,Activity classification in scheme 'macro-economic scenarios' (master data; schema section 16),via activityDataset
 childactivity,ecoSpold/childActivityDataset/activityDescription/macroEconomicScenario/<any>,Resource.extensions,related,,format extension point (xsd:any),via activityDataset
 childactivity,ecoSpold/childActivityDataset/activityDescription/macroEconomicScenario/@macroEconomicScenarioContextId,DatasetRecord.catalog,related,,the context (Catalog) of the master data ID,via activityDataset
-childactivity,ecoSpold/childActivityDataset/activityDescription/macroEconomicScenario/@macroEconomicScenarioId,Activity.macroeconomic_scenario,exact,,,via activityDataset
+childactivity,ecoSpold/childActivityDataset/activityDescription/macroEconomicScenario/@macroEconomicScenarioId,Classification.path,exact,,,via activityDataset
 childactivity,ecoSpold/childActivityDataset/activityDescription/macroEconomicScenario/comment,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""macro-economic scenario""; how this dataset applies the scenario",via activityDataset
 childactivity,ecoSpold/childActivityDataset/activityDescription/macroEconomicScenario/comment/#text,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""macro-economic scenario""; how this dataset applies the scenario",via activityDataset
 childactivity,ecoSpold/childActivityDataset/activityDescription/macroEconomicScenario/comment/@xml:lang,LangString.lang,exact,,,via activityDataset
@@ -909,7 +909,7 @@ childactivity,ecoSpold/childActivityDataset/activityDescription/macroEconomicSce
 childactivity,ecoSpold/childActivityDataset/activityDescription/macroEconomicScenario/name/@xml:lang,LangString.lang,exact,,,via activityDataset
 childactivity,ecoSpold/childActivityDataset/activityDescription/technology,Activity.technology,exact,,,via activityDataset
 childactivity,ecoSpold/childActivityDataset/activityDescription/technology/<any>,Resource.extensions,related,,format extension point (xsd:any),via activityDataset
-childactivity,ecoSpold/childActivityDataset/activityDescription/technology/@technologyLevel,Technology.level,close,,code → concept in scheme 'technology levels',via activityDataset
+childactivity,ecoSpold/childActivityDataset/activityDescription/technology/@technologyLevel,Classification.path,close,,code → concept; Activity classification in scheme 'technology levels' (schema section 16),via activityDataset
 childactivity,ecoSpold/childActivityDataset/activityDescription/technology/comment,Technology.description,close,,"TTextAndImage → LangStrings: text parts joined per language in @index order, {{variables}} replaced by their values, images as Markdown image links (schema section 2)",via activityDataset
 childactivity,ecoSpold/childActivityDataset/activityDescription/technology/comment/<any>,Resource.extensions,related,,format extension point (xsd:any),via activityDataset
 childactivity,ecoSpold/childActivityDataset/activityDescription/technology/comment/imageUrl,Technology.description,close,,"TTextAndImage → LangStrings: text parts joined per language in @index order, {{variables}} replaced by their values, images as Markdown image links (schema section 2)",via activityDataset
@@ -926,7 +926,7 @@ childactivity,ecoSpold/childActivityDataset/activityDescription/technology/comme
 childactivity,ecoSpold/childActivityDataset/activityDescription/timePeriod,Activity.time,exact,,,via activityDataset
 childactivity,ecoSpold/childActivityDataset/activityDescription/timePeriod/<any>,Resource.extensions,related,,format extension point (xsd:any),via activityDataset
 childactivity,ecoSpold/childActivityDataset/activityDescription/timePeriod/@endDate,TimeExtent.end,exact,,,via activityDataset
-childactivity,ecoSpold/childActivityDataset/activityDescription/timePeriod/@isDataValidForEntirePeriod,TimeExtent.valid_for_entire_period,exact,,,via activityDataset
+childactivity,ecoSpold/childActivityDataset/activityDescription/timePeriod/@isDataValidForEntirePeriod,,dropped,out-of-scope,"the schema assumes the data are valid for the whole time period (schema decision, not a usage finding: ILCD has no such field and ecoSpold data have not been surveyed); a dataset that says otherwise explains it in the time-period text (TimeExtent.description)",via activityDataset
 childactivity,ecoSpold/childActivityDataset/activityDescription/timePeriod/@startDate,TimeExtent.start,exact,,,via activityDataset
 childactivity,ecoSpold/childActivityDataset/activityDescription/timePeriod/comment,TimeExtent.description,close,,"TTextAndImage → LangStrings: text parts joined per language in @index order, {{variables}} replaced by their values, images as Markdown image links (schema section 2)",via activityDataset
 childactivity,ecoSpold/childActivityDataset/activityDescription/timePeriod/comment/<any>,Resource.extensions,related,,format extension point (xsd:any),via activityDataset
@@ -1005,7 +1005,7 @@ childactivity,ecoSpold/childActivityDataset/flowData/elementaryExchange/@casNumb
 childactivity,ecoSpold/childActivityDataset/flowData/elementaryExchange/@elementaryExchangeContextId,DatasetRecord.catalog,related,,the context (Catalog) of the master data ID,via activityDataset
 childactivity,ecoSpold/childActivityDataset/flowData/elementaryExchange/@elementaryExchangeId,Flow.flow_object,exact,,,via activityDataset
 childactivity,ecoSpold/childActivityDataset/flowData/elementaryExchange/@formula,FlowObject.formula,label,,,via activityDataset
-childactivity,ecoSpold/childActivityDataset/flowData/elementaryExchange/@id,Flow.internal_id,exact,,,via activityDataset
+childactivity,ecoSpold/childActivityDataset/flowData/elementaryExchange/@id,Flow.other_ids;Identifier.value,close,,Identifier with scheme 'ecoSpold 2 exchange id',via activityDataset
 childactivity,ecoSpold/childActivityDataset/flowData/elementaryExchange/@isCalculatedAmount,Measure.is_calculated,exact,,,via activityDataset
 childactivity,ecoSpold/childActivityDataset/flowData/elementaryExchange/@mathematicalRelation,Formula.expression,exact,,Formula of the enclosing Measure; Formula.language = 'ecospold2',via activityDataset
 childactivity,ecoSpold/childActivityDataset/flowData/elementaryExchange/@pageNumbers,SourceUse.pages,exact,,,via activityDataset
@@ -1243,7 +1243,7 @@ childactivity,ecoSpold/childActivityDataset/flowData/intermediateExchange/@activ
 childactivity,ecoSpold/childActivityDataset/flowData/intermediateExchange/@activityLinkIdOverwrittenByChild,Activity.parent,related,,"inheritance: child overrides parent value (true = the parent's reference is removed, not kept)",via activityDataset
 childactivity,ecoSpold/childActivityDataset/flowData/intermediateExchange/@amount,Flow.amount,exact,,,via activityDataset
 childactivity,ecoSpold/childActivityDataset/flowData/intermediateExchange/@casNumber,FlowObject.cas_number,label,,,via activityDataset
-childactivity,ecoSpold/childActivityDataset/flowData/intermediateExchange/@id,Flow.internal_id,exact,,,via activityDataset
+childactivity,ecoSpold/childActivityDataset/flowData/intermediateExchange/@id,Flow.other_ids;Identifier.value,close,,Identifier with scheme 'ecoSpold 2 exchange id',via activityDataset
 childactivity,ecoSpold/childActivityDataset/flowData/intermediateExchange/@intermediateExchangeContextId,DatasetRecord.catalog,related,,the context (Catalog) of the master data ID,via activityDataset
 childactivity,ecoSpold/childActivityDataset/flowData/intermediateExchange/@intermediateExchangeId,Flow.flow_object,exact,,,via activityDataset
 childactivity,ecoSpold/childActivityDataset/flowData/intermediateExchange/@isCalculatedAmount,Measure.is_calculated,exact,,,via activityDataset

@@ -20,7 +20,7 @@ dataset,pattern,target,relation,reason,note
 ,Ref\.processType,Activity.activity_kind,label,,process type of the referenced process
 ,Ref\.library,DatasetRecord.catalog,label,,library of the referenced data set (service APIs only)
 ,ExchangeRef,,structural,,reference construct for an exchange within a process; the using field maps to a Ref[Flow] field
-,ExchangeRef\.internalId,Flow.internal_id,close,,int → string; together with the process reference identifies the schema Flow (IRI of the Ref[Flow])
+,ExchangeRef\.internalId,Flow.other_ids;Identifier.value,close,,int → string; together with the process reference identifies the schema Flow (IRI of the Ref[Flow])
 ,ModelType,,structural,,"enum of root entity types; corresponds to schema classes, not to data values (not used by any property in olca-schema)"
 ,Actor,Agent,exact,,person or organisation; olca has no person/organisation kind
 ,Actor\.address,Agent.contact;ContactPoint.address,exact,,
@@ -49,9 +49,9 @@ dataset,pattern,target,relation,reason,note
 ,Unit\.isRefUnit,Unit.is_reference;UnitGroup.reference_unit,close,,true → also set UnitGroup.reference_unit to this unit
 ,Unit\.synonyms,Resource.synonyms,exact,,
 ,FlowProperty,QuantityKind,exact,,
-,FlowProperty\.flowPropertyType,QuantityKind.kind,close,,enum → concept in scheme 'flow property types'
+,FlowProperty\.flowPropertyType,,dropped,out-of-scope,"physical / economic quantity; removed from the common schema (decision, not a usage finding)"
 ,FlowProperty\.unitGroup,QuantityKind.unit_group,exact,,
-,FlowPropertyType,QuantityKind.kind,close,,"enum → concept (ECONOMIC_QUANTITY, PHYSICAL_QUANTITY)"
+,FlowPropertyType,,dropped,out-of-scope,"physical / economic quantity (ECONOMIC_QUANTITY, PHYSICAL_QUANTITY); removed from the common schema (decision, not a usage finding)"
 ,FlowPropertyFactor,PropertyValue,exact,,
 ,FlowPropertyFactor\.conversionFactor,PropertyValue.amount;Measure.value,close,,amount of this flow property (in its unit group's reference unit) per reference unit of the flow's reference flow property; reference property has 1.0
 ,FlowPropertyFactor\.isRefFlowProperty,PropertyValue.is_reference;FlowObject.reference_quantity,close,,true → also set FlowObject.reference_quantity
@@ -61,7 +61,7 @@ dataset,pattern,target,relation,reason,note
 ,Flow\.flowProperties,FlowObject.properties,exact,,
 ,Flow\.flowType,FlowObject.flow_type,close,,enum → concept in scheme 'flow types'
 ,Flow\.formula,FlowObject.formula,exact,,chemical formula
-,Flow\.isInfrastructureFlow,FlowObject.is_infrastructure,exact,,
+,Flow\.isInfrastructureFlow,Classification.path,close,,"FlowObject classification: true → concept 'infrastructure', false → 'not infrastructure' in scheme 'infrastructure' (schema section 16)"
 ,Flow\.location,FlowObject.location,exact,,
 ,Flow\.synonyms,Resource.synonyms,close,,one packed string → split on ';' into LangStrings
 ,FlowType,FlowObject.flow_type,close,,"enum → concept (ELEMENTARY_FLOW, PRODUCT_FLOW, WASTE_FLOW) in scheme 'flow types'"
@@ -78,7 +78,7 @@ dataset,pattern,target,relation,reason,note
 ,Process\.exchangeDqSystem,Activity.flow_dq_system,exact,,
 ,Process\.socialDqSystem,Activity.social_dq_system,exact,,
 ,Process\.dqEntry,Activity.data_quality;QualityScore.value,close,,vector '(1;3;2;5;1)' → one QualityScore per position; indicator = the indicator at that position of Process.dqSystem
-,Process\.isInfrastructureProcess,Activity.is_infrastructure,exact,,
+,Process\.isInfrastructureProcess,Classification.path,close,,"Activity classification: true → concept 'infrastructure', false → 'not infrastructure' in scheme 'infrastructure' (schema section 16)"
 ,Process\.socialAspects,Activity.social_aspects,exact,,
 ,ProcessType,Activity.activity_kind,close,,"enum → concept (LCI_RESULT, UNIT_PROCESS) in scheme 'activity kinds'"
 ,ProcessDocumentation,,structural,,container of process documentation; fields map to the documentation modules of Activity and its DatasetRecord
@@ -137,7 +137,7 @@ dataset,pattern,target,relation,reason,note
 ,Exchange\.dqEntry,Flow.data_quality;QualityScore.value,close,,vector '(1;3;2;5;1)' → one QualityScore per position; indicator = the indicator at that position of Process.exchangeDqSystem
 ,Exchange\.flow,Flow.flow_object,exact,,
 ,Exchange\.flowProperty,Measure.quantity,exact,,
-,Exchange\.internalId,Flow.internal_id,close,,int → string
+,Exchange\.internalId,Flow.other_ids;Identifier.value,close,,"int → string; Identifier with scheme 'olca internalId'"
 ,Exchange\.isAvoidedProduct,Flow.is_avoided,exact,,note: avoided products are stored with isInput=true (see isInput)
 ,Exchange\.isInput,Flow.direction;Flow.is_functional,close,,"true → INPUT, false → OUTPUT; for avoided products/wastes the direction follows olca's linking logic (avoided product = input), not the UI display. Flow.is_functional is derived: true for product outputs and waste inputs that are not avoided (the flows a provider offers, see Exchange.defaultProvider), using the flow's FlowType"
 ,Exchange\.isQuantitativeReference,Flow.is_reference;QuantitativeReference.flows;Flow.is_functional,close,,true → Flow.is_reference and Flow.is_functional; add the flow to Activity.quantitative_reference.flows
@@ -297,34 +297,6 @@ dataset,pattern,target,relation,reason,note
 ,SocialAspect\.socialIndicator,SocialAspect.indicator,exact,,
 ,SocialAspect\.source,SocialAspect.source,exact,,
 ,RiskLevel,SocialAspect.risk_level,close,,enum → concept in scheme 'risk levels'
-,Epd,EPD,exact,,
-,Epd\.manufacturer,DatasetRecord.attributions;Attribution.agent,close,,Ref[Actor] → Attribution with role 'manufacturer'
-,Epd\.modules,EPD.modules,exact,,
-,Epd\.pcr,EPD.pcr,exact,,
-,Epd\.product,EPD.product,exact,,
-,Epd\.programOperator,DatasetRecord.attributions;Attribution.agent,close,,Ref[Actor] → Attribution with role 'programme operator'
-,Epd\.urn,EPD.urn,exact,,
-,Epd\.verifier,DatasetRecord.attributions;Attribution.agent,close,,Ref[Actor] → Attribution with role 'verifier'
-,Epd\.epdType,EPD.epd_type,close,,enum → concept in scheme 'EPD types'
-,Epd\.validFrom,EPD.valid;TimeExtent.start,exact,,
-,Epd\.validUntil,EPD.valid;TimeExtent.end,exact,,
-,Epd\.location,EPD.location,exact,,
-,Epd\.originalEpd,EPD.original,exact,,
-,Epd\.manufacturing,EPD.manufacturing,exact,,
-,Epd\.productUsage,EPD.product_usage,exact,,
-,Epd\.useAdvice,EPD.use_advice,exact,,
-,Epd\.registrationId,EPD.registration_id,exact,,
-,Epd\.dataGenerator,DatasetRecord.attributions;Attribution.agent,close,,Ref[Actor] → Attribution with role 'data generator'
-,EpdType,EPD.epd_type,close,,enum → concept in scheme 'EPD types'
-,EpdModule,EPDModule,exact,,
-,EpdModule\.multiplier,EPDModule.multiplier,exact,,
-,EpdModule\.name,EPDModule.name,exact,,
-,EpdModule\.result,EPDModule.result,exact,,
-,EpdProduct,EPDProduct,exact,,
-,EpdProduct\.amount,EPDProduct.amount;Measure.value,exact,,
-,EpdProduct\.flow,EPDProduct.flow_object,exact,,
-,EpdProduct\.flowProperty,Measure.quantity,exact,,missing = reference flow property
-,EpdProduct\.unit,Measure.unit,exact,,missing = reference unit
 ,FlowMap,FlowMapping,exact,,
 ,FlowMap\.mappings,FlowMapping.entries,exact,,
 ,FlowMap\.source,FlowMapping.source_list,close,,"untyped Ref (id, name, description) of a flow list → Ref[ConceptScheme]"
@@ -338,3 +310,4 @@ dataset,pattern,target,relation,reason,note
 ,FlowMapRef\.flowProperty,FlowMappingEntry.source_quantity;FlowMappingEntry.target_quantity,exact,,"source_* under from, target_* under to"
 ,FlowMapRef\.unit,FlowMappingEntry.source_unit;FlowMappingEntry.target_unit,exact,,"source_* under from, target_* under to"
 ,FlowMapRef\.provider,FlowMappingEntry.source_provider;FlowMappingEntry.target_provider,exact,,"source_provider under from, target_provider under to"
+,Epd(Module|Product|Type)?(\..*)?,,dropped,out-of-scope,"environmental product declarations (olca Epd, EpdModule, EpdProduct, EpdType) are not covered by the common schema (decision, not a usage finding)"

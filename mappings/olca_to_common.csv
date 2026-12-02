@@ -46,34 +46,34 @@ all,DQSystem.indicators,DQSystem.indicators,exact,,,olca.csv:186
 all,Direction,Direction;ImpactCategory.direction,close,,enum INPUT/OUTPUT → Direction.INPUT/OUTPUT,olca.csv:216
 all,Entity,,structural,,abstract base class of the openLCA model; no content,olca.csv:2
 all,Entity.@type,,structural,,serialisation plumbing: JSON-LD type; fixed by the schema class (applies to all subclasses),olca.csv:3
-all,Epd,EPD,exact,,,olca.csv:300
-all,Epd.manufacturer,DatasetRecord.attributions;Attribution.agent,close,,Ref[Actor] → Attribution with role 'manufacturer',olca.csv:301
-all,Epd.modules,EPD.modules,exact,,,olca.csv:302
-all,Epd.pcr,EPD.pcr,exact,,,olca.csv:303
-all,Epd.product,EPD.product,exact,,,olca.csv:304
-all,Epd.programOperator,DatasetRecord.attributions;Attribution.agent,close,,Ref[Actor] → Attribution with role 'programme operator',olca.csv:305
-all,Epd.urn,EPD.urn,exact,,,olca.csv:306
-all,Epd.verifier,DatasetRecord.attributions;Attribution.agent,close,,Ref[Actor] → Attribution with role 'verifier',olca.csv:307
-all,Epd.epdType,EPD.epd_type,close,,enum → concept in scheme 'EPD types',olca.csv:308
-all,Epd.validFrom,EPD.valid;TimeExtent.start,exact,,,olca.csv:309
-all,Epd.validUntil,EPD.valid;TimeExtent.end,exact,,,olca.csv:310
-all,Epd.location,EPD.location,exact,,,olca.csv:311
-all,Epd.originalEpd,EPD.original,exact,,,olca.csv:312
-all,Epd.manufacturing,EPD.manufacturing,exact,,,olca.csv:313
-all,Epd.productUsage,EPD.product_usage,exact,,,olca.csv:314
-all,Epd.useAdvice,EPD.use_advice,exact,,,olca.csv:315
-all,Epd.registrationId,EPD.registration_id,exact,,,olca.csv:316
-all,Epd.dataGenerator,DatasetRecord.attributions;Attribution.agent,close,,Ref[Actor] → Attribution with role 'data generator',olca.csv:317
-all,EpdModule,EPDModule,exact,,,olca.csv:319
-all,EpdModule.multiplier,EPDModule.multiplier,exact,,,olca.csv:320
-all,EpdModule.name,EPDModule.name,exact,,,olca.csv:321
-all,EpdModule.result,EPDModule.result,exact,,,olca.csv:322
-all,EpdProduct,EPDProduct,exact,,,olca.csv:323
-all,EpdProduct.amount,EPDProduct.amount;Measure.value,exact,,,olca.csv:324
-all,EpdProduct.flow,EPDProduct.flow_object,exact,,,olca.csv:325
-all,EpdProduct.flowProperty,Measure.quantity,exact,,missing = reference flow property,olca.csv:326
-all,EpdProduct.unit,Measure.unit,exact,,missing = reference unit,olca.csv:327
-all,EpdType,EPD.epd_type,close,,enum → concept in scheme 'EPD types',olca.csv:318
+all,Epd,,dropped,out-of-scope,"environmental product declarations (olca Epd, EpdModule, EpdProduct, EpdType) are not covered by the common schema (decision, not a usage finding)",olca.csv:313
+all,Epd.manufacturer,,dropped,out-of-scope,"environmental product declarations (olca Epd, EpdModule, EpdProduct, EpdType) are not covered by the common schema (decision, not a usage finding)",olca.csv:313
+all,Epd.modules,,dropped,out-of-scope,"environmental product declarations (olca Epd, EpdModule, EpdProduct, EpdType) are not covered by the common schema (decision, not a usage finding)",olca.csv:313
+all,Epd.pcr,,dropped,out-of-scope,"environmental product declarations (olca Epd, EpdModule, EpdProduct, EpdType) are not covered by the common schema (decision, not a usage finding)",olca.csv:313
+all,Epd.product,,dropped,out-of-scope,"environmental product declarations (olca Epd, EpdModule, EpdProduct, EpdType) are not covered by the common schema (decision, not a usage finding)",olca.csv:313
+all,Epd.programOperator,,dropped,out-of-scope,"environmental product declarations (olca Epd, EpdModule, EpdProduct, EpdType) are not covered by the common schema (decision, not a usage finding)",olca.csv:313
+all,Epd.urn,,dropped,out-of-scope,"environmental product declarations (olca Epd, EpdModule, EpdProduct, EpdType) are not covered by the common schema (decision, not a usage finding)",olca.csv:313
+all,Epd.verifier,,dropped,out-of-scope,"environmental product declarations (olca Epd, EpdModule, EpdProduct, EpdType) are not covered by the common schema (decision, not a usage finding)",olca.csv:313
+all,Epd.epdType,,dropped,out-of-scope,"environmental product declarations (olca Epd, EpdModule, EpdProduct, EpdType) are not covered by the common schema (decision, not a usage finding)",olca.csv:313
+all,Epd.validFrom,,dropped,out-of-scope,"environmental product declarations (olca Epd, EpdModule, EpdProduct, EpdType) are not covered by the common schema (decision, not a usage finding)",olca.csv:313
+all,Epd.validUntil,,dropped,out-of-scope,"environmental product declarations (olca Epd, EpdModule, EpdProduct, EpdType) are not covered by the common schema (decision, not a usage finding)",olca.csv:313
+all,Epd.location,,dropped,out-of-scope,"environmental product declarations (olca Epd, EpdModule, EpdProduct, EpdType) are not covered by the common schema (decision, not a usage finding)",olca.csv:313
+all,Epd.originalEpd,,dropped,out-of-scope,"environmental product declarations (olca Epd, EpdModule, EpdProduct, EpdType) are not covered by the common schema (decision, not a usage finding)",olca.csv:313
+all,Epd.manufacturing,,dropped,out-of-scope,"environmental product declarations (olca Epd, EpdModule, EpdProduct, EpdType) are not covered by the common schema (decision, not a usage finding)",olca.csv:313
+all,Epd.productUsage,,dropped,out-of-scope,"environmental product declarations (olca Epd, EpdModule, EpdProduct, EpdType) are not covered by the common schema (decision, not a usage finding)",olca.csv:313
+all,Epd.useAdvice,,dropped,out-of-scope,"environmental product declarations (olca Epd, EpdModule, EpdProduct, EpdType) are not covered by the common schema (decision, not a usage finding)",olca.csv:313
+all,Epd.registrationId,,dropped,out-of-scope,"environmental product declarations (olca Epd, EpdModule, EpdProduct, EpdType) are not covered by the common schema (decision, not a usage finding)",olca.csv:313
+all,Epd.dataGenerator,,dropped,out-of-scope,"environmental product declarations (olca Epd, EpdModule, EpdProduct, EpdType) are not covered by the common schema (decision, not a usage finding)",olca.csv:313
+all,EpdModule,,dropped,out-of-scope,"environmental product declarations (olca Epd, EpdModule, EpdProduct, EpdType) are not covered by the common schema (decision, not a usage finding)",olca.csv:313
+all,EpdModule.multiplier,,dropped,out-of-scope,"environmental product declarations (olca Epd, EpdModule, EpdProduct, EpdType) are not covered by the common schema (decision, not a usage finding)",olca.csv:313
+all,EpdModule.name,,dropped,out-of-scope,"environmental product declarations (olca Epd, EpdModule, EpdProduct, EpdType) are not covered by the common schema (decision, not a usage finding)",olca.csv:313
+all,EpdModule.result,,dropped,out-of-scope,"environmental product declarations (olca Epd, EpdModule, EpdProduct, EpdType) are not covered by the common schema (decision, not a usage finding)",olca.csv:313
+all,EpdProduct,,dropped,out-of-scope,"environmental product declarations (olca Epd, EpdModule, EpdProduct, EpdType) are not covered by the common schema (decision, not a usage finding)",olca.csv:313
+all,EpdProduct.amount,,dropped,out-of-scope,"environmental product declarations (olca Epd, EpdModule, EpdProduct, EpdType) are not covered by the common schema (decision, not a usage finding)",olca.csv:313
+all,EpdProduct.flow,,dropped,out-of-scope,"environmental product declarations (olca Epd, EpdModule, EpdProduct, EpdType) are not covered by the common schema (decision, not a usage finding)",olca.csv:313
+all,EpdProduct.flowProperty,,dropped,out-of-scope,"environmental product declarations (olca Epd, EpdModule, EpdProduct, EpdType) are not covered by the common schema (decision, not a usage finding)",olca.csv:313
+all,EpdProduct.unit,,dropped,out-of-scope,"environmental product declarations (olca Epd, EpdModule, EpdProduct, EpdType) are not covered by the common schema (decision, not a usage finding)",olca.csv:313
+all,EpdType,,dropped,out-of-scope,"environmental product declarations (olca Epd, EpdModule, EpdProduct, EpdType) are not covered by the common schema (decision, not a usage finding)",olca.csv:313
 all,Exchange,Flow,exact,,olca Exchange = schema Flow (a quantity of a flow object in an activity),olca.csv:128
 all,Exchange.amount,Flow.amount;Measure.value,exact,,,olca.csv:129
 all,Exchange.amountFormula,Measure.formula;Formula.expression,close,,formula text; Formula.language = 'olca',olca.csv:130
@@ -86,7 +86,7 @@ all,Exchange.description,Flow.comment,exact,,,olca.csv:136
 all,Exchange.dqEntry,Flow.data_quality;QualityScore.value,close,,vector '(1;3;2;5;1)' → one QualityScore per position; indicator = the indicator at that position of Process.exchangeDqSystem,olca.csv:137
 all,Exchange.flow,Flow.flow_object,exact,,,olca.csv:138
 all,Exchange.flowProperty,Measure.quantity,exact,,,olca.csv:139
-all,Exchange.internalId,Flow.internal_id,close,,int → string,olca.csv:140
+all,Exchange.internalId,Flow.other_ids;Identifier.value,close,,int → string; Identifier with scheme 'olca internalId',olca.csv:140
 all,Exchange.isAvoidedProduct,Flow.is_avoided,exact,,note: avoided products are stored with isInput=true (see isInput),olca.csv:141
 all,Exchange.isInput,Flow.direction;Flow.is_functional,close,,"true → INPUT, false → OUTPUT; for avoided products/wastes the direction follows olca's linking logic (avoided product = input), not the UI display. Flow.is_functional is derived: true for product outputs and waste inputs that are not avoided (the flows a provider offers, see Exchange.defaultProvider), using the flow's FlowType",olca.csv:142
 all,Exchange.isQuantitativeReference,Flow.is_reference;QuantitativeReference.flows;Flow.is_functional,close,,true → Flow.is_reference and Flow.is_functional; add the flow to Activity.quantitative_reference.flows,olca.csv:143
@@ -94,36 +94,36 @@ all,Exchange.location,Flow.location,exact,,,olca.csv:144
 all,Exchange.uncertainty,Measure.uncertainty,exact,,,olca.csv:145
 all,Exchange.unit,Measure.unit,exact,,,olca.csv:146
 all,ExchangeRef,,structural,,reference construct for an exchange within a process; the using field maps to a Ref[Flow] field,olca.csv:22
-all,ExchangeRef.internalId,Flow.internal_id,close,,int → string; together with the process reference identifies the schema Flow (IRI of the Ref[Flow]),olca.csv:23
+all,ExchangeRef.internalId,Flow.other_ids;Identifier.value,close,,int → string; together with the process reference identifies the schema Flow (IRI of the Ref[Flow]),olca.csv:23
 all,Flow,FlowObject,exact,,"olca Flow is the thing that flows (schema FlowObject), not the schema Flow",olca.csv:59
 all,Flow.cas,FlowObject.cas_number,exact,,,olca.csv:60
 all,Flow.flowProperties,FlowObject.properties,exact,,,olca.csv:61
 all,Flow.flowType,FlowObject.flow_type,close,,enum → concept in scheme 'flow types',olca.csv:62
 all,Flow.formula,FlowObject.formula,exact,,chemical formula,olca.csv:63
-all,Flow.isInfrastructureFlow,FlowObject.is_infrastructure,exact,,,olca.csv:64
+all,Flow.isInfrastructureFlow,Classification.path,close,,"FlowObject classification: true → concept 'infrastructure', false → 'not infrastructure' in scheme 'infrastructure' (schema section 16)",olca.csv:64
 all,Flow.location,FlowObject.location,exact,,,olca.csv:65
 all,Flow.synonyms,Resource.synonyms,close,,one packed string → split on ';' into LangStrings,olca.csv:66
-all,FlowMap,FlowMapping,exact,,,olca.csv:328
-all,FlowMap.mappings,FlowMapping.entries,exact,,,olca.csv:329
-all,FlowMap.source,FlowMapping.source_list,close,,"untyped Ref (id, name, description) of a flow list → Ref[ConceptScheme]",olca.csv:330
-all,FlowMap.target,FlowMapping.target_list,close,,"untyped Ref (id, name, description) of a flow list → Ref[ConceptScheme]",olca.csv:331
-all,FlowMapEntry,FlowMappingEntry,exact,,olca has no mapping relation; FlowMappingEntry.relation stays empty (implicitly exact),olca.csv:332
-all,FlowMapEntry.conversionFactor,FlowMappingEntry.conversion_factor,exact,,,olca.csv:333
-all,FlowMapEntry.from,,structural,,container FlowMapRef; its fields map to FlowMappingEntry.source_*,olca.csv:334
-all,FlowMapEntry.to,,structural,,container FlowMapRef; its fields map to FlowMappingEntry.target_*,olca.csv:335
-all,FlowMapRef,,structural,,container for one side of a mapping; fields map to source_* (under from) or target_* (under to),olca.csv:336
-all,FlowMapRef.flow,FlowMappingEntry.source_flow;FlowMappingEntry.target_flow,exact,,"source_flow under from, target_flow under to",olca.csv:337
-all,FlowMapRef.flowProperty,FlowMappingEntry.source_quantity;FlowMappingEntry.target_quantity,exact,,"source_* under from, target_* under to",olca.csv:338
-all,FlowMapRef.unit,FlowMappingEntry.source_unit;FlowMappingEntry.target_unit,exact,,"source_* under from, target_* under to",olca.csv:339
-all,FlowMapRef.provider,FlowMappingEntry.source_provider;FlowMappingEntry.target_provider,exact,,"source_provider under from, target_provider under to",olca.csv:340
+all,FlowMap,FlowMapping,exact,,,olca.csv:300
+all,FlowMap.mappings,FlowMapping.entries,exact,,,olca.csv:301
+all,FlowMap.source,FlowMapping.source_list,close,,"untyped Ref (id, name, description) of a flow list → Ref[ConceptScheme]",olca.csv:302
+all,FlowMap.target,FlowMapping.target_list,close,,"untyped Ref (id, name, description) of a flow list → Ref[ConceptScheme]",olca.csv:303
+all,FlowMapEntry,FlowMappingEntry,exact,,olca has no mapping relation; FlowMappingEntry.relation stays empty (implicitly exact),olca.csv:304
+all,FlowMapEntry.conversionFactor,FlowMappingEntry.conversion_factor,exact,,,olca.csv:305
+all,FlowMapEntry.from,,structural,,container FlowMapRef; its fields map to FlowMappingEntry.source_*,olca.csv:306
+all,FlowMapEntry.to,,structural,,container FlowMapRef; its fields map to FlowMappingEntry.target_*,olca.csv:307
+all,FlowMapRef,,structural,,container for one side of a mapping; fields map to source_* (under from) or target_* (under to),olca.csv:308
+all,FlowMapRef.flow,FlowMappingEntry.source_flow;FlowMappingEntry.target_flow,exact,,"source_flow under from, target_flow under to",olca.csv:309
+all,FlowMapRef.flowProperty,FlowMappingEntry.source_quantity;FlowMappingEntry.target_quantity,exact,,"source_* under from, target_* under to",olca.csv:310
+all,FlowMapRef.unit,FlowMappingEntry.source_unit;FlowMappingEntry.target_unit,exact,,"source_* under from, target_* under to",olca.csv:311
+all,FlowMapRef.provider,FlowMappingEntry.source_provider;FlowMappingEntry.target_provider,exact,,"source_provider under from, target_provider under to",olca.csv:312
 all,FlowProperty,QuantityKind,exact,,,olca.csv:51
-all,FlowProperty.flowPropertyType,QuantityKind.kind,close,,enum → concept in scheme 'flow property types',olca.csv:52
+all,FlowProperty.flowPropertyType,,dropped,out-of-scope,"physical / economic quantity; removed from the common schema (decision, not a usage finding)",olca.csv:52
 all,FlowProperty.unitGroup,QuantityKind.unit_group,exact,,,olca.csv:53
 all,FlowPropertyFactor,PropertyValue,exact,,,olca.csv:55
 all,FlowPropertyFactor.conversionFactor,PropertyValue.amount;Measure.value,close,,amount of this flow property (in its unit group's reference unit) per reference unit of the flow's reference flow property; reference property has 1.0,olca.csv:56
 all,FlowPropertyFactor.isRefFlowProperty,PropertyValue.is_reference;FlowObject.reference_quantity,close,,true → also set FlowObject.reference_quantity,olca.csv:57
 all,FlowPropertyFactor.flowProperty,PropertyValue.quantity,exact,,,olca.csv:58
-all,FlowPropertyType,QuantityKind.kind,close,,"enum → concept (ECONOMIC_QUANTITY, PHYSICAL_QUANTITY)",olca.csv:54
+all,FlowPropertyType,,dropped,out-of-scope,"physical / economic quantity (ECONOMIC_QUANTITY, PHYSICAL_QUANTITY); removed from the common schema (decision, not a usage finding)",olca.csv:54
 all,FlowResult,Flow,exact,,an inventory flow of a CalculationResult,olca.csv:268
 all,FlowResult.amount,Flow.amount;Measure.value,exact,,,olca.csv:269
 all,FlowResult.description,Flow.comment,exact,,,olca.csv:270
@@ -207,7 +207,7 @@ all,Process.dqSystem,Activity.dq_system,exact,,,olca.csv:77
 all,Process.exchangeDqSystem,Activity.flow_dq_system,exact,,,olca.csv:78
 all,Process.socialDqSystem,Activity.social_dq_system,exact,,,olca.csv:79
 all,Process.dqEntry,Activity.data_quality;QualityScore.value,close,,vector '(1;3;2;5;1)' → one QualityScore per position; indicator = the indicator at that position of Process.dqSystem,olca.csv:80
-all,Process.isInfrastructureProcess,Activity.is_infrastructure,exact,,,olca.csv:81
+all,Process.isInfrastructureProcess,Classification.path,close,,"Activity classification: true → concept 'infrastructure', false → 'not infrastructure' in scheme 'infrastructure' (schema section 16)",olca.csv:81
 all,Process.socialAspects,Activity.social_aspects,exact,,,olca.csv:82
 all,ProcessDocumentation,,structural,,container of process documentation; fields map to the documentation modules of Activity and its DatasetRecord,olca.csv:84
 all,ProcessDocumentation.completenessDescription,Activity.notes;DocumentationNote.text,close,,"documentation note, topic ""completeness""; free text, olca-schema gives no definition",olca.csv:85

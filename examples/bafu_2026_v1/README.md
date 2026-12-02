@@ -50,7 +50,9 @@ plus a deliberate selection of fields.
       example namespace (common schema section 2). Flow objects are
       identified by name, compartment and unit (elementary flows), or by
       name, location and unit (products).
-    - Each exchange gets the IRI `<dataset UUID>#<position>`.
+    - Each exchange gets the IRI `<dataset UUID>#<position>`. Its ecoSpold 1
+      `number` is kept in `other_ids`, like the dataset number of the
+      activity.
 3. **Uncertainty.** `standardDeviation95` (the square of the geometric
    standard deviation, GSD²) becomes the geometric standard deviation
    `geometric_sd` = √(standardDeviation95), rounded to 6 digits. The mean
@@ -65,7 +67,10 @@ plus a deliberate selection of fields.
       description.
     - Trailing line breaks are removed from the exchange comments.
 7. **Codes become concepts.** ecoSpold 1 codes (input and output groups,
-   dataset type, categories) become concepts in named schemes. A category
+   dataset type, categories) become concepts in named schemes. The
+   `infrastructureProcess` flag of the activity and of each product
+   becomes a classification in the scheme "infrastructure"
+   (`infrastructure` or `not infrastructure`). A category
    and its subcategory become a two-level hierarchy; the subcategory text
    is kept whole, including backslashes (`natural gas\cogeneration`).
 8. **German name added.** The ecoSpold file has no German name: its

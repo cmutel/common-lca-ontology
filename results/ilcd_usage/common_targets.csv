@@ -33,9 +33,10 @@ CompletenessStatement.value,"used, constant per provider",1,1,0.5966,0.5966,10,c
 ComplianceAspect.value,"used, varies by data set",7,7,0.9376,0.5601,11,varies within provider,processDataSet/modellingAndValidation/complianceDeclarations/compliance/common:approvalOfOverallCompliance,processes,close,auto,False,flows-elementary: constant per provider; flows-product: constant per provider; processes: varies within provider
 ComplianceDeclaration,structure only (see its fields),2,0,,,,,,,,,,
 ComplianceDeclaration.system,"used, varies by data set",10,8,0.9376,0.5601,11,varies within provider,processDataSet/modellingAndValidation/complianceDeclarations/compliance/common:referenceToComplianceSystem,processes,exact,database,False,flows-elementary: constant per provider; flows-product: constant per provider; processes: varies within provider
-Concept.id,"used, varies by data set",3,3,0.0624,0.06239,3,varies within provider,flowDataSet/flowInformation/dataSetInformation/classificationInformation/common:elementaryFlowCategorization/common:category/@catId,flows-elementary,exact,avoid,False,flows-elementary: varies within provider; flows-product: varies within provider; processes: too few uses
+Concept.id,"used, varies by data set",3,3,0.0624,0.06239,3,varies within provider,flowDataSet/flowInformation/dataSetInformation/classificationInformation/common:elementaryFlowCategorization/common:category/@catId,flows-elementary,close,avoid,False,flows-elementary: varies within provider; flows-product: varies within provider; processes: too few uses
 Concept.label,"used, varies by data set",3,3,1.0,0.9998,12,varies within provider,flowDataSet/flowInformation/dataSetInformation/classificationInformation/common:classification/common:class/#text,flows-product,exact,manual,False,flows-elementary: varies within provider; flows-product: too few uses; flows-product: varies within provider; processes: varies within provider
 Concept.level,"used, varies by data set",3,3,1.0,0.9998,12,varies within provider,flowDataSet/flowInformation/dataSetInformation/classificationInformation/common:classification/common:class/@level,flows-product,close,auto,False,flows-elementary: constant per provider; flows-product: too few uses; flows-product: varies within provider; processes: constant per provider
+Concept.notation,"used, varies by data set",3,3,0.0624,0.06239,3,varies within provider,flowDataSet/flowInformation/dataSetInformation/classificationInformation/common:elementaryFlowCategorization/common:category/@catId,flows-elementary,close,avoid,False,flows-elementary: varies within provider; flows-product: varies within provider; processes: too few uses
 Concept.scheme,never used,1,0,,,,,,,,,,
 ConceptScheme.source,"used, constant per provider (rare)",3,2,0.2944,0.2944,2,constant per provider,flowDataSet/flowInformation/dataSetInformation/classificationInformation/common:classification/@classes,flows-product,close,avoid,True,flows-product: constant per provider; processes: constant per provider
 DatasetRecord,structure only (see its fields),4,0,,,,,,,,,,
@@ -58,10 +59,10 @@ Flow.data_derivation,"used, constant per provider",1,1,0.3569,0.3569,8,constant 
 Flow.data_source_type,"used, constant per provider",1,1,0.3552,0.3552,7,constant per provider,processDataSet/exchanges/exchange/dataSourceType,exchanges,close,avoid,False,exchanges: constant per provider
 Flow.direction,"used, quantitative data (not assessed)",1,1,1.0,,12,,processDataSet/exchanges/exchange/exchangeDirection,exchanges,close,data,,exchanges: data
 Flow.flow_object,"used, quantitative data (not assessed)",5,4,1.0,,12,,processDataSet/exchanges/exchange/referenceToFlowDataSet,exchanges,exact,data,,exchanges: data
-Flow.internal_id,never used,1,0,,,,,,,,,,
 Flow.is_functional,"used, varies by data set",2,1,0.9957,0.9957,12,varies within provider,processDataSet/processInformation/quantitativeReference/referenceToReferenceFlow,processes,close,manual,False,processes: varies within provider
 Flow.location,"used, varies by data set",1,1,0.7706,0.3397,9,varies within provider,processDataSet/exchanges/exchange/location,exchanges,close,data,False,exchanges: varies within provider
 Flow.mean_amount,"used, quantitative data (not assessed)",1,1,1.0,,12,,processDataSet/exchanges/exchange/meanAmount,exchanges,exact,data,,exchanges: data
+Flow.other_ids,never used,1,0,,,,,,,,,,
 Flow.sources,never used,5,0,,,,,,,,,,
 FlowObject,structure only (see its fields),1,0,,,,,,,,,,
 FlowObject.cas_number,"used, varies by data set",1,1,0.9043,0.0766,10,varies within provider,flowDataSet/flowInformation/dataSetInformation/CASNumber,flows-product,exact,sometimes,False,flows-elementary: varies within provider; flows-product: varies within provider
@@ -78,7 +79,7 @@ Geography.description,"used, partly specific",4,2,0.5247,0.5247,9,mixed text,pro
 Geography.latitude_longitude,"used, too few uses to assess (rare)",1,1,0.0003,0.0002924,2,too few uses,processDataSet/processInformation/geography/locationOfOperationSupplyOrProduction/@latitudeAndLongitude,processes,exact,avoid,True,processes: too few uses
 Geography.location,"used, varies by data set",1,1,1.0,0.9978,12,varies within provider,processDataSet/processInformation/geography/locationOfOperationSupplyOrProduction/@location,processes,close,manual,False,processes: varies within provider
 Geography.sub_locations,never used,2,0,,,,,,,,,,
-Identifier.value,"used, varies by data set (rare)",1,1,0.093,0.09299,1,varies within provider,processDataSet/administrativeInformation/publicationAndOwnership/common:registrationNumber,processes,close,avoid,True,processes: varies within provider
+Identifier.value,"used, varies by data set (rare)",2,1,0.093,0.09299,1,varies within provider,processDataSet/administrativeInformation/publicationAndOwnership/common:registrationNumber,processes,close,avoid,True,processes: varies within provider
 ImpactResult,not surveyed,1,0,,,,,,,,,,
 ImpactResult.amount,not surveyed,1,0,,,,,,,,,,
 ImpactResult.category,not surveyed,5,0,,,,,,,,,,

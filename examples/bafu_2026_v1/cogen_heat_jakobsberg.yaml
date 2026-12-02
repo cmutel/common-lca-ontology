@@ -21,8 +21,10 @@ activity:
     path:
     - ex:ecospold1-categories/heat
     - ex:ecospold1-categories/heat/natural-gas/cogeneration
+  - scheme: ex:scheme/infrastructure
+    path:
+    - ex:infrastructure/not-infrastructure
   activity_kind: ex:activity-kinds/unit-process
-  is_infrastructure: false
   geography:
     location: ex:location/CH
     description:
@@ -30,7 +32,6 @@ activity:
   time:
     start: '2000-01-01'
     end: '2000-12-31'
-    valid_for_entire_period: true
   technology:
     description:
     - text: Specific cogeneration unit installed in Switzerland. The module includes fuel input, infrastructure,
@@ -46,7 +47,9 @@ activity:
       unit: ex:unit/MJ
   flows:
   - id: a1d97f81-0932-3069-84cc-8ce236ae83f3#1
-    internal_id: '358990'
+    other_ids:
+    - value: '358990'
+      scheme: ecoSpold 1 exchange number
     flow_object: ex:flow/heat-at-cogen-160kwe-jakobsberg-allocation-exergy--ch--mj
     direction: OUTPUT
     role: ex:flow-roles/reference-product
@@ -58,7 +61,9 @@ activity:
     is_reference: true
     is_functional: true
   - id: a1d97f81-0932-3069-84cc-8ce236ae83f3#2
-    internal_id: '641'
+    other_ids:
+    - value: '641'
+      scheme: ecoSpold 1 exchange number
     flow_object: ex:flow/carbon-monoxide-fossil--emissions-to-air--high-pop--kg
     direction: OUTPUT
     role: ex:flow-roles/to-environment
@@ -71,7 +76,9 @@ activity:
     comment:
     - text: estimate based on different references
   - id: a1d97f81-0932-3069-84cc-8ce236ae83f3#3
-    internal_id: '89729'
+    other_ids:
+    - value: '89729'
+      scheme: ecoSpold 1 exchange number
     flow_object: ex:flow/nmvoc-non-methane-volatile-organic-compounds-unspecified-origin--emissions-to-air--high-pop--kg
     direction: OUTPUT
     role: ex:flow-roles/to-environment
@@ -84,7 +91,9 @@ activity:
     comment:
     - text: estimate based on different references
   - id: a1d97f81-0932-3069-84cc-8ce236ae83f3#4
-    internal_id: '504085'
+    other_ids:
+    - value: '504085'
+      scheme: ecoSpold 1 exchange number
     flow_object: ex:flow/disposal-used-mineral-oil-10-water-to-hazardous-waste-incineration--ch--kg
     direction: INPUT
     role: ex:flow-roles/from-technosphere
@@ -97,7 +106,9 @@ activity:
     comment:
     - text: rough estimate
   - id: a1d97f81-0932-3069-84cc-8ce236ae83f3#5
-    internal_id: '46930'
+    other_ids:
+    - value: '46930'
+      scheme: ecoSpold 1 exchange number
     flow_object: ex:flow/heat-waste--emissions-to-air--high-pop--mj
     direction: OUTPUT
     role: ex:flow-roles/to-environment
@@ -110,7 +121,9 @@ activity:
     comment:
     - text: uncertainty of heating value and electric efficiency
   - id: a1d97f81-0932-3069-84cc-8ce236ae83f3#6
-    internal_id: '278522'
+    other_ids:
+    - value: '278522'
+      scheme: ecoSpold 1 exchange number
     flow_object: ex:flow/cogen-unit-160kwe-components-for-heat-only--rer--p
     direction: INPUT
     role: ex:flow-roles/from-technosphere
@@ -121,7 +134,9 @@ activity:
         geometric_mean: 1.0204e-08
         geometric_sd: 1.0
   - id: a1d97f81-0932-3069-84cc-8ce236ae83f3#7
-    internal_id: '43331'
+    other_ids:
+    - value: '43331'
+      scheme: ecoSpold 1 exchange number
     flow_object: ex:flow/platinum--emissions-to-air--high-pop--kg
     direction: OUTPUT
     role: ex:flow-roles/to-environment
@@ -134,7 +149,9 @@ activity:
     comment:
     - text: (Artelt et al. 2000)
   - id: a1d97f81-0932-3069-84cc-8ce236ae83f3#8
-    internal_id: '596986'
+    other_ids:
+    - value: '596986'
+      scheme: ecoSpold 1 exchange number
     flow_object: ex:flow/natural-gas-low-pressure-at-consumer--ch--mj
     direction: INPUT
     role: ex:flow-roles/from-technosphere
@@ -145,7 +162,9 @@ activity:
         geometric_mean: 0.4898
         geometric_sd: 1.0
   - id: a1d97f81-0932-3069-84cc-8ce236ae83f3#9
-    internal_id: '90295'
+    other_ids:
+    - value: '90295'
+      scheme: ecoSpold 1 exchange number
     flow_object: ex:flow/carbon-dioxide-fossil--emissions-to-air--high-pop--kg
     direction: OUTPUT
     role: ex:flow-roles/to-environment
@@ -158,7 +177,9 @@ activity:
     comment:
     - text: composition of natural gas
   - id: a1d97f81-0932-3069-84cc-8ce236ae83f3#10
-    internal_id: '90787'
+    other_ids:
+    - value: '90787'
+      scheme: ecoSpold 1 exchange number
     flow_object: ex:flow/methane-fossil--emissions-to-air--high-pop--kg
     direction: OUTPUT
     role: ex:flow-roles/to-environment
@@ -171,7 +192,9 @@ activity:
     comment:
     - text: estimate based on different references
   - id: a1d97f81-0932-3069-84cc-8ce236ae83f3#11
-    internal_id: '247186'
+    other_ids:
+    - value: '247186'
+      scheme: ecoSpold 1 exchange number
     flow_object: ex:flow/cogen-unit-160kwe-common-components-for-heat-electricity--rer--p
     direction: INPUT
     role: ex:flow-roles/from-technosphere
@@ -182,7 +205,9 @@ activity:
         geometric_mean: 2.449e-09
         geometric_sd: 1.0
   - id: a1d97f81-0932-3069-84cc-8ce236ae83f3#12
-    internal_id: '26215'
+    other_ids:
+    - value: '26215'
+      scheme: ecoSpold 1 exchange number
     flow_object: ex:flow/sulfur-dioxide--emissions-to-air--high-pop--kg
     direction: OUTPUT
     role: ex:flow-roles/to-environment
@@ -195,7 +220,9 @@ activity:
     comment:
     - text: composition of natural gas
   - id: a1d97f81-0932-3069-84cc-8ce236ae83f3#13
-    internal_id: '79243'
+    other_ids:
+    - value: '79243'
+      scheme: ecoSpold 1 exchange number
     flow_object: ex:flow/nitrogen-oxides--emissions-to-air--high-pop--kg
     direction: OUTPUT
     role: ex:flow-roles/to-environment
@@ -208,7 +235,9 @@ activity:
     comment:
     - text: estimate based on different references
   - id: a1d97f81-0932-3069-84cc-8ce236ae83f3#14
-    internal_id: '557555'
+    other_ids:
+    - value: '557555'
+      scheme: ecoSpold 1 exchange number
     flow_object: ex:flow/lubricating-oil-at-plant--rer--kg
     direction: INPUT
     role: ex:flow-roles/from-technosphere
@@ -221,7 +250,9 @@ activity:
     comment:
     - text: vender information
   - id: a1d97f81-0932-3069-84cc-8ce236ae83f3#15
-    internal_id: '659'
+    other_ids:
+    - value: '659'
+      scheme: ecoSpold 1 exchange number
     flow_object: ex:flow/particulates-2-5-um--emissions-to-air--high-pop--kg
     direction: OUTPUT
     role: ex:flow-roles/to-environment
@@ -234,7 +265,9 @@ activity:
     comment:
     - text: estimate based on different references
   - id: a1d97f81-0932-3069-84cc-8ce236ae83f3#16
-    internal_id: '646'
+    other_ids:
+    - value: '646'
+      scheme: ecoSpold 1 exchange number
     flow_object: ex:flow/dinitrogen-monoxide--emissions-to-air--high-pop--kg
     direction: OUTPUT
     role: ex:flow-roles/to-environment
@@ -274,42 +307,60 @@ flow_objects:
   flow_type: ex:flow-types/product
   location: ex:location/RER
   reference_unit: ex:unit/p
-  is_infrastructure: true
+  classifications:
+  - scheme: ex:scheme/infrastructure
+    path:
+    - ex:infrastructure/infrastructure
 - id: ex:flow/cogen-unit-160kwe-components-for-heat-only--rer--p
   name:
   - text: Cogen unit 160kWe, components for heat only
   flow_type: ex:flow-types/product
   location: ex:location/RER
   reference_unit: ex:unit/p
-  is_infrastructure: true
+  classifications:
+  - scheme: ex:scheme/infrastructure
+    path:
+    - ex:infrastructure/infrastructure
 - id: ex:flow/disposal-used-mineral-oil-10-water-to-hazardous-waste-incineration--ch--kg
   name:
   - text: Disposal, used mineral oil, 10% water, to hazardous waste incineration
   flow_type: ex:flow-types/product
   location: ex:location/CH
   reference_unit: ex:unit/kg
-  is_infrastructure: false
+  classifications:
+  - scheme: ex:scheme/infrastructure
+    path:
+    - ex:infrastructure/not-infrastructure
 - id: ex:flow/heat-at-cogen-160kwe-jakobsberg-allocation-exergy--ch--mj
   name:
   - text: Heat, at cogen 160kWe Jakobsberg, allocation exergy
   flow_type: ex:flow-types/product
   location: ex:location/CH
   reference_unit: ex:unit/MJ
-  is_infrastructure: false
+  classifications:
+  - scheme: ex:scheme/infrastructure
+    path:
+    - ex:infrastructure/not-infrastructure
 - id: ex:flow/lubricating-oil-at-plant--rer--kg
   name:
   - text: Lubricating oil, at plant
   flow_type: ex:flow-types/product
   location: ex:location/RER
   reference_unit: ex:unit/kg
-  is_infrastructure: false
+  classifications:
+  - scheme: ex:scheme/infrastructure
+    path:
+    - ex:infrastructure/not-infrastructure
 - id: ex:flow/natural-gas-low-pressure-at-consumer--ch--mj
   name:
   - text: Natural gas, low pressure, at consumer
   flow_type: ex:flow-types/product
   location: ex:location/CH
   reference_unit: ex:unit/MJ
-  is_infrastructure: false
+  classifications:
+  - scheme: ex:scheme/infrastructure
+    path:
+    - ex:infrastructure/not-infrastructure
 - id: ex:flow/carbon-dioxide-fossil--emissions-to-air--high-pop--kg
   name:
   - text: Carbon dioxide, fossil
@@ -460,6 +511,9 @@ concept_schemes:
 - id: ex:scheme/attribution-roles
   label:
   - text: attribution roles
+- id: ex:scheme/infrastructure
+  label:
+  - text: infrastructure
 - id: ex:scheme/ecospold1-categories
   label:
   - text: ecoSpold 1 categories
@@ -468,6 +522,10 @@ concepts:
   label:
   - text: product
   scheme: ex:scheme/flow-types
+- id: ex:infrastructure/not-infrastructure
+  label:
+  - text: not infrastructure
+  scheme: ex:scheme/infrastructure
 - id: ex:flow-roles/reference-product
   label:
   - text: reference product
@@ -493,6 +551,10 @@ concepts:
   label:
   - text: from technosphere
   scheme: ex:scheme/flow-roles
+- id: ex:infrastructure/infrastructure
+  label:
+  - text: infrastructure
+  scheme: ex:scheme/infrastructure
 - id: ex:ecospold1-categories/heat
   label:
   - text: heat

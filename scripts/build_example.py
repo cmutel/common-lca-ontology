@@ -29,13 +29,14 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "examples" / "bafu_2026_v1" / "cogen_heat_jakobsberg.yaml"
 EX = "ex:"  # example namespace for minted identifiers (ecoSpold 1 has no UUIDs for flows, agents, sources)
 
-# Concept schemes: the first four are named in common_schema.md section 16; the
+# Concept schemes: the first five are named in common_schema.md section 16; the
 # ecoSpold 1 category list is a format-defined scheme (EcoInventCategories.xsd).
 SCHEMES = {
     "flow-types": "flow types",
     "flow-roles": "flow roles",
     "activity-kinds": "activity kinds",
     "attribution-roles": "attribution roles",
+    "infrastructure": "infrastructure",
     "ecospold1-categories": "ecoSpold 1 categories",
 }
 # ecoSpold 1 codes -> concepts (mappings/rules/ecospold1.csv)
@@ -73,6 +74,11 @@ class Concepts:
     def category(self, category, sub):
         top = self.ref("ecospold1-categories", category)
         return [top, self.ref("ecospold1-categories", sub, broader=top)]
+
+    def infrastructure(self, flag):
+        """ecoSpold 1 infrastructureProcess as a classification (scheme 'infrastructure', section 16)."""
+        label = "infrastructure" if flag == "true" else "not infrastructure"
+        return {"scheme": f"{EX}scheme/infrastructure", "path": [self.ref("infrastructure", label)]}
 
 
 def text(value):
@@ -159,7 +165,7 @@ def convert(path):
                 "flow_type": concepts.ref("flow-types", "product"),
                 "location": f"{EX}location/{loc}",
                 "reference_unit": f"{EX}unit/{unit}",
-                "is_infrastructure": ex.get("infrastructureProcess") == "true",
+                "classifications": [concepts.infrastructure(ex.get("infrastructureProcess"))],
             }
         flow_objects[fo_id] = fo
 
@@ -169,7 +175,7 @@ def convert(path):
             amount["uncertainty"] = {"geometric_mean": mean, "geometric_sd": round(math.sqrt(float(ex.get("standardDeviation95"))), 6)}
         flow = {
             "id": f"{uuid}#{i}",
-            "internal_id": ex.get("number"),
+            "other_ids": [{"value": ex.get("number"), "scheme": "ecoSpold 1 exchange number"}],
             "flow_object": fo_id,
             "direction": "OUTPUT" if out is not None else "INPUT",
             "role": concepts.ref(*(OUTPUT_ROLES if out is not None else INPUT_ROLES)[(out if out is not None else inp).text]),
@@ -188,14 +194,15 @@ def convert(path):
         "other_ids": [{"value": ds.get("number"), "scheme": "ecoSpold 1 dataset number"}],
         "name": text(ref.get("name")) + [{"text": GERMAN_NAME, "lang": "de"}],
         "description": text(comment),
-        "classifications": [{"scheme": f"{EX}scheme/ecospold1-categories", "path": concepts.category(ref.get("category"), ref.get("subCategory"))}],
+        "classifications": [
+            {"scheme": f"{EX}scheme/ecospold1-categories", "path": concepts.category(ref.get("category"), ref.get("subCategory"))},
+            concepts.infrastructure(ref.get("infrastructureProcess")),
+        ],
         "activity_kind": concepts.ref(*ACTIVITY_KINDS[info.get("type")]),
-        "is_infrastructure": ref.get("infrastructureProcess") == "true",
         "geography": {"location": f"{EX}location/{pi.find('geography').get('location')}", "description": text(pi.find("geography").get("text"))},
         "time": {
             "start": month_start(tp.findtext("startDate")),
             "end": month_end(tp.findtext("endDate")),
-            "valid_for_entire_period": tp.get("dataValidForEntirePeriod") == "true",
         },
         "technology": {"description": text(f"{pi.find('technology').get('text')} {ref.get('includedProcesses')}")},
         "representativeness": {"sampling": text(mv.find("representativeness").get("samplingProcedure"))},
