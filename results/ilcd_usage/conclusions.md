@@ -7,13 +7,14 @@ dominated by EF-style packages (TianGong and Blonk hold 87 % of the processes)
 and has no EPD data, so "never used" means "never used in this corpus".
 
 Numbers below come from `common_targets.csv` and `information_content.csv`.
-They were written against common schema draft 0.2 (164 targets reached from
-an eILCD process or flow path), and target names below are 0.2 names.
-Draft 0.3 applied these findings: the per-database documentation of
-section 1 moved to `Catalog`, and the unused fields of section 4 that no
-other format or unsurveyed ILCD dataset type needs were dropped
-(`ontology/common_schema.md`, sections 3 and 19). `common_targets.csv` is
-regenerated against the current mapping, so it uses 0.3 names.
+They were computed before the common schema applied them (164 targets
+reached from an eILCD process or flow path), so some target names below
+are from before that revision. The schema has since applied these
+findings: the per-database documentation of section 1 moved to `Catalog`,
+and the unused fields of section 4 that no other format or unsurveyed
+ILCD dataset type needs were dropped (`ontology/common_schema.md`,
+section 3). `common_targets.csv` is regenerated against the current
+mapping, so it uses the current names.
 
 ## 1. Most ILCD documentation is per database, not per data set
 
@@ -36,8 +37,8 @@ value). These are the whole of:
 
 For the common model this argues for **database-level (or collection-level)
 metadata that data sets inherit**, rather than repeating these fields in every
-activity record. In draft 0.2 they sat on `Activity` / `DatasetRecord`; draft
-0.3 moved them to `Catalog`.
+activity record. They sat on `Activity` / `DatasetRecord`; the schema now
+has them on `Catalog`.
 Schema-derived note: ecoSpold 2 and olca also put most of these on the data set,
 so the move would be a modelling decision, not a crosswalk fix.
 

@@ -6,7 +6,7 @@
 
 Inputs
     ontology/common_schema.yaml           the schema (LinkML)
-    ontology/common_schema.md             its rationale: intro and sections 1-19; each
+    ontology/common_schema.md             its rationale: intro and numbered sections; each
                                           ```classes block lists the classes a section defines
     mappings/<format>_to_common.csv       crosswalks (schema-derived)
     results/schema_usage.csv              which formats map to each class and field

@@ -1,6 +1,6 @@
 # olca-schema → common schema: gaps, enumerations, schema issues
 
-> **Status:** written against schema draft 0.1. Draft 0.2 resolves most gaps and schema issues listed here; `ontology/common_schema.md` section 19 lists the changes, and the current rules in this directory reflect them. Items still open are in section 18 of the schema.
+> **Status:** written during the first mapping pass. The current schema resolves most gaps and schema issues listed here, and the current rules in this directory reflect them. Items still open are in section 18 of the schema.
 
 Schema-derived only. Source: `software/olca-schema/yaml/*.yaml` (olca-schema
 as checked out in `software/olca-schema/`), inventory
