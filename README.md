@@ -52,7 +52,9 @@ The scripts are Python. Run them with `uv run scripts/<name>.py`: those with thi
 
 ### Documentation site
 
-A browsable site with one page per schema section and per class: fields,
+A browsable site with the whole schema on one page ("Schema at a glance":
+class hierarchy, a class diagram per section, every class with its
+fields), and one page per schema section and per class: fields,
 crosswalks from every format (schema-derived) and ILCD usage (usage-derived).
 `.github/workflows/docs.yml` builds it and deploys it to GitHub Pages. To
 build it locally:

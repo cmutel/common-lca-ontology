@@ -16,6 +16,8 @@ Output
     build/linkml/common_schema.owl.ttl    OWL serialisation (LinkML gen-owl)
     build/docs/
     index.md                  intro of common_schema.md
+    schema.md                 the whole schema on one page: hierarchy, a diagram
+                              per section, every class with its fields
     sections/<nn>.md          one page per section; class definitions become tables
     classes/<Class>.md        one page per class: fields, crosswalk, ILCD usage
     classes/index.md          all classes
@@ -199,9 +201,9 @@ def cardinality(slot):
     return "0..n" if slot.multivalued else "0..1"
 
 
-def type_cell(model, slot, prefix=""):
+def type_cell(model, slot, prefix="", suffix=".md"):
     rs = model.ranges(slot)
-    links = " \\| ".join(f"[{r}]({prefix}{r}.md)" if r in model.classes else r for r in rs)
+    links = " \\| ".join(f"[{r}]({prefix}{r}{suffix})" if r in model.classes else r for r in rs)
     if slot.inlined is False:
         return f"Ref[{links}]"
     return links
@@ -386,6 +388,118 @@ def class_page(name, model, xwalk, fmts, usage, files, line_of):
     return "\n".join(p)
 
 
+VOCABULARY = {"Concept", "ConceptScheme", "Classification"}
+
+
+def overview_diagram(names, model):
+    """Class diagram of one section: its classes, inheritance and the fields linking them.
+
+    Text fields (LangString) and controlled values (Concept, outside the vocabulary classes)
+    are left out: nearly every class has them, and they would hide the structure.
+    """
+    inside = set(names) - {"LangString"}
+    lines = ["```mermaid", "---", "config:", "  class:", "    hideEmptyMembersBox: true", "---", "classDiagram", "  direction LR"]
+    lines += [f"  class {n}" for n in names if n in inside]
+    for n in names:
+        if n not in inside:
+            continue
+        cls = model.classes[n]
+        if cls.is_a in inside:
+            lines.append(f"  {cls.is_a} <|-- {n}")
+        for fname, slot in cls.attributes.items():
+            for r in model.ranges(slot):
+                if r == "Concept" and n not in VOCABULARY:
+                    continue
+                if r in inside:
+                    arrow = "-->" if slot.inlined is False else "*--"
+                    lines.append(f'  {n} {arrow} "{cardinality(slot)}" {r} : {fname}')
+    lines.append("```")
+    return "\n".join(lines)
+
+
+def overview_page(model, fmts, sections, files):
+    """The whole schema on one page. Type links point to anchors on the same page."""
+    by_section = defaultdict(list)
+    for n, s in model.section.items():
+        by_section[s].append(n)
+    n_fields = sum(len(c.attributes) for c in model.classes.values())
+    p = [
+        "---\nhide:\n  - navigation\n---\n",
+        "# Schema at a glance\n",
+        f"All {len(model.classes)} classes and {n_fields} fields of the common schema on one page, "
+        "grouped by the sections of the rationale. Class names link within this page; "
+        "*full page →* after a class opens its page with crosswalks and ILCD usage.\n",
+        "Notation: `Ref[T]` is a reference (IRI) to a resource of type `T`; other class-valued fields "
+        "are part of their parent. Cardinality is `0..1` or `0..n`; no field is required. "
+        "In diagrams, a filled diamond is containment, an arrow a reference, a hollow triangle inheritance; "
+        "diagrams show the links between classes of one section and leave out text fields (`LangString`) and controlled values (`Concept`). "
+        "*Formats* counts the exchange formats with a field that maps here (schema-derived).\n",
+        '<div class="schema-overview" markdown>\n',
+        "## Class hierarchy\n",
+    ]
+
+    def tree(name, depth):
+        kids = sorted(model.children[name])
+        if kids and not any(model.children[k] for k in kids):
+            return [f"{'    ' * depth}- **[{name}](#{name})**: " + ", ".join(f"[{k}](#{k})" for k in kids)]
+        out = [f"{'    ' * depth}- **[{name}](#{name})**"]
+        for ch in kids:
+            out += tree(ch, depth + 1)
+        return out
+
+    roots = [n for n in model.classes if not model.classes[n].is_a]
+    with_children = sorted(n for n in roots if model.children[n])
+    p += [line for r in with_children for line in tree(r, 0)]
+    standalone = sorted(n for n in roots if not model.children[n])
+    p.append(f"- *No superclass*: " + ", ".join(f"[{n}](#{n})" for n in standalone))
+    p.append("")
+
+    for heading, _ in sections:
+        names = by_section.get(heading, [])
+        classes = [n for n in names if n in model.classes]
+        enums = [n for n in names if n in model.enums]
+        if not names:
+            continue
+        p.append(f"## {heading}\n")
+        p.append(f"[Rationale](sections/{slug(heading)}.md) · " + ", ".join(f"[{n}](#{n})" for n in names) + "\n")
+        if len(classes) > 1:
+            p.append(overview_diagram(classes, model) + "\n")
+        for n in classes:
+            cls = model.classes[n]
+            p.append(f"### {n} {{ #{n} }}\n")
+            meta = [f"`{cls.class_uri}`"]
+            if cls.is_a:
+                meta.append("subclass of " + " → ".join(f"[{a}](#{a})" for a in model.ancestors(n)))
+            meta.append(f"formats: {formats_cell(fmts.get(n, []))}")
+            meta.append(f"[full page →](classes/{n}.md)")
+            p.append(" · ".join(meta) + "\n")
+            if cls.description:
+                p.append(esc(cls.description) + "\n")
+            if cls.attributes:
+                p.append("| Field | Type | Card. | RDF property | Formats | Definition |\n|---|---|---|---|---|---|")
+                for fname, slot in cls.attributes.items():
+                    f = fmts.get(f"{n}.{fname}", [])
+                    shown = len([x for x in f if x in EXCHANGE])
+                    p.append(
+                        f"| [`{fname}`](classes/{n}.md#{fname}) | {type_cell(model, slot, '#', '')} | {cardinality(slot)} "
+                        f"| `{slot.slot_uri}` | {shown or '–'} | {esc(slot.description)} |"
+                    )
+                p.append("")
+            inherited = [(a, list(model.classes[a].attributes)) for a in model.ancestors(n)]
+            for a, fs in inherited:
+                if fs:
+                    p.append(f"Inherited from [{a}](#{a}): " + ", ".join(f"`{x}`" for x in fs) + "\n")
+        for n in enums:
+            e = model.enums[n]
+            p.append(f"### {n} {{ #{n} }}\n")
+            p.append(f"Enumeration. {esc(e.description)}\n")
+            p.append("| Value | Meaning |\n|---|---|")
+            p += [f"| `{k}` | `{v.meaning}` |" for k, v in e.permissible_values.items()]
+            p.append("")
+    p.append("</div>")
+    return "\n".join(p)
+
+
 def classes_index(model):
     lines = ["# All classes\n", "| Class | Section | RDF class | Definition |", "|---|---|---|---|"]
     for n in sorted(model.classes):
@@ -437,7 +551,9 @@ def main():
         "- [LinkML schema (YAML)](downloads/common_schema.yaml)\n"
         "- [OWL (Turtle)](downloads/common_schema.owl.ttl), generated by `gen-owl`\n"
     )
-    (DOCS / "index.md").write_text(autolink(intro, model, files, "classes/") + "\n## Contents\n\n" + toc + "\n\n" + downloads)
+    overview = "The whole schema on one page: [Schema at a glance](schema.md).\n\n"
+    (DOCS / "index.md").write_text(autolink(intro, model, files, "classes/") + "\n## Contents\n\n" + overview + toc + "\n\n" + downloads)
+    (DOCS / "schema.md").write_text(overview_page(model, fmts, sections, files))
 
     nav = []
     for heading, body in sections:
@@ -458,6 +574,7 @@ def main():
         "site_dir: site\n"
         "nav:\n"
         "  - Home: index.md\n"
+        "  - Schema at a glance: schema.md\n"
         "  - Schema:\n"
         f"{nav_yaml}\n"
         "  - Classes: classes/index.md\n"
