@@ -1,11 +1,11 @@
 # eILCD → common schema: gaps, enumerations and schema issues
 
-> **Status:** written against schema draft 0.1. Draft 0.2 resolves most gaps and schema issues listed here; `ontology/common_schema.md` section 19 lists the changes, and the current rules in this directory reflect them. Items still open are in section 18 of the schema.
+> **Status:** written during the first mapping pass. The current schema resolves most gaps and schema issues listed here, and the current rules in this directory reflect them. Items still open are in section 18 of the schema.
 
 Companion to `mappings/rules/eilcd.csv` and the generated `mappings/eilcd_to_common.csv`.
 Everything here is **schema-derived**, from the ILCD 1.1 XSDs in `software/tidas-toolkit/assets/eilcd/schemas/`
 (same set as the field inventory `results/tidas_vs_eilcd/fields_*.csv`) and `software/eILCD-SDK_v2.1.1/doc/`.
-Target schema: `ontology/common_schema.md` (draft 0.1).
+Target schema: `ontology/common_schema.md`.
 
 ## Gaps (relation `unmapped`)
 
@@ -62,7 +62,7 @@ Paths:
 
 Values: `Measured`; `Calculated`; `Estimated`; `Unknown derivation`
 
-Maps to: dropped (`observed-unused`; draft 0.3)
+Maps to: dropped (`observed-unused`; ILCD usage lens)
 
 Paths:
 
@@ -127,7 +127,7 @@ Paths:
 
 Values: `Working draft`; `Final draft for internal review`; `Final draft for external review`; `Data set finalised; unpublished`; `Under revision`; `Withdrawn`; `Data set finalised; subsystems published`; `Data set finalised; entirely published`
 
-Maps to: `Catalog.workflow_status` (draft 0.3)
+Maps to: `Catalog.workflow_status` (ILCD usage lens)
 
 Paths:
 
@@ -232,7 +232,7 @@ Paths:
 
 Values: `General reminder flow`; `Allocation reminder flow`; `System expansion reminder flow`
 
-Maps to: dropped (`observed-unused`; draft 0.3)
+Maps to: dropped (`observed-unused`; ILCD usage lens)
 
 Paths:
 
